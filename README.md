@@ -48,3 +48,7 @@ These notebooks inspect existing Drive outputs. They do not rerun R3, launch Cob
 ## Citation
 
 Pieterse, Thinus (2026). *Dark Quantum Gravity 1.3: Final Integrated Edition, Revision 27*. 12 December 2026.
+
+## Publication files
+
+This repository commit publishes the DQG 1.3 Revision 27 project landing page, citation/reproducibility metadata and the three Colab audit notebooks. The complete 80-page PDF and editable Overleaf source ZIP remain in the accompanying Revision 27 release bundle and are not yet stored as binary assets in this GitHub repository.
