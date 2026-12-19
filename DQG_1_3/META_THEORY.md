@@ -5,6 +5,8 @@
 
 ## 1. The central idea
 
+**Technical source-and-response chapter:** [Gauge-invariant stress-energy and the Quantum Thread](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md) — the renormalised SU(2) trace, A31 composite-state stress-energy, finite-momentum gravitational form factors, causal metric susceptibility and non-perturbative correlation-control structure.
+
 DQG 1.3 is one four-dimensional theory with one parent action and one dynamical Jordan-frame metric. The Standard Model and one secluded pure \(SU(2)_D\) gauge sector participate in the same gravitational system. The curvature-squared term supplies the scalaron degree of freedom. The hidden gauge sector confines and produces six state-resolved glueball configurations. Their phase-space populations are tracked separately, but their stress-energy is summed once into one dark-sector source.
 
 The DQG Quantum Thread describes the causal, reciprocal response of this same metric to the complete renormalised stress-energy. It is not an additional matter field, second metric or separate force.
@@ -119,7 +121,45 @@ h_{\mu\nu}(x)=
 
 The complete renormalised stress-energy is the source. CTP/2PI dynamics supplies its causal history; the action-derived stress tensor feeds it back into the same metric. Spin-2 response, scalaron trace response, matrix mixing and matter polarisation are channels of this one response structure.
 
-### 4.6 Observable predictions
+### 4.6 Gauge trace, composite-state stress-energy and correlation control
+
+The trace anomaly is the renormalised trace of the same pure \(SU(2)_D\) stress tensor obtained from the parent action:
+
+\[
+T^\mu{}_{\mu,D}
+=
+\frac{\beta_D(g_D)}{2g_D}
+\left[G_D^{a\rho\sigma}G^a_{D\rho\sigma}\right]_R.
+\]
+
+It supplies the gauge-invariant quantum trace channel of the existing scalaron equation. It is not a second fluid or an independently added source.
+
+The A31 configurations are composite gauge-invariant states. Their finite-momentum stress-tensor matrix elements are described by the form factors appropriate to their spin. For a spin-zero configuration,
+
+\[
+\langle p'|T_D^{\mu\nu}|p\rangle
+=
+2P^\mu P^\nu A_0(q^2)
++
+\frac12(q^\mu q^\nu-\eta^{\mu\nu}q^2)D_0(q^2),
+\qquad A_0(0)=1.
+\]
+
+The spin-two configurations require their own conserved-tensor decomposition. The state-resolved contributions are summed once, \(T_D^{\mu\nu}=\sum_{i=1}^{6}T_i^{\mu\nu}\), and the registry degeneracies and polarisation sums are counted consistently. The decomposition and normalisation are defined; numerical finite-momentum form factors remain inputs to be obtained from the corresponding gauge-invariant bound-state matrix elements.
+
+The non-perturbative correlation layer links path-product smoothing to posterior block-influence control, finite-range covariance decay and multiscale conditional-variance estimates. Its central transfer estimate has the form
+
+\[
+C^\pi_{xy}(V)
+\leq
+L_k C^\zeta_{xy}
++
+2\delta_k\,\mathbf 1_{\{y\in N_p(x)\}}.
+\]
+
+This yields uniform posterior contraction at sufficiently coarse scales when the base off-path block-contraction bound is uniform. A direct fibre-force covariance formulation provides an alternative route. The split and multiscale composition criteria are stated quantitatively in [the integrated source-and-response chapter](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md). These are conditional implications: their use as physical SU(2)D bounds requires the corresponding uniform non-Abelian estimates and continuum matching.
+
+### 4.7 Observable predictions
 
 The background and perturbation solution feeds the standard cosmological observables:
 
@@ -164,11 +204,13 @@ The machine-readable full-pass status is `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE`.
 
 The supplied kinetic report found event-weighted R27 velocity-domain coverage of about 10.04% for the tested post-chemical-endpoint history. Endpoint-held values are diagnostic only and do not count as measured input. The physical collisional operator and its metric-source projection have not yet been demonstrated in mode-time evolution. These are the specific Test 7 closure tasks; they do not alter the accepted MCMC, R3, R27 or Test 6 records.
 
-## 7. The Quantum Thread and the Yang–Mills proof programme
+## 7. Unified hidden-sector correlations and geometric response
 
-The companion manuscript *The Yang–Mills Mass Gap and the DQG Quantum Thread*, Version 9.0 (19 December 2026), develops the pure \(SU(2)\) Yang–Mills field equations, stress-energy, trace anomaly, dimensional transmutation, lattice transfer-matrix criteria and the retarded Quantum Thread response.
+The hidden SU(2)D sector, its six A31 configurations and the common metric are connected through one renormalised stress-energy source. The gauge trace anomaly specifies the quantum trace channel; composite-state stress-tensor form factors specify the finite-momentum response of the confined states; and the retarded Quantum Thread susceptibility maps the complete source into the response of the same Jordan-frame metric.
 
-Its connection to DQG is through the hidden pure-gauge sector and the stress-energy source for the common metric. The pure-gauge mass-gap programme and the cosmological DQG solver are related but distinct mathematical tasks. The Version 9.0 synthesis is conditional: it states precise block-mixing, force-decorrelation and continuum-matching requirements. It does not claim an unconditional Clay mass-gap proof. Those qualifications preserve the exact scope of the mathematical results while keeping their DQG interface explicit.
+The non-perturbative correlation analysis supplies explicit mathematical relations between path smoothing, posterior block influence, force-covariance decay and multiscale conditional-variance control. The posterior stability bound is derived under a uniform off-path block-contraction hypothesis. The direct fibre-force criterion is an alternative sufficient condition. The H2 split inequality and summable multiscale-loss criterion give quantitative composition rules.
+
+The remaining physical inputs for this correlation route are the uniform non-Abelian block-influence or fibre-force bounds, uniform conditional-variance and projection estimates, summable scale constants, and matching of the same renormalised gauge operators and Wilson sequence. The derived implications and their assumptions are collected in [the integrated gauge stress-energy and Quantum Thread chapter](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md).
 
 ## 8. Current operating sequence
 
