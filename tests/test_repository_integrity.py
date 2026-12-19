@@ -363,6 +363,24 @@ def test_a44_common_rate_solution_and_source_alignment() -> None:
     assert math.isclose(float(config["params"]["omega_D_kin"]["value"]), expected_omega, rel_tol=0.0, abs_tol=1e-14)
 
 
+def test_current_a31_configuration_is_the_only_model_entrypoint() -> None:
+    current = ROOT / "A31_MCMC/config/dqg13_a31_current_abundance.yaml"
+    legacy_name = "dqg13_a31_" + "fixed_density.yaml"
+    assert current.is_file()
+    assert not (ROOT / "A31_MCMC/config" / legacy_name).exists()
+    extensions = {".md", ".py", ".yaml", ".yml", ".json", ".ipynb"}
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in extensions:
+            continue
+        if ".git" in path.parts:
+            continue
+        try:
+            content = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        assert legacy_name not in content, f"Stale A31 configuration reference in {path}"
+
+
 def test_a31_cobaya_bridge_uses_the_current_a44_k32() -> None:
     config = yaml.safe_load(
         (ROOT / "A31_MCMC/config/dqg13_a31_current_abundance.yaml").read_text(encoding="utf-8")
@@ -428,6 +446,7 @@ def main() -> None:
         ("current inference uses one canonical abundance", test_current_inference_uses_one_canonical_abundance),
         ("single canonical abundance and R3 diagnostics", test_single_canonical_abundance_and_r3_diagnostics),
         ("A44 common rate solution and source alignment", test_a44_common_rate_solution_and_source_alignment),
+        ("single current A31 configuration entry point", test_current_a31_configuration_is_the_only_model_entrypoint),
         ("A31 Cobaya model is connected to A44 K32", test_a31_cobaya_bridge_uses_the_current_a44_k32),
         ("current R3 source hashes and archive manifest", test_current_r3_script_manifest_matches_git_blobs),
         ("canonical A31 registry and common scale", test_a31_registry_and_common_scale_alignment),
