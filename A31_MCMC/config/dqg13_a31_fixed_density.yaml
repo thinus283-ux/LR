@@ -1,5 +1,5 @@
 # DQG 1.3 - six-state fixed-density Cobaya/CAMB configuration.
-# Canonical abundance is a fixed value, not a sampled parameter.
+# One source-fed abundance is fixed; the three lower R3 A44 outputs remain diagnostics.
 
 packages_path: /content/packages
 output: /content/dqg13_a31_fixed_density_RUN_PATH_SET_BY_COLAB
@@ -9,7 +9,7 @@ stop_at_error: true
 theory:
   dqg_six_species.DQGGlueballSixSpecies:
     m0_over_LambdaD: 6.35
-    LambdaD_GeV: 3.0e13
+    LambdaD_GeV: 0.08619675593196852
   camb:
     version: 2.0.5
     extra_args:
@@ -38,7 +38,8 @@ likelihood:
     use_abs_mag: false
 
 params:
-  # One fixed DQG abundance across the 1.2 -> 1.3 -> 1.4 research line.
+  # Single canonical source-fed DQG abundance; not an MCMC parameter.
+  # R3 v1/v2/v3 A44 kinetic-equilibrium outputs are preserved diagnostics.
   omega_D_kin:
     value: 0.1149967320
     latex: '\Omega_D h^2'

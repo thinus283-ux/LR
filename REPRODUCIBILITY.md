@@ -4,11 +4,11 @@ This repository separates the fixed cosmology configuration, source execution co
 
 ## Canonical fixed density
 
-The A31 cosmology configuration records one fixed value:
+The A31 cosmology configuration records one fixed source-fed value:
 
 `Omega_D h^2 = 0.1149967320`
 
-It is a fixed configuration value, not an MCMC sampled parameter. The original R3 occupation arrays are inspected as stored; the repository audit does not rescale their entries.
+It is the single canonical DQG 1.3 abundance, not an MCMC-sampled parameter. R3 v1/v2/v3 moment sums remain A44 effective kinetic-equilibrium diagnostics; they are not averaged into the canonical value. The original occupation arrays are inspected as stored and are not rescaled.
 
 ## Environment
 
@@ -47,7 +47,7 @@ The companion archive is named:
 
 `DQG13_R3_A31_Original_Data_Archive_2026-12-19.zip`
 
-Expected size: `174632347` bytes.  
+Expected size: `174561679` bytes.  
 SHA-256: `fa415da2cb2050971a32c5a5c03a927d056646a67dc12ecefe116f680cf3d8b9`.
 
 The archive contains:
@@ -62,6 +62,14 @@ To publish the archive as a GitHub Release asset, open `notebooks/DQG13_R3_Publi
 The publisher verifies byte size, SHA-256 and ZIP CRC before creating tag `v1.3.27-r3-data` on `main` and uploading the ZIP. It will not overwrite an existing release asset.
 
 When the release is published, GitHub Actions downloads the asset and runs the full numerical archive verifier. The verifier checks each R3 file's SHA-256, array dimensions, finiteness, non-negativity, increasing grids, and independently recomputed number, energy and pressure moments. It also checks the SHA-256, dimensions and symmetry of the separate Apex 6.89 elastic reference matrices.
+
+## A31 Colab execution order
+
+1. Run `A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb`. It checks the fixed canonical density, canonical six-state order, degeneracies, R26 common-scale masses, confinement-scale relation, equation of state, radiation contribution and free-streaming summary. It does not start an MCMC chain.
+2. Run `A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb` to archive the actual Drive source and binary inputs. The sync records original paths and SHA-256 hashes, uses Git LFS for large inputs, writes to `main`, and preserves the canonical DQG manifest fields.
+3. Run `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb` and `notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb`. These are read-only audits of the original source arrays and the recorded R27 transport outputs.
+4. Connect and verify the physical source-fed Einstein-Boltzmann calculation. Do not set `production_integration_complete` until the actual phase-space source, physical collision inputs and derived stress-energy are connected and pass their numerical checks.
+5. Run `A31_MCMC/colab/DQG13_A31_MCMC.ipynb`. This performs a one-point Cobaya likelihood preflight before launching four chains in a new Drive directory. The production notebook intentionally refuses to run before step 4.
 
 ## A31 cosmology workflow
 

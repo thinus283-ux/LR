@@ -67,6 +67,9 @@ def test_archive_verifier_syntax() -> None:
     for path in [
         ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py",
         ROOT / "A31_MCMC/colab/publish_dqg13_r3_release.py",
+        ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC.py",
+        ROOT / "A31_MCMC/colab/run_a31_mcmc.py",
+        ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py",
     ]:
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
 
@@ -91,6 +94,7 @@ def test_notebook_json_and_code_syntax() -> None:
         ROOT / "notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb",
         ROOT / "notebooks/DQG_R3_Six_Species_Source_Audit.ipynb",
         ROOT / "notebooks/DQG13_R3_Original_Data_Integrity.ipynb",
+        ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb",
         ROOT / "notebooks/DQG13_R3_Publish_GitHub_Release.ipynb",
     ]
     for path in notebooks:
@@ -102,9 +106,128 @@ def test_notebook_json_and_code_syntax() -> None:
                 ast.parse("".join(cell.get("source", [])), filename=f"{path} cell")
 
 
+
+def test_single_canonical_abundance_and_r3_diagnostics() -> None:
+    source = read_json(ROOT / "A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
+    canonical = source["canonical_source_fed_abundance"]
+    assert math.isclose(float(canonical["Omega_D_h2"]), CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14)
+    assert canonical["sampled"] is False
+
+    diagnostics = source["r3_diagnostics"]
+    assert diagnostics["role"] == "A44 effective kinetic-equilibrium diagnostics"
+    assert diagnostics["physical_source_fed_spectrum"] is False
+    assert diagnostics["averaged"] is False
+    assert diagnostics["rescaled"] is False
+    assert diagnostics["branches"] == ["v1", "v2", "v3"]
+    assert "values" not in diagnostics
+    assert "Omega" not in diagnostics
+
+    audit = (ROOT / "A31_MCMC/source_archive/R3_NUMERICAL_AUDIT_2026-12-19.md").read_text(encoding="utf-8")
+    assert "not represented as the physical source-fed spectrum" in audit
+    assert "not averaged" in audit
+    assert "No occupation array is rescaled" in audit
+    assert "0.1149967320" in audit
+
+
+def test_a31_registry_and_common_scale_alignment() -> None:
+    registry = read_json(
+        ROOT / "A31_MCMC/source_archive/R3_execution/"
+        "DQG_1_3_A31_Canonical_Registry_2026-12-11.json"
+    )
+    common = read_json(ROOT / "A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json")
+    source_path = ROOT / "A31_MCMC/src/dqg_six_species.py"
+    tree = ast.parse(source_path.read_text(encoding="utf-8"), filename=str(source_path))
+    assignments = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    assignments[target.id] = node.value
+
+    states = ast.literal_eval(assignments["GLUEBALL_STATES"])
+    assert states == [item["symbol"] for item in registry["species"]]
+    degeneracies_node = assignments["GLUEBALL_G"]
+    assert isinstance(degeneracies_node, ast.Call)
+    degeneracies = ast.literal_eval(degeneracies_node.args[0])
+    expected_degeneracies = [int(item["degeneracy"]) for item in registry["species"]]
+    assert [int(x) for x in degeneracies] == expected_degeneracies
+    assert expected_degeneracies == [1, 1, 5, 1, 5, 5]
+
+    masses_node = assignments["GLUEBALL_MASSES_GEV"]
+    assert isinstance(masses_node, ast.Call)
+    masses = [float(x) for x in ast.literal_eval(masses_node.args[0])]
+    expected = [float(x["mass_R26_common_scale_GeV"]) for x in common["canonical_A31_order"]]
+    assert len(masses) == 6
+    for actual, reference in zip(masses, expected):
+        assert math.isclose(actual, reference, rel_tol=0.0, abs_tol=1e-12)
+
+    lambda_node = assignments["GLUEBALL_LAMBDAD_GEV"]
+    lambda_value = ast.literal_eval(lambda_node)
+    ratio = float(ast.literal_eval(assignments["GLUEBALL_M0_OVER_LAMBDAD"]))
+    m0 = float(common["common_scale"]["m0_GeV"])
+    assert math.isclose(
+        ratio * lambda_value,
+        m0,
+        rel_tol=0.0,
+        abs_tol=1e-12,
+    )
+
+
+def test_production_manifest_is_fail_closed_not_a_failed_chain() -> None:
+    manifest = read_json(ROOT / "A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
+    assert manifest["production_integration_complete"] is False
+    assert manifest["current_bridge"]["source_fed_spectrum_connected"] is False
+    assert manifest["preservation"]["accepted_MCMC_chains_modified"] is False
+    assert manifest["preservation"]["new_MCMC_chain_started"] is False
+    runner = (ROOT / "A31_MCMC/colab/run_a31_mcmc.py").read_text(encoding="utf-8")
+    assert "production_integration_complete" in runner
+    assert "Do not run MCMC with the current six-state moment bridge." in runner
+
+
+def test_siep_assessment_is_preserved_after_dqg() -> None:
+    root = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert root.index("Dark Quantum Gravity 1.3") < root.index("SIEP Theory Index 1.4.0")
+    audit = (ROOT / "DQG_1_3/audits/2026-12-19_execution_audit.md").read_text(encoding="utf-8")
+    assert "PASS with its previously declared UNKNOWN items retained" in audit
+    assert "SIEP source files, tests, licence, metadata and release archive are not edited" in audit
+
+
+
+def test_archive_verifier_reports_only_the_canonical_abundance() -> None:
+    path = ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py"
+    content = path.read_text(encoding="utf-8")
+    assert "Omega_D_h2_from_saved_species_sum" not in content
+    assert "0.1149967320" in content
+
+
+def test_colab_sync_preserves_canonical_metadata() -> None:
+    path = ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC.py"
+    content = path.read_text(encoding="utf-8")
+    assert 'BRANCH = "main"' in content
+    assert 'existing["drive_sync"] = manifest' in content
+    assert 'existing.setdefault("canonical_source_fed_abundance"' in content
+
+
+def test_bridge_preflight_is_read_only() -> None:
+    path = ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb"
+    nb = read_json(path)
+    text = "\\n".join("".join(cell.get("source", [])) for cell in nb["cells"])
+    assert "0.1149967320" in text
+    assert "GLUEBALL_MASSES_GEV" in text
+    assert "GLUEBALL_STATES" in text
+    assert "MCMC" in text
+    assert "--execute" not in text
+
 def main() -> None:
     checks = [
         ("fixed density", test_fixed_density),
+        ("single canonical abundance and R3 diagnostics", test_single_canonical_abundance_and_r3_diagnostics),
+        ("canonical A31 registry and common scale", test_a31_registry_and_common_scale_alignment),
+        ("production source fail-closed policy", test_production_manifest_is_fail_closed_not_a_failed_chain),
+        ("SIEP assessment and publication order preservation", test_siep_assessment_is_preserved_after_dqg),
+        ("one canonical abundance in archive verifier", test_archive_verifier_reports_only_the_canonical_abundance),
+        ("Colab sync preserves DQG metadata", test_colab_sync_preserves_canonical_metadata),
+        ("A31 bridge preflight is read-only", test_bridge_preflight_is_read_only),
         ("R3 source manifest", test_source_manifest),
         ("R3 Python source syntax", test_r3_source_syntax),
         ("R3 archive verifier syntax", test_archive_verifier_syntax),

@@ -4,7 +4,8 @@ This register identifies the source code, configurations, numerical evidence and
 
 | Artifact | Repository location | Role |
 |---|---|---|
-| Fixed A31 cosmology | `A31_MCMC/config/dqg13_a31_fixed_density.yaml` | Fixed `Omega_D h² = 0.1149967320` configuration |
+| Fixed A31 cosmology | `A31_MCMC/config/dqg13_a31_fixed_density.yaml` | Single fixed source-fed `Omega_D h² = 0.1149967320` configuration |
+| R26 common-scale A31 ledger | `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json` | Canonical six-state order, degeneracies, common-scale masses and confinement scale |
 | Six-state Cobaya component | `A31_MCMC/src/dqg_six_species.py` | Cosmology bridge source |
 | R3 v1/v2/v3 execution programs | `A31_MCMC/source_archive/R3_execution/` | Archived execution programs |
 | R3 execution evidence | `A31_MCMC/source_archive/R3_execution/` | Machine-readable execution summary and replay records |
@@ -25,7 +26,7 @@ This register identifies the source code, configurations, numerical evidence and
 | R3 v2 | `(459, 6, 2401)` | `943bdf0524f57fc9ba242043dcbfbf84868daa899684e82609fab1a164e01b96` |
 | R3 v3 | `(2099, 6, 1201)` | `bb641dd8f160d2288bcd143e5eea04ad055a6a77501e9acde89e1e04e1e6f9a8` |
 
-The three saved R3 datasets retain their own calculated present-day abundance outputs. The common A31 cosmology value is recorded separately; repository tooling does not rescale the stored phase-space arrays.
+The three saved R3 datasets retain their own direct moment-sum outputs as A44 effective kinetic-equilibrium diagnostics. Those diagnostics are not the physical source-fed spectrum, are not averaged, and do not define additional canonical densities. The single source-fed cosmology value is 0.1149967320. Repository tooling does not rescale the stored phase-space arrays.
 
 ## Separate elastic matrix reference
 

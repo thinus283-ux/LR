@@ -14,11 +14,11 @@ The read-only audit notebook is `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb
 
 ## Fixed abundance
 
-The DQG 1.3 fixed density reference is:
+The DQG 1.3 canonical source-fed abundance is:
 
 `Omega_D h^2 = 0.1149967320`
 
-The original R3 occupation arrays and their recorded numerical outputs are preserved as supplied. The fixed reference is recorded in the cosmology configuration; no occupation array is rewritten by this archive.
+The R3 v1/v2/v3 values computed from their saved occupation arrays remain A44 effective kinetic-equilibrium diagnostics. They are not a separate physical source-fed spectrum and are not competing canonical abundances. They are not averaged or rescaled. The original R3 occupation arrays, execution programs and diagnostic outputs are preserved unchanged.
 
 ## Numerical inputs
 

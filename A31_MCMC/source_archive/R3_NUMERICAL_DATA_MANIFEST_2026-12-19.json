@@ -1,11 +1,6 @@
 {
   "audit_version": "1.0",
   "generated_at_utc": "2026-12-19T09:55:00Z",
-  "fixed_abundance_reference": {
-    "Omega_D_h2": 0.114996732,
-    "configuration": "A31_MCMC/config/dqg13_a31_fixed_density.yaml",
-    "sampled": false
-  },
   "r3_branches": [
     {
       "id": "R3_v1",
@@ -14,13 +9,14 @@
         6,
         2400
       ],
-      "Omega_D_h2": 0.10796111354043984,
-      "relative_difference_from_fixed_reference": 0.0611810295579544,
       "max_relative_number_moment_residual": 0,
       "max_relative_energy_moment_residual": 4.2828002191066295e-16,
       "max_relative_pressure_moment_residual": 0,
       "sha256": "fd7939bc979bc06b2ceb220196cd7fc49eb8a7f441648405263e4fef8f440cba",
-      "bytes": 41517694
+      "bytes": 41517694,
+      "output_role": "A44 effective kinetic-equilibrium diagnostic; not the physical source-fed spectrum",
+      "canonical_source_fed_spectrum": false,
+      "interpretation": "Direct present-day moment sum of the preserved branch occupation array; not the physical source-fed spectrum and not a competing cosmological abundance."
     },
     {
       "id": "R3_v2",
@@ -29,13 +25,14 @@
         6,
         2401
       ],
-      "Omega_D_h2": 0.10934552155672378,
-      "relative_difference_from_fixed_reference": 0.0491423568738999,
       "max_relative_number_moment_residual": 0.000004750115865821465,
       "max_relative_energy_moment_residual": 0.000001684784232851574,
       "max_relative_pressure_moment_residual": 0.000025602384963843792,
       "sha256": "943bdf0524f57fc9ba242043dcbfbf84868daa899684e82609fab1a164e01b96",
-      "bytes": 44163006
+      "bytes": 44163006,
+      "output_role": "A44 effective kinetic-equilibrium diagnostic; not the physical source-fed spectrum",
+      "canonical_source_fed_spectrum": false,
+      "interpretation": "Direct present-day moment sum of the preserved branch occupation array; not the physical source-fed spectrum and not a competing cosmological abundance."
     },
     {
       "id": "R3_v3",
@@ -44,13 +41,14 @@
         6,
         1201
       ],
-      "Omega_D_h2": 0.10934904014629283,
-      "relative_difference_from_fixed_reference": 0.04911175957336918,
       "max_relative_number_moment_residual": 1.3063675611418624e-8,
       "max_relative_energy_moment_residual": 1.8479986947543087e-8,
       "max_relative_pressure_moment_residual": 2.340259634458308e-7,
       "sha256": "bb641dd8f160d2288bcd143e5eea04ad055a6a77501e9acde89e1e04e1e6f9a8",
-      "bytes": 88746281
+      "bytes": 88746281,
+      "output_role": "A44 effective kinetic-equilibrium diagnostic; not the physical source-fed spectrum",
+      "canonical_source_fed_spectrum": false,
+      "interpretation": "Direct present-day moment sum of the preserved branch occupation array; not the physical source-fed spectrum and not a competing cosmological abundance."
     }
   ],
   "matrix_688_reference": {
@@ -78,5 +76,18 @@
   "recomputation": {
     "method": "Direct trapezoidal integration of saved f_grid using relativistic number, energy and pressure moments and each file's stored masses and degeneracies.",
     "no_abundance_rescaling": true
+  },
+  "canonical_abundance": {
+    "Omega_D_h2": 0.114996732,
+    "role": "single canonical source-fed cosmological abundance",
+    "sampled": false,
+    "configuration": "A31_MCMC/config/dqg13_a31_fixed_density.yaml"
+  },
+  "diagnostic_policy": {
+    "preserve_original_arrays": true,
+    "publish_alternate_abundance_values": false,
+    "average_diagnostics": false,
+    "rescale_arrays": false,
+    "use_single_canonical_abundance": true
   }
 }

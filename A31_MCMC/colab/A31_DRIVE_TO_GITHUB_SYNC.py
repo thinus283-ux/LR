@@ -7,7 +7,7 @@ from getpass import getpass
 from google.colab import drive
 
 REPO_URL = "https://github.com/thinus283-ux/LR.git"
-BRANCH = "dqg-1.3-revision-27"
+BRANCH = "main"
 MAX_FILES = 18000
 MAX_DEPTH = 8
 MAX_FILE_BYTES = 1_900_000_000
@@ -287,14 +287,40 @@ def main():
     for x in copied:
         c=x.get("category","other")
         manifest["categories"][c]=manifest["categories"].get(c,0)+1
-    (repo/"A31_MCMC"/"source_archive"/"SOURCE_ARCHIVE_MANIFEST.json").write_text(
+
+    # Preserve the canonical DQG release metadata while adding the Drive transfer record.
+    manifest_path = repo/"A31_MCMC"/"source_archive"/"SOURCE_ARCHIVE_MANIFEST.json"
+    if manifest_path.is_file():
+        existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+    else:
+        existing = {}
+    existing["drive_sync"] = manifest
+    existing.setdefault("production_integration_complete", False)
+    existing.setdefault("canonical_source_fed_abundance", {
+        "Omega_D_h2": 0.1149967320,
+        "sampled": False,
+        "purpose": "single fixed cosmological abundance"
+    })
+    existing.setdefault("r3_diagnostics", {
+        "role": "A44 effective kinetic-equilibrium diagnostics",
+        "physical_source_fed_spectrum": False,
+        "branches": ["v1", "v2", "v3"],
+        "averaged": False,
+        "rescaled": False
+    })
+    manifest = existing
+    manifest_path.write_text(
         json.dumps(manifest,indent=2,ensure_ascii=False),encoding="utf-8")
-    (repo/"A31_MCMC"/"source_archive"/"README.md").write_text(
-        "# A31 source archive\n\nDrive source and six-species inputs copied read-only by the Colab sync notebook. "
-        "See SOURCE_ARCHIVE_MANIFEST.json for original paths, SHA-256 hashes and categories. "
-        "Production integration is intentionally marked incomplete until the recovered amplitudes, "
-        "phase-space arrays and theory code are connected to the Cobaya/CAMB implementation.\n",
-        encoding="utf-8")
+
+    archive_readme = repo/"A31_MCMC"/"source_archive"/"README.md"
+    if not archive_readme.exists():
+        archive_readme.write_text(
+            "# A31 source archive\\n\\n"
+            "Drive source and six-species inputs copied read-only by the Colab sync notebook. "
+            "See SOURCE_ARCHIVE_MANIFEST.json for original paths, SHA-256 hashes and categories. "
+            "Production integration remains fail-closed until the physical source inputs and "
+            "source-fed Einstein-Boltzmann implementation are connected and tested.\\n",
+            encoding="utf-8")
 
     print("[5/7] Configure Git LFS for large physical data files",flush=True)
     lfs_files=[]
@@ -303,8 +329,8 @@ def main():
             relative=f.relative_to(repo).as_posix()
             run(["git","lfs","track",relative],cwd=repo)
             lfs_files.append({"path":relative,"bytes":f.stat().st_size,"sha256":digest_file(f)})
-    manifest["git_lfs_files"]=lfs_files
-    manifest["git_lfs_threshold_bytes"]=LFS_THRESHOLD
+    manifest["drive_sync"]["git_lfs_files"]=lfs_files
+    manifest["drive_sync"]["git_lfs_threshold_bytes"]=LFS_THRESHOLD
     (repo/"A31_MCMC"/"source_archive"/"SOURCE_ARCHIVE_MANIFEST.json").write_text(
         json.dumps(manifest,indent=2,ensure_ascii=False),encoding="utf-8")
     if len(lfs_files):
@@ -334,7 +360,7 @@ def main():
     print("\nSYNC COMPLETE")
     print("Files uploaded:",len(copied))
     print("Large files stored through Git LFS:",len(lfs_files))
-    print("Categories:",json.dumps(manifest["categories"],indent=2))
+    print("Categories:",json.dumps(manifest["drive_sync"]["categories"],indent=2))
     print("Manifest: A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
     print("No MCMC launched; existing chains untouched.")
     print("Elapsed seconds:",round(time.time()-started,1))
