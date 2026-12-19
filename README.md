@@ -2,6 +2,8 @@
 
 **Integrated theory guide:** [DQG 1.3 Meta-Theory](DQG_1_3/META_THEORY.md) — one parent action, one Jordan-frame metric, one SU(2)D sector, six state-resolved configurations, one summed dark-sector source and the causal Quantum Thread response.
 
+**Technical source-and-response chapter:** [Gauge-invariant stress-energy and the Quantum Thread](DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md) — the trace anomaly, composite A31 stress-energy, finite-momentum form factors, causal metric susceptibility and non-perturbative correlation structure in one derivation chain.
+
 **Author:** Thinus Pieterse  
 **Edition:** 12 December 2026  
 **Framework:** Unified four-dimensional Jordan-frame theory
@@ -9,6 +11,8 @@
 Dark Quantum Gravity 1.3 is a four-dimensional Jordan-frame construction with one parent action, one dynamical metric, the Standard Model, a nonminimal Higgs-curvature interaction and one secluded pure SU(2)D gauge sector. The curvature-squared term carries the scalaron degree of freedom.
 
 The physical sequence connects ultraviolet gravity–matter flow and primordial curved-spacetime quantum evolution to SU(2)D confinement, six-state chemistry and relativistic Boltzmann kinetics, cosmological inference, nonlinear halo evolution and galaxy observables. The six A31 configurations retain their state-specific phase-space populations; their stress tensors contribute to one dark-sector source for the common metric.
+
+The gauge-to-geometry connection is action-derived: the renormalised SU(2)D trace is part of the same hidden-sector stress tensor; each A31 composite state contributes its correctly normalised stress-energy; the six contributions are summed once; and the retarded Quantum Thread susceptibility maps the complete source into the response of the same metric. CTP/2PI evolution supplies the causal source history. No additional matter field, metric or independent force is introduced.
 
 ## Current controlling DQG 1.3 record — 19 December 2026
 
