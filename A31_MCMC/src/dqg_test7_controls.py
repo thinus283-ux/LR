@@ -15,6 +15,8 @@ from pathlib import Path
 
 import numpy as np
 
+from dqg_a31_sources import SPECIES
+
 CANONICAL_OMEGA_D_H2 = 0.1149967320
 EXPECTED_R27_MATRIX_SHA256 = (
     "749f30a8ad8d4f46a56558f00af06d11734f324518bb75485bc4fe4b122e9a93"
