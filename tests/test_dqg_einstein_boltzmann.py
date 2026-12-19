@@ -27,8 +27,9 @@ def synthetic_inputs(tmp):
     tr=tmp/"r27_transport.npz"
     velocity=np.geomspace(1.0,17500.0,10)
     pairs=np.asarray([[i,j] for i in range(6) for j in range(i,6)],int)
-    sigmaT=np.full((21,2,10),0.20,float)
-    sigmaV=np.full((21,2,10),0.16,float)
+    sigmaT=np.broadcast_to((0.20+0.001*np.arange(21))[:,None,None],(21,2,10)).copy()
+    sigmaV=np.broadcast_to((0.16+0.001*np.arange(21))[:,None,None],(21,2,10)).copy()
+    pairs=pairs[::-1].copy(); sigmaT=sigmaT[::-1].copy(); sigmaV=sigmaV[::-1].copy()
     np.savez_compressed(tr,velocity_km_s=velocity,pair_i=pairs[:,0],pair_j=pairs[:,1],
         potential_variants=np.asarray(["Yukawa_A","Yukawa_B"]),
         sigma_T_over_mean_mass_cm2_g=sigmaT,sigma_V_over_mean_mass_cm2_g=sigmaV,
@@ -71,6 +72,7 @@ def run_all():
         assert r27.sigma_V_over_mean_mass_cm2_g.shape==(21,2,10)
         assert r27.potential_variants==("Yukawa_A","Yukawa_B")
         assert len(r27.pair_order)==21
+        assert r27.pair_order[0]==(0,0) and np.allclose(r27.sigma_T_over_mean_mass_cm2_g[0],0.20)
         assert np.array_equal(r27.velocity_km_s,np.geomspace(1.0,17500.0,10))
         qn=np.geomspace(src.q_grid_GeV[2],src.q_grid_GeV[-1],8); qw=np.gradient(qn)
         for variant in range(2):
