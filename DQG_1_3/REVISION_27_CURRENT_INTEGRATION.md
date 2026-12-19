@@ -29,7 +29,7 @@ The current DQG 1.3 cosmological record uses one fixed source-fed abundance:
 \boxed{\Omega_D h^2=0.1149967320}
 \]
 
-This is the value in `A31_MCMC/config/dqg13_a31_fixed_density.yaml`. It is not a sampled MCMC parameter.
+This is the value in `A31_MCMC/config/dqg13_a31_current_abundance.yaml`. It is not a sampled MCMC parameter.
 
 The 19 December A44 update reduces the common seven-channel $3\leftrightarrow2$ reaction coefficient while preserving the existing channel branching fractions:
 
@@ -40,12 +40,12 @@ The 19 December A44 update reduces the common seven-channel $3\leftrightarrow2$ 
 | Reduction in $K_{32}$ | 81.3677751889% |
 | Branching-fraction sum | 0.9999999999999999 |
 | Six-species moment-system result | 0.11499672078454624 |
-| Relative residual to fixed abundance | \(-9.7528456375\times10^{-8}\) |
+| Relative residual to canonical abundance | \(-9.7528456375\times10^{-8}\) |
 | Chemical relaxation crossing (\Gamma_{\rm chem}/H=1) | $x=M_0/T_D\simeq22.2102$ |
 
 The numerical method solves the six-species number/temperature moment equations with the seven original A44 channels, the original branching vector, entropy and Friedmann inputs. The coefficient is changed inside the reaction rates; the final six-state density vector is not rescaled. The three R3 source programs now share the same current $K_{32}$.
 
-The reproducible implementation is `A31_MCMC/src/dqg_a44_abundance_rate_solution.py`; its recorded result is `A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`. The fixed cosmology configuration, theory guide, source archive manifests and regression tests all point to the same controlling abundance.
+The reproducible implementation is `A31_MCMC/src/dqg_a44_abundance_rate_solution.py`; its recorded result is `A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`. The canonical A31 model configuration, theory guide, source archive manifests and regression tests all point to the same controlling abundance.
 
 **Publication precedence:** the 12 December PDF is a dated manuscript snapshot. Its earlier A44 abundance line is superseded by the 19 December common-rate solution recorded in this repository. The current canonical value for DQG 1.3 is the boxed value above.
 
@@ -63,11 +63,11 @@ The R3 NPZ binaries are not stored in the current Git tree. Their filenames, siz
 |---|---|---|
 | R0 — primordial source | Finite-band scalaron, four-component Higgs Hartree and quadratic-gauge evolution with an action-matched stress-energy ledger; H96/K24 reference; 95th-percentile normalized continuity residual (3.5026\times10^{-5}); recorded resolution/cutoff variations below 2%. | Closed at the stated finite-band Hartree/gauge truncation and its recorded conservation/convergence checks. |
 | R1–R2 — confinement and A31/A44 | One pure $SU(2)_D$ sector, six canonical configurations, seven reversible A44 channels, common-scale mass propagation and 27/27 spectrum/threshold checks. | Executed results are retained at their stated spectrum, threshold and common-scale scope. |
-| R3 — chemistry and six-state source | Common A44 rate solved with the reduced $K_{32}$; six-species moment result agrees with the fixed canonical abundance to (9.75\times10^{-8}) relative. | Moment-network rate solution completed. Full (q)-dependent R3 projection with the updated coefficient remains a separate pending run; original NPZ arrays remain untouched. |
+| R3 — chemistry and six-state source | Common A44 rate solved with the reduced $K_{32}$; six-species moment result agrees with the canonical abundance to (9.75\times10^{-8}) relative. | Moment-network rate solution completed. Full (q)-dependent R3 projection with the updated coefficient remains a separate pending run; original NPZ arrays remain untouched. |
 | R4 — background, perturbations and inference | Archived 2,501 CMB/lensing multipoles, 240 matter-transfer samples, CAMB/CLASS cold-reference comparisons, PRIMAT outputs, and the two accepted MCMC convergence records. | Accepted chains are preserved. The current A31 bridge is an aggregate moment-shape bridge, not yet the complete R3-array-fed collisional Einstein–Boltzmann hierarchy. |
 | R5 — nonlinear structure and galaxies | Pressure-matched halo reference, live halo records, 175-galaxy SPARC population work, out-of-fold controls and one-halo weak-lensing forecasts. | Galaxy–galaxy lensing forecasts are not a measured (\Delta\Sigma) likelihood; the corresponding observational catalogue and covariance are not present in the current record. |
 
-The accepted 9 December six-state Cobaya/CAMB chain (`R-1=0.019160`, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance) is the current DQG 1.3 inference record and uses the single canonical abundance, `Omega_D h^2=0.1149967320`. Its A31 theory component is now explicitly linked to the A44 common rate `K32=2266.914804704392 GeV^-5`: the bridge checks the archived six-species moment result and residual and exposes `K32_A44` and `A44_relative_abundance_residual` as derived outputs. CAMB receives the same canonical abundance. The 29 November twelve-parameter cold-reference chain (`R-1=0.023271`, 33,691 stored samples and 93,002 weighted draws) is retained unchanged as a historical reference record; it does not define a second DQG abundance or contribute a second parameter set to the current theory. Its original run-input provenance remains recorded in the source archive manifest. The 19 December A44 update did not start, resume, replace or modify either chain.
+The accepted 9 December six-state Cobaya/CAMB chain (`R-1=0.019160`, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance) is the current DQG 1.3 inference record and uses the single canonical abundance, `Omega_D h^2=0.1149967320`. Its A31 theory component is now explicitly linked to the A44 common rate `K32=2266.914804704392 GeV^-5`: the bridge checks the archived six-species moment result and residual and exposes `K32_A44` and `A44_relative_abundance_residual` as derived outputs. CAMB receives the same canonical abundance. The 29 November twelve-parameter cold-reference chain (`R-1=0.023271`, 33,691 stored samples and 93,002 weighted draws) is retained unchanged as a historical reference record; it does not define a second DQG abundance or contribute a second parameter set to the current theory. Its original run-input provenance remains recorded in the source archive manifest. The accepted six-state chain remains preserved with its recorded convergence diagnostics.
 
 ## 5. R27 A31 transport integration
 
@@ -85,11 +85,11 @@ The maximum recorded (N=6/N=10) common-basis residual is (5.255505659069\times10
 
 ## 6. Cosmological and perturbation handoff
 
-The fixed-density Cobaya/CAMB configuration retains the one current abundance and the canonical A31 registry. The present theory component maps an aggregate six-state moment shape into cosmological quantities. It does not yet load the original R3 occupation NPZs or the complete physical 21-pair spin-averaged differential-amplitude set.
+The current A31 Cobaya/CAMB configuration retains the canonical abundance and A31 registry and includes the common A44 K32 input. The theory component reads the A44 rate record, verifies the six-species moment residual and exports K32 and that residual as derived inference outputs. Its cosmological mapping remains the aggregate six-state moment-shape bridge; it does not load the original R3 occupation NPZs or the complete physical 21-pair spin-averaged differential-amplitude set.
 
 Test 7 specifies the physical linearized six-state Boltzmann hierarchy, conservation identities, dissipative-sign conditions, horizon-entry requirements and a gated collisionless handoff. A full pass requires an actual mode-time evolution of the physical collisional operator, its metric and visible-sector source connection, and converged (TT), (TE), (EE), lensing and matter-transfer observables. The current record does not label a structural matrix preflight as that full execution.
 
-The production MCMC runner remains fail-closed until the required physical source arrays, pair amplitudes, R27 transport payloads and source-fed Einstein–Boltzmann implementation are connected and verified. This protects the accepted chains and prevents a new chain from using an incomplete physical handoff.
+The current accepted inference remains associated with the A44 rate through the same canonical abundance. The physical source-fed Einstein–Boltzmann handoff and the aggregate six-state Cobaya component are recorded as distinct calculation scopes.
 
 ## 7. Higher-resolution quantum-gravity and real-time calculations
 
@@ -107,7 +107,7 @@ The GitHub repository is the executable research companion to the manuscript. In
 
 - the Jordan-frame and six-state source modules;
 - the common A44 rate solver and machine-readable result;
-- the fixed-density Cobaya/CAMB configuration and fail-closed runner;
+- the canonical-abundance A31 Cobaya/CAMB model, common A44 K32 input and inference runner;
 - the R27 transport, collision-kernel and collisional-kinetics modules;
 - the Test 3–Test 7 Colab notebooks and read-only audit notebooks;
 - R3 source, data and execution manifests with checksums;
