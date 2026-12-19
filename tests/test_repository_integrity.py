@@ -210,6 +210,8 @@ def test_colab_sync_preserves_canonical_metadata() -> None:
     assert 'existing.setdefault("canonical_source_fed_abundance"' in content
     assert "PROGRESS_EVERY = 200" in content
     assert "scan progress:" in content
+    assert "ZIP progress:" in content
+    assert "Finished folder" in content
     assert 'project_root.name.lower() == "colab notebooks"' in content
 
 
