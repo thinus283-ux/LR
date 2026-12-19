@@ -145,7 +145,7 @@ def test_a31_registry_and_common_scale_alignment() -> None:
     degeneracies = ast.literal_eval(degeneracies_node.args[0])
     expected_degeneracies = [int(item["degeneracy"]) for item in registry["species"]]
     assert [int(x) for x in degeneracies] == expected_degeneracies
-    assert expected_degeneracies == common["a31_order"][0] if "a31_order" in common else [1, 1, 5, 1, 5, 5]
+    assert expected_degeneracies == [1, 1, 5, 1, 5, 5]
 
     masses_node = assignments["GLUEBALL_MASSES_GEV"]
     assert isinstance(masses_node, ast.Call)
@@ -157,9 +157,10 @@ def test_a31_registry_and_common_scale_alignment() -> None:
 
     lambda_node = assignments["GLUEBALL_LAMBDAD_GEV"]
     lambda_value = ast.literal_eval(lambda_node)
+    ratio = float(ast.literal_eval(assignments["GLUEBALL_M0_OVER_LAMBDAD"]))
     m0 = float(common["common_scale"]["m0_GeV"])
     assert math.isclose(
-        GLUEBALL_M0_OVER_LAMBDAD_FOR_TEST * lambda_value,
+        ratio * lambda_value,
         m0,
         rel_tol=0.0,
         abs_tol=1e-12,
@@ -184,9 +185,6 @@ def test_siep_assessment_is_preserved_after_dqg() -> None:
     assert "PASS with its previously declared UNKNOWN items retained" in audit
     assert "SIEP source files, tests, licence, metadata and release archive are not edited" in audit
 
-
-# Keep the cosmology normalization tied to the common-scale mass ledger.
-GLUEBALL_M0_OVER_LAMBDAD_FOR_TEST = 6.35
 
 def main() -> None:
     checks = [
