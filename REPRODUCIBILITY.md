@@ -12,7 +12,7 @@ R3 v1/v2/v3 moment outputs retain their documented A44 diagnostic roles. They ar
 
 ## Environment
 
-Python 3.11 is the repository CI runtime. The verification target uses NumPy, SciPy, PyYAML, Requests and pytest. Jupyter/Google Colab is used for the Drive-backed Test 7 workflow. Cobaya and CAMB are required for the separate cosmological-inference workflow. Test 7 pins CLASS 3.4.5.0 and the exact Revision 27 source commit `3e518fbb67c83b9f6b0c88fc706ba168b2058a15`.
+Python 3.11 is the repository CI runtime. The verification target uses the exact direct and transitive package versions recorded in `requirements-ci.txt`; this lock was captured from the successful Revision 27 CI environment. Jupyter/Google Colab is used for the Drive-backed Test 7 workflow. Cobaya and CAMB are required for the separate cosmological-inference workflow. Test 7 pins CLASS 3.4.5.0 and the exact Revision 27 source commit `3e518fbb67c83b9f6b0c88fc706ba168b2058a15`.
 
 Install the lightweight static-check dependencies:
 
@@ -21,7 +21,7 @@ make install-check-deps
 make verify
 ```
 
-`make verify` is the same verification entry point used by GitHub Actions. It runs repository-integrity assertions, compiles the A31 Python source, executes the Einstein–Boltzmann numerical regressions, and runs the A31 transport, collisional-kinetics, Test 7 control and A44 rate-solution tests.
+`make install-check-deps` installs the complete version-pinned CI environment from `requirements-ci.txt`. `make verify` is the same verification entry point used by GitHub Actions. It runs repository-integrity assertions, compiles the A31 Python source, executes the Einstein–Boltzmann numerical regressions, and runs the A31 transport, collisional-kinetics, Test 7 control and A44 rate-solution tests.
 
 The active Test 7 notebook checks out the exact Revision 27 source commit in detached mode and verifies the resulting Git identity before importing solver modules. This ensures the Colab entry point uses the same source snapshot as the repository record.
 
