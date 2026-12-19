@@ -1,39 +1,24 @@
-# DQG 1.3 — A31 MCMC production archive
+# DQG 1.3 A31 - fixed-density Cobaya/CAMB run
 
-This directory is the permanent home for the DQG 1.3 A31 fixed-density Cobaya/CAMB inference implementation.
+This directory contains the executable theory module, production YAML, Colab launcher, package requirements, and source/input register for the DQG 1.3 A31 fixed-density MCMC setup.
 
-## Required production records
+## One canonical density
 
-The following files are to be committed here from the exact, selected production inputs:
+Omega_D h^2 = 0.1149967320 is fixed in config/dqg13_a31_fixed_density.yaml. It is not sampled. All four chains use the same value.
 
-- `config/dqg13_a31_fixed_density.yaml` — the complete Cobaya configuration used for the A31 test.
-- `src/dqg13_a31_theory.py` — the exact executable six-species theory component imported by that YAML.
-- `requirements.txt` — the Python package versions needed to reproduce the run.
-- `colab/DQG13_A31_MCMC_Run.ipynb` — the launch, preflight, execution and post-run summary cells.
-- `INPUTS.md` — exact source paths, SHA-256 checksums, species registry, mass and degeneracy vectors, and abundance calculation provenance.
-- `RESULTS.md` — run identifier, sampler settings, convergence statistics and output locations.
+## Run in Google Colab
 
-## Current status — 19 December 2026
+1. Open colab/DQG13_A31_MCMC.ipynb from this repository on branch dqg-1.3-revision-27.
+2. Run the notebook cells from top to bottom.
+3. The notebook installs dependencies and likelihood packages, mounts Drive, runs a one-point likelihood preflight, and then starts four independent MPI chains in a new timestamped run directory.
 
-The read-only Drive discovery audit completed and generated:
+The saved R4 checkpoint and accepted chains are not used as output destinations and are not modified.
 
-`DQG13_A31_Production_Input_Audit_2026-12-19.pdf`
+## Contents
 
-The audit reported three six-species NPZ candidates, six YAML candidates and 34 Python module candidates. Those counts identify the candidate set; they do not by themselves establish which files form the production combination.
-
-The final production YAML and theory module are intentionally not fabricated or replaced with placeholders. They will be committed here after the detailed audit and exact source files have been inspected.
-
-## Abundance and preservation rules
-
-- The requested common target for the new A31 test is \(\Omega_D h^2 = 0.1149967320\).
-- Preserve the selected physical six-species distributions as supplied; do not silently scale their occupation arrays.
-- Record the mass vector and degeneracies used when computing the density from the distributions.
-- Keep the accepted DQG 1.3 inference records and existing MCMC chains unchanged.
-- Use a new, uniquely named output directory for the A31 run.
-- Record sampler settings, including the four-chain setup and the requested \(R-1\) stopping threshold, in the saved configuration and run manifest.
-
-## Reproducibility
-
-The committed YAML, theory source, dependency record and Colab notebook must describe the same run. The notebook must load the committed configuration and source module rather than reconstructing them from notebook-only snippets.
-
-No credentials, API tokens or private keys are to be committed to this repository.
+- src/dqg_six_species.py - recovered Cobaya six-species theory bridge.
+- config/dqg13_a31_fixed_density.yaml - fixed-density Planck + DESI DR2 + Pantheon+ configuration.
+- colab/DQG13_A31_MCMC.ipynb - executable Colab workflow.
+- colab/run_a31_mcmc.py - reusable runner/preflight implementation.
+- requirements.txt - Python dependencies.
+- INPUTS.md - source provenance and execution scope.
