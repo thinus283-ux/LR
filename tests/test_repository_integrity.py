@@ -5,6 +5,9 @@ from __future__ import annotations
 import ast
 import json
 import math
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import yaml
@@ -95,6 +98,7 @@ def test_notebook_json_and_code_syntax() -> None:
         ROOT / "notebooks/DQG_R3_Six_Species_Source_Audit.ipynb",
         ROOT / "notebooks/DQG13_R3_Original_Data_Integrity.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb",
+        ROOT / "A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb",
         ROOT / "notebooks/DQG13_R3_Publish_GitHub_Release.ipynb",
     ]
     for path in notebooks:
@@ -220,6 +224,17 @@ def test_test1_record_contains_supplied_output() -> None:
     assert "0.1149967320" in text
 
 
+def test_dqg_einstein_boltzmann_numerical_contracts() -> None:
+    source_dir = ROOT / "A31_MCMC/src"
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(source_dir) + os.pathsep + env.get("PYTHONPATH", "")
+    subprocess.run(
+        [sys.executable, str(ROOT / "tests/test_dqg_einstein_boltzmann.py")],
+        cwd=ROOT, env=env, check=True,
+    )
+
+
+
 def main() -> None:
     checks = [
         ("fixed density", test_fixed_density),
@@ -234,6 +249,7 @@ def main() -> None:
         ("R3 archive verifier syntax", test_archive_verifier_syntax),
         ("observational prediction policy", test_prediction_policy),
         ("notebook structure and code syntax", test_notebook_json_and_code_syntax),
+        ("DQG Einstein-Boltzmann numerical contracts", test_dqg_einstein_boltzmann_numerical_contracts),
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
     ]
     for name, check in checks:
