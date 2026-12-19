@@ -25,7 +25,7 @@ The branching fractions and channel endpoints remain those of the canonical A44 
 =-9.7528456375\times10^{-8}.
 \]
 
-The A31 Cobaya/CAMB bridge is directly connected to this rate record. During theory initialization it reads the archived A44 result, checks the common \(K_{32}\), branching-fraction normalization, canonical abundance and moment residual, then exposes **K32_A44** and **A44_relative_abundance_residual** as derived inference outputs. CAMB receives the single canonical abundance \(0.1149967320\).
+The A31 Cobaya/CAMB bridge evaluates the six-species A44 moment equations at the configured common \(K_{32}\), checks the result against the archived A44 record, and verifies the branching-fraction normalization and canonical-abundance residual. It exposes **K32_A44** and **A44_relative_abundance_residual** as derived inference outputs. CAMB receives the single canonical abundance \(0.1149967320\).
 
 The accepted six-state Cobaya/CAMB inference record is:
 
@@ -39,6 +39,8 @@ The accepted six-state Cobaya/CAMB inference record is:
 | A44 \(K_{32}\) model input | \(2.266914804704392\times10^3\;\mathrm{GeV}^{-5}\) |
 
 The inference record, the A44 rate solution and the current Cobaya model now share the same canonical abundance and explicit rate reference.
+
+The consolidated acceptance record is **../DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPATIBILITY.md**.
 
 **A44 sources**
 - Solver: **src/dqg_a44_abundance_rate_solution.py**
