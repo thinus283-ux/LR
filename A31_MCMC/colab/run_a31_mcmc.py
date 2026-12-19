@@ -84,6 +84,20 @@ def run_mpi(config_path: Path, chains: int, source_dir: Path) -> None:
 def main():
     a = parse_args()
     repo_root = Path(a.repo_root).resolve()
+    archive_manifest = repo_root / "source_archive" / "SOURCE_ARCHIVE_MANIFEST.json"
+    if not archive_manifest.is_file():
+        raise RuntimeError(
+            "A31 MCMC is held until the complete Drive source archive is committed. "
+            "Run colab/A31_DRIVE_TO_GITHUB_SYNC.ipynb first."
+        )
+    archive_state = yaml.safe_load(archive_manifest.read_text(encoding="utf-8"))
+    if not archive_state.get("production_integration_complete", False):
+        raise RuntimeError(
+            "The A31 source archive is present, but the physical six-species amplitudes, "
+            "phase-space inputs, collision/transport source and cosmology implementation "
+            "have not yet been connected to the production Cobaya/CAMB theory. "
+            "Do not run MCMC with the current six-state moment bridge."
+        )
     source_dir = repo_root / "src"
     run_dir = Path(a.run_dir).resolve()
     packages_path = Path(a.packages_path).resolve()
