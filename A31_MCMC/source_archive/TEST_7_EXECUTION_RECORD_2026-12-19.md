@@ -1,6 +1,47 @@
 # DQG 1.3 — Test 7 execution record
 
 **Date:** 19 December 2026  
+**Notebook:** `A31_MCMC/colab/DQG13_A31_Test_7_One_Click_Registry_Fix.ipynb`  
+**Canonical abundance:** `Omega_D h^2 = 0.1149967320`
+
+## Corrective addendum — velocity-domain and hierarchy gates
+
+The user-supplied physical Colab execution reached the R27 kinetic report after the R3 metadata compatibility correction. It returned `AWAITING_R27_TRANSPORT_QUADRATURE_OR_COVERAGE` and correctly did not start CLASS. That run reported a near-zero late-time rate while most of the collision contribution lay outside the original 1–17,500 km/s velocity table.
+
+Inspection of the committed rate routine identified two numerical handling issues in that run:
+
+1. `np.interp(..., left=0, right=0)` set cross-sections to zero outside the tabulated velocity range. This is not a physical extrapolation and can artificially suppress the inferred collision rate.
+2. The coverage ratio was weighted by particle flux but omitted the cross-section factor. It therefore did not measure the fraction of the collision integral supported by tabulated transport data.
+
+The maintained code has been corrected:
+- Out-of-range values use constant endpoint holding only to produce finite diagnostic rates.
+- Extrapolated contributions remain excluded from the source-coverage numerator.
+- Coverage is now weighted by the collision-rate integrand, including relative flux and cross-section.
+- The full-pass gate remains closed unless the original R27 table itself supports at least 98% of the collision integral.
+- The runner writes a concise status and blocker list instead of dumping the entire collision-history array into Colab output.
+
+The original Colab values are retained as the execution record for the earlier code state. They are not reinterpreted as a valid kinetic-decoupling result after the numerical correction. No post-correction physical Colab result is claimed in this record.
+
+## Perturbation-hierarchy closure requirement
+
+The supplied Test 7 result also reported `k/(aH) = 31.2716` at the proposed common start for `k_max = 10 Mpc^-1`, and a radiation fraction of `0.9780874`. Those values do not satisfy the declared common super-horizon radiation-era initialization conditions. A collisionless CLASS hierarchy cannot be used as a substitute for collisional mode evolution across horizon entry and kinetic decoupling.
+
+Test 6's 23/23 result remains a valid structural preflight: it verified the dimensionless collision/streaming matrix symmetry, invariant directions and damping-sign contracts. Its own saved record explicitly states that physical mode-time evolution and the metric perturbation hierarchy were not connected. The R27 moment table and the Test 6 normalized structural matrices must therefore not be described as a completed, physically normalized six-state perturbation collision operator.
+
+A formal six-state linearized Boltzmann equation, its energy/momentum conservation identities, the mode-time requirement and the revised Test 7 gate are recorded in:
+
+`DQG_1_3/audits/2026-12-19_Test_7_Kinetic_Hierarchy_Closure.md`
+
+The revised one-click notebook is also indexed at:
+
+`notebooks/DQG13_A31_Test_7_Kinetic_Closure.ipynb`
+
+**Physical closure status:** pending. The revised code prevents false zero-rate decoupling and prevents an unauthorized collisionless CLASS start. It does not claim full Einstein–Boltzmann closure until the physical six-state collision operator is evolved with the metric hierarchy and the CMB/lensing and matter-transfer convergence checks are completed.
+
+---
+
+
+**Date:** 19 December 2026  
 **Notebook:** `A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`  
 **Canonical abundance:** `Omega_D h^2 = 0.1149967320`
 
