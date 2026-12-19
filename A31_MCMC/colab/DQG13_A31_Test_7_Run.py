@@ -10,7 +10,6 @@ SHORTLISTS=[ROOT/"DQG13_A31_FAST_RECOVERY_20261219_052314"/"DQG13_A31_PRODUCTION
             ROOT/"DQG13_A31_PRODUCTION_SHORTLIST.zip"]
 T6=ROOT/"DQG13_A31_TEST_6_OUTPUTS"
 OUT=ROOT/"DQG13_A31_TEST_7_OUTPUTS"
-OUT.mkdir(parents=True,exist_ok=True)
 EXPECTED_R3="06a743d8755744e19f71d5993ea8e65b370eb3e78508dedbd219822aa06ef3f3"
 
 def sha256(p):
@@ -188,6 +187,7 @@ def compare_outputs(reference,other):
     return cls,pkr,oh,ol
 
 def main():
+    OUT.mkdir(parents=True,exist_ok=True)
     from dqg_a31_sources import (A31OccupationSource,PhysicalAmplitudeArchive,CANONICAL_OMEGA_D_H2,
         COMMON_SCALE_R26,DEGENERACIES,MASSES_R26_GEV,SPECIES,sha256_file)
     from dqg_collision_kernel import A31PhysicalCollisionRates
