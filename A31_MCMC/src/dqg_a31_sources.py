@@ -324,8 +324,7 @@ class A31R27TransportArchive:
         canonical=tuple(tuple(sorted(pair)) for pair in raw_pairs)
         if len(set(canonical))!=21 or set(canonical)!=set(expected_pairs):
             raise ValueError("R27 data do not cover exactly the 21 canonical unordered species pairs")
-        if canonical!=expected_pairs:
-            raise ValueError("R27 pair order differs from canonical lexicographic six-state order")
+        pair_reorder=np.asarray([canonical.index(pair) for pair in expected_pairs],int)
 
         def normalize_sigma(raw,name):
             a=np.asarray(raw,float)
@@ -339,8 +338,8 @@ class A31R27TransportArchive:
             if not np.all(np.isfinite(out)) or np.any(out<0):
                 raise ValueError(f"{name} must be finite and nonnegative")
             return out
-        st=normalize_sigma(st_raw,"sigma_T_over_mean_mass_cm2_g")
-        sv=normalize_sigma(sv_raw,"sigma_V_over_mean_mass_cm2_g")
+        st=normalize_sigma(st_raw,"sigma_T_over_mean_mass_cm2_g")[pair_reorder]
+        sv=normalize_sigma(sv_raw,"sigma_V_over_mean_mass_cm2_g")[pair_reorder]
         if pi.size==420:
             row_pairs=np.column_stack((pi,pj)).reshape(21,2,10)
             if not np.all(row_pairs==row_pairs[:,0:1,0:1]):
