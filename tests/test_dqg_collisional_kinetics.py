@@ -10,6 +10,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from dqg_collisional_kinetics import CollisionMatrixArchive, A31CollisionalModeEvolution
+from dqg_test7_controls import run_r27_matrix_archive_smoke
 
 
 VELOCITY = np.geomspace(1.0, 17500.0, 10)
@@ -145,3 +146,17 @@ def test_collision_relaxation_tracks_transport_rate_history(tmp_path):
     expected = np.exp(-3.0 * np.log(a[-1] / a[0]))
     assert np.isclose(result.final_norm, expected, rtol=2e-5, atol=1e-12)
     assert result.maximum_collision_entropy_production < 0.0
+
+
+def test_integrated_r27_archive_propagator_control_uses_real_npz(tmp_path):
+    path = tmp_path / "canonical_r27.npz"
+    _archive(path)
+    report = run_r27_matrix_archive_smoke(
+        path, VELOCITY, expected_sha256=None,
+        output_json=tmp_path / "matrix_control.json",
+    )
+    assert report["status"] == "PASS_R27_ARCHIVE_COLLISION_PROPAGATOR_CONTROL"
+    assert report["branches_executed"] == 4
+    assert report["branches_passed"] == 4
+    assert all(branch["passed"] for branch in report["branches"])
+    assert (tmp_path / "matrix_control.json").is_file()
