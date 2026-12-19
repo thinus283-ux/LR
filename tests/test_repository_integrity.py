@@ -455,6 +455,30 @@ def test_test7_notebook_pins_revision_27_source_commit() -> None:
     assert "dqg-1.3-conserving-collisional-modes" not in source_text
 
 
+def test_ci_dependency_lock_is_complete_and_exact() -> None:
+    path = ROOT / "requirements-ci.txt"
+    lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    expected = {
+        "numpy==2.4.6",
+        "scipy==1.17.1",
+        "PyYAML==6.0.5",
+        "requests==2.34.2",
+        "pytest==9.2.0",
+        "charset-normalizer==3.5.3",
+        "idna==3.22",
+        "urllib3==2.8.1",
+        "certifi==2026.11.20",
+        "iniconfig==2.3.1",
+        "packaging==26.4",
+        "pluggy==1.7.0",
+        "Pygments==2.21.0",
+    }
+    assert set(lines) == expected
+    assert all("==" in line for line in lines)
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "-r requirements-ci.txt" in makefile
+
+
 def main() -> None:
     checks = [
         ("canonical abundance", test_canonical_abundance),
@@ -478,6 +502,7 @@ def main() -> None:
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
         ("one active Test 7 and integrated meta-theory", test_one_active_test7_and_meta_theory),
         ("Test 7 pins the Revision 27 source commit", test_test7_notebook_pins_revision_27_source_commit),
+        ("CI dependencies are fully version-pinned", test_ci_dependency_lock_is_complete_and_exact),
         ("unified gauge stress-energy and Quantum Thread chapter", test_unified_gauge_stress_energy_and_quantum_thread_chapter),
         ("CTP derivation and R0-R5 closure scope", test_ctp_derivation_and_r0_r5_closure_scope),
     ]
