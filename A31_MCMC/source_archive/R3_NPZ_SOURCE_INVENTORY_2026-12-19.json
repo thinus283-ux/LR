@@ -166,8 +166,7 @@
     "distinct_npz_payloads_identified": 3,
     "duplicate_drive_copies_identified": 2,
     "binary_payloads_in_current_chat_runtime": false,
-    "binary_payloads_uploaded_to_github": false,
-    "next_transfer": "Run A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb in Colab with Drive authorization and a newly generated repository-scoped GitHub token entered only into Colab's hidden prompt."
+    "binary_payloads_connected_to_production_solver": false
   },
   "note": "This is a source inventory only. The recorded byte sizes, SHA-256 digests, array shapes and abundance vectors are transcribed from the extraction report. The NPZ binary payloads themselves are not included in this manifest."
 }
