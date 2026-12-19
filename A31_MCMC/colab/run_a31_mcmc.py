@@ -7,6 +7,8 @@ from pathlib import Path
 import yaml
 
 CANONICAL_OMEGA_D_H2 = 0.1149967320
+A44_K32_GEV_MINUS5 = 2266.914804704392
+A44_RELATIVE_ABUNDANCE_RESIDUAL = -9.752845637517273e-8
 
 def write_run_manifest(run_dir: Path, status: str, **updates) -> None:
     path = run_dir / "run_manifest.json"
@@ -26,7 +28,7 @@ def parse_args():
     return p.parse_args()
 
 def make_config(repo_root: Path, run_dir: Path, packages_path: Path) -> Path:
-    src = repo_root / "config" / "dqg13_a31_fixed_density.yaml"
+    src = repo_root / "config" / "dqg13_a31_current_abundance.yaml"
     info = yaml.safe_load(src.read_text(encoding="utf-8"))
     omega = float(info["params"]["omega_D_kin"]["value"])
     if not math.isclose(omega, CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14):
@@ -35,29 +37,40 @@ def make_config(repo_root: Path, run_dir: Path, packages_path: Path) -> Path:
             f"expected {CANONICAL_OMEGA_D_H2:.10f}"
         )
     if info["params"].get("omch2", {}).get("derived") is not True:
-        raise RuntimeError("CAMB omch2 must be derived from the fixed DQG abundance.")
+        raise RuntimeError("CAMB omch2 must be derived from the canonical DQG abundance.")
+    theory_config = info["theory"]["dqg_six_species.DQGGlueballSixSpecies"]
+    configured_k32 = float(theory_config["K32_GeV_minus5"])
+    if not math.isclose(configured_k32, A44_K32_GEV_MINUS5, rel_tol=0.0, abs_tol=1e-9):
+        raise RuntimeError("The A31 model K32 input does not match the current A44 common rate.")
     if "omega_D_kin" in info.get("sampler", {}).get("mcmc", {}).get("params", {}):
-        raise RuntimeError("omega_D_kin must remain fixed and must not be sampled.")
+        raise RuntimeError("omega_D_kin is the canonical DQG abundance and must not be sampled.")
     info["packages_path"] = str(packages_path)
-    info["output"] = str(run_dir / "dqg13_a31_fixed_density")
+    info["output"] = str(run_dir / "dqg13_a31_canonical_abundance")
     info["force"] = False
     info["stop_at_error"] = True
     info["sampler"]["mcmc"]["Rminus1_stop"] = 0.03
     info["sampler"]["mcmc"]["max_samples"] = 40000
     run_dir.mkdir(parents=True, exist_ok=False)
-    generated = run_dir / "dqg13_a31_fixed_density.runtime.yaml"
+    generated = run_dir / "dqg13_a31_canonical_abundance.runtime.yaml"
     generated.write_text(yaml.safe_dump(info, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
     archive_manifest = repo_root / "source_archive" / "SOURCE_ARCHIVE_MANIFEST.json"
     run_record = {
         "theory": "Dark Quantum Gravity 1.3",
-        "run_scope": "A31 fixed-density Cobaya/CAMB MCMC",
+        "run_scope": "A31 six-state Cobaya/CAMB inference with the canonical A44 abundance",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
-        "fixed_abundance": {
+        "canonical_abundance": {
             "parameter": "omega_D_kin",
             "symbol": "Omega_D h^2",
             "value": CANONICAL_OMEGA_D_H2,
             "sampled": False,
+        },
+        "A44_rate_input": {
+            "parameter": "K32_GeV_minus5",
+            "value": A44_K32_GEV_MINUS5,
+            "source": "source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json",
+            "relative_abundance_residual": A44_RELATIVE_ABUNDANCE_RESIDUAL,
+            "branch_fraction_sum": 1.0,
         },
         "CAMB_input": {
             "parameter": "omch2",
@@ -67,6 +80,8 @@ def make_config(repo_root: Path, run_dir: Path, packages_path: Path) -> Path:
         "chain_count": 4,
         "accepted_chain_policy": "Do not resume, overwrite or mix either preserved accepted chain; retain each result with its linked abundance.",
         "source_config": str(src.relative_to(repo_root)),
+        "A44_rate_record": "source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json",
+        "K32_GeV_minus5": A44_K32_GEV_MINUS5,
         "source_config_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
         "runtime_config": generated.name,
         "runtime_config_sha256": hashlib.sha256(generated.read_bytes()).hexdigest(),
@@ -119,7 +134,8 @@ def run_preflight(config_path: Path, source_dir: Path) -> None:
                 f"abundance {CANONICAL_OMEGA_D_H2:.10f}"
             )
         print("A31 likelihood preflight posterior:", logpost)
-        print("Fixed Omega_D h^2:", f"{CANONICAL_OMEGA_D_H2:.10f}")
+        print("Canonical Omega_D h^2:", f"{CANONICAL_OMEGA_D_H2:.10f}")
+    print("A44 common K32 [GeV^-5]:", f"{A44_K32_GEV_MINUS5:.12f}")
         print("CAMB omch2:", f"{camb_omch2:.10f}")
         print("MCMC sampled parameters:", ", ".join(sampled_keys))
         print("Derived values:", derived)
