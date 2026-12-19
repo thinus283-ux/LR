@@ -38,3 +38,13 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 ## Publication sequence
 
 DQG 1.3 Revision 27 is the governing physical theory. SIEP Theory Index 1.4.0 follows it as the separate evaluation software. This DQG publication update does not modify SIEP source code, tests, licensing or release artifacts.
+
+
+## 19 December 2026 — common A44 rate update
+
+- Updated the common seven-channel A44 (3\leftrightarrow2) coefficient to `2.266914804704392e3 GeV^-5`, an 81.3678% reduction from its previous value.
+- Preserved the original channel branching fractions and applied the coefficient consistently across the R3 v1/v2/v3 source runners.
+- The six-species number/temperature moment solver reproduces the one fixed canonical abundance `Omega_D h² = 0.1149967320` with relative residual `9.75e-8`.
+- No saved R3 occupation array was rescaled or overwritten; the full q-dependent projection with the new coefficient remains a separately identified run.
+- Both accepted MCMC records are preserved unchanged; no new chain was started.
+- Added a current integrated status and source-manifest checks for rate, abundance, script hashes and byte sizes.

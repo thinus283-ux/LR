@@ -73,5 +73,20 @@
     "new_MCMC_chain_started": false,
     "R3_arrays_modified": false,
     "abundance_rescaling_applied": false
+  },
+  "a44_common_rate_solution": {
+    "file": "A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json",
+    "solver": "A31_MCMC/src/dqg_a44_abundance_rate_solution.py",
+    "K32_GeV_minus5": 2266.914804704392,
+    "previous_K32_GeV_minus5": 12166.635105,
+    "reduction_percent": 81.36777518894456,
+    "branch_fraction_sum": 0.9999999999999999,
+    "moment_system_Omega_D_h2": 0.11499672078454624,
+    "canonical_Omega_D_h2": 0.114996732,
+    "relative_residual_to_canonical": -9.752845637517273e-8,
+    "full_q_dependent_R3_projection_reexecuted": false,
+    "original_R3_arrays_rescaled_or_overwritten": false,
+    "accepted_MCMC_chains_modified": false,
+    "new_MCMC_chain_started": false
   }
 }
