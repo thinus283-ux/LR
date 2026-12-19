@@ -81,8 +81,17 @@ def run_all():
             assert ratio.shape==(6,8) and csp.shape==(6,) and np.all(np.isfinite(ratio)) and np.all(ratio>=0)
             assert 0<=cov<=1 and np.all((csp>=0)&(csp<=1))
             assert np.all(rates.sigma_transport_GeV2(0,1,qn*0+1000)>0)
+            # Out-of-grid velocities must never be assigned a false zero rate.
+            # Edge holding is a diagnostic continuation only; domain coverage
+            # remains separately measured and is still a strict production gate.
+            edge_probe=rates.sigma_transport_GeV2(0,1,np.asarray([0.1,1.0,17500.0,35000.0]))
+            assert np.all(np.isfinite(edge_probe)) and np.all(edge_probe>0)
+            assert np.isclose(edge_probe[0],edge_probe[1],rtol=1e-14)
+            assert np.isclose(edge_probe[-1],edge_probe[-2],rtol=1e-14)
             report=rates.compute_report(n_a=12,n_q=8,mu_order=8,max_k_Mpc_inv=.2,
                 endpoint_limit=.1,coverage_limit=.98)
+            assert report.details["edge_extrapolation_is_physical_input"] is False
+            assert "coverage is the collision-flux fraction" in report.details["velocity_coverage_policy"]
             assert report.transport_sha256==r27.source_sha256
             assert report.transport_variant==r27.potential_variants[variant]
             assert report.source_kinetic_endpoint_a==src.a_kinetic_endpoint
