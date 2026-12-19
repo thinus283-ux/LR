@@ -28,7 +28,7 @@ Production source manifest changed: NO
    - R27 pair NPZ: `707919e8724a3cdcd943082f67c4dbff7cdc322a29c0fc6b92f3f31adf52416d`
    - R27 canonical collision NPZ: `749f30a8ad8d4f46a56558f00af06d11734f324518bb75485bc4fe4b122e9a93`
    - R27 pair CSV: `fd231baa5e84952fabbd209fa2d189e5c506a324f76ad42bd739a25f6e720c41`
-3. Six-state R3 v2 phase-space schema: `a_grid`, `q_grid_GeV), and `f_grid` found; occupation shape `(459, 6, 2401)), increasing grids and finite nonnegative values.
+3. Six-state R3 v2 phase-space schema: `a_grid`, `q_grid_GeV` and `f_grid` found; occupation shape `(459, 6, 2401)`, increasing grids and finite nonnegative values.
 
 ## Review items
 
