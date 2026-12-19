@@ -8,6 +8,6 @@
 | `DQG_R27_A31_Transport_Results_Audit.ipynb` | Check the 420-row A31 transport table, collision matrix orders and saved summary records. | Read-only |
 | `DQG_1_3_Accepted_Inference_Record.ipynb` | Display the accepted convergence records. | Read-only |
 
-The audit notebooks do not rerun R3, invoke Cobaya/CAMB or start an MCMC sampler. See the repository-root `REPRODUCIBILITY.md` for setup and execution details.
+The audit notebooks do not rerun R3, invoke Cobaya/CAMB or start an MCMC sampler. The separate `A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb` is the read-only physics-bridge preflight and is listed in `A31_MCMC/README.md`. See the repository-root `REPRODUCIBILITY.md` for setup and execution details.
 
 5. `DQG13_R3_Original_Data_Integrity.ipynb` — verify the supplied R3 data archive, original array hashes and moment values. Read-only.
