@@ -65,14 +65,13 @@ When the release is published, GitHub Actions downloads the asset and runs the f
 
 ## A31 source setup and scientific validation sequence
 
-### Source-transfer utility (not a test)
+### Test 2 — Drive source archive
 
-When raw Drive source material needs to be copied into GitHub, run
-`A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb`. This setup utility
-invokes `A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC.py`, transfers selected source
-files, preserves the Drive originals, and records paths and SHA-256 hashes.
-It is source ingestion, not a scientific validation test, and is excluded from
-the test count.
+Run `A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb`. It invokes
+`A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC.py` in the active Colab kernel,
+transfers selected original Drive sources to GitHub, preserves source paths
+and SHA-256 hashes, and records the imported inventory. Test 2 is the source
+intake and provenance stage in the DQG 1.3 sequence; it does not start MCMC.
 
 ### Scientific validation sequence
 
