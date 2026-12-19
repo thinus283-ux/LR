@@ -20,15 +20,6 @@ The recovered six-state Cobaya component remains an aggregate moment-shape bridg
 
 ## Source setup and validation sequence
 
-### Source-transfer utility (not a validation test)
-
-When original Drive source files need to be copied into the repository, run
-`colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb`. It uses the committed
-`colab/A31_DRIVE_TO_GITHUB_SYNC.py` utility to copy matching source material,
-preserve original Drive files, record source paths and SHA-256 hashes, and push
-the archive to GitHub. This transfer operation is setup/ingestion work; it is
-not counted as one of the DQG scientific tests.
-
 ### Scientific validation notebooks
 
 1. `colab/DQG13_A31_Bridge_Preflight.ipynb` — checks the fixed canonical density,
