@@ -69,8 +69,11 @@ class A31R27CollisionRates:
         if self.omega_lambda<=0: raise ValueError("Flat reference background has non-positive vacuum density")
         self.H0_Mpc_inv=self.H0/299792.458
         self.pair_index={pair:n for n,pair in enumerate(transport.pair_order)}
-        if not np.allclose(transport.masses_GeV,source.masses_GeV,rtol=0,atol=3e-8):
-            raise ValueError("R27 transport masses do not match the selected R3/R26 source")
+        mass_match_R26=np.allclose(transport.masses_GeV,source.masses_GeV,rtol=0,atol=3e-8)
+        mass_match_R3=np.allclose(transport.masses_GeV*source.common_scale,source.masses_GeV,rtol=0,atol=3e-8)
+        if not (mass_match_R26 or mass_match_R3):
+            raise ValueError("R27 transport masses match neither the R26 mass ledger nor the R3 masses under the canonical common scale")
+        self.transport_mass_convention="R26" if mass_match_R26 else "R3 mapped by the canonical common scale"
         if not np.array_equal(transport.degeneracy,source.degeneracy):
             raise ValueError("R27 transport degeneracies do not match the canonical six-state source")
 
@@ -181,4 +184,5 @@ class A31R27CollisionRates:
              "identical_pair_moment":"sigma_V","mixed_pair_moment":"sigma_T",
              "coverage_by_species":csp.tolist(),"relative_velocity_domain_km_s":[vmin,vmax],
              "per_mass_cross_section_converted_with_pair_mean_mass":True,
+             "transport_mass_convention":self.transport_mass_convention,
              "no_occupation_rescaling":True,"no_mcmc":True})
