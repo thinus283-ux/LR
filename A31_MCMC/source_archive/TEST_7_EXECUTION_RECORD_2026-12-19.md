@@ -128,3 +128,25 @@ The latest implementation changes are in:
 
 **Physical status:** not yet closed. A later low-rate crossing does not repair a frozen source distribution. If the R3 tail retains a significant R27 collision rate, the next physical operation is to evolve the six-state distribution through that interval using a physically normalized collision operator; the CLASS collisionless hierarchy remains disabled until that consistency is established. The R3 v2 checksum and six-state occupation array, both R27 potential variants, the single abundance `0.1149967320`, and all accepted MCMC records remain unchanged.
 
+
+
+## Corrective interpretation — chemical freeze-out versus elastic kinetic decoupling
+
+A source-level review of the preserved R3 v2 generator identifies the physical meaning of its endpoint. The R3 v2 integrator stops its A44 seven-channel 3-to-2 chemical network when x=M0/T_D=150. It then constructs the post-chemistry phase-space tail by repeating the endpoint f_i(q) array. This is the chemical-network freeze-out marker. It is not an independently calculated elastic 2-to-2 kinetic-decoupling epoch.
+
+R27 supplies elastic transport moments, sigma_T/m and sigma_V/m, for the 21 pairs, two potential variants and ten relative-velocity nodes. Those data determine a separate elastic kinetic-decoupling history. The two boundaries must not be identified with one another.
+
+The supplied Test 7 run therefore has the following interpretation:
+
+- The a=2.105163e-11 source marker is the R3 chemical freeze-out boundary.
+- The reported endpoint Gamma_tr/H q99 of 5.131520e11 is formed using endpoint-held R27 values for velocities outside the measured table. It is a diagnostic continuation, not a validated physical rate.
+- The integrated in-table coverage of 0.1003814 means about 89.96% of the collision-event weight lies outside the measured 1–17,500 km/s interval. The actual early elastic rate and the kinetic-decoupling time are therefore not established by this table.
+- The reported later low-rate crossing at a=1.627378e-4 is a candidate only. For the requested k_max=10 Mpc^-1 it occurs after horizon entry, so it cannot be used as a new primordial collisionless CLASS start.
+
+The maintained reader now exposes a_chemical_endpoint and retains a_kinetic_endpoint only as a documented compatibility alias. Test 7 now records the R3 endpoint as chemical freeze-out, calculates the later candidate's horizon ratio, and identifies the required collisional mode-time evolution explicitly. The notebook text has been updated to match this physical sequence.
+
+**Required physical completion:** extend the two-variant, 21-pair R27 transport calculation over the relative-velocity support of the six-state source and connect the physical q-, angle- and mode-resolved elastic collision operator to the linearized Einstein–Boltzmann hierarchy. The existing Test 6 normalized matrix checks remain the structural preflight; they are not substituted for this physical operator. The perturbations must be evolved from the radiation-era chemical boundary through horizon entry and elastic kinetic decoupling, then handed to the collisionless CLASS hierarchy with the evolved distribution and multipoles.
+
+No additional GR or SR sector is indicated by this result: the current rate calculation already uses relativistic invariant relative velocity, and the background/metric path already includes the GR/Jordan-frame checks. The missing calculation is the physical elastic collision and mode-time evolution.
+
+The R3 v2 array, both R27 variants, the single canonical abundance 0.1149967320, and accepted MCMC records remain unchanged. No new MCMC is started. This addendum records a software/interpretation correction; it does not claim the physical Test 7 closure is complete.
