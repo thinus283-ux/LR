@@ -20,13 +20,14 @@ The recovered six-state Cobaya component remains an aggregate moment-shape bridg
 
 ## Source setup and validation sequence
 
-### Test 2 — Drive source archive
+### Source-transfer utility (not a validation test)
 
-Run `colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb`. It invokes the committed
-`colab/A31_DRIVE_TO_GITHUB_SYNC.py` utility inside the active Colab kernel to
-copy the selected original Drive sources, preserve source paths and SHA-256
-hashes, and push the archive to GitHub. Test 2 is the source-intake stage of the
-A31 workflow; it does not start MCMC or replace any scientific solver check.
+When original Drive source files need to be copied into the repository, run
+`colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb`. It uses the committed
+`colab/A31_DRIVE_TO_GITHUB_SYNC.py` utility to copy matching source material,
+preserve original Drive files, record source paths and SHA-256 hashes, and push
+the archive to GitHub. This transfer operation is setup/ingestion work; it is
+not counted as one of the DQG scientific tests.
 
 ### Scientific validation notebooks
 
