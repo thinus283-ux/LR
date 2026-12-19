@@ -28,7 +28,7 @@ The original R3 occupation arrays and replay outputs remain preserved. Their dir
 
 These three outputs are not the physical source-fed spectrum and are not competing canonical cosmological abundances. They are retained individually with their original grid dimensions, source scripts, logs, moment residuals and SHA-256 records. They are not averaged or rescaled.
 
-The historical value 0.1088852251 remains only in the earlier R25 parent-boundary sensitivity calculation as a legacy A44 diagnostic reference. It is not the present canonical source-fed density. The R26 parent-boundary vector and common-scale transport results are retained as previously recorded; this correction does not silently change them.
+The R26 parent-boundary vector and common-scale transport results are retained as previously recorded. The corrected publication uses the single canonical source-fed abundance stated above throughout DQG 1.3.
 
 ## 3. Accepted results preserved
 
