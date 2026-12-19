@@ -133,9 +133,42 @@ class A31OccupationSource:
             meta["_species_registry_validation"] = (
                 "canonical A31 labels verified"
                 if observed == canonical
-                else "legacy channel labels retained; canonical slots verified "
+                else "source labels retained; canonical slots verified "
                      "by ordered mass and degeneracy ledgers"
             )
+            # If metadata supplies structured species records, validate any
+            # embedded mass and spin degeneracy against the same numerical slot.
+            # Both the original R3 mass scale and the R26 common-scale mass are
+            # accepted; no occupation array is permuted or rewritten.
+            raw_masses = np.asarray(meta["masses_GeV"], float)
+            for index, entry in enumerate(raw_species):
+                if not isinstance(entry, dict):
+                    continue
+                embedded_mass = next(
+                    (entry[key] for key in ("mass_GeV", "mass", "m_GeV", "m0_GeV")
+                     if key in entry), None
+                )
+                embedded_deg = next(
+                    (entry[key] for key in ("degeneracy", "g", "spin_degeneracy")
+                     if key in entry), None
+                )
+                if embedded_mass is not None:
+                    mass_value = float(embedded_mass)
+                    if not (
+                        np.isclose(mass_value, raw_masses[index], rtol=0, atol=3e-10)
+                        or np.isclose(mass_value, MASSES_R26_GEV[index], rtol=0, atol=3e-10)
+                    ):
+                        raise ValueError(
+                            f"R3 species record {index} mass conflicts with both "
+                            "the R3 and R26 canonical ledgers"
+                        )
+                if embedded_deg is not None and not np.isclose(
+                    float(embedded_deg), float(DEGENERACIES[index]), rtol=0, atol=0
+                ):
+                    raise ValueError(
+                        f"R3 species record {index} degeneracy conflicts with the "
+                        "canonical A31 registry"
+                    )
         return cls(a,q*COMMON_SCALE_R26,f,T,digest,str(path),MASSES_R26_GEV.copy(),DEGENERACIES.copy(),float(canonical_Omega_D_h2),COMMON_SCALE_R26,meta)
 
     @property
