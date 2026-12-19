@@ -40,6 +40,14 @@ python -m pytest -q tests/test_dqg_physical_transport.py tests/test_dqg_collisio
 
 These checks cover repository integrity, source syntax, and the tested transport, collisional-moment and CLASS-control contracts. They do not replace the Drive-backed physical Test 7 run.
 
+The common A44 seven-channel coefficient is reproduced independently by:
+
+```bash
+PYTHONPATH=A31_MCMC/src python A31_MCMC/src/dqg_a44_abundance_rate_solution.py
+```
+
+This evaluates the six-state number/temperature moment system, solves the shared reaction coefficient against the canonical `Omega_D h² = 0.1149967320`, and writes `A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`. It does not start MCMC and does not rescale the six-state density vector.
+
 ## Scientific validation sequence
 
 1. Run A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb for the fixed abundance, A31 registry, common-scale masses and background.
