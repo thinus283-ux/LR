@@ -66,6 +66,12 @@ The R3 v1/v2/v3 occupation arrays, R3 production notebook and source programs, A
 
 Quantitative predictions are admitted only when their derivation is traceable and their values agree with established observational data within the published uncertainty and statistical comparison. Results that conflict with established observations are not presented as successful predictions. See [PREDICTION_POLICY.md](PREDICTION_POLICY.md).
 
+## Independent peer review
+
+The [DQG 1.3 peer-review guide](DQG_1_3/PEER_REVIEW/README.md) provides a single evidence map, reproducibility commands and a transparent publication-status register. The [independent replication checklist](DQG_1_3/PEER_REVIEW/INDEPENDENT_REPLICATION_CHECKLIST.md) gives external reviewers a consistent way to record exact commit identities, input hashes, commands, outputs and numerical differences.
+
+The repository About description's spelling correction is recorded in [repository metadata](DQG_1_3/PEER_REVIEW/REPOSITORY_METADATA.md); the live About field remains a GitHub repository setting.
+
 ## Reproducibility
 
 Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md). It identifies the read-only audit path, fixed-density configuration, software requirements, static repository checks and full numerical-data verification path.
