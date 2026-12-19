@@ -14,6 +14,8 @@ R27_TRANSPORT_CANDIDATES=[
 ]
 T6=ROOT/"DQG13_A31_TEST_6_OUTPUTS"
 OUT=ROOT/"DQG13_A31_TEST_7_OUTPUTS"
+R27_MATRIX=ROOT/"DQG_A31_R27_CANONICAL_TRANSPORT"/"DQG_R27_A31_CANONICAL_COLLISION_MATRICES.npz"
+EXPECTED_R27_MATRIX="749f30a8ad8d4f46a56558f00af06d11734f324518bb75485bc4fe4b122e9a93"
 EXPECTED_R3="06a743d8755744e19f71d5993ea8e65b370eb3e78508dedbd219822aa06ef3f3"
 
 def sha256(p):
@@ -143,6 +145,8 @@ def main():
     from dqg_jordan_metric_perturbations import JordanFrameMetric,JordanFrameParameters,MPC_INV_TO_GEV
     from dqg_class_eb import (run_class_einstein_boltzmann,jordan_limit_bound,
         evaluate_postdecoupling_source_consistency)
+    from dqg_test7_controls import (run_gr_einstein_boltzmann_control,
+        run_r27_matrix_archive_smoke)
     if not R3.is_file(): raise FileNotFoundError(R3)
     t6j=T6/"DQG13_A31_TEST_6_RESULT.json"; t6n=T6/"DQG13_A31_EB_PERTURBATION_PREFLIGHT.npz"
     if not t6j.is_file() or not t6n.is_file(): raise FileNotFoundError("Recorded Test 6 handoff files are absent.")
@@ -184,6 +188,28 @@ def main():
         raise ValueError(f"R27 transport arrays must have shape {expected_transport_shape}")
     if len(transport.velocity_km_s)<10 or np.any(np.diff(transport.velocity_km_s)<=0):
         raise ValueError("Selected A31 transport velocity grid must contain at least ten increasing measured nodes")
+
+    # Run the GR/CLASS reference independently of the DQG kinetic handoff.
+    # This prevents a closed collisionless gate from being misreported as an
+    # Einstein-equation or CLASS failure. Canonical density is represented as
+    # CDM for this control only; these spectra are not a DQG prediction.
+    independent_controls={}
+    try:
+        independent_controls["gr_einstein_boltzmann"]=run_gr_einstein_boltzmann_control(
+            OUT/"GR_REFERENCE_CONTROL",lmax=1200,p_k_max_mpc_inv=2.0)
+        print("GR Einstein-Boltzmann control:",independent_controls["gr_einstein_boltzmann"]["status"])
+    except Exception as exc:
+        independent_controls["gr_einstein_boltzmann"]={"status":"REVIEW_GR_CONTROL","error":str(exc)}
+        print("GR Einstein-Boltzmann reference control could not complete:",repr(exc))
+    try:
+        independent_controls["r27_matrix_propagator"]=run_r27_matrix_archive_smoke(
+            R27_MATRIX,transport.velocity_km_s,expected_sha256=EXPECTED_R27_MATRIX,
+            output_json=OUT/"DQG13_A31_R27_MATRIX_PROPAGATOR_CONTROL.json")
+        print("R27 matrix propagator control:",independent_controls["r27_matrix_propagator"]["status"])
+    except Exception as exc:
+        independent_controls["r27_matrix_propagator"]={"status":"REVIEW_R27_MATRIX_CONTROL","error":str(exc)}
+        print("R27 matrix propagator control could not complete:",repr(exc))
+
     f_original=source.f_grid.copy()
     rho0,p0,rhoi,pi=source.moments(1.0)
     if not np.isclose(rho0/8.0992e-47,CANONICAL_OMEGA_D_H2,rtol=2e-13):
@@ -395,7 +421,15 @@ def main():
                 "physical_mode_time_collision_operator_connected":False,
             },
             "blockers":blockers,
+            "independent_controls":independent_controls,
+            "component_status":{
+                "GR_Einstein_Boltzmann_control":independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"),
+                "R27_matrix_propagator_control":independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"),
+                "DQG_full_metric_collision_hierarchy":"PENDING_PHYSICAL_METRIC_SOURCE_PROJECTION",
+            },
+            "physical_metric_source_projection_connected":False,
             "class_hierarchy_started":False,
+            "gr_reference_class_ran":independent_controls.get("gr_einstein_boltzmann",{}).get("status")=="PASS_GR_EINSTEIN_BOLTZMANN_CONTROL",
             "full_metric_perturbation_hierarchy_run":False,
             "accepted_MCMC_chains_modified":False,
             "new_MCMC_started":False,
@@ -414,7 +448,9 @@ def main():
         print("Maximum post-endpoint Gamma_tr/H q99:",f"{maximum_post:.6e}")
         print("k/(aH) at R3 endpoint:",f"{fine.k_over_conformal_H_at_hierarchy_start:.6e}")
         print("Radiation fraction:",f"{fine.radiation_fraction_at_hierarchy_start:.6e}")
-        print("CLASS hierarchy started: NO — collisionless initial conditions are not authorized.")
+        print("DQG collisionless CLASS hierarchy started: NO — the physical kinetic handoff is not authorized.")
+        print("Independent GR Einstein-Boltzmann control:",independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"))
+        print("R27 archived-matrix propagator control:",independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"))
         print("Blockers:")
         for item in blockers: print(" -",item)
         print("Full machine-readable report:",result_path)
@@ -474,6 +510,13 @@ def main():
         "R27_transport_velocity_domain_km_s":[float(transport.velocity_km_s[0]),float(transport.velocity_km_s[-1])],
         "physical_amplitude_discovery":amplitude_discovery,
         "R27_transport_source_metadata":dict(transport.metadata),
+        "independent_controls":independent_controls,
+        "component_status":{
+            "GR_Einstein_Boltzmann_control":independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"),
+            "R27_matrix_propagator_control":independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"),
+            "DQG_full_metric_collision_hierarchy":"PENDING_PHYSICAL_METRIC_SOURCE_PROJECTION",
+        },
+        "physical_metric_source_projection_connected":False,
         "kinetic_endpoint_a":source.a_chemical_endpoint,"decoupling_report":fine.as_dict(),
         "kinetic_convergence":conv,"postdecoupling_source_consistency":pre,
         "Jordan_frame":{"vacuum_trace_relative_residual":vacrel,"effective_Planck_coefficient_GeV2":M_eff,
