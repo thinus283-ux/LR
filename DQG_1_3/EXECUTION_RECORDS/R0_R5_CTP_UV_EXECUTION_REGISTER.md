@@ -21,13 +21,13 @@ The canonical A31 state order and degeneracies remain those in `A31_MCMC/source_
 
 ## R3 — six-state distributions and chemistry
 
-The R3 evidence comprises the six phase-space occupations, number-changing chemistry, stress-energy moments, v1/v2/v3 execution records and their source/array integrity records. The arrays are not reordered or rescaled by this register. Their run values remain attached to their original run labels and grids; only the controlling value in the current fixed-density repository configuration is used by the current bridge.
+The R3 evidence comprises the six phase-space occupations, number-changing chemistry, stress-energy moments, v1/v2/v3 execution records and their source/array integrity records. The arrays are not reordered or rescaled by this register. Their run values remain attached to their original run labels and grids; only the controlling value in the current A31 canonical-abundance model configuration is used by the current bridge.
 
 The six-state occupation-array schema and execution metadata are documented in the R3 manifests and source inventory. The physical R3 NPZ payload remains a separate input from the source programs and integrity manifests.
 
-The 19 December common A44 rate solution uses (K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}), an 81.3678% reduction from the prior coefficient, with the seven-channel branching fractions unchanged. The six-species number/temperature moment solve returns (\Omega_Dh^2=0.11499672078454624), within (9.75\times10^{-8}) relative of the one fixed canonical abundance (\Omega_Dh^2=0.1149967320). All three R3 source runners carry this shared coefficient. The solver changes the reaction rate, not the final density vector by rescaling.
+The 19 December common A44 rate solution uses (K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}), an 81.3678% reduction from the prior coefficient, with the seven-channel branching fractions unchanged. The six-species number/temperature moment solve returns (\Omega_Dh^2=0.11499672078454624), within (9.75\times10^{-8}) relative of the one canonical abundance (\Omega_Dh^2=0.1149967320). All three R3 source runners carry this shared coefficient. The solver changes the reaction rate, not the final density vector by rescaling.
 
-The stored R3 occupation arrays remain byte-for-byte unchanged and retain their original checksums. The full (q)-dependent R3 projection has not yet been re-executed with the updated coefficient; its output is a distinct pending execution product. The current fixed-density cosmology configuration uses the single value (0.1149967320), and no MCMC chain was started or changed by the rate update.
+The stored R3 occupation arrays remain byte-for-byte unchanged and retain their original checksums. The full (q)-dependent R3 projection has not yet been re-executed with the updated coefficient; its output is a distinct pending execution product. The current canonical-abundance cosmology configuration uses the single value (0.1149967320), and the accepted six-state inference record is linked to the same A44 rate and canonical abundance.
 
 ## R4 — cosmological background, CMB and inference
 
