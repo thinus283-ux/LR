@@ -21,7 +21,7 @@ The current single source-fed abundance is **$\\Omega_D h^2=0.1149967320$**. Thi
 
 This repository record supersedes the older abundance entry in the 12 December manuscript PDF. The current integration status, stage-by-stage evidence boundaries, pending physical input handoffs, and exact reproduction links are in [DQG 1.3 Revision 27 — current integrated record](DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md).
 
-The accepted six-state inference record is linked to the current A44 common K32 through the canonical abundance and the recorded moment residual.
+The accepted six-state inference record is linked to the current A44 common K32 through the canonical abundance and the recorded moment residual. See [accepted MCMC and A44 rate connection](DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPATIBILITY.md) for the model input and convergence record.
 
 ## Revision 27 research record
 
@@ -43,7 +43,7 @@ Appendix J records the moment-based integration of effective Yukawa transport mo
 | Mχ | 3.0 × 10¹³ GeV |
 | ζ | −245.330646335 |
 | gD(Mχ) | 0.5524739133 |
-| Fixed ΩD h² | **0.1149967320** |
+| Canonical ΩD h² | **0.1149967320** |
 | R26 σevent/m₀ | 0.4406590133 cm² g⁻¹ |
 | Common A44 K₃₂ | 2.2669148047 × 10³ GeV⁻⁵ |
 
