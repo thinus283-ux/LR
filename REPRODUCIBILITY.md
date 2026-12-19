@@ -4,11 +4,11 @@ This repository separates the fixed cosmology configuration, source execution co
 
 ## Canonical fixed density
 
-The A31 cosmology configuration records one fixed value:
+The A31 cosmology configuration records one fixed source-fed value:
 
 `Omega_D h^2 = 0.1149967320`
 
-It is a fixed configuration value, not an MCMC sampled parameter. The original R3 occupation arrays are inspected as stored; the repository audit does not rescale their entries.
+It is the single canonical DQG 1.3 abundance, not an MCMC-sampled parameter. R3 v1/v2/v3 moment sums remain A44 effective kinetic-equilibrium diagnostics; they are not averaged into the canonical value. The original occupation arrays are inspected as stored and are not rescaled.
 
 ## Environment
 
@@ -47,7 +47,7 @@ The companion archive is named:
 
 `DQG13_R3_A31_Original_Data_Archive_2026-12-19.zip`
 
-Expected size: `174632347` bytes.  
+Expected size: `174561679` bytes.  
 SHA-256: `fa415da2cb2050971a32c5a5c03a927d056646a67dc12ecefe116f680cf3d8b9`.
 
 The archive contains:
