@@ -121,7 +121,7 @@ params:
     latex: 'K_{32}'
   A44_relative_abundance_residual:
     derived: true
-    latex: '\\epsilon_{\\Omega,A44}'
+    latex: '\epsilon_{\Omega,A44}'
 
   chi2__BAO:
     derived: true
