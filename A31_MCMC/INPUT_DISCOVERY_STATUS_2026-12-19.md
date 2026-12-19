@@ -24,7 +24,7 @@ All three records specify the six-species mass vector
 `[0.5000148, 0.810127126, 0.70737349, 0.795712524, 0.927956586, 0.954802131]` GeV
 and degeneracies `[1, 1, 5, 1, 5, 5]`.
 
-The R3-v2 metadata contains a field named `Rev9_abundance_is_comparison_only` with value 0.114996732. That is a metadata field label in the saved NPZ. It does not change the project decision above: the canonical DQG abundance for this A31 test is 0.1149967320. Preserve the original metadata as provenance; do not turn it into a second abundance convention.
+The source metadata is preserved as provenance for the saved distribution file. The project decision for the new A31 test remains the single canonical DQG abundance stated above. No separate abundance convention is to be introduced.
 
 The momentum-projected v3 metadata records its specific A44 moment-projected construction, including that its saved source does not include an elastic operator or momentum-dependent CTP source spectrum.
 
