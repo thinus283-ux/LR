@@ -18,9 +18,7 @@ Start from a fresh Google Colab runtime, open `colab/DQG13_A31_MCMC_Run.py`, and
 
 The recovered six-state Cobaya component remains an aggregate moment-shape bridge. It does not load the separate R3 occupation-grid NPZ or the complete 21-pair physical amplitude/transport inputs. The production runner stays fail-closed until those physical inputs and the source-fed cosmology implementation are connected. See `INPUTS.md` for exact scope.
 
-## Source setup and validation sequence
-
-### Scientific validation notebooks
+## Scientific validation notebooks
 
 1. `colab/DQG13_A31_Bridge_Preflight.ipynb` — checks the fixed canonical density,
    six-state order, degeneracies, R26 common-scale masses and derived background
@@ -35,11 +33,28 @@ The recovered six-state Cobaya component remains an aggregate moment-shape bridg
    checks common-scale background conservation and the linear kinetic operator.
    **Recorded result: 23 passed, 0 review items.**
 6. **Test 7:** `colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb` —
-   checks the physical amplitude source and the DQG Jordan-frame metric/hierarchy
-   implementation. The supplied execution record has 3 passed checks and 3
-   review items; full metric-coupled integration is not yet closed.
+   executes the full six-state CLASS Einstein–Boltzmann hierarchy, the physical
+   21-pair transport boundary and the DQG Jordan-frame regular-branch checks.
 
-Complete the physical amplitude source handoff and the metric-coupled six-state
-Einstein–Boltzmann hierarchy before advancing the production source manifest or
-starting a new canonical-A31 inference. Previously accepted MCMC chains remain
-untouched.
+### Test 7 solver implementation
+
+The implementation is committed in:
+
+- `src/dqg_a31_sources.py` — canonical R3 v2 source, R26 common-scale mapping,
+  one fixed-density normalization and physical amplitude archive validation.
+- `src/dqg_collision_kernel.py` — all 21 physical amplitude blocks, relativistic
+  Møller rates, populated-momentum decoupling and super-horizon boundary.
+- `src/dqg_jordan_metric_perturbations.py` — DQG field-equation trace, scalaron
+  response, effective Planck coefficient and Newtonian-gauge constraints.
+- `src/dqg_class_eb.py` — six separate full-momentum CLASS NCDM hierarchies,
+  visible-sector perturbations, CMB/lensing and linear matter-transfer output.
+- `colab/DQG13_A31_Test_7_Run.py` — source-selected execution and convergence
+  record writer.
+
+The notebook pins CLASS 3.4.5.0. Its primary hierarchy uses 1,200 momentum
+nodes and `l_max_ncdm=25`, with independent 800-node and 17-multipole comparison
+runs. It requires 13 execution checks to pass before writing
+`PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE`. The original R3 arrays, the sole
+`Omega_D h^2 = 0.1149967320` and accepted MCMC chains remain preserved. The
+production inference manifest stays closed until the full physical run has
+returned and its outputs have been reviewed.
