@@ -65,11 +65,13 @@ When the release is published, GitHub Actions downloads the asset and runs the f
 
 ## A31 Colab execution order
 
-1. Run `A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb`. It checks the fixed canonical density, canonical six-state order, degeneracies, R26 common-scale masses, confinement-scale relation, equation of state, radiation contribution and free-streaming summary. It does not start an MCMC chain.
-2. Run `A31_MCMC/colab/DQG13_A31_Test_2_Drive_Source_Sync.ipynb` to archive the actual Drive source and binary inputs. The sync records original paths and SHA-256 hashes, uses Git LFS for large inputs, writes to `main`, and preserves the canonical DQG manifest fields.
-3. Run `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb` and `notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb`. These are read-only audits of the original source arrays and the recorded R27 transport outputs.
-4. Connect and verify the physical source-fed Einstein-Boltzmann calculation. Do not set `production_integration_complete` until the actual phase-space source, physical collision inputs and derived stress-energy are connected and pass their numerical checks.
-5. Run `A31_MCMC/colab/DQG13_A31_MCMC.ipynb`. This performs a one-point Cobaya likelihood preflight before launching four chains in a new Drive directory. The production notebook intentionally refuses to run before step 4.
+1. Run `A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb`. It checks the fixed canonical density, six-state order, degeneracies, R26 common-scale masses, equation of state, radiation contribution and free-streaming summary. It does not start MCMC.
+2. Run `A31_MCMC/colab/DQG13_A31_Test_2_Drive_Source_Sync.ipynb` to transfer the specifically relevant Drive source and numerical inputs to GitHub, verify hashes and preserve the canonical source manifest.
+3. Run Test 3, `A31_MCMC/colab/DQG13_A31_Test_3_R3_GitHub_Source_Integrity.ipynb`, and Test 4, `A31_MCMC/colab/DQG13_A31_Test_4_R27_Transport_Integrity.ipynb`. These verify the committed R3 source records and the seven exact R27 source paths.
+4. Run Test 5, `A31_MCMC/colab/DQG13_A31_Test_5_EB_Background_Source_Preflight.ipynb`, to reconstruct the selected R3 v2 moments and build one homogeneous six-state stress-energy source at the fixed canonical abundance.
+5. Run Test 6, `A31_MCMC/colab/DQG13_A31_Test_6_EB_Perturbation_Operator_Preflight.ipynb`, to apply the common R26 scale to both masses and dimensionful comoving momentum, check background conservation, and test the R27 linear collision/streaming operator at N=6 and N=10.
+6. Complete the metric-gravity perturbation source and the full Einstein–Boltzmann hierarchy. Do not set `production_integration_complete` until the physical source arrays, collision inputs, stress-energy and metric perturbation interfaces are connected and the full numerical checks pass.
+7. Only after step 6, run `A31_MCMC/colab/DQG13_A31_MCMC.ipynb`. It performs a one-point Cobaya likelihood preflight before a new four-chain run. Existing accepted chains are preserved.
 
 ## A31 cosmology workflow
 
