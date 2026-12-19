@@ -10,6 +10,7 @@ from dqg_class_eb import write_class_psd_files,jordan_limit_bound,evaluate_jorda
 
 def synthetic_inputs(tmp):
     a=np.geomspace(1e-8,1.0,459); q=np.linspace(0,2e-9,161)
+    MASS0_R3=float(MASSES_R26_GEV[0]/COMMON_SCALE_R26)
     x=q[None,:]/3e-10; shape=np.exp(-x*x)
     weights=np.asarray([1,.7,.5,.4,.3,.2])[:,None]
     f=np.asarray([.2*(max(ai,1e-8)/1e-8)**(-.1)*shape*weights for ai in a])
