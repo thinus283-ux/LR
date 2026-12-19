@@ -65,7 +65,7 @@ def make_config(repo_root: Path, run_dir: Path, packages_path: Path) -> Path:
             "expected_value": CANONICAL_OMEGA_D_H2,
         },
         "chain_count": 4,
-        "historical_chain_policy": "Do not resume, overwrite or mix the preserved DQG 1.2 chains.",
+        "accepted_chain_policy": "Do not resume, overwrite or mix either preserved accepted chain; retain each result with its linked abundance.",
         "source_config": str(src.relative_to(repo_root)),
         "source_config_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
         "runtime_config": generated.name,
