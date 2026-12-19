@@ -1,8 +1,8 @@
-"""Six-state source-selected Einstein-Boltzmann calculation using CLASS.
+"""Six-state R27 transport-fed Einstein-Boltzmann calculation using CLASS.
 
 Each A31 state is supplied as its own non-cold phase-space distribution.
 The scalar NCDM momentum and Legendre hierarchies are retained, while the
-physical 21-pair amplitude-derived transport history determines when the
+two-variant R27 21-pair effective transport history determines when the
 collisionless hierarchy is justified. The DQG Jordan-frame regular branch is
 evaluated from the source-fed trace; its cosmological correction is bounded
 against the CLASS metric solution.
@@ -277,6 +277,8 @@ def run_class_einstein_boltzmann(source,decoupling,output_directory,lmax=2500,
             distribution_reference_a=np.asarray(bundle.distribution_reference_a),
             class_background_initial_a=np.asarray(bundle.background_initial_a),
             class_Omega_D_h2=np.asarray(omega),source_R3_v2_sha256=np.asarray(source.source_sha256),
+            R27_transport_sha256=np.asarray(decoupling.transport_sha256),
+            R27_transport_variant=np.asarray(decoupling.transport_variant),
             class_species=np.asarray(SPECIES),class_degeneracies=np.asarray(DEGENERACIES),
             class_masses_GeV=np.asarray(MASSES_R26_GEV),
             jordan_mode_response=np.asarray(json.dumps(jr,allow_nan=False)),
@@ -291,8 +293,10 @@ def run_class_einstein_boltzmann(source,decoupling,output_directory,lmax=2500,
             float(jordan["max_abs_delta_F_for_supplied_trace"]),decoupling.as_dict(),str(output.resolve()),
             {"metric_gauge":"Newtonian","six_state_hierarchy":"six full-q CLASS NCDM species with fluid approximation disabled",
              "standard_sector":["photons T/E","baryons","massless neutrinos","recombination","lensing"],
-             "kinetic_gate":"q-resolved physical 21-pair rates; collisionless hierarchy starts on a super-horizon radiation-era surface",
-             "jordan_trace":jr,"jordan_regular_branch":jordan,"background_compatibility":pre,
+             "kinetic_gate":"q-resolved rates from both R27 effective Yukawa transport variants; collisionless hierarchy starts on a super-horizon radiation-era surface",
+             "R27_transport_sha256":decoupling.transport_sha256,
+             "R27_transport_variant":decoupling.transport_variant,
+             "jordan_trace":jr,"jordan_regular_branch":jordan,"background_compatibility":post,
              "class_initial_a_requested":bundle.background_initial_a,"class_initial_a_actual":actual_aini,
              "ncdm_quadrature":{"strategy":3,"momentum_bins":int(momentum_bins),"l_max_ncdm":int(ncdm_lmax),"fluid_approximation":3},
              "perturbation_modes":len(modes),"perturbation_variables":keys_by_mode,
