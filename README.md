@@ -17,11 +17,11 @@ The gauge-to-geometry connection is action-derived: the renormalised SU(2)D trac
 
 ## Current controlling DQG 1.3 record — 19 December 2026
 
-The current single source-fed abundance is **$\\Omega_D h^2=0.1149967320$**. This is the result of the 19 December common A44 cannibalism-rate solution: the seven-channel coefficient is now `K32 = 2.266914804704392e3 GeV^-5`, an 81.3678% reduction from the prior coefficient, with the branching fractions unchanged. The six-species moment solver reproduces the fixed value to a relative residual of approximately `9.75e-8`. The updated coefficient is shared by all three R3 source runners; the preserved R3 occupation arrays were not rescaled or overwritten.
+The current single source-fed abundance is **$\\Omega_D h^2=0.1149967320$**. This is the result of the 19 December common A44 cannibalism-rate solution: the seven-channel coefficient is now `K32 = 2.266914804704392e3 GeV^-5`, an 81.3678% reduction from the prior coefficient, with the branching fractions unchanged. The six-species moment solver reproduces the canonical abundance to a relative residual of approximately `9.75e-8`. The A31 Cobaya bridge reads this same A44 rate record and exposes K32 and the abundance residual as derived inference outputs. The updated coefficient is shared by all three R3 source runners; the preserved R3 occupation arrays were not rescaled or overwritten.
 
 This repository record supersedes the older abundance entry in the 12 December manuscript PDF. The current integration status, stage-by-stage evidence boundaries, pending physical input handoffs, and exact reproduction links are in [DQG 1.3 Revision 27 — current integrated record](DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md).
 
-The accepted six-state inference record remains preserved. The updated rate calculation did not start or modify an MCMC chain.
+The accepted six-state inference record is linked to the current A44 common K32 through the canonical abundance and the recorded moment residual.
 
 ## Revision 27 research record
 
@@ -51,9 +51,9 @@ The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The single canonical sour
 
 ## Repository map
 
-- `A31_MCMC/config/` — fixed-density Cobaya/CAMB configuration.
+- `A31_MCMC/config/` — canonical-abundance A31 Cobaya/CAMB model and A44 rate input.
 - `A31_MCMC/src/` — six-state cosmology component.
-- `A31_MCMC/colab/` — six-state bridge preflight, fixed-density Cobaya/CAMB preflight and production runner.
+- `A31_MCMC/colab/` — six-state bridge preflight, A44-linked Cobaya/CAMB preflight and production runner.
 - `A31_MCMC/source_archive/` — R3 source scripts, execution records, inventories, numerical audits and archive verification.
 - `notebooks/` — read-only R3, R27 transport and accepted-inference audit notebooks.
 - `tests/` — automated repository-integrity checks.
@@ -81,7 +81,7 @@ The repository About description's spelling correction is recorded in [repositor
 
 ## Reproducibility
 
-Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md). It identifies the read-only audit path, fixed-density configuration, software requirements, static repository checks and full numerical-data verification path.
+Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md). It identifies the read-only audit path, canonical-abundance configuration, software requirements, static repository checks and full numerical-data verification path.
 
 The audit notebooks inspect saved numerical outputs. They do not start new R3 runs, Cobaya/CAMB chains or MCMC sampling. The separate A31 runner has an explicit source-readiness gate and writes any permitted run into a new directory.
 
