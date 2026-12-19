@@ -388,6 +388,7 @@ def test_a31_cobaya_bridge_uses_the_current_a44_k32() -> None:
     notebook = read_json(ROOT / "A31_MCMC/colab/DQG13_A31_MCMC.ipynb")
     source_text = "\\n".join("".join(cell.get("source", [])) for cell in notebook["cells"])
     assert "A44_RATE_RECORD" in bridge
+    assert "integrate_abundance(" in bridge
     assert '"K32_A44": self.K32_GeV_minus5' in bridge
     assert '"A44_relative_abundance_residual": self.a44_relative_abundance_residual' in bridge
     assert "A44_rate_input" in runner
