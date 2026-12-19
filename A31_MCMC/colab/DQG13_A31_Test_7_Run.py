@@ -1,6 +1,6 @@
 """Execute the DQG 1.3 six-state physical Einstein-Boltzmann closure."""
 from __future__ import annotations
-import hashlib,json,math,os
+import hashlib,json,math
 from dataclasses import replace
 from pathlib import Path
 import numpy as np
@@ -145,7 +145,13 @@ def main():
     gamma_max=np.maximum.reduce(gamma_stack)
     q99_max=np.maximum.reduce(q99_arrays)
     mean_max=np.maximum.reduce([np.asarray(r.weighted_mean_gamma_over_H,float) for r in fine_reports])
-    coverage_by=np.minimum.reduce([np.asarray(r.kinetic_input_coverage_by_species,float) for r in fine_reports])
+    coverage_by_variants=[]
+    for report in fine_reports:
+        history=np.asarray(report.details["coverage_by_species_history"],float)
+        history_a=np.asarray(report.details["a_grid_for_coverage_history"],float)
+        mask=history_a<=common_start*(1+1e-12)
+        coverage_by_variants.append(np.min(history[mask],axis=0))
+    coverage_by=np.minimum.reduce(coverage_by_variants)
     coverage=float(np.min(coverage_by))
     conv={
         "variant_results":variant_convergence,
@@ -262,6 +268,4 @@ def main():
     print("Original R3 occupation array unchanged.")
     return 0
 
-# Colab notebook sets this to the explicit path, if needed.
-AMPLITUDE_NPZ_PATH=os.environ.get("DQG_A31_AMPLITUDE_NPZ_PATH","")
 if __name__=="__main__": main()
