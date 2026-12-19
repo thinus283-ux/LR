@@ -142,7 +142,11 @@ def main():
         try:
             with zipfile.ZipFile(p,"r") as z:
                 for m in z.infolist():
-                    if m.is_dir() or m.file_size > MAX_ZIP_MEMBER:
+                    if m.is_dir():
+                        continue
+                    if m.file_size > MAX_ZIP_MEMBER:
+                        records.append({"source":str(p),"archive_member":m.filename,
+                                        "bytes":m.file_size,"status":"zip_member_over_size_limit"})
                         continue
                     suf = Path(m.filename).suffix.lower()
                     if suf not in ALLOWED:
