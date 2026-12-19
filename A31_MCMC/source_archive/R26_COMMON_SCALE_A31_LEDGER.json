@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "source": "DQG 1.3 Final Integrated Edition, Revision 27, Appendix J.1 (R26 common-scale ledger)",
+  "canonical_A31_order": [
+    {
+      "slot": 0,
+      "symbol": "G_0++_gs",
+      "degeneracy": 1,
+      "mass_R3_GeV": 0.5000148,
+      "mass_R26_common_scale_GeV": 0.547349400168
+    },
+    {
+      "slot": 1,
+      "symbol": "Gstar_0++_ex1",
+      "degeneracy": 1,
+      "mass_R3_GeV": 0.810127126,
+      "mass_R26_common_scale_GeV": 0.886818943111
+    },
+    {
+      "slot": 2,
+      "symbol": "T_2++_gs",
+      "degeneracy": 5,
+      "mass_R3_GeV": 0.70737349,
+      "mass_R26_common_scale_GeV": 0.774337990488
+    },
+    {
+      "slot": 3,
+      "symbol": "P_0-+_gs",
+      "degeneracy": 1,
+      "mass_R3_GeV": 0.795712524,
+      "mass_R26_common_scale_GeV": 0.871039762658
+    },
+    {
+      "slot": 4,
+      "symbol": "U_2-+_gs",
+      "degeneracy": 5,
+      "mass_R3_GeV": 0.927956586,
+      "mass_R26_common_scale_GeV": 1.015802893693
+    },
+    {
+      "slot": 5,
+      "symbol": "Tstar_2++_ex1",
+      "degeneracy": 5,
+      "mass_R3_GeV": 0.954802131,
+      "mass_R26_common_scale_GeV": 1.045189809746
+    }
+  ],
+  "common_scale": {
+    "LambdaD_over_m0": 0.15748031496062992,
+    "m0_over_LambdaD": 6.35,
+    "m0_GeV": 0.547349400168,
+    "LambdaD_GeV": 0.08619675593196852,
+    "LambdaD_R26_over_reference": 1.0946663982
+  },
+  "parent_boundary": {
+    "Mchi_GeV": 30000000000000,
+    "zeta": -245.330646335,
+    "gD_Mchi": 0.5524739133
+  },
+  "interaction": {
+    "K32_GeV_minus5": 7740.3669,
+    "sigma_event_over_m0_cm2_g": 0.4406590133
+  },
+  "interpretation": "One six-state SU(2)_D registry. State-resolved masses and degeneracies are bookkeeping inputs; the summed six-state stress-energy is the single dark-sector source."
+}
