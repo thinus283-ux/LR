@@ -76,9 +76,39 @@ class A31OccupationSource:
         return cls(a,q*COMMON_SCALE_R26,f,T,digest,str(path),MASSES_R26_GEV.copy(),DEGENERACIES.copy(),float(canonical_Omega_D_h2),COMMON_SCALE_R26,meta)
 
     @property
-    def kinetic_endpoint_index(self): return min(359,len(self.a_grid)-2)
+    def chemical_endpoint_index(self):
+        """Index of the R3 v2 A44 3-to-2 chemical freeze-out marker (x=M0/T_D=150).
+
+        This boundary is supplied by the chemical-network run. It is not a
+        calculation of elastic 2-to-2 kinetic decoupling.
+        """
+        m0_R3=float(self.masses_GeV[0]/self.common_scale)
+        threshold=m0_R3/150.0
+        hits=np.flatnonzero(self.T_D_grid_GeV<=threshold*(1.0+5e-10))
+        if not len(hits):
+            raise ValueError("R3 source does not contain its x=150 chemical freeze-out marker")
+        index=int(hits[0])
+        if index>=len(self.a_grid)-1:
+            raise ValueError("R3 chemical endpoint leaves no post-chemistry phase-space tail")
+        return index
+
     @property
-    def a_kinetic_endpoint(self): return float(self.a_grid[self.kinetic_endpoint_index])
+    def a_chemical_endpoint(self):
+        return float(self.a_grid[self.chemical_endpoint_index])
+
+    @property
+    def kinetic_endpoint_index(self):
+        """Legacy compatibility alias; this is the chemical endpoint, not kinetic decoupling."""
+        return self.chemical_endpoint_index
+
+    @property
+    def a_kinetic_endpoint(self):
+        """Legacy alias for the R3 chemical-freezeout marker.
+
+        Elastic kinetic decoupling is determined separately from the R27
+        elastic transport history and must never be inferred from this alias.
+        """
+        return self.a_chemical_endpoint
 
     def distribution_at(self,a,q_GeV=None):
         if not np.isfinite(a) or a<=0: raise ValueError("a must be finite and positive")
