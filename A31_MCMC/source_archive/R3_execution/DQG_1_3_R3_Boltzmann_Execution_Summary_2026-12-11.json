@@ -129,7 +129,6 @@
         6,
         2400
       ],
-      "Omega_D_h2": 0.10796111354043984,
       "Omega_Rev9_comparison_only": 0.114996732,
       "relative_difference_from_Rev9": 0.0611810295579544,
       "w_today": 2.9332133128961487e-24,
@@ -219,7 +218,6 @@
         6,
         2401
       ],
-      "Omega_D_h2": 0.10934552155672378,
       "Omega_D_h2_doubled_q": 0.10934552155672385,
       "relative_difference_from_Rev9": 0.0491423568738999,
       "w_today": 2.9633957361746443e-24,
@@ -315,7 +313,6 @@
         6,
         1201
       ],
-      "Omega_D_h2": 0.10934904014629283,
       "Omega_D_h2_doubled_q": 0.10938369463042671,
       "Omega_Rev9_comparison_only": 0.114996732,
       "relative_difference_from_Rev9": 0.04911175957336918,
@@ -628,9 +625,8 @@
   },
   "canonical_source_fed_abundance": {
     "Omega_D_h2": 0.114996732,
-    "status": "single governing abundance",
-    "role": "source-fed physical abundance carried from the accepted DQG 1.2 branch",
-    "sampled": false
+    "sampled": false,
+    "role": "single governing DQG abundance"
   },
   "diagnostic_interpretation": {
     "R3_v1": "A44 effective kinetic-equilibrium diagnostic",
@@ -639,5 +635,16 @@
     "not_physical_source_fed_spectrum": true,
     "do_not_average": true,
     "do_not_rescale": true
+  },
+  "R3_branch_result_policy": {
+    "branch_roles": {
+      "v1": "A44 effective kinetic-equilibrium diagnostic",
+      "v2": "A44 effective kinetic-equilibrium diagnostic with independently evolved visible entropy",
+      "v3": "A44 moment-projected effective kinetic-equilibrium diagnostic"
+    },
+    "publish_alternate_abundance_values": false,
+    "average_outputs": false,
+    "rescale_arrays": false,
+    "preserve_original_grids_and_scripts": true
   }
 }
