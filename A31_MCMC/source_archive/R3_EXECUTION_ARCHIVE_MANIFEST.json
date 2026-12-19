@@ -4,7 +4,9 @@
   "theory": "Dark Quantum Gravity 1.3",
   "canonical_fixed_abundance": {
     "Omega_D_h2": 0.114996732,
-    "role": "single fixed density in the A31 cosmology configuration"
+    "role": "single canonical fixed source-fed density in the DQG 1.3 cosmology record",
+    "provenance": "Accepted source-fed DQG 1.2 reference carried into DQG 1.3",
+    "sampled": false
   },
   "original_R3_execution_scripts": [
     {
@@ -127,5 +129,32 @@
     "bytes": 174561679,
     "sha256": "fa415da2cb2050971a32c5a5c03a927d056646a67dc12ecefe116f680cf3d8b9",
     "contents": "Original R3 v1/v2/v3 arrays, R3 production notebook and source scripts, A44 registry/source records, and separate Apex 6.89 elastic reference data."
+  },
+  "r3_diagnostic_semantics": {
+    "branch_outputs": [
+      "R3_v1",
+      "R3_v2",
+      "R3_v3"
+    ],
+    "role": "A44 effective kinetic-equilibrium diagnostics",
+    "physical_source_fed_spectrum": false,
+    "averaged_into_canonical_abundance": false,
+    "stored_arrays_rescaled": false,
+    "note": "The direct f-array moment sums remain exactly as recorded. They are not independent canonical cosmological abundances."
+  },
+  "accepted_inference_preservation": {
+    "six_state_chain": {
+      "R_minus_1": 0.01916,
+      "accepted_samples": 4012,
+      "steps": 9333,
+      "acceptance_fraction": 0.288,
+      "status": "preserved unchanged"
+    },
+    "twelve_parameter_chain": {
+      "R_minus_1": 0.023271,
+      "status": "preserved unchanged"
+    },
+    "new_mcmc_started": false,
+    "chains_modified": false
   }
 }
