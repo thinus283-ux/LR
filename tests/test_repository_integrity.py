@@ -307,7 +307,8 @@ def test_ctp_derivation_and_r0_r5_closure_scope() -> None:
     assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in current
     assert "full frequency-dependent non-Abelian matrix CTP/2PI calculation is not recorded as executed" in chapter
     assert "The full physical six-state collisional mode-time hierarchy" in chapter
-    assert "NOT" not in chapter.split("## 10. Canonical controls and preservation")[0].split("## 1. The common action")[0]
+    assert "R0 is executed and closed at its finite-band" in chapter
+    assert "R4" in chapter and "Test 7" in chapter
     assert "0.1088852251" not in chapter
 
 
