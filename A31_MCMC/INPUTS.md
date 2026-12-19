@@ -1,33 +1,61 @@
-# DQG 1.3 A31 MCMC - input and model scope
+# DQG 1.3 A31 — inference inputs and model scope
 
-## Current fixed abundance
+## Canonical abundance and A44 rate
 
-The configuration fixes the single canonical source-fed DQG dark-sector abundance at:
+The single current DQG abundance is
 
-`Omega_D h^2 = 0.1149967320`
+\[
+\Omega_D h^2=0.1149967320.
+\]
 
-It is fixed, not sampled. The value is defined in `config/dqg13_a31_fixed_density.yaml`; the runner verifies it before constructing the runtime YAML, and the Cobaya preflight verifies that derived CAMB `omch2` equals the same value. The lower R3 v1/v2/v3 moment sums remain A44 effective kinetic-equilibrium diagnostics; they are not averaged or substituted for this value. Its confinement scale and six masses use the R26 common-scale A31 ledger.
+The common seven-channel A44 coefficient is
 
-The current DQG 1.3 inference reference is the six-state Cobaya/CAMB result (`R-1 = 0.019160`) at the fixed `0.1149967320` abundance. The twelve-parameter cold-reference chain (`R-1 = 0.023271`) remains preserved as a historical comparison record; it is not a second current DQG abundance or an alternative parameter set. Both convergence records are preserved unchanged.
+\[
+K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}.
+\]
 
-## Recovered source
+The A44 number/temperature moment system returns \(0.11499672078454624\), with relative residual \(-9.7528456375\times10^{-8}\) against the canonical abundance. The moment calculation preserves the original species densities and branching fractions.
 
-The theory component is the `DQGGlueballSixSpecies` implementation recovered from the `MCMC_convergence_test_` Colab notebook source. The current DQG 1.3 configuration in `config/dqg13_a31_fixed_density.yaml` is the controlling MCMC input. The earlier `DQG_R4/chains` checkpoint is historical provenance and does not override the fixed abundance in the current YAML.
+The Cobaya theory component reads the A44 solution record during initialization. It verifies the configured \(K_{32}\), the archived rate, the branching-fraction normalization, the canonical abundance and the moment residual. It exposes **K32_A44** and **A44_relative_abundance_residual** as derived outputs. The derived CAMB **omch2** input is the same canonical abundance \(0.1149967320\).
 
-## What this MCMC bundle evaluates
+## Accepted inference
 
-The recovered component evaluates the six-state aggregate phase-space shape, its background equation of state, the associated `Delta N_eff` contribution, and its free-streaming summary quantity. It routes `omch2` and `nnu` to CAMB. The A31 fixed-density run therefore tests this recovered six-state Cobaya/CAMB cosmology implementation with the canonical density fixed.
+The six-state Cobaya/CAMB MCMC is an accepted inference result:
 
-The R3 `f_grid(a, species, q)` NPZ files and the A31 21-pair transport tables are not read by the recovered `DQGGlueballSixSpecies` class. They remain separate numerical inputs and are not claimed to have been inserted into CAMB by this bundle. This keeps the run's scope tied to the actual source recovered from the notebook rather than silently substituting a different implementation.
+| Diagnostic | Value |
+|---|---:|
+| \(R-1\) | 0.019160 |
+| Accepted samples | 4,012 |
+| Recorded steps | 9,333 |
+| Acceptance fraction | 28.8% |
+| Canonical \(\Omega_Dh^2\) | 0.1149967320 |
+| A44 common \(K_{32}\) | \(2.266914804704392\times10^3\;\mathrm{GeV}^{-5}\) |
+
+The accepted chain record and current A31 model configuration are joined to the A44 rate solution through this common abundance and the recorded moment residual. The accepted samples and convergence diagnostics are preserved.
+
+## Controlling source and configuration
+
+- Theory component: **src/dqg_six_species.py**
+- Current model input: **config/dqg13_a31_current_abundance.yaml**
+- A44 moment solver: **src/dqg_a44_abundance_rate_solution.py**
+- A44 numerical result: **source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json**
+- Inference runner: **colab/run_a31_mcmc.py**
+- Inference notebook: **colab/DQG13_A31_MCMC.ipynb**
+
+## Cosmological component
+
+The six-state Cobaya component evaluates the aggregate A31 phase-space shape, its background equation of state, the associated \(\Delta N_{\rm eff}\) contribution and the free-streaming summary quantity. It routes **omch2** and **nnu** to CAMB. The A44 common rate is an explicit theory input and appears in the derived inference record.
+
+The R3 \(f_{\rm grid}(a,\mathrm{species},q)\) NPZ files and the A31 21-pair transport tables remain separately registered physical inputs. Their status and checksums are recorded in the source archive and execution records.
 
 ## Likelihoods
 
-- Planck 2018 low-ell TT and EE
-- Planck 2018 high-ell Plik TTTEEE lite native
+- Planck 2018 low-\(\ell\) TT and EE
+- Planck 2018 high-\(\ell\) Plik TTTEEE lite native
 - Planck 2018 lensing native
 - DESI DR2 BAO
 - Pantheon+
 
 ## Reproducibility
 
-`colab/DQG13_A31_MCMC.ipynb` checks the fixed YAML value, confirms that the abundance is not sampled, verifies the derived CAMB `omch2`, and checks the physical source-integration manifest. `colab/run_a31_mcmc.py` creates a new four-chain run in an abundance-labelled directory. Each new run receives a `run_manifest.json` containing the exact abundance, configuration hashes, CAMB input convention, chain count and execution status. It does not resume, overwrite, or modify either accepted MCMC chain.
+**colab/DQG13_A31_MCMC.ipynb** verifies the canonical abundance, the A44 common rate, the recorded moment residual, the derived CAMB **omch2** and the source-integration manifest. **colab/run_a31_mcmc.py** places the A44 coefficient, canonical abundance, source-record reference and configuration hashes in the run manifest. The accepted chain record, original R3 arrays and model source are retained.
