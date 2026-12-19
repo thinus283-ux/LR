@@ -3,6 +3,7 @@
 **Integrated theory guide:** [DQG 1.3 Meta-Theory](DQG_1_3/META_THEORY.md) — one parent action, one Jordan-frame metric, one SU(2)D sector, six state-resolved configurations, one summed dark-sector source and the causal Quantum Thread response.
 
 **Technical source-and-response chapter:** [Gauge-invariant stress-energy and the Quantum Thread](DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md) — the trace anomaly, composite A31 stress-energy, finite-momentum form factors, causal metric susceptibility and non-perturbative correlation structure in one derivation chain.
+**Real-time and cross-scale derivation:** [CTP/2PI derivation and R0–R5 closure](DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md) — closed-time-path construction, Kadanoff–Baym memory equations, conservation, kinetic reduction and the exact execution scope of each stage.
 
 **Author:** Thinus Pieterse  
 **Edition:** 12 December 2026  
