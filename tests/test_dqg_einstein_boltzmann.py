@@ -3,9 +3,9 @@ from __future__ import annotations
 import ast,json,tempfile,zipfile
 from pathlib import Path
 import numpy as np
-from dqg_a31_sources import A31OccupationSource,PhysicalAmplitudeArchive,CANONICAL_OMEGA_D_H2,COMMON_SCALE_R26,DEGENERACIES,MASSES_R26_GEV
+from dqg_a31_sources import A31OccupationSource,PhysicalAmplitudeArchive,A31R27TransportArchive,CANONICAL_OMEGA_D_H2,COMMON_SCALE_R26,DEGENERACIES,MASSES_R26_GEV
 from dqg_jordan_metric_perturbations import JordanFrameMetric,JordanFrameParameters
-from dqg_collision_kernel import A31PhysicalCollisionRates
+from dqg_collision_kernel import A31R27CollisionRates
 from dqg_class_eb import write_class_psd_files,jordan_limit_bound,evaluate_jordan_trace_on_class_transfer_snapshots,evaluate_postdecoupling_source_consistency
 
 def synthetic_inputs(tmp):
@@ -24,33 +24,34 @@ def synthetic_inputs(tmp):
     amp_meta={"spin_averaged":True,"identical_final_state_factor_included":True,"canonical_pair_order":pairs}
     amp=tmp/"amplitudes.npz"
     np.savez_compressed(amp,s_grid_GeV2=s,cos_theta_grid=mu,M2_ij=np.full((21,len(s),len(mu)),1e-3),metadata_json=np.asarray(json.dumps(amp_meta)))
-    return occ,amp
+    tr=tmp/"r27_transport.npz"
+    velocity=np.geomspace(1.0,17500.0,10)
+    pairs=np.asarray([[i,j] for i in range(6) for j in range(i,6)],int)
+    sigmaT=np.full((21,2,10),0.20,float)
+    sigmaV=np.full((21,2,10),0.16,float)
+    np.savez_compressed(tr,velocity_km_s=velocity,pair_i=pairs[:,0],pair_j=pairs[:,1],
+        potential_variants=np.asarray(["Yukawa_A","Yukawa_B"]),
+        sigma_T_over_mean_mass_cm2_g=sigmaT,sigma_V_over_mean_mass_cm2_g=sigmaV,
+        sigma_total_GeV2=np.full((21,2,10),1e-3),
+        masses_GeV=MASSES_R26_GEV,degeneracy=DEGENERACIES,
+        species_names=np.asarray(["G","Gstar","T","P","U","Tstar"]),
+        closure=np.asarray("R27 21x2x10 transport grid"))
+    return occ,amp,tr
 
-def test_shortlist_index_resolves_source_paths():
-    from pathlib import Path
+def test_runner_uses_exact_r27_transport_paths():
     import importlib.util
     runner=Path(__file__).resolve().parents[1]/"A31_MCMC/colab/DQG13_A31_Test_7_Run.py"
     ast.parse(runner.read_text(encoding="utf-8"),filename=str(runner))
     spec=importlib.util.spec_from_file_location("dqg_test7_run",runner)
     module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-    with tempfile.TemporaryDirectory(prefix="dqg_index_") as td:
-        root=Path(td); target=root/"physical_A31_21pair_amplitudes.npz"
-        target.write_bytes(b"synthetic archive path marker")
-        index=root/"shortlist.zip"
-        payload={"physical_elastic_amplitudes":{
-            "file_name":target.name,"path":str(target),
-            "metadata":{"spin_averaged":True,"canonical_pair_order":"21 unordered pairs"}}}
-        with zipfile.ZipFile(index,"w",compression=zipfile.ZIP_DEFLATED) as z:
-            z.writestr("A31_PRODUCTION_SHORTLIST.json",json.dumps(payload))
-            z.writestr("A31_PRODUCTION_SHORTLIST.txt",f"physical amplitude file: {target}")
-        refs,text=module._candidate_files_from_index(index)
-        relevant=[x for x in refs if str(x["value"]).endswith(".npz") or x.get("relevant")]
-        assert relevant
-        assert any(str(target) in x["value"] for x in relevant)
+    assert module.R27_TRANSPORT_CANDIDATES[0].as_posix().endswith(
+        "DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA/DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz")
+    assert not hasattr(module,"_walk_index")
+    assert not hasattr(module,"locate_amplitude")
 
 def run_all():
     with tempfile.TemporaryDirectory(prefix="dqg13_eb_") as td:
-        tmp=Path(td); occ,amp=synthetic_inputs(tmp)
+        tmp=Path(td); occ,amp,tr=synthetic_inputs(tmp)
         src=A31OccupationSource.load(occ)
         assert src.f_grid.shape==(459,6,161)
         assert np.array_equal(src.degeneracy,DEGENERACIES)
@@ -65,15 +66,19 @@ def run_all():
         assert amps.M2.shape==(21,128,33) and len(amps.pair_order)==21
         sig0,sigT,sigV=amps.transport_moments(0,np.asarray([2.,3.]),quadrature_order=20)
         assert np.all(sig0>0) and np.all(sigT>0) and np.all(sigV>0)
-        rates=A31PhysicalCollisionRates(src,amps)
+        r27=A31R27TransportArchive.load(tr)
+        assert r27.sigma_T_over_mean_mass_cm2_g.shape==(21,2,10)
+        assert r27.sigma_V_over_mean_mass_cm2_g.shape==(21,2,10)
+        assert r27.potential_variants==("Yukawa_A","Yukawa_B")
+        assert len(r27.pair_order)==21
+        assert np.array_equal(r27.velocity_km_s,np.geomspace(1.0,17500.0,10))
         qn=np.geomspace(src.q_grid_GeV[2],src.q_grid_GeV[-1],8); qw=np.gradient(qn)
-        ratio,cov,csp=rates.rate_at(1e-6,qn,qw,mu_order=8)
-        assert ratio.shape==(6,8) and csp.shape==(6,) and np.all(np.isfinite(ratio)) and np.all(ratio>=0)
-        assert 0<=cov<=1 and np.all((csp>=0)&(csp<=1))
-        report=rates.compute_report(n_a=12,n_q=8,mu_order=8,max_k_Mpc_inv=.2,endpoint_limit=.1,coverage_limit=.98)
-        assert len(report.amplitude_coverage_by_species)==6
-        assert report.source_kinetic_endpoint_a==src.a_kinetic_endpoint
-        assert report.hierarchy_start_a>=report.source_kinetic_endpoint_a
+        for variant in range(2):
+            rates=A31R27CollisionRates(src,r27,variant_index=variant)
+            ratio,cov,csp=rates.rate_at(1e-6,qn,qw,mu_order=8)
+            assert ratio.shape==(6,8) and csp.shape==(6,) and np.all(np.isfinite(ratio)) and np.all(ratio>=0)
+            assert 0<=cov<=1 and np.all((csp>=0)&(csp<=1))
+            assert np.all(rates.sigma_transport_GeV2(0,1,qn*0+1000)>0)
         bundle=write_class_psd_files(src,tmp/"class_psd",a_ini=src.a_kinetic_endpoint,
             class_background_initial_a=src.a_kinetic_endpoint)
         assert len(bundle.psd_files)==6 and bundle.common_distribution_normalization>0
@@ -93,7 +98,7 @@ def run_all():
         assert float(bundle.parameters["tol_ncdm_initial_w"])<=1e-3
         compatibility=evaluate_postdecoupling_source_consistency(src,hierarchy_start_a=src.a_kinetic_endpoint,samples=18)
         assert compatibility["sample_count"]>=18 and compatibility["maximum_background_back_extension_error"]<1e-10
-        test_shortlist_index_resolves_source_paths()
+        test_runner_uses_exact_r27_transport_paths()
         snapshots=[]; kh=np.asarray([.001,.01,.1,1.,10.])
         for a in np.geomspace(src.a_kinetic_endpoint,1,5):
             tr={"k (h/Mpc)":kh,"phi":np.full_like(kh,1e-5),"psi":np.full_like(kh,1e-5),"d_b":np.full_like(kh,1e-5)}
@@ -109,7 +114,7 @@ def run_all():
         R_background_GeV2=0,delta_rho_GeV4=0,momentum_density_Mpc_inv_GeV4=0,anisotropic_stress_GeV4=0)
     assert pot.phi==0 and pot.psi==0 and pot.constraint_energy_residual==0
     assert jordan_limit_bound()["abs_higgs_curvature_fraction"]<1e-20
-    print("DQG 1.3 Einstein-Boltzmann unit checks: PASS")
+    print("DQG 1.3 R27 transport-fed Einstein-Boltzmann unit checks: PASS")
     return 0
 
 if __name__=="__main__": raise SystemExit(run_all())
