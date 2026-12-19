@@ -91,7 +91,7 @@ def test_notebook_json_and_code_syntax() -> None:
     notebooks = [
         ROOT / "notebooks/DQG_1_3_Accepted_Inference_Record.ipynb",
         ROOT / "notebooks/DQG13_A31_Test_1_Bridge_Preflight_Result.ipynb",
-        ROOT / "A31_MCMC/colab/DQG13_A31_Test_2_Drive_Source_Sync.ipynb",
+        ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb",
         ROOT / "notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb",
         ROOT / "notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb",
         ROOT / "notebooks/DQG_R3_Six_Species_Source_Audit.ipynb",
@@ -235,8 +235,8 @@ def test_test1_record_contains_supplied_output() -> None:
     assert "0.1149967320" in text
 
 
-def test_test2_source_sync_is_non_inference() -> None:
-    nb = read_json(ROOT / "A31_MCMC/colab/DQG13_A31_Test_2_Drive_Source_Sync.ipynb")
+def test_drive_source_transfer_utility_is_non_inference() -> None:
+    nb = read_json(ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb")
     code = "\\n".join("".join(c.get("source", [])) for c in nb["cells"] if c.get("cell_type") == "code")
     assert "A31_DRIVE_TO_GITHUB_SYNC.py" in code
     assert "runpy.run_path" in code
@@ -260,7 +260,7 @@ def main() -> None:
         ("observational prediction policy", test_prediction_policy),
         ("notebook structure and code syntax", test_notebook_json_and_code_syntax),
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
-        ("Test 2 Drive source sync notebook", test_test2_source_sync_is_non_inference),
+        ("Drive source transfer utility is non-inference", test_drive_source_transfer_utility_is_non_inference),
     ]
     for name, check in checks:
         check()
