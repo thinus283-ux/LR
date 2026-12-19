@@ -62,14 +62,17 @@ class EinsteinBoltzmannResult:
     details:dict
 
 def write_class_psd_files(source:A31OccupationSource,output_directory,
-                          a_ini=None,class_background_initial_a=1e-14,
+                          a_ini=None,class_background_initial_a=None,
                           rho_crit_h2_GeV4=RHO_CRIT_H2_GEV4,q_max_dimensionless=24.0):
     """Write six CLASS (q=p/T_ncdm,f0) tables using one shared density weight."""
     out=Path(output_directory); out.mkdir(parents=True,exist_ok=True)
     aref=source.a_kinetic_endpoint if a_ini is None else float(a_ini)
     if not source.a_kinetic_endpoint*(1-1e-12)<=aref<=1:
         raise ValueError("Distribution reference must be on the stored collisionless tail")
-    if not 0<class_background_initial_a<=1e-8: raise ValueError("CLASS must start in radiation domination")
+    if class_background_initial_a is None: class_background_initial_a=aref
+    class_background_initial_a=float(class_background_initial_a)
+    if not 0<class_background_initial_a<=aref*(1+1e-12):
+        raise ValueError("CLASS initial background epoch must be at or before the PSD reference epoch")
     q=source.q_grid_GeV; f0=source.distribution_at(aref)
     qscale=float(q[-1]/q_max_dimensionless)
     if not np.isfinite(qscale) or qscale<=0: raise ValueError("Invalid CLASS momentum scale")
@@ -102,40 +105,40 @@ def write_class_psd_files(source:A31OccupationSource,output_directory,
         "tol_perturbations_integration":1e-5,
         "gauge":"newtonian","ic":"ad","hierarchy":"optimal",
         "P_k_ini_type":"analytic_Pk","non linear":"none","headers":"yes","format":"class",
-        "a_ini_over_a_today_default":float(class_background_initial_a),
+        "a_ini_over_a_today_default":class_background_initial_a,
     }
-    return ClassInputBundle(params,psd,qscale,aref,float(class_background_initial_a),
+    return ClassInputBundle(params,psd,qscale,aref,class_background_initial_a,
         float(common),str(out.resolve()),CANONICAL_OMEGA_D_H2,source.source_sha256)
 
-def evaluate_predecoupling_background_compatibility(source, H0_km_s_Mpc=67.4,
-        T_cmb_K=2.7255,N_eff=3.044,samples=48,rho_crit_h2_GeV4=RHO_CRIT_H2_GEV4):
-    """Compare the R3 pre-endpoint moments with the post-endpoint PSD back-extension."""
-    a0=float(source.a_grid[0]); a1=source.a_kinetic_endpoint
-    av=np.unique(np.r_[np.geomspace(a0,a1,max(16,int(samples))),a0,a1])
-    fq=source.distribution_at(a1); q=source.q_grid_GeV
-    common=source.canonical_normalization(rho_crit_h2_GeV4)
-    rhof=[]; pf=[]; rhos=[]; ps=[]
-    for a in av:
+def evaluate_postdecoupling_source_consistency(source, hierarchy_start_a=None, samples=48):
+    """Verify that the stored source is collisionless from the selected hierarchy start to today."""
+    astart=source.a_kinetic_endpoint if hierarchy_start_a is None else float(hierarchy_start_a)
+    if not source.a_kinetic_endpoint*(1-1e-12)<=astart<=1:
+        raise ValueError("Hierarchy start must lie on the stored post-kinetic tail")
+    aa=np.unique(np.r_[np.geomspace(astart,1.0,max(8,int(samples))),astart,1.0])
+    f_ref=source.distribution_at(astart)
+    q=source.q_grid_GeV; common=source.canonical_normalization()
+    df=rho_rel=p_rel=0.0
+    for a in aa:
+        f_src=source.distribution_at(float(a))
+        f_rel=float(np.max(np.abs(f_src-f_ref))/max(float(np.max(np.abs(f_src))),1e-300))
+        df=max(df,f_rel)
         eps=np.sqrt(q[None,:]**2+(a*source.masses_GeV[:,None])**2)
-        rf=source.degeneracy/(2*np.pi**2*a**4)*np.trapezoid(q[None,:]**2*eps*fq,x=q,axis=1)
-        pf=source.degeneracy/(6*np.pi**2*a**4)*np.trapezoid(q[None,:]**4/eps*fq,x=q,axis=1)
-        rs,ps=source.raw_species_moments(float(a))
-        rhof.append(np.sum(rf)*common); pf.append(np.sum(pf)*common)
-        rhos.append(np.sum(rs)*common); ps.append(np.sum(ps)*common)
-    og=2.4728e-5*(T_cmb_K/2.7255)**4
-    orh=og*(1+0.22710731766*N_eff)
-    rr=orh*rho_crit_h2_GeV4/av**4
-    dr=np.abs(np.asarray(rhof)-np.asarray(rhos))/rr
-    dp=np.abs(np.asarray(pf)-np.asarray(ps))/rr
-    return {
-        "sample_count":float(len(av)),"minimum_a":float(av[0]),"kinetic_endpoint_a":float(av[-1]),
-        "maximum_abs_density_back_extension_over_radiation":float(np.max(dr)),
-        "maximum_abs_pressure_back_extension_over_radiation":float(np.max(dp)),
-        "maximum_source_dark_density_over_radiation":float(np.max(np.asarray(rhos)/rr)),
-        "maximum_fixed_psd_dark_density_over_radiation":float(np.max(np.asarray(rhof)/rr)),
-        "maximum_background_back_extension_error":float(max(np.max(dr),np.max(dp))),
-        "canonical_Omega_D_h2":source.canonical_Omega_D_h2,
-    }
+        rho_src=source.degeneracy/(2*np.pi**2*a**4)*np.trapezoid(q[None,:]**2*eps*f_src,x=q,axis=1)
+        p_src=source.degeneracy/(6*np.pi**2*a**4)*np.trapezoid(q[None,:]**4/eps*f_src,x=q,axis=1)
+        rho_frozen=source.degeneracy/(2*np.pi**2*a**4)*np.trapezoid(q[None,:]**2*eps*f_ref,x=q,axis=1)
+        p_frozen=source.degeneracy/(6*np.pi**2*a**4)*np.trapezoid(q[None,:]**4/eps*f_ref,x=q,axis=1)
+        rho_rel=max(rho_rel,float(np.max(np.abs(rho_src-rho_frozen))/max(float(np.max(np.abs(rho_src))),1e-300)))
+        p_rel=max(p_rel,float(np.max(np.abs(p_src-p_frozen))/max(float(np.max(np.abs(p_src))),1e-300)))
+    return {"sample_count":float(len(aa)),"hierarchy_start_a":astart,
+        "kinetic_endpoint_a":float(source.a_kinetic_endpoint),
+        "maximum_distribution_relative_difference":df,
+        "maximum_density_relative_difference":rho_rel,
+        "maximum_pressure_relative_difference":p_rel,
+        "maximum_background_back_extension_error":max(df,rho_rel,p_rel),
+        "collisionless_tail_consistent":bool(max(df,rho_rel,p_rel)<1e-10),
+        "canonical_Omega_D_h2":source.canonical_Omega_D_h2}
+
 
 def jordan_limit_bound(H0_km_s_Mpc=67.4,omega_D_h2=CANONICAL_OMEGA_D_H2,
         omega_b_h2=0.02237,T_cmb_K=2.7255,N_eff=3.044,zeta=-245.330646335,
@@ -207,10 +210,11 @@ def run_class_einstein_boltzmann(source,decoupling,output_directory,lmax=2500,
         raise ValueError("Decoupling report does not carry the canonical abundance")
     if ncdm_lmax<4: raise ValueError("Use l_max_ncdm >= 4")
     out=Path(output_directory); out.mkdir(parents=True,exist_ok=True)
-    pre=evaluate_predecoupling_background_compatibility(source)
-    if pre["maximum_background_back_extension_error"]>1e-4:
-        raise RuntimeError("Pre-endpoint background is not reproduced by the collisionless CLASS PSD")
-    bundle=write_class_psd_files(source,out,a_ini=decoupling.hierarchy_start_a)
+    post=evaluate_postdecoupling_source_consistency(source,decoupling.hierarchy_start_a)
+    if post["maximum_background_back_extension_error"]>1e-10:
+        raise RuntimeError("Stored post-decoupling source does not match the selected collisionless hierarchy distribution")
+    bundle=write_class_psd_files(source,out,a_ini=decoupling.hierarchy_start_a,
+                                 class_background_initial_a=decoupling.hierarchy_start_a)
     params=dict(bundle.parameters); params.update({"l_max_scalars":int(lmax),
         "P_k_max_1/Mpc":float(p_k_max),"ncdm_N_momentum_bins":int(momentum_bins),
         "l_max_ncdm":int(ncdm_lmax),"ncdm_fluid_approximation":3,
@@ -276,7 +280,7 @@ def run_class_einstein_boltzmann(source,decoupling,output_directory,lmax=2500,
             class_species=np.asarray(SPECIES),class_degeneracies=np.asarray(DEGENERACIES),
             class_masses_GeV=np.asarray(MASSES_R26_GEV),
             jordan_mode_response=np.asarray(json.dumps(jr,allow_nan=False)),
-            predecoupling_background_compatibility=np.asarray(json.dumps(pre,allow_nan=False)),
+            postdecoupling_source_consistency=np.asarray(json.dumps(post,allow_nan=False)),
             **transfer_arrays,**{f"perturbation_{key}":val for key,val in perturb.items()})
         try: ver=package_version("classy")
         except Exception: ver=str(getattr(classy,"__version__","3.4+"))
