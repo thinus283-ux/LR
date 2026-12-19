@@ -20,7 +20,7 @@ There is one canonical abundance. The R3 v1/v2/v3 stored moment sums remain thei
 |---|---|
 | Theory architecture and parent action | `DQG_1_3/META_THEORY.md` |
 | Gauge-to-geometry source and response | `DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md` — trace anomaly, A31 composite stress-energy, retarded susceptibility and non-perturbative correlation estimates |
-| Quantitative prediction policy | `PREDICTION_POLICY.md` |
+| Observational validation evidence | `DQG_1_3/OBSERVATIONAL_VALIDATION/README.md` |
 | Revision 27 numerical claims | Root `README.md` and `DQG_1_3/audits/2026-12-19_execution_audit.md` |
 | R3 source programs and inventories | `A31_MCMC/source_archive/R3_execution/` and `R3_NPZ_SOURCE_INVENTORY_2026-12-19.json` |
 | R27 transport and archive availability | `A31_MCMC/source_archive/ARCHIVE_COVERAGE_AUDIT_2026-12-19.md` |
@@ -67,7 +67,7 @@ The raw-data inventory is deliberately not represented as the raw numerical data
 
 ## Preservation statement
 
-This peer-review guide adds navigation and evidence-status information only. It does not start MCMC, modify accepted chains, rewrite R3 occupation arrays, change the canonical abundance, alter the SPARC results, or change the SIEP evaluation record. The existing calculations remain identified by their original source records and numerical scope.
+This peer-review guide adds navigation and evidence-status information only. It does not start MCMC, modify accepted chains, rewrite R3 occupation arrays, change the canonical abundance, alter the SPARC results, . The existing calculations remain identified by their original source records and numerical scope.
 
 ## What constitutes an independent replication
 
