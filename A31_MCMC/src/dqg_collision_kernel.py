@@ -182,7 +182,8 @@ class A31R27CollisionRates:
              "transport_variant_index":self.variant_index,"transport_variant":self.variant,
              "kinetic_input_kind":"R27 effective Yukawa transport moments",
              "identical_pair_moment":"sigma_V","mixed_pair_moment":"sigma_T",
-             "coverage_by_species":csp.tolist(),"relative_velocity_domain_km_s":[vmin,vmax],
+             "coverage_by_species":csp.tolist(),"coverage_by_species_history":np.asarray(coverage_species).tolist(),
+             "a_grid_for_coverage_history":aa.tolist(),"relative_velocity_domain_km_s":[vmin,vmax],
              "per_mass_cross_section_converted_with_pair_mean_mass":True,
              "transport_mass_convention":self.transport_mass_convention,
              "no_occupation_rescaling":True,"no_mcmc":True})
