@@ -12,13 +12,18 @@ R3 v1/v2/v3 moment outputs retain their documented A44 diagnostic roles. They ar
 
 ## Environment
 
-Python 3.10 or later, NumPy, SciPy, PyYAML, Jupyter/Google Colab. Cobaya and CAMB are required for the separate cosmological-inference workflow. Test 7 pins CLASS 3.4.5.0.
+Python 3.11 is the repository CI runtime. The verification target uses NumPy, SciPy, PyYAML, Requests and pytest. Jupyter/Google Colab is used for the Drive-backed Test 7 workflow. Cobaya and CAMB are required for the separate cosmological-inference workflow. Test 7 pins CLASS 3.4.5.0 and the exact Revision 27 source commit `3e518fbb67c83b9f6b0c88fc706ba168b2058a15`.
 
 Install the lightweight static-check dependencies:
 
 \`\`\`bash
-python -m pip install numpy scipy pyyaml requests pytest
+make install-check-deps
+make verify
 \`\`\`
+
+`make verify` is the same verification entry point used by GitHub Actions. It runs repository-integrity assertions, compiles the A31 Python source, executes the Einstein–Boltzmann numerical regressions, and runs the A31 transport, collisional-kinetics, Test 7 control and A44 rate-solution tests.
+
+The active Test 7 notebook checks out the exact Revision 27 source commit in detached mode and verifies the resulting Git identity before importing solver modules. This ensures the Colab entry point uses the same source snapshot as the repository record.
 
 ## Read-only research notebooks
 
@@ -33,9 +38,7 @@ These audits inspect and verify the preserved R3, Cobaya, CAMB and MCMC records 
 ## Repository checks
 
 \`\`\`bash
-python tests/test_repository_integrity.py
-python -m compileall -q A31_MCMC
-python -m pytest -q tests/test_dqg_a44_abundance_rate_solution.py tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py tests/test_dqg_test7_controls.py
+make verify
 \`\`\`
 
 These checks cover repository integrity, source syntax, and the tested transport, collisional-moment and CLASS-control contracts. They do not replace the Drive-backed physical Test 7 run.
