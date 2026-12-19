@@ -241,3 +241,103 @@ class PhysicalAmplitudeArchive:
         P2=0.5*(3*nodes**2-1)
         sigV=np.sum(ds*domega*(1-P2),axis=-1)
         return sig0,sigT,sigV
+
+
+@dataclass
+class A31R27TransportArchive:
+    """Canonical R27 21-pair × 2-variant × 10-velocity transport table."""
+    velocity_km_s: np.ndarray
+    sigma_T_over_mean_mass_cm2_g: np.ndarray
+    sigma_V_over_mean_mass_cm2_g: np.ndarray
+    pair_order: tuple
+    potential_variants: tuple
+    masses_GeV: np.ndarray
+    degeneracy: np.ndarray
+    source_sha256: str
+    source_path: str
+    metadata: dict
+
+    @classmethod
+    def load(cls,path,expected_sha256=None):
+        path=Path(path)
+        if not path.is_file(): raise FileNotFoundError(path)
+        digest=sha256_file(path)
+        if expected_sha256 and digest.lower()!=expected_sha256.lower():
+            raise ValueError("R27 transport SHA-256 mismatch")
+        with np.load(path,allow_pickle=False) as z:
+            required=("velocity_km_s","pair_i","pair_j","potential_variants",
+                      "sigma_T_over_mean_mass_cm2_g","sigma_V_over_mean_mass_cm2_g",
+                      "masses_GeV","degeneracy")
+            missing=[k for k in required if k not in z.files]
+            if missing: raise KeyError(f"R27 transport archive missing {missing}; keys={list(z.files)}")
+            velocity=np.asarray(z["velocity_km_s"],float).reshape(-1)
+            pi=np.asarray(z["pair_i"],int).reshape(-1)
+            pj=np.asarray(z["pair_j"],int).reshape(-1)
+            variants_raw=np.asarray(z["potential_variants"]).reshape(-1)
+            variants=tuple(str(x) for x in variants_raw)
+            st_raw=np.asarray(z["sigma_T_over_mean_mass_cm2_g"],float)
+            sv_raw=np.asarray(z["sigma_V_over_mean_mass_cm2_g"],float)
+            masses=np.asarray(z["masses_GeV"],float).reshape(-1)
+            degeneracy=np.asarray(z["degeneracy"],float).reshape(-1)
+            meta=_metadata(z)
+            keyset=set(z.files)
+        expected_pairs=tuple((i,j) for i in range(6) for j in range(i,6))
+        if velocity.size!=10 and velocity.size!=420:
+            raise ValueError(f"R27 velocity grid must contain 10 nodes or 420 row values; got {velocity.shape}")
+        if not np.all(np.isfinite(velocity)) or np.any(velocity<=0):
+            raise ValueError("R27 velocity nodes must be finite and positive")
+        if velocity.size==420:
+            vrows=velocity.reshape(21,2,10)
+            vgrid=vrows[0,0].copy()
+            if not all(np.allclose(vrows[p,v],vgrid,rtol=0,atol=1e-10) for p in range(21) for v in range(2)):
+                raise ValueError("R27 repeated velocity rows do not share one ten-node grid")
+        else: vgrid=velocity.copy()
+        if np.any(np.diff(vgrid)<=0):
+            raise ValueError("R27 velocity nodes must be strictly increasing")
+        if variants and len(set(variants))!=len(variants):
+            raise ValueError("R27 potential variant labels must be unique")
+        if len(variants)!=2:
+            raise ValueError(f"R27 table must retain both named potential variants; found {variants}")
+        if pi.size not in (21,420) or pj.size!=pi.size:
+            raise ValueError("R27 pair_i/pair_j must describe 21 pairs or all 420 rows")
+        if np.any((pi<0)|(pi>5)) or np.any((pj<0)|(pj>5)):
+            raise ValueError("R27 pair indices must lie in the canonical six-state registry")
+        if pi.size==21:
+            raw_pairs=tuple((int(i),int(j)) for i,j in zip(pi,pj))
+        else:
+            pair_rows=np.column_stack((pi,pj)).reshape(21,2,10)
+            for block in pair_rows.reshape(21,20,2):
+                if not np.all(block==block[0]):
+                    raise ValueError("R27 row-level pair indices are not grouped in pair × variant × velocity order")
+            raw_pairs=tuple(tuple(map(int,pair_rows[k,0,0])) for k in range(21))
+        canonical=tuple(tuple(sorted(pair)) for pair in raw_pairs)
+        if len(set(canonical))!=21 or set(canonical)!=set(expected_pairs):
+            raise ValueError("R27 data do not cover exactly the 21 canonical unordered species pairs")
+        if canonical!=expected_pairs:
+            raise ValueError("R27 pair order differs from canonical lexicographic six-state order")
+
+        def normalize_sigma(raw,name):
+            a=np.asarray(raw,float)
+            if a.shape==(21,2,10): out=a.copy()
+            elif a.shape==(2,21,10): out=np.transpose(a,(1,0,2)).copy()
+            elif a.shape==(21,10,2): out=np.transpose(a,(0,2,1)).copy()
+            elif a.shape==(2,10,21): out=np.transpose(a,(2,0,1)).copy()
+            elif a.size==420: out=a.reshape(21,2,10).copy()
+            else:
+                raise ValueError(f"{name} must encode 21 × 2 × 10 R27 rows; found {a.shape}")
+            if not np.all(np.isfinite(out)) or np.any(out<0):
+                raise ValueError(f"{name} must be finite and nonnegative")
+            return out
+        st=normalize_sigma(st_raw,"sigma_T_over_mean_mass_cm2_g")
+        sv=normalize_sigma(sv_raw,"sigma_V_over_mean_mass_cm2_g")
+        if pi.size==420:
+            row_pairs=np.column_stack((pi,pj)).reshape(21,2,10)
+            if not np.all(row_pairs==row_pairs[:,0:1,0:1]):
+                raise ValueError("R27 pair row ordering is inconsistent with the transport data blocks")
+        if masses.shape!=(6,) or np.any(~np.isfinite(masses)) or np.any(masses<=0):
+            raise ValueError("R27 transport mass vector must contain six positive masses")
+        if degeneracy.shape!=(6,) or not np.array_equal(degeneracy,DEGENERACIES):
+            raise ValueError("R27 degeneracies do not match the canonical six-state registry")
+        if "closure" not in keyset:
+            raise ValueError("R27 transport archive must retain its closure record")
+        return cls(vgrid,st,sv,expected_pairs,variants,masses,degeneracy,digest,str(path),meta)
