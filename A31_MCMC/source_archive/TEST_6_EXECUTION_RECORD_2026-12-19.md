@@ -1,38 +1,82 @@
-# DQG 1.3 — Test 6 partial execution record
+# DQG 1.3 — Test 6 execution record
 
 **Date:** 19 December 2026  
 **Notebook:** `A31_MCMC/colab/DQG13_A31_Test_6_EB_Perturbation_Operator_Preflight.ipynb`  
-**Initial execution commit:** `f47b1dbb2429b473ffe1312c4754ef6962b96362`  
-**Corrected notebook commit:** `efd4733cdfdf4c8182c71bbe86616ab660bf61df`  
-**Colab outcome supplied by the user:** stages 2–4 completed successfully; execution stopped at stage 5 due to a notebook field-name assumption.
+**Corrected notebook commit used in supplied run:** `37dde68e6432dc4cf00b2660761315dd3841f986`  
+**Colab outcome supplied by the user:** `PASS_LINEAR_KINETIC_OPERATOR_PREFLIGHT`
 
-## Completed in the supplied run
+## Execution summary
 
-The supplied Colab output establishes the following successful checks:
+```text
+TEST 6 SUMMARY
+Status: PASS_LINEAR_KINETIC_OPERATOR_PREFLIGHT
+Passed checks: 23
+Review items: 0
+Canonical Omega_D h^2: 0.1149967320
+Common scale m_R26/m_R3: 1.0946663982107
+One aggregate six-state source: YES
+Original f_grid modified: NO
+Original R27 arrays modified: NO
+Full metric perturbation hierarchy connected: NO — kinetic-operator preflight only
+CAMB/Cobaya/MCMC started: NO
+production_integration_complete remains: False
+```
 
-- R3 v2 six-state occupation array loaded with shape `(459, 6, 2401)`; source size and SHA-256 matched the exact source-inventory record.
-- R3 v2 grids and occupation values were finite, nonnegative and strictly ordered.
-- The six R26/R3 masses shared one common factor, `1.0946663982107`, with maximum ratio spread `4.874e-13`.
-- The dimensionful comoving-momentum coordinate was transformed by the same factor.
-- Number, energy and pressure scale-covariance residuals were respectively `2.1719019811533147e-16`, `1.0892258101380854e-13` and `1.088281691358103e-13`.
-- A single summed six-state stress-energy source was constructed using the sole fixed abundance `Omega_D h^2 = 0.1149967320`.
-- The equation-of-state range was `[2.96339576e-24, 8.19661074e-02]`; the present-day value was `2.96339576e-24`.
-- The maximum relative background-continuity residual was `3.65751074e-04`, within the stated `1e-3` acceptance bound.
-- The late-time `rho*a^3` relative span was `1.30497828e-16`.
-- Six-state number fractions summed to one at each sampled scale factor.
+## Exact source identity
 
-## Stage 5 code correction
+- Selected R3 v2 file: `44,160,425` bytes.
+- Selected R3 v2 SHA-256: `06a743d8755744e19f71d5993ea8e65b370eb3e78508dedbd219822aa06ef3f3`, matching the exact `R3 independent-entropy v2` source-inventory entry.
+- R27 pair transport NPZ, canonical collision NPZ and pair CSV hashes matched the Test 4 recorded hashes.
+- The corrected Test 6 code inspected the actual pair-archive schema: 13 arrays, with member keys, shapes and dtypes recorded at runtime. All numeric members were finite.
 
-The initial Test 6 notebook required an NPZ member named `pair_collision_rate_H0`. The exact R27 pair archive did not expose that member under that name, so the notebook raised a `KeyError` before loading the canonical collision and streaming matrices.
+## Background and common-scale results
 
-This was a notebook schema assumption, not a failure in the user's completed background calculations or a reported failure of the R27 source data. The pair archive had already matched the Test 4 SHA-256, and Test 5 had read the pair archive and checked its numeric arrays for finite values.
+| Check | Supplied result |
+|---|---:|
+| Common mass/momentum scale | `1.0946663982107` |
+| Maximum six-state mass-ratio spread | `4.874e-13` |
+| Maximum q at R26 scale | `2.57402604e-11 GeV` |
+| Number scale-covariance residual | `2.1719019811533147e-16` |
+| Energy scale-covariance residual | `1.0892258101380854e-13` |
+| Pressure scale-covariance residual | `1.088281691358103e-13` |
+| Fixed canonical abundance | `0.1149967320` |
+| Equation-of-state range | `[2.96339576e-24, 8.19661074e-02]` |
+| Present-day equation of state | `2.96339576e-24` |
+| Maximum relative continuity residual | `3.65751074e-04` (acceptance: `1e-3`) |
+| Late-time `rho*a^3` relative span | `1.30497828e-16` |
 
-The corrected notebook now inspects the actual pair archive members and records each array's key, shape and dtype. It checks that the archive is nonempty and that all numeric arrays are finite. It no longer assumes a particular collision-rate field name or attempts to use a rate field that is not part of the confirmed schema. The canonical N=6 and N=10 collision, invariant-basis, streaming and Gram-matrix checks remain in place.
+The six species contribute to one summed stress-energy source. Their number fractions sum to one at every sampled scale factor. The original `f_grid` is unchanged.
 
-## Current execution status
+## Linear kinetic-operator results
 
-**Test 6: PARTIAL — stages 2–4 completed; corrected stage 5 onward awaits a fresh Colab run.**
+The supplied run checked both matrix resolutions, covering collision symmetry, ten conserved collision directions, collision damping sign, streaming antisymmetry and the equal-norm collision-plus-streaming operator.
 
-Stages 5–7 were not completed in the supplied run. No result is recorded for the kinetic operator checks or output bundle from that run. The corrected notebook is committed on `main` and is ready to rerun.
+| Metric | N=6 | N=10 |
+|---|---:|---:|
+| Collision symmetry residual | `0` | `0` |
+| Invariant residual | `1.35496304418307e-17` | `4.777033344303047e-18` |
+| Positive collision eigenvalue residual | `5.117505492532942e-16` | `3.8974125474677005e-16` |
+| Conserved collision directions | `10` | `10` |
+| Streaming antisymmetry residual | `0` | `0` |
+| Maximum real eigenvalue of equal-norm operator | `0` | `0` |
 
-No CAMB, Cobaya, full metric-gravity perturbation hierarchy or MCMC run was started. The fixed abundance and original R3/R27 source files remain unchanged.
+All ten operator assertions passed at each resolution.
+
+## Checks and output
+
+**Recorded outcome: 23 passed, 0 review items.**
+
+The notebook reports that it generated the following files in Google Drive:
+
+- `DQG13_A31_EB_PERTURBATION_PREFLIGHT.npz`
+- `DQG13_A31_TEST_6_RESULT.json`
+
+Output directory: `MyDrive/DQG13_A31_TEST_6_OUTPUTS`.
+
+The generated NPZ/JSON output files were not attached to the repository update request, so their byte sizes and SHA-256 hashes are not asserted in this record. The run summary and numerical values above are transcribed from the user-supplied Colab output.
+
+## Scope and preservation
+
+Test 6 closes the scale-consistent background and linear kinetic-operator preflight. It does **not** implement the metric-gravity perturbation source, execute physical mode-time evolution, or run a full Einstein–Boltzmann hierarchy. The production source manifest therefore correctly remains `production_integration_complete: false`.
+
+No R3 or R27 source arrays, fixed abundance settings or accepted MCMC chains were modified. No new MCMC run was started.
