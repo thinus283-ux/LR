@@ -8,6 +8,10 @@ those source inputs are connected.
 """
 from __future__ import annotations
 
+import json
+import math
+from pathlib import Path
+
 import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import brentq
@@ -39,7 +43,12 @@ GLUEBALL_M0_OVER_LAMBDAD = 6.35
 GLUEBALL_LAMBDAD_GEV = 0.08619675593196852
 GLUEBALL_M_RATIO = GLUEBALL_MASSES_GEV / GLUEBALL_MASSES_GEV[0]
 
-# The critical-density convention used by the archived A31 Cobaya bridge.
+# Canonical DQG 1.3 A44 rate and abundance.
+CANONICAL_OMEGA_D_H2 = 0.1149967320
+A44_K32_GEV_MINUS5 = 2266.914804704392
+A44_MOMENT_OMEGA_D_H2 = 0.11499672078454624
+A44_RELATIVE_ABUNDANCE_RESIDUAL = -9.752845637517273e-8
+A44_RATE_RECORD = Path(__file__).resolve().parents[1] / "source_archive" / "R3_execution" / "A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json"
 RHO_CRIT_H2_GEV4 = 8.0992e-47
 
 
@@ -140,12 +149,43 @@ class DQGGlueballSixSpecies(Theory):
         "wD_rec": {"derived": True},
         "delta_Neff_D": {"derived": True},
         "log10_k_fs": {"derived": True},
+        "K32_A44": {"derived": True},
+        "A44_relative_abundance_residual": {"derived": True},
     }
 
     m0_over_LambdaD: float = GLUEBALL_M0_OVER_LAMBDAD
     LambdaD_GeV: float = GLUEBALL_LAMBDAD_GEV
+    K32_GeV_minus5: float = A44_K32_GEV_MINUS5
 
     def initialize(self) -> None:
+        self.K32_GeV_minus5 = float(self.K32_GeV_minus5)
+        if not math.isfinite(self.K32_GeV_minus5) or self.K32_GeV_minus5 <= 0.0:
+            raise ValueError("The A44 common K32 rate must be finite and positive.")
+        if not math.isclose(
+            self.K32_GeV_minus5, A44_K32_GEV_MINUS5, rel_tol=0.0, abs_tol=1e-9
+        ):
+            raise ValueError("The Cobaya A31 bridge and current A44 K32 record do not match.")
+        if not A44_RATE_RECORD.is_file():
+            raise FileNotFoundError(f"Current A44 K32 record is missing: {A44_RATE_RECORD}")
+        rate_record = json.loads(A44_RATE_RECORD.read_text(encoding="utf-8"))
+        rate = rate_record["A44_rate"]
+        moment = rate_record["moment_system_result"]
+        recorded_k32 = float(rate["common_K32_GeV_minus5"])
+        recorded_canonical = float(rate_record["canonical_abundance"]["Omega_D_h2"])
+        recorded_moment = float(moment["Omega_D_h2"])
+        recorded_residual = float(moment["relative_residual_to_canonical"])
+        if not math.isclose(recorded_k32, self.K32_GeV_minus5, rel_tol=0.0, abs_tol=1e-9):
+            raise ValueError("A44 archive K32 does not match the A31 Cobaya model input.")
+        if not math.isclose(recorded_canonical, CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14):
+            raise ValueError("A44 archive does not use the canonical DQG 1.3 abundance.")
+        if not math.isclose(recorded_moment, A44_MOMENT_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-12):
+            raise ValueError("A44 moment-system result does not match its recorded solution.")
+        if not math.isclose(recorded_residual, A44_RELATIVE_ABUNDANCE_RESIDUAL, rel_tol=0.0, abs_tol=1e-14):
+            raise ValueError("A44 abundance-consistency residual does not match the recorded solution.")
+        self.a44_relative_abundance_residual = recorded_residual
+        self.a44_branch_fraction_sum = float(rate["branch_fraction_sum"])
+        if not math.isclose(self.a44_branch_fraction_sum, 1.0, rel_tol=0.0, abs_tol=2e-12):
+            raise ValueError("A44 branching fractions do not sum to unity.")
         self.solver = SixSpeciesGlueballSolver(
             m0_over_LambdaD=self.m0_over_LambdaD,
             LambdaD_GeV=self.LambdaD_GeV,
@@ -153,6 +193,8 @@ class DQGGlueballSixSpecies(Theory):
 
     def calculate(self, state, want_derived=True, **params_values_dict) -> None:
         omega_D = float(self.provider.get_param("omega_D_kin"))
+        if not math.isclose(omega_D, CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14):
+            raise ValueError("The DQG abundance does not match the canonical A44-linked value.")
         w_rec = self.solver.equation_of_state(1.0 / 1091.0)
         delta_neff = self.solver.delta_neff_at_1MeV(omega_D)
         k_fs = self.solver.free_streaming_wavenumber()
@@ -163,4 +205,6 @@ class DQGGlueballSixSpecies(Theory):
             "wD_rec": w_rec,
             "delta_Neff_D": delta_neff,
             "log10_k_fs": np.log10(k_fs),
+            "K32_A44": self.K32_GeV_minus5,
+            "A44_relative_abundance_residual": self.a44_relative_abundance_residual,
         }
