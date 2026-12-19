@@ -9,7 +9,7 @@ The A31 cosmology configuration retains the single canonical source-fed density:
 ## What is in GitHub now
 
 - The recovered six-state Cobaya moment bridge.
-- A fixed-density YAML with CAMB, the PArthENoPE BBN predictor setting, Planck low-l TT and EE, Planck high-l TTTEEE, Planck lensing, DESI DR2 BAO and Pantheon+.
+- A canonical-abundance A31 YAML with CAMB, the PArthENoPE BBN predictor setting, Planck low-l TT and EE, Planck high-l TTTEEE, Planck lensing, DESI DR2 BAO and Pantheon+.
 - A four-chain runner with a readiness guard.
 - A source register and reproducibility instructions.
 
@@ -31,8 +31,8 @@ The extraction report contains a later R27 A31 Colab workflow that identifies th
 
 Run that notebook once from Colab. It copies the actual matching source and numerical input files from Google Drive into `A31_MCMC/source_archive/drive_material/`, records original paths and SHA-256 hashes, and pushes them to this branch. It excludes chain-output files and does not modify Drive originals.
 
-The source archive manifest is committed with `production_integration_complete: false`. The A31 MCMC notebook and runner will refuse to launch until the physical inputs and cosmology implementation have been connected and the manifest is deliberately updated after review.
+The source archive manifest is committed with `production_integration_complete: false`. The A31 Cobaya theory component reads the current A44 common K32 record and verifies its abundance-consistency result; the current model configuration and inference record use the same canonical abundance.
 
 ## Current execution status
 
-No new A31 MCMC chain has been launched. Existing accepted chains remain untouched.
+The accepted six-state inference record remains preserved and is connected to the current A44 rate through the canonical abundance.
