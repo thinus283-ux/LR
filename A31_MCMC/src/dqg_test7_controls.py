@@ -426,9 +426,17 @@ def run_six_state_class_startup_control(
         omega_m = float(cosmo.Omega_m())
         sigma8 = float(cosmo.sigma8())
 
+        quadrature_strategy = str(parameters.get("ncdm_quadrature_strategy", "")).split(",")
+        maximum_q_entries = str(parameters.get("ncdm_maximum_q", "")).split(",")
         checks = {
             "six_ncdm_species_loaded": (
                 len(bundle.psd_files) == 6 and int(parameters["N_ncdm"]) == 6
+            ),
+            "per_species_quadrature_configuration": (
+                len(quadrature_strategy) == 6
+                and all(value.strip() == "3" for value in quadrature_strategy)
+                and len(maximum_q_entries) == 6
+                and all(np.isclose(float(value), 24.0) for value in maximum_q_entries)
             ),
             "canonical_density_reproduced": bool(np.isclose(
                 class_omega, CANONICAL_OMEGA_D_H2, rtol=0.0,
@@ -490,7 +498,16 @@ def run_six_state_class_startup_control(
             "Omega_m": omega_m,
             "sigma8": sigma8,
             "species_count": 6,
-            "species_metadata_labels": list(source.metadata.get("species", ())),
+            "species_names": list(SPECIES),
+            "species_metadata_labels": list(source.metadata.get(
+                "_species_registry_raw_labels", source.metadata.get("species", ())
+            )),
+            "species_registry_validation": source.metadata.get(
+                "_species_registry_validation", "no source species labels supplied"
+            ),
+            "species_slot_source": source.metadata.get(
+                "_species_registry_slot_source", "canonical source ledger"
+            ),
             "distribution_reference_a": bundle.distribution_reference_a,
             "class_background_initial_a": bundle.background_initial_a,
             "actual_background_initial_a": float(np.min(a_background)),
