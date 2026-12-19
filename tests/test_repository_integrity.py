@@ -237,9 +237,9 @@ def test_one_active_test7_and_meta_theory() -> None:
     colab = ROOT / "A31_MCMC/colab"
     active = sorted(path.name for path in colab.glob("DQG13_A31_Test_7*.ipynb"))
     assert active == ["DQG13_A31_Test_7.ipynb"]
-    assert (colab / "archive" / "source_selected_solver_reference.ipynb").is_file()
-    assert (colab / "archive" / "registry_fix_development_reference.ipynb").is_file()
-    assert (ROOT / "notebooks/archive/kinetic_closure_preflight_reference.ipynb").is_file()
+    assert not (colab / "archive" / "source_selected_solver_reference.ipynb").exists()
+    assert not (colab / "archive" / "registry_fix_development_reference.ipynb").exists()
+    assert not (ROOT / "notebooks/archive/kinetic_closure_preflight_reference.ipynb").exists()
     meta = (ROOT / "DQG_1_3/META_THEORY.md").read_text(encoding="utf-8")
     for phrase in [
         "one parent action", "one dynamical Jordan-frame metric",

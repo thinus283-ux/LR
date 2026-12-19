@@ -25,4 +25,4 @@
 
 Test 3 verifies committed source and metadata. Test 4 verifies the documented R27 inputs, 420-row coverage and matrix dimensions. Test 5 reconstructs R3 v2 moments and builds one aggregate background source. Test 6 applies the common R26 scale and checks background conservation and structural damping, invariant and streaming identities. Its structural operator result does not represent physical mode-time evolution.
 
-The Test 7 kinetic-hierarchy specification remains in DQG_1_3/audits/2026-12-19_Test_7_Kinetic_Hierarchy_Closure.md. Earlier notebook implementations are retained under archive/ directories as research history; they are not active launch paths. All source modules, execution records and research inputs remain part of DQG 1.3.
+The Test 7 kinetic-hierarchy specification remains in DQG_1_3/audits/2026-12-19_Test_7_Kinetic_Hierarchy_Closure.md. There is exactly one Test 7 notebook in the repository: A31_MCMC/colab/DQG13_A31_Test_7.ipynb. The solver implementation, specification, single partial execution record and all source inputs remain part of DQG 1.3.

@@ -156,6 +156,8 @@ There is one canonical abundance throughout DQG 1.3. It is a fixed cosmological 
 
 The supplied Test 7 run established the GR/CLASS reference control and archived R27 matrix-propagation control. The six-species CLASS startup stopped on a per-species quadrature-list configuration error. The maintained source now supplies the quadrature entries for all six species, and repository regression tests check the input vectors. A new Drive-backed physical Test 7 run is still required to verify the corrected runtime path.
 
+The machine-readable full-pass status is `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE`. This status is reserved for an actual run that evolves the physical six-state collision operator through horizon entry and elastic kinetic decoupling, connects it to the metric and visible-sector hierarchy, verifies the conservation identities, and completes TT/TE/EE, lensing and linear matter-transfer convergence checks.
+
 The supplied kinetic report found event-weighted R27 velocity-domain coverage of about 10.04% for the tested post-chemical-endpoint history. Endpoint-held values are diagnostic only and do not count as measured input. The physical collisional operator and its metric-source projection have not yet been demonstrated in mode-time evolution. These are the specific Test 7 closure tasks; they do not alter the accepted MCMC, R3, R27 or Test 6 records.
 
 ## 7. The Quantum Thread and the Yang–Mills proof programme
