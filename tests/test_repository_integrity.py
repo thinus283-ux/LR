@@ -176,6 +176,23 @@ def test_a31_registry_and_common_scale_alignment() -> None:
     )
 
 
+def test_mcmc_results_are_linked_to_their_respective_abundances() -> None:
+    path = ROOT / "notebooks/DQG_1_3_Accepted_Inference_Record.ipynb"
+    nb = read_json(path)
+    source = "\\n".join("".join(cell.get("source", [])) for cell in nb["cells"])
+    assert "CURRENT_DQG13_OMEGA_D_H2 = 0.1149967320" in source
+    assert "EARLIER_OMEGA_D_H2 = 0.1088852251" in source
+    assert "R-1=0.019160" in source
+    assert "R-1=0.023271" in source
+    manifest = read_json(ROOT / "A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
+    records = manifest["accepted_inference_records"]
+    assert len(records) == 2
+    assert math.isclose(float(records[0]["Omega_D_h2"]), CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14)
+    assert math.isclose(float(records[1]["Omega_D_h2"]), 0.1088852251, rel_tol=0.0, abs_tol=1e-14)
+    assert records[0]["R_minus_1"] == 0.019160
+    assert records[1]["R_minus_1"] == 0.023271
+
+
 def test_production_manifest_is_fail_closed_not_a_failed_chain() -> None:
     manifest = read_json(ROOT / "A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
     assert manifest["production_integration_complete"] is False
@@ -184,7 +201,7 @@ def test_production_manifest_is_fail_closed_not_a_failed_chain() -> None:
     assert manifest["preservation"]["new_MCMC_chain_started"] is False
     runner = (ROOT / "A31_MCMC/colab/run_a31_mcmc.py").read_text(encoding="utf-8")
     assert "production_integration_complete" in runner
-    assert "Do not run MCMC with the current six-state moment bridge." in runner
+    assert "physical source-fed integration" in runner
 
 
 def test_siep_assessment_is_preserved_after_dqg() -> None:
@@ -321,6 +338,7 @@ def test_current_r3_script_manifest_matches_git_blobs() -> None:
 def main() -> None:
     checks = [
         ("fixed density", test_fixed_density),
+        ("MCMC results linked to their respective abundances", test_mcmc_results_are_linked_to_their_respective_abundances),
         ("single canonical abundance and R3 diagnostics", test_single_canonical_abundance_and_r3_diagnostics),
         ("A44 common rate solution and source alignment", test_a44_common_rate_solution_and_source_alignment),
         ("current R3 source hashes and archive manifest", test_current_r3_script_manifest_matches_git_blobs),

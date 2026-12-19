@@ -29,7 +29,7 @@ The associated PRIMAT reference values are:
 
 These are the archived CAMB/CLASS cold-reference observables recorded by the governing monograph. They are not a new Planck likelihood, a new posterior, or the full R27 physical six-state collisional hierarchy.
 
-The accepted likelihood records are separate and remain unchanged. The 9 December six-state chain records R-1=0.019160, 4,012 accepted samples, 28.8% acceptance and 9,333 recorded steps under its stated likelihood configuration. The 29 November twelve-parameter cold-reference chain records R-1=0.023271, 33,691 stored samples and 93,002 weighted draws. Neither chain is restarted by this evidence restoration.
+The two accepted likelihood records retain their separate abundance links. The 9 December six-state Cobaya/CAMB result is the better result (`R-1=0.019160`, 4,012 accepted samples, 28.8% acceptance and 9,333 recorded steps) and is linked to the current DQG 1.3 abundance, `Omega_D h^2 = 0.1149967320`. The 29 November twelve-parameter cold-reference result (`R-1=0.023271`, 33,691 stored samples and 93,002 weighted draws) remains linked to the earlier abundance, `Omega_D h^2 = 0.1088852251`. Both records remain preserved; neither chain is restarted or modified by this record update.
 
 The current Test 7 execution record remains the controlling report for the newer physical collisional Einstein–Boltzmann task. It records its current run as partial pending the physical six-state collision evolution, metric-source coupling, kinetic handoff and TT/TE/EE/lensing/matter-transfer convergence. That status is not replaced by the earlier cold-reference spectra above.
 
