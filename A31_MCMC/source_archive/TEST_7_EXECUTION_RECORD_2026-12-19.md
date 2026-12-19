@@ -68,3 +68,15 @@ The primary CLASS run uses 1,200 momentum nodes and `l_max_ncdm=25`. Separate co
 The repository's local numerical-contract test is `tests/test_dqg_einstein_boltzmann.py`. Its synthetic input test checks source immutability, canonical density, amplitude schema, pair transport, kinetic-boundary outputs, CLASS PSD generation and Jordan-frame source response. A local unit-test pass is not counted as the physical CLASS execution.
 
 **Physical execution status:** awaiting the user's Colab run with the actual R3 v2 occupation NPZ and physical 21-pair amplitude archive. The production manifest remains fail-closed until the resulting output reports `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE` with all 13 checks passed. No accepted MCMC chain is changed and no new MCMC is started.
+
+## Source-index resolution and automated solver verification
+
+The Test 7 runner now reads the JSON and text members of the production shortlist, extracts referenced NPZ/ZIP paths, resolves those paths against the mounted A31 source locations, and inspects named nested archives. The A31 inventory is bounded to A31/R3/R27 source directories. A candidate is accepted only after its actual arrays and metadata pass the physical 21-pair differential-amplitude schema; the 420-row R27 transport table and moment matrices are not accepted as differential amplitudes.
+
+The Test 7 notebook refreshes the current repository checkout before execution, so the latest source resolver and solver files are used on a rerun.
+
+**Repository verification:** GitHub Actions run 123 (`50501900604`) completed successfully. All 14 repository-integrity checks passed, including the Einstein–Boltzmann synthetic numerical-contract tests and the JSON/TXT shortlist-index path-resolution test. Python compilation of the A31 source tree also passed.
+
+This is code and source-resolution verification. It is not the physical six-state hierarchy run. The supplied production-shortlist ZIP contained only `A31_PRODUCTION_SHORTLIST.json` and `A31_PRODUCTION_SHORTLIST.txt`; no differential-amplitude NPZ was a direct archive member. The updated runner follows any exact archive paths recorded in those index files on the next Colab execution.
+
+**Physical execution remains pending** until the resolver identifies exactly one actual 21-pair spin-averaged differential-amplitude archive and the resulting CLASS hierarchy completes its 13 physical closure checks. No abundance or accepted MCMC chain was changed.
