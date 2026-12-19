@@ -284,6 +284,42 @@ def test_unified_gauge_stress_energy_and_quantum_thread_chapter() -> None:
 
 
 
+
+def test_ctp_derivation_and_r0_r5_closure_scope() -> None:
+    chapter_path = ROOT / "DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md"
+    chapter = chapter_path.read_text(encoding="utf-8")
+    meta = (ROOT / "DQG_1_3/META_THEORY.md").read_text(encoding="utf-8")
+    register = (ROOT / "DQG_1_3/EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md").read_text(encoding="utf-8")
+    current = (ROOT / "DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md").read_text(encoding="utf-8")
+    root = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    for phrase in [
+        "Z[g^+,g^-]", "S_{\\rm IF}", "Keldysh", "2PI",
+        "Kadanoff", "Sigma", "D_R", "N^{AB}",
+        "R0", "R1–R2", "R3", "R4", "R5",
+        "0.1149967320", "Test 7"
+    ]:
+        assert phrase.lower() in chapter.lower(), phrase
+
+    assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in meta
+    assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in root
+    assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in register
+    assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in current
+    assert "The full DQG CTP numerical solution would require the physical common initial density operator" in chapter
+    assert "not relabelled as the full matrix-valued CTP/2PI solution" in chapter
+    assert "current physical six-state collisional mode-time hierarchy" in chapter
+    assert "executed R0 calculation is closed within its documented H96/K24 finite-band" in chapter
+    assert "S_J=-" in chapter
+    assert "Scale-dependent effective action and gauge identities" in chapter
+    assert "modified Slavnov–Taylor identity" in chapter
+    assert "effective average action" in chapter
+    assert "equal-time covariances" in chapter
+    assert "a^3(t_0)" in chapter
+    assert "C_{1,\\alpha}^{3\\leftrightarrow2}" in chapter
+    assert "R4" in chapter and "Test 7" in chapter
+    assert "0.1088852251" not in chapter
+
+
 def test_a44_common_rate_solution_and_source_alignment() -> None:
     expected_k32 = 2266.914804704392
     expected_omega = CANONICAL_OMEGA_D_H2
@@ -371,6 +407,7 @@ def main() -> None:
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
         ("one active Test 7 and integrated meta-theory", test_one_active_test7_and_meta_theory),
         ("unified gauge stress-energy and Quantum Thread chapter", test_unified_gauge_stress_energy_and_quantum_thread_chapter),
+        ("CTP derivation and R0-R5 closure scope", test_ctp_derivation_and_r0_r5_closure_scope),
     ]
     for name, check in checks:
         check()

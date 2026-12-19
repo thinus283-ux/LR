@@ -79,7 +79,13 @@ Each stage supplies the quantities used by the next stage. The framework remains
 
 The ultraviolet gravity–matter description uses the matrix-valued Lorentzian functional-renormalisation-group (FRG) and BRST structure. The BRST identities track gauge consistency; the matrix-valued flow tracks coupled gravitational and matter sectors. Non-Abelian propagators and vertices provide the interface to the secluded gauge sector.
 
-The real-time sector uses the closed-time-path (CTP) / two-particle-irreducible (2PI) formulation. Its Kadanoff–Baym equations carry causal, time- and frequency-dependent correlation functions. Self-energies and collision terms must be built from the same vertices and amplitudes used by the scattering calculation.
+The real-time sector uses the closed-time-path (CTP) / two-particle-irreducible (2PI) formulation. Its Kadanoff–Baym equations carry causal, time- and frequency-dependent correlation functions. Self-energies and collision terms are derived from the same vertices and amplitudes used by the scattering calculation. The contour construction, unitarity identities, Keldysh response/noise kernels, 2PI stationarity equations, matrix statistical/spectral equations, initial-state terms and stress-energy Ward identity are derived in [the CTP/2PI and R0–R5 mathematical closure chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md). The executed R0 result is the finite-band H96/K24 Hartree/quadratic-gauge CTP calculation; the full frequency-dependent non-Abelian matrix kernel remains a separate higher-resolution execution.
+
+### 4.1.1 CTP derivation and execution scope
+
+The CTP functional is defined by the common initial density operator and the forward/backward metric histories. The 2PI stationarity equations generate the self-consistent propagators, while metric variation of the same on-shell functional generates the renormalised stress-energy. The retarded kernel and statistical noise kernel are therefore fixed by the same state and action. The complete derivation, including the KB memory integrals and the conservation identities passed to the kinetic theory, is given in the [CTP/2PI mathematical chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md).
+
+R0 is closed at its executed finite-band Hartree/quadratic-gauge truncation and action-matched ledger. That numerical result is not renamed as the full matrix-valued non-Abelian CTP/2PI evolution. The latter requires the physical initial-state correlations, frequency-dependent gauge/ghost/scalaron self-energies, vertex functions, modified gauge identities and the corresponding executed memory-kernel solution.
 
 ### 4.2 Confinement, amplitudes, scattering and lattice matching
 

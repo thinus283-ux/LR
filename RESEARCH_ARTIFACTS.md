@@ -19,6 +19,7 @@ This register identifies the source code, configurations, numerical evidence and
 | Accepted inference record | `notebooks/DQG_1_3_Accepted_Inference_Record.ipynb` | Read-only accepted inference summaries |
 | R27 transport audit | `notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb` | Read-only saved R27 transport audit |
 | Gauge-to-geometry derivation | `DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md` | Trace anomaly, A31 composite stress-energy, causal metric response and gauge-correlation structure |
+| CTP/2PI and R0–R5 mathematical closure | `DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md` | Closed-time-path, 2PI/Kadanoff–Baym derivation, stress-energy conservation and stage-by-stage execution scope |
 
 ## Original R3 occupation arrays
 

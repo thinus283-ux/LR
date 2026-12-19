@@ -95,6 +95,12 @@ The production MCMC runner remains fail-closed until the required physical sourc
 
 The current theory specifies the matrix-valued Lorentzian FRG/BRST system and the frequency-dependent non-Abelian Kadanoff–Baym/CTP kernel as the higher-resolution quantum-gravity and real-time interfaces. The finite-band CTP, scalar spectral, Ward-identity and reduced-flow executions remain valid at their recorded truncations. The full coupled matrix-valued FRG/BRST solution and full non-Abelian frequency-dependent Kadanoff–Baym solution are not represented as completed numerical outputs in this repository record.
 
+## 7A. Real-time derivation and closure interpretation
+
+The formal CTP/2PI construction, Keldysh response/noise kernels, matrix Kadanoff–Baym equations, stress-tensor variation and kinetic/Einstein–Boltzmann/halo handoffs are derived in [the CTP/2PI and R0–R5 mathematical closure chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md).
+
+R0 is executed and closed at its finite-band H96/K24 Hartree/quadratic-gauge CTP truncation. The full frequency-dependent non-Abelian matrix CTP/2PI system is a distinct higher-resolution calculation. Likewise, R0–R5 are integrated as a physical sequence with component results closed at their declared scopes; this is not a claim that every highest-resolution handoff has completed one continuous physical run. In particular, the full updated-q R3 projection and physical collisional Test 7 hierarchy remain distinct from the preserved R3 arrays, Test 5/6 preflights and cold-reference CMB outputs.
+
 ## 8. Repository completeness and reproducibility
 
 The GitHub repository is the executable research companion to the manuscript. In addition to the integrated theory guide, it contains:
