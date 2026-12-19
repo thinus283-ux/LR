@@ -34,3 +34,7 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 - Read-only notebooks for R3 input arrays, R27 transport outputs, archive coverage and accepted inference records.
 - Automated repository-integrity tests and GitHub Actions validation.
 - Versioned numerical source archive publication path.
+
+## Publication sequence
+
+DQG 1.3 Revision 27 is the governing physical theory. SIEP Theory Index 1.4.0 follows it as the separate evaluation software. This DQG publication update does not modify SIEP source code, tests, licensing or release artifacts.
