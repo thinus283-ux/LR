@@ -1,0 +1,128 @@
+{
+  "sample": {
+    "galaxies": 175,
+    "velocity_points": 3391
+  },
+  "matched_nuisance_catalogue": [
+    {
+      "model": "DQG King-Michie",
+      "data_chi2": 10196.5,
+      "median_galaxy_rms_kms": 3.438,
+      "mean_galaxy_rms_kms": 5.633,
+      "pooled_rms_kms": 11.428,
+      "reduced_data_chi2": 4.053
+    },
+    {
+      "model": "NFW flat halo prior",
+      "data_chi2": 10823.7,
+      "median_galaxy_rms_kms": 4.573,
+      "mean_galaxy_rms_kms": 5.98,
+      "pooled_rms_kms": 9.53,
+      "reduced_data_chi2": 4.302
+    },
+    {
+      "model": "Simple MOND fixed a0",
+      "data_chi2": 14960.56,
+      "median_galaxy_rms_kms": 6.291,
+      "mean_galaxy_rms_kms": 7.902,
+      "pooled_rms_kms": 11.355,
+      "reduced_data_chi2": 5.22
+    }
+  ],
+  "paired_bootstrap": {
+    "resamples": 20000,
+    "seed": 20261207,
+    "conditional_on_fitted_curves": true,
+    "refits_nuisance_and_halo_parameters": false,
+    "comparisons": [
+      {
+        "comparator": "NFW",
+        "median_delta_chi2_per_galaxy": -1.522,
+        "delta_chi2_95pct_interval": [
+          -2.668,
+          -0.769
+        ],
+        "median_delta_rms_kms": -0.709,
+        "delta_rms_95pct_interval_kms": [
+          -1.027,
+          -0.351
+        ]
+      },
+      {
+        "comparator": "Simple MOND",
+        "median_delta_chi2_per_galaxy": -9.089,
+        "delta_chi2_95pct_interval": [
+          -11.632,
+          -6.818
+        ],
+        "median_delta_rms_kms": -1.784,
+        "delta_rms_95pct_interval_kms": [
+          -2.19,
+          -1.395
+        ]
+      }
+    ]
+  },
+  "photometry_ridge_oof": {
+    "folds": 5,
+    "seed": 20261129,
+    "galaxies": 175,
+    "points": 3391,
+    "dqg_pooled_rms_kms": 27.103,
+    "dqg_pooled_mae_kms": 19.3121,
+    "constant_state_pooled_rms_kms": 72.9885,
+    "constant_state_pooled_mae_kms": 38.3007,
+    "dqg_lower_per_galaxy_rms_count": 118,
+    "median_per_galaxy_rms_ratio": 0.7132
+  },
+  "oof_controls": {
+    "folds": 5,
+    "seed": 20261129,
+    "rows": [
+      {
+        "model": "DQG photometry-ridge",
+        "pooled_rms_kms": 27.103,
+        "pooled_mae_kms": 19.3121,
+        "global_chi2": 308280.03
+      },
+      {
+        "model": "NFW c200=8",
+        "pooled_rms_kms": 46.272,
+        "pooled_mae_kms": 25.9526,
+        "global_chi2": 971994.29
+      },
+      {
+        "model": "Simple MOND",
+        "pooled_rms_kms": 24.2738,
+        "pooled_mae_kms": 17.3681,
+        "global_chi2": 191961.64
+      }
+    ],
+    "dqg_lower_per_galaxy_rms_vs_nfw": 103,
+    "dqg_lower_per_galaxy_rms_vs_mond": 88
+  },
+  "frozen_three_galaxy_pilot": [
+    {
+      "galaxy": "DDO154",
+      "radii": 6,
+      "rms_kms": 26.1832
+    },
+    {
+      "galaxy": "IC2574",
+      "radii": 19,
+      "rms_kms": 56.8905
+    },
+    {
+      "galaxy": "NGC0024",
+      "radii": 4,
+      "rms_kms": 29.9755
+    }
+  ],
+  "one_halo_lensing_forecast": {
+    "galaxies": 175,
+    "radius_min_kpc": 10,
+    "radius_max_kpc": 1000,
+    "max_mass_integral_residual": 1.72e-8,
+    "observed_galaxy_lensing_likelihood": false
+  }
+}
