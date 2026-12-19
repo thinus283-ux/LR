@@ -22,6 +22,19 @@ def sha256(p):
         for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
     return h.hexdigest()
 
+def _json_safe(value):
+    """Convert NumPy scalars and non-finite diagnostics to strict JSON values."""
+    if isinstance(value,dict):
+        return {str(k):_json_safe(v) for k,v in value.items()}
+    if isinstance(value,(list,tuple)):
+        return [_json_safe(v) for v in value]
+    if isinstance(value,(np.integer,)):
+        return int(value)
+    if isinstance(value,(np.floating,float)):
+        number=float(value)
+        return number if math.isfinite(number) else None
+    return value
+
 def locate_transport(A31R27TransportArchive):
     errors=[]
     for candidate in R27_TRANSPORT_CANDIDATES:
@@ -232,7 +245,7 @@ def main():
             "original_R3_f_grid_modified":False,
         }
         result_path=OUT/"DQG13_A31_TEST_7_RESULT.json"
-        result_path.write_text(json.dumps(result,indent=2,allow_nan=False))
+        result_path.write_text(json.dumps(_json_safe(result),indent=2,allow_nan=False))
         print("\nTEST 7 — KINETIC/HIERARCHY GATE")
         print("Status:",status)
         print("Canonical Omega_D h^2:",f"{CANONICAL_OMEGA_D_H2:.10f}")
