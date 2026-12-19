@@ -44,7 +44,7 @@ The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The single canonical sour
 
 - `A31_MCMC/config/` — fixed-density Cobaya/CAMB configuration.
 - `A31_MCMC/src/` — six-state cosmology component.
-- `A31_MCMC/colab/` — Colab setup, source-archive transfer and release-publication entry points.
+- `A31_MCMC/colab/` — read-only six-state bridge preflight, Drive source transfer, fixed-density Cobaya/CAMB preflight and production runner.
 - `A31_MCMC/source_archive/` — R3 source scripts, execution records, inventories, numerical audits and archive verification.
 - `notebooks/` — read-only R3, R27 transport and accepted-inference audit notebooks.
 - `tests/` — automated repository-integrity checks.
