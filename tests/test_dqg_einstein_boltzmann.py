@@ -9,10 +9,11 @@ from dqg_collision_kernel import A31PhysicalCollisionRates
 from dqg_class_eb import write_class_psd_files,jordan_limit_bound,evaluate_jordan_trace_on_class_transfer_snapshots,evaluate_postdecoupling_source_consistency
 
 def synthetic_inputs(tmp):
-    a=np.geomspace(1e-8,1.0,48); q=np.linspace(0,2e-9,161)
+    a=np.geomspace(1e-8,1.0,459); q=np.linspace(0,2e-9,161)
     x=q[None,:]/3e-10; shape=np.exp(-x*x)
     weights=np.asarray([1,.7,.5,.4,.3,.2])[:,None]
     f=np.asarray([.2*(max(ai,1e-8)/1e-8)**(-.1)*shape*weights for ai in a])
+    f[359:]=f[358]
     meta={"masses_GeV":(MASSES_R26_GEV/COMMON_SCALE_R26).tolist(),
           "degeneracies":DEGENERACIES.astype(int).tolist(),
           "species":["G_0++_gs","Gstar_0++_ex1","T_2++_gs","P_0-+_gs","U_2-+_gs","Tstar_2++_ex1"]}
@@ -29,7 +30,7 @@ def run_all():
     with tempfile.TemporaryDirectory(prefix="dqg13_eb_") as td:
         tmp=Path(td); occ,amp=synthetic_inputs(tmp)
         src=A31OccupationSource.load(occ)
-        assert src.f_grid.shape==(48,6,161)
+        assert src.f_grid.shape==(459,6,161)
         assert np.array_equal(src.degeneracy,DEGENERACIES)
         assert np.allclose(src.q_grid_GeV,np.linspace(0,2e-9,161)*COMMON_SCALE_R26)
         saved=src.f_grid.copy()
