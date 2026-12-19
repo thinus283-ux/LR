@@ -11,16 +11,7 @@ This chapter makes explicit how the hidden gauge sector sources the geometry alr
 The hidden sector is the single pure \(SU(2)_D\) gauge theory in the DQG parent action. Its renormalised effective action is denoted by \(\Gamma_D[g]\). With the inverse-metric variation convention used by DQG, its stress-energy is
 
 \[
-T_D^{\mu\nu}(x)
-=
--\frac{2}{\sqrt{-g(x)}}
-\frac{\delta \Gamma_D}{\delta g_{\mu\nu}(x)}
-\]
-
-or, equivalently, with the corresponding inverse-metric index convention,
-
-\[
-T_{\mu\nu}(x)
+T_{D\,\mu\nu}(x)
 =
 -\frac{2}{\sqrt{-g(x)}}
 \frac{\delta \Gamma_D}{\delta g^{\mu\nu}(x)}.
