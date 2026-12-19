@@ -91,6 +91,7 @@ def test_six_state_class_startup_runs_and_writes_outputs(tmp_path, monkeypatch):
         f_grid=np.zeros((459, 6, len(q))),
         q_grid_GeV=q,
         a_chemical_endpoint=1.0e-8,
+        a_kinetic_endpoint=1.0e-8,
         masses_GeV=MASSES_R26_GEV.copy(),
         degeneracy=DEGENERACIES.copy(),
         metadata={"species": list(SPECIES)},
