@@ -205,6 +205,8 @@ def main():
         "R3_chemical_freezeout_marker_a":common_start,
         "R3_endpoint_role":"A44 3-to-2 chemical freeze-out at x=M0/T_D=150; not elastic kinetic decoupling",
         "first_persistent_low_rate_diagnostic_candidate_a":common_candidate,
+        "candidate_is_physical_kinetic_decoupling_time":False,
+        "candidate_uses_frozen_R3_occupation":True,
         "candidate_k_over_conformal_H_for_requested_k_max":candidate_kh,
         "candidate_radiation_fraction":candidate_radfrac,
         "collisional_mode_time_evolution_required":bool(start_q99>=.1 or maximum_post>=.1),
@@ -238,7 +240,7 @@ def main():
         blockers.append("The R3 endpoint is the A44 3-to-2 chemical freeze-out marker, not an elastic kinetic-decoupling boundary. The R27 elastic-rate diagnostic remains above the collisionless threshold, so the perturbations require collisional mode-time evolution before a free-streaming CLASS handoff.")
         blockers.append("The current R27 input contains effective sigma_T/m and sigma_V/m moments, but the six-state q-, angle- and mode-resolved differential collision operator is not connected to the metric hierarchy.")
     if candidate_kh>=1e-2 and (start_q99>=.1 or maximum_post>=.1):
-        blockers.append("By the first persistent low-rate candidate, the requested k_max mode is already inside the horizon; a collisionless CLASS run cannot be initialized there from primordial adiabatic initial conditions. Evolve the collisional perturbation hierarchy from the chemical endpoint through horizon entry and kinetic decoupling.")
+        blockers.append("At the first persistent low-rate diagnostic candidate, the requested k_max mode is already inside the horizon; a collisionless CLASS run cannot be initialized there from primordial adiabatic initial conditions. Evolve the collisional perturbation hierarchy from the chemical endpoint through horizon entry and kinetic decoupling.")
     if not np.isfinite(fine.k_over_conformal_H_at_hierarchy_start) or fine.k_over_conformal_H_at_hierarchy_start>=1e-2:
         blockers.append("The initial perturbation surface is not super-horizon for the requested k-range.")
     if fine.radiation_fraction_at_hierarchy_start<.9999:
@@ -246,7 +248,7 @@ def main():
     if not (conv["coarse_gate_pass"] and conv["fine_gate_pass"]):
         blockers.append("At least one R27 transport quadrature report does not validate the collisionless R3 tail at its recorded endpoint.")
     if conv["hierarchy_start_log_a_shift"]>=.12:
-        blockers.append("The later persistent collisionless crossing has not converged between coarse and fine quadrature.")
+        blockers.append("The later low-rate diagnostic crossing on the frozen R3 occupation has not converged between coarse and fine quadrature.")
     if conv["source_endpoint_q99_relative_difference"]>=.15 or conv["maximum_post_start_q99_relative_difference"]>=.15:
         blockers.append("The collision-rate quadrature has not converged between coarse and fine resolutions.")
     if conv["kinetic_input_coverage_absolute_difference"]>=.01:
@@ -278,8 +280,9 @@ def main():
                 "R3_source_kinetic_endpoint_a":common_start,
                 "R3_chemical_freezeout_marker_a":common_start,
                 "R3_endpoint_role":"A44 3-to-2 chemical freeze-out at x=M0/T_D=150; not elastic kinetic decoupling",
-                "first_persistent_collisionless_candidate_a":common_candidate,
                 "first_persistent_low_rate_diagnostic_candidate_a":common_candidate,
+                "candidate_is_physical_kinetic_decoupling_time":False,
+                "candidate_uses_frozen_R3_occupation":True,
                 "k_over_conformal_H_at_common_start":fine.k_over_conformal_H_at_hierarchy_start,
                 "k_over_conformal_H_at_candidate":candidate_kh,
                 "radiation_fraction_at_common_start":fine.radiation_fraction_at_hierarchy_start,
