@@ -205,7 +205,7 @@ def run_class_einstein_boltzmann(source,decoupling,output_directory,lmax=2500,
         p_k_max=10.0,momentum_bins=1200,ncdm_lmax=25):
     """Run six separate full-q NCDM hierarchies plus visible-sector CLASS evolution."""
     if not decoupling.collisionless_hierarchy_justified:
-        raise RuntimeError("Physical amplitude-derived kinetic and horizon conditions do not permit the collisionless hierarchy")
+        raise RuntimeError("R27 transport-derived kinetic and horizon conditions do not permit the collisionless hierarchy")
     if abs(decoupling.canonical_Omega_D_h2-CANONICAL_OMEGA_D_H2)>1e-14:
         raise ValueError("Decoupling report does not carry the canonical abundance")
     if ncdm_lmax<4: raise ValueError("Use l_max_ncdm >= 4")
