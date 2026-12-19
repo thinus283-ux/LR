@@ -82,9 +82,52 @@ def main():
     except Exception:
         pass
     if not token:
-        token = getpass("GitHub token (hidden prompt; do not paste into chat): ").strip()
+        # Mobile-friendly masked token dialog with an explicit Submit button.
+        # This avoids relying on an Android keyboard Enter/Done key.
+        from google.colab import output
+        token = output.eval_js("""
+        new Promise((resolve) => {
+          const overlay = document.createElement('div');
+          overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:18px;';
+          const panel = document.createElement('div');
+          panel.style.cssText = 'background:#fff;color:#111;border-radius:14px;padding:20px;width:min(440px,94vw);font:16px Arial,sans-serif;box-shadow:0 8px 35px rgba(0,0,0,.35);';
+          const title = document.createElement('div');
+          title.textContent = 'GitHub upload token';
+          title.style.cssText = 'font-size:18px;font-weight:700;margin-bottom:10px;';
+          const note = document.createElement('div');
+          note.textContent = 'Paste your repository-scoped token below. It stays masked. Do not paste it into ChatGPT.';
+          note.style.cssText = 'font-size:13px;line-height:1.4;margin-bottom:12px;';
+          const field = document.createElement('input');
+          field.type = 'password';
+          field.autocomplete = 'off';
+          field.spellcheck = false;
+          field.placeholder = 'Paste GitHub token';
+          field.style.cssText = 'box-sizing:border-box;width:100%;padding:13px;border:1px solid #888;border-radius:8px;font-size:16px;margin-bottom:14px;';
+          const actions = document.createElement('div');
+          actions.style.cssText = 'display:flex;gap:10px;justify-content:flex-end;';
+          const cancel = document.createElement('button');
+          cancel.textContent = 'Cancel';
+          cancel.style.cssText = 'padding:11px 16px;border:1px solid #888;border-radius:8px;background:#fff;color:#111;font-size:15px;';
+          const submit = document.createElement('button');
+          submit.textContent = 'Submit token';
+          submit.style.cssText = 'padding:11px 16px;border:0;border-radius:8px;background:#1967d2;color:#fff;font-weight:700;font-size:15px;';
+          const finish = (value) => { overlay.remove(); resolve(value); };
+          cancel.onclick = () => finish(null);
+          submit.onclick = () => {
+            const value = field.value.trim();
+            if (!value) { field.focus(); return; }
+            finish(value);
+          };
+          actions.append(cancel, submit);
+          panel.append(title, note, field, actions);
+          overlay.append(panel);
+          document.body.append(overlay);
+          field.focus();
+        })
+        """)
+        token = (token or "").strip()
     if not token:
-        raise RuntimeError("GitHub write token is required.")
+        raise RuntimeError("GitHub write token was not submitted.")
 
     work = Path("/content/DQG13_A31_GITHUB_SYNC")
     if work.exists():
