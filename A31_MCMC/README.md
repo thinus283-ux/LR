@@ -48,13 +48,12 @@ The detailed Test 7 kinetic equation and handoff conditions are in ../DQG_1_3/au
 
 ## MCMC abundance links and preservation
 
-The two accepted MCMC results have distinct abundance links:
+The current DQG 1.3 inference reference is the six-state Cobaya/CAMB result at the single fixed abundance:
 
-| Accepted result | Convergence | Linked abundance |
+| Current inference record | Convergence | Canonical abundance |
 |---|---:|---:|
-| Six-state Cobaya/CAMB — best result | (R-1 = 0.019160) | (Omega_D h^2 = 0.1149967320) — current DQG 1.3 |
-| Twelve-parameter cold-reference | (R-1 = 0.023271) | (Omega_D h^2 = 0.1088852251) — earlier result |
+| Six-state Cobaya/CAMB | (R-1 = 0.019160) | (Omega_D h^2 = 0.1149967320) |
 
-The six-state result retains its recorded 4,012 accepted samples, 9,333 steps and 28.8% acceptance. The twelve-parameter result retains its recorded 33,691 stored samples and 93,002 weighted draws. Both chains remain preserved; this association update does not restart or alter either chain.
+This result retains its recorded 4,012 accepted samples, 9,333 steps and 28.8% acceptance. The twelve-parameter cold-reference result remains preserved as a historical comparison record, with 33,691 stored samples and 93,002 weighted draws. It does not define another abundance or an alternative current DQG parameter set. Both chains remain preserved; no chain is restarted or altered by this documentation update.
 
 The current fixed-density YAML and new-run runner use (0.1149967320). New runs are written to abundance-labelled directories and receive a `run_manifest.json` containing the fixed value and configuration hashes. The production run remains gated until the physical source-fed cosmology implementation and required inputs are connected and verified.
