@@ -19,6 +19,70 @@ def sha256(p):
         for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
     return h.hexdigest()
 
+def _walk_index(value,context=""):
+    """Collect NPZ/ZIP paths and source references from shortlist metadata."""
+    found=[]
+    tokens=("amplitude","elastic","matrix_element","differential","scattering","mij","21pair","21_pair")
+    if isinstance(value,dict):
+        for key,val in value.items():
+            label=f"{context}/{key}"
+            if isinstance(val,(dict,list)):
+                found.extend(_walk_index(val,label))
+            elif isinstance(val,str):
+                low=(label+" "+val).lower()
+                if val.lower().endswith((".npz",".zip")) or any(t in low for t in tokens):
+                    found.append({"context":label,"value":val,"relevant":any(t in low for t in tokens)})
+    elif isinstance(value,list):
+        for i,val in enumerate(value):
+            found.extend(_walk_index(val,f"{context}[{i}]"))
+    elif isinstance(value,str):
+        low=(context+" "+value).lower()
+        if value.lower().endswith((".npz",".zip")) or any(t in low for t in tokens):
+            found.append({"context":context,"value":value,"relevant":any(t in low for t in tokens)})
+    return found
+
+def _candidate_files_from_index(shortlist_zip):
+    import io
+    refs=[]; text_parts=[]
+    with zipfile.ZipFile(shortlist_zip,"r") as z:
+        for member in z.infolist():
+            if member.is_dir(): continue
+            raw=z.read(member)
+            if member.filename.lower().endswith(".json"):
+                try:
+                    data=json.loads(raw.decode("utf-8"))
+                    refs.extend(_walk_index(data,member.filename))
+                    text_parts.append(json.dumps(data,ensure_ascii=False))
+                except Exception as exc:
+                    print("JSON index parse note:",member.filename,str(exc))
+            elif member.filename.lower().endswith((".txt",".md",".csv")):
+                text_parts.append(raw.decode("utf-8",errors="replace"))
+    # Extract any literal NPZ/ZIP paths from free text as a second path.
+    combined="\n".join(text_parts)
+    for match in re.findall(r"""(?i)([A-Za-z0-9_./\\\\ -]+\.(?:npz|zip))""",combined):
+        refs.append({"context":"shortlist text","value":match.strip(),"relevant":True})
+    return refs,combined
+
+def _resolve_drive_reference(value):
+    raw=str(value).strip().strip("\"'")
+    if not raw: return None
+    p=Path(raw)
+    candidates=[]
+    if p.is_absolute(): candidates.append(p)
+    else:
+        candidates.extend([ROOT/raw,ROOT/"DQG13_A31_FAST_RECOVERY_20261219_052314"/raw])
+        # JSON indexes often store Drive-relative paths with leading MyDrive/.
+        if raw.lower().startswith("mydrive/"): candidates.append(Path("/content/drive")/raw)
+        name=Path(raw).name
+        if name and name not in (".",".."):
+            candidates.append(ROOT/name)
+    for candidate in candidates:
+        try:
+            if candidate.is_file(): return candidate
+        except OSError:
+            pass
+    return None
+
 def locate_amplitude(PhysicalAmplitudeArchive):
     override=Path(AMPLITUDE_NPZ_PATH.strip()) if AMPLITUDE_NPZ_PATH.strip() else None
     if override is not None:
@@ -26,32 +90,65 @@ def locate_amplitude(PhysicalAmplitudeArchive):
         return override
     zpath=next((p for p in SHORTLISTS if p.is_file()),None)
     if zpath is None: raise FileNotFoundError("A31 production shortlist ZIP not found.")
+    print("Production shortlist:",zpath)
+    refs,index_text=_candidate_files_from_index(zpath)
+    relevant=[x for x in refs if x.get("relevant") or str(x.get("value","")).lower().endswith(".npz")]
+    print("Index references inspected:",len(refs))
+    print("Relevant amplitude/source references:",len(relevant))
+    for item in relevant[:80]:
+        print(" INDEX:",item["context"],"->",item["value"])
+    candidates=[]; provenance={}
+    for item in relevant:
+        value=str(item.get("value",""))
+        resolved=_resolve_drive_reference(value)
+        if resolved is not None and resolved.suffix.lower()==".npz":
+            candidates.append(resolved); provenance[str(resolved)]=item
+        elif resolved is not None and resolved.suffix.lower()==".zip":
+            with zipfile.ZipFile(resolved,"r") as inner:
+                for member in inner.infolist():
+                    if not member.is_dir() and member.filename.lower().endswith(".npz"):
+                        target=OUT/f"indexed_{len(candidates)}_{Path(member.filename).name}"
+                        target.write_bytes(inner.read(member)); candidates.append(target)
+                        provenance[str(target)]={"context":item["context"],"value":f"{resolved}::{member.filename}"}
+    # Search the index's recovery directory and named source folders for NPZs
+    # whose paths were omitted from a JSON field but whose archive names are diagnostic.
+    search_roots=[zpath.parent,ROOT/"DQG13_A31_FAST_RECOVERY_20261219_052314",ROOT]
+    seen={str(p.resolve()) for p in candidates if p.exists()}
+    for sr in search_roots:
+        if not sr.exists(): continue
+        try:
+            for p in sr.rglob("*.npz"):
+                sp=str(p.resolve())
+                if sp in seen: continue
+                low=(str(p.parent)+" "+p.name).lower()
+                if any(t in low for t in ("amplitude","elastic","matrix_element","differential","scattering","21pair","21_pair","mij")):
+                    candidates.append(p); provenance[sp]={"context":"Drive filename inventory","value":sp}
+                    seen.add(sp)
+        except (OSError,PermissionError) as exc:
+            print("Inventory note:",sr,str(exc))
+    # Some manifest entries use a file id or an opaque key; print their related
+    # record text so the physical NPZ can be matched without guessing.
+    if not candidates:
+        print("No exact NPZ path resolved. Relevant shortlist excerpts:")
+        for line in index_text.splitlines():
+            low=line.lower()
+            if any(t in low for t in ("amplitude","elastic","matrix_element","differential","scattering","mij","21 pair","21_pair",".npz")):
+                print(line[:1800])
     valid=[]; failures=[]
-    with zipfile.ZipFile(zpath,"r") as z:
-        members=[m for m in z.infolist() if not m.is_dir()]
-        print("Production shortlist:",zpath)
-        print("Archive members:",len(members))
-        for m in members: print(" ",m.filename,f"{m.file_size:,} bytes")
-        candidates=[]
-        for m in members:
-            if m.filename.lower().endswith(".npz"): candidates.append((m.filename,z.read(m)))
-            elif m.filename.lower().endswith(".zip"):
-                import io
-                with zipfile.ZipFile(io.BytesIO(z.read(m)),"r") as inner:
-                    for n in inner.infolist():
-                        if not n.is_dir() and n.filename.lower().endswith(".npz"):
-                            candidates.append((m.filename+"::"+n.filename,inner.read(n)))
-        for i,(name,raw) in enumerate(candidates):
-            p=OUT/f"amplitude_candidate_{i}.npz"; p.write_bytes(raw)
-            try:
-                a=PhysicalAmplitudeArchive.load(p)
-                print("Valid 21-pair amplitude archive:",name,"SHA-256:",a.source_sha256)
-                valid.append(p)
-            except Exception as e:
-                failures.append((name,str(e)))
-                print("Candidate rejected:",name,str(e))
+    for i,p in enumerate(dict.fromkeys(candidates)):
+        try:
+            amp=PhysicalAmplitudeArchive.load(p)
+            print("Valid physical 21-pair amplitude archive:",p,"SHA-256:",amp.source_sha256)
+            valid.append(p)
+        except Exception as exc:
+            failures.append((str(p),str(exc)))
+            print("Candidate rejected:",p,str(exc))
     if len(valid)!=1:
-        raise RuntimeError(f"Expected one schema-valid physical amplitude archive; found {len(valid)}. Details: {failures}")
+        raise RuntimeError(
+            "Physical amplitude resolution did not identify exactly one schema-valid archive. "
+            f"Resolved candidates={len(candidates)}; valid archives={len(valid)}; "
+            f"candidate errors={failures[:40]}. The 420-row Yukawa transport table is not accepted here."
+        )
     return valid[0]
 
 def compare_outputs(reference,other):
