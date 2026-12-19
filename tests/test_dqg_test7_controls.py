@@ -43,6 +43,10 @@ def test_six_state_class_startup_runs_and_writes_outputs(tmp_path, monkeypatch):
         def compute(self):
             assert self.parameters["N_ncdm"] == 6
             assert len(self.parameters["ncdm_psd_filenames"].split(",")) == 6
+            assert self.parameters["ncdm_quadrature_strategy"].split(",") == ["3"] * 6
+            q_maximum = self.parameters["ncdm_maximum_q"].split(",")
+            assert len(q_maximum) == 6
+            assert all(np.isclose(float(value), 24.0) for value in q_maximum)
 
         def lensed_cl(self, lmax):
             ell = np.arange(lmax + 1)
