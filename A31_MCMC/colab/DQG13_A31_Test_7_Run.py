@@ -14,6 +14,8 @@ R27_TRANSPORT_CANDIDATES=[
 ]
 T6=ROOT/"DQG13_A31_TEST_6_OUTPUTS"
 OUT=ROOT/"DQG13_A31_TEST_7_OUTPUTS"
+R27_MATRIX=ROOT/"DQG_A31_R27_CANONICAL_TRANSPORT"/"DQG_R27_A31_CANONICAL_COLLISION_MATRICES.npz"
+EXPECTED_R27_MATRIX="749f30a8ad8d4f46a56558f00af06d11734f324518bb75485bc4fe4b122e9a93"
 EXPECTED_R3="06a743d8755744e19f71d5993ea8e65b370eb3e78508dedbd219822aa06ef3f3"
 
 def sha256(p):
@@ -57,6 +59,70 @@ def locate_transport(A31R27TransportArchive):
         "ten velocity nodes, sigma_T/m, sigma_V/m and the closure record."
     )
 
+
+def locate_physical_amplitude_archives(PhysicalAmplitudeArchive):
+    """Load the two canonical 21-pair differential-amplitude inputs.
+
+    Discovery is limited to the named A31 recovery/source folders; it does not
+    scan the user's Drive. A candidate is accepted only if the physical
+    amplitude reader validates its grids, spin convention and pair ordering.
+    """
+    roots=[
+        ROOT/"DQG13_A31_FAST_RECOVERY_20261219_052314"/"source_files",
+        ROOT/"DQG_A31_GITHUB_UPLOAD"/"01_R27_21pair_effective_yukawa",
+        ROOT/"DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA",
+    ]
+    tokens=("amplitude","amp_","_amp","matrixelement","matrix_element","m2_","scattering_amplitude","differential_amplitude","pair_amplitude")
+    candidates=[]
+    for folder in roots:
+        if folder.is_dir():
+            candidates.extend(p for p in folder.rglob("*.npz")
+                              if any(token in p.name.lower() for token in tokens))
+    candidates=sorted(set(candidates))
+    labelled={2021:{},2024:{}}
+    unreadable=[]
+    unlabelled=[]
+    for path in candidates:
+        # The R27 transport NPZ contains velocity nodes and already-integrated
+        # sigma_T/m and sigma_V/m arrays. It is deliberately not an amplitude
+        # archive and must not be reported as one.
+        try:
+            with np.load(path,allow_pickle=False) as raw:
+                raw_keys=set(raw.files)
+            if {"velocity_km_s","sigma_T_over_mean_mass_cm2_g","sigma_V_over_mean_mass_cm2_g"}.issubset(raw_keys):
+                continue
+        except Exception as exc:
+            unreadable.append((str(path),f"NPZ inspection failed: {exc}"))
+            continue
+        try:
+            archive=PhysicalAmplitudeArchive.load(path)
+        except Exception as exc:
+            unreadable.append((str(path),str(exc)))
+            continue
+        descriptor=(str(path)+" "+json.dumps(archive.metadata,sort_keys=True)).lower()
+        year=2021 if "2021" in descriptor else (2024 if "2024" in descriptor else None)
+        if year is None:
+            unlabelled.append(str(path))
+            continue
+        labelled[year].setdefault(archive.source_sha256,archive)
+    ready=(len(labelled[2021])==1 and len(labelled[2024])==1)
+    report={
+        "search_roots":[str(p) for p in roots],
+        "candidate_npz_count":len(candidates),
+        "validated_amplitude_archive_count":sum(len(v) for v in labelled.values()),
+        "R26_2021_sha256":next(iter(labelled[2021]),None),
+        "R26_2024_sha256":next(iter(labelled[2024]),None),
+        "unlabelled_candidates":unlabelled,
+        "unreadable_candidates":unreadable[:20],
+        "complete_two_variant_input":bool(ready),
+    }
+    if not ready:
+        print("Physical A31 differential-amplitude inputs not fully connected:",json.dumps(report,indent=2))
+        return None,report
+    print("Validated 2021/2024 physical differential-amplitude archives.")
+    print("Amplitude SHA-256:",report["R26_2021_sha256"],report["R26_2024_sha256"])
+    return [next(iter(labelled[2021].values())),next(iter(labelled[2024].values()))],report
+
 def compare_outputs(reference,other):
     with np.load(reference,allow_pickle=False) as hi,np.load(other,allow_pickle=False) as lo:
         ell=np.asarray(hi["ell"]); assert np.array_equal(ell,np.asarray(lo["ell"]))
@@ -72,12 +138,16 @@ def compare_outputs(reference,other):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    from dqg_a31_sources import (A31OccupationSource,A31R27TransportArchive,CANONICAL_OMEGA_D_H2,
-        COMMON_SCALE_R26,DEGENERACIES,MASSES_R26_GEV,SPECIES,sha256_file)
+    from dqg_a31_sources import (A31OccupationSource,A31R27TransportArchive,PhysicalAmplitudeArchive,
+        CANONICAL_OMEGA_D_H2,COMMON_SCALE_R26,DEGENERACIES,MASSES_R26_GEV,SPECIES,sha256_file)
+    from dqg_physical_transport import derive_transport_from_physical_amplitudes
     from dqg_collision_kernel import A31R27CollisionRates
     from dqg_jordan_metric_perturbations import JordanFrameMetric,JordanFrameParameters,MPC_INV_TO_GEV
     from dqg_class_eb import (run_class_einstein_boltzmann,jordan_limit_bound,
         evaluate_postdecoupling_source_consistency)
+    from dqg_test7_controls import (run_gr_einstein_boltzmann_control,
+        run_r27_matrix_archive_smoke,run_six_state_class_startup_control,
+        inspect_r27_coefficient_payload,compare_gr_and_six_state_class_controls)
     if not R3.is_file(): raise FileNotFoundError(R3)
     t6j=T6/"DQG13_A31_TEST_6_RESULT.json"; t6n=T6/"DQG13_A31_EB_PERTURBATION_PREFLIGHT.npz"
     if not t6j.is_file() or not t6n.is_file(): raise FileNotFoundError("Recorded Test 6 handoff files are absent.")
@@ -88,14 +158,81 @@ def main():
     if not math.isclose(float(t6["canonical_Omega_D_h2"]),CANONICAL_OMEGA_D_H2,rel_tol=0,abs_tol=1e-14):
         raise ValueError("Recorded Test 6 result uses a different abundance")
     if sha256(R3)!=EXPECTED_R3: raise ValueError("R3 v2 source SHA-256 mismatch")
-    transport_path=locate_transport(A31R27TransportArchive)
     source=A31OccupationSource.load(R3,expected_sha256=EXPECTED_R3)
-    transport=A31R27TransportArchive.load(transport_path)
+    amplitude_archives,amplitude_discovery=locate_physical_amplitude_archives(PhysicalAmplitudeArchive)
+    if amplitude_archives is not None:
+        transport=derive_transport_from_physical_amplitudes(
+            amplitude_archives,
+            n_velocity_nodes=128,
+            variants=("R26_2021_Yukawa","R26_2024_Yukawa"),
+            masses_GeV=source.masses_GeV,
+            degeneracy=source.degeneracy,
+            quadrature_order=64,
+        )
+        transport_path="derived from the two validated 21-pair differential-amplitude archives"
+        print("Amplitude-derived transport velocity nodes:",len(transport.velocity_km_s))
+        print("Amplitude-derived velocity domain (km/s):",
+              float(transport.velocity_km_s[0]),float(transport.velocity_km_s[-1]))
+    else:
+        transport_path=locate_transport(A31R27TransportArchive)
+        transport=A31R27TransportArchive.load(transport_path)
+    transport_input_kind=transport.metadata.get("input_kind","R27 effective Yukawa transport moments")
+    amplitude_transport_connected=(transport_input_kind=="physical_spin_averaged_differential_amplitudes")
+    if not amplitude_transport_connected:
+        print("NOTICE: rate diagnostics are using the recorded ten-node R27 table; this does not extend measured velocity support.")
     if source.f_grid.shape!=(459,6,2401) or not np.array_equal(source.degeneracy,DEGENERACIES):
         raise ValueError("Canonical six-state source schema mismatch")
     if not np.allclose(source.masses_GeV,MASSES_R26_GEV,rtol=0,atol=1e-12):
         raise ValueError("R26 mass vector mismatch")
-    if transport.sigma_T_over_mean_mass_cm2_g.shape!=(21,2,10): raise ValueError("R27 transport grid must contain 21 pairs × 2 variants × 10 velocities")
+    expected_transport_shape=(21,2,len(transport.velocity_km_s))
+    if transport.sigma_T_over_mean_mass_cm2_g.shape!=expected_transport_shape or transport.sigma_V_over_mean_mass_cm2_g.shape!=expected_transport_shape:
+        raise ValueError(f"R27 transport arrays must have shape {expected_transport_shape}")
+    if len(transport.velocity_km_s)<10 or np.any(np.diff(transport.velocity_km_s)<=0):
+        raise ValueError("Selected A31 transport velocity grid must contain at least ten increasing measured nodes")
+
+    # Run the GR/CLASS reference independently of the DQG kinetic handoff.
+    # This prevents a closed collisionless gate from being misreported as an
+    # Einstein-equation or CLASS failure. Canonical density is represented as
+    # CDM for this control only; these spectra are not a DQG prediction.
+    independent_controls={}
+    payload_path=locate_transport(A31R27TransportArchive)
+    independent_controls["R27_coefficient_payload"]=inspect_r27_coefficient_payload(payload_path)
+    print("R27 Y/sigma coefficient structure:",json.dumps(independent_controls["R27_coefficient_payload"],sort_keys=True))
+    try:
+        independent_controls["gr_einstein_boltzmann"]=run_gr_einstein_boltzmann_control(
+            OUT/"GR_REFERENCE_CONTROL",lmax=1200,p_k_max_mpc_inv=2.0)
+        print("GR Einstein-Boltzmann control:",independent_controls["gr_einstein_boltzmann"]["status"])
+    except Exception as exc:
+        independent_controls["gr_einstein_boltzmann"]={"status":"REVIEW_GR_CONTROL","error":str(exc)}
+        print("GR Einstein-Boltzmann reference control could not complete:",repr(exc))
+    try:
+        independent_controls["r27_matrix_propagator"]=run_r27_matrix_archive_smoke(
+            R27_MATRIX,transport.velocity_km_s,expected_sha256=EXPECTED_R27_MATRIX,
+            output_json=OUT/"DQG13_A31_R27_MATRIX_PROPAGATOR_CONTROL.json")
+        print("R27 matrix propagator control:",independent_controls["r27_matrix_propagator"]["status"])
+    except Exception as exc:
+        independent_controls["r27_matrix_propagator"]={"status":"REVIEW_R27_MATRIX_CONTROL","error":str(exc)}
+        print("R27 matrix propagator control could not complete:",repr(exc))
+    try:
+        independent_controls["six_state_class_startup"]=run_six_state_class_startup_control(
+            source,OUT/"SIX_STATE_CLASS_STARTUP_CONTROL",lmax=1200,
+            p_k_max_mpc_inv=2.0,momentum_bins=400,ncdm_lmax=12)
+        print("Six-state CLASS startup:",independent_controls["six_state_class_startup"]["status"])
+    except Exception as exc:
+        independent_controls["six_state_class_startup"]={"status":"REVIEW_SIX_STATE_CLASS_STARTUP","error":str(exc)}
+        print("Six-state CLASS startup could not complete:",repr(exc))
+    if (independent_controls.get("gr_einstein_boltzmann",{}).get("status")=="PASS_GR_EINSTEIN_BOLTZMANN_CONTROL"
+            and independent_controls.get("six_state_class_startup",{}).get("status")=="PASS_SIX_STATE_CLASS_STARTUP_CONTROL"):
+        try:
+            independent_controls["GR_vs_six_state_comparison"]=compare_gr_and_six_state_class_controls(
+                independent_controls["gr_einstein_boltzmann"]["output_npz"],
+                independent_controls["six_state_class_startup"]["output_npz"],
+                OUT/"DQG13_A31_GR_VS_SIX_STATE_CLASS_COMPARISON.json")
+            print("GR versus six-state CLASS comparison:",json.dumps(independent_controls["GR_vs_six_state_comparison"],sort_keys=True))
+        except Exception as exc:
+            independent_controls["GR_vs_six_state_comparison"]={"status":"REVIEW_CLASS_COMPARISON","error":str(exc)}
+            print("GR versus six-state comparison could not complete:",repr(exc))
+
     f_original=source.f_grid.copy()
     rho0,p0,rhoi,pi=source.moments(1.0)
     if not np.isclose(rho0/8.0992e-47,CANONICAL_OMEGA_D_H2,rtol=2e-13):
@@ -125,6 +262,8 @@ def main():
     print("R3 v2 SHA-256:",source.source_sha256)
     print("R27 21-pair transport SHA-256:",transport.source_sha256)
     print("R27 pair grid shape:",transport.sigma_T_over_mean_mass_cm2_g.shape)
+    print("Transport input kind:",transport_input_kind)
+    print("Transport velocity domain (km/s):",float(transport.velocity_km_s[0]),float(transport.velocity_km_s[-1]))
     print("Jordan vacuum trace relative residual:",vacrel)
     print("Post-decoupling source consistency:",pre["maximum_background_back_extension_error"])
     rates=[A31R27CollisionRates(source,transport,variant_index=v) for v in range(2)]
@@ -210,6 +349,8 @@ def main():
         "candidate_k_over_conformal_H_for_requested_k_max":candidate_kh,
         "candidate_radiation_fraction":candidate_radfrac,
         "collisional_mode_time_evolution_required":bool(start_q99>=.1 or maximum_post>=.1),
+        "physical_amplitude_transport_connected":bool(amplitude_transport_connected),
+        "physical_amplitude_discovery":amplitude_discovery,
         "physical_q_angle_collision_operator_connected":False,
         "coverage_integration_interval_a":[common_start,common_candidate],
     }
@@ -234,6 +375,8 @@ def main():
                  "both_variants_below_endpoint_limit_at_source_endpoint":bool(start_q99<.1 and maximum_post<.1),
                  "variant_envelope_coverage_by_species":coverage_by.tolist()})
     blockers=[]
+    if not amplitude_transport_connected:
+        blockers.append("The physical 21-pair differential-amplitude archives for both R26 Yukawa variants were not connected. The ten-node effective transport table remains a diagnostic input and cannot complete the broad early-epoch velocity support.")
     if coverage<.98:
         blockers.append("R27 velocity-domain coverage is below 98% of the post-endpoint collision optical depth; endpoint-held contributions remain diagnostic and do not count as measured transport input.")
     if start_q99>=.1 or maximum_post>=.1:
@@ -273,6 +416,11 @@ def main():
             "canonical_Omega_D_h2":CANONICAL_OMEGA_D_H2,
             "transport_sha256":transport.source_sha256,
             "transport_variants":list(transport.potential_variants),
+            "transport_input_kind":transport_input_kind,
+            "transport_velocity_nodes":len(transport.velocity_km_s),
+            "transport_velocity_domain_km_s":[float(transport.velocity_km_s[0]),float(transport.velocity_km_s[-1])],
+            "physical_amplitude_discovery":amplitude_discovery,
+            "transport_source_metadata":dict(transport.metadata),
             "decoupling_report":fine.as_dict(),
             "kinetic_convergence":conv,
             "hierarchy_initialization_assessment":{
@@ -296,7 +444,18 @@ def main():
                 "physical_mode_time_collision_operator_connected":False,
             },
             "blockers":blockers,
+            "independent_controls":independent_controls,
+            "component_status":{
+                "GR_Einstein_Boltzmann_control":independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"),
+                "R27_matrix_propagator_control":independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"),
+                "six_state_CLASS_startup":independent_controls.get("six_state_class_startup",{}).get("status","NOT_RUN"),
+                "DQG_full_metric_collision_hierarchy":"PENDING_PHYSICAL_METRIC_SOURCE_PROJECTION",
+            },
+            "physical_metric_source_projection_connected":False,
+        "six_state_CLASS_startup_ran":independent_controls.get("six_state_class_startup",{}).get("status")=="PASS_SIX_STATE_CLASS_STARTUP_CONTROL",
             "class_hierarchy_started":False,
+            "gr_reference_class_ran":independent_controls.get("gr_einstein_boltzmann",{}).get("status")=="PASS_GR_EINSTEIN_BOLTZMANN_CONTROL",
+            "six_state_CLASS_startup_ran":independent_controls.get("six_state_class_startup",{}).get("status")=="PASS_SIX_STATE_CLASS_STARTUP_CONTROL",
             "full_metric_perturbation_hierarchy_run":False,
             "accepted_MCMC_chains_modified":False,
             "new_MCMC_started":False,
@@ -315,7 +474,10 @@ def main():
         print("Maximum post-endpoint Gamma_tr/H q99:",f"{maximum_post:.6e}")
         print("k/(aH) at R3 endpoint:",f"{fine.k_over_conformal_H_at_hierarchy_start:.6e}")
         print("Radiation fraction:",f"{fine.radiation_fraction_at_hierarchy_start:.6e}")
-        print("CLASS hierarchy started: NO — collisionless initial conditions are not authorized.")
+        print("DQG collisionless CLASS hierarchy started: NO — the physical kinetic handoff is not authorized.")
+        print("Independent GR Einstein-Boltzmann control:",independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"))
+        print("R27 archived-matrix propagator control:",independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"))
+        print("Six-state CLASS startup control:",independent_controls.get("six_state_class_startup",{}).get("status","NOT_RUN"))
         print("Blockers:")
         for item in blockers: print(" -",item)
         print("Full machine-readable report:",result_path)
@@ -370,6 +532,20 @@ def main():
         "masses_R26_GeV":MASSES_R26_GEV.tolist(),"common_scale_R26":COMMON_SCALE_R26,
         "R3_v2_sha256":source.source_sha256,"R27_transport_sha256":transport.source_sha256,
         "R27_transport_variants":list(transport.potential_variants),
+        "R27_transport_input_kind":transport_input_kind,
+        "R27_transport_velocity_nodes":len(transport.velocity_km_s),
+        "R27_transport_velocity_domain_km_s":[float(transport.velocity_km_s[0]),float(transport.velocity_km_s[-1])],
+        "physical_amplitude_discovery":amplitude_discovery,
+        "R27_transport_source_metadata":dict(transport.metadata),
+        "independent_controls":independent_controls,
+        "component_status":{
+            "GR_Einstein_Boltzmann_control":independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"),
+            "R27_matrix_propagator_control":independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"),
+            "six_state_CLASS_startup":independent_controls.get("six_state_class_startup",{}).get("status","NOT_RUN"),
+            "DQG_full_metric_collision_hierarchy":"PENDING_PHYSICAL_METRIC_SOURCE_PROJECTION",
+        },
+        "physical_metric_source_projection_connected":False,
+        "six_state_CLASS_startup_ran":independent_controls.get("six_state_class_startup",{}).get("status")=="PASS_SIX_STATE_CLASS_STARTUP_CONTROL",
         "kinetic_endpoint_a":source.a_chemical_endpoint,"decoupling_report":fine.as_dict(),
         "kinetic_convergence":conv,"postdecoupling_source_consistency":pre,
         "Jordan_frame":{"vacuum_trace_relative_residual":vacrel,"effective_Planck_coefficient_GeV2":M_eff,

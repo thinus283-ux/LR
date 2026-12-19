@@ -1,90 +1,59 @@
-# Reproducibility and repository validation
+# DQG 1.3 — reproducibility and solver operation
 
-This repository separates the fixed cosmology configuration, source execution code, read-only numerical audits and accepted inference records. Existing accepted chains are not modified by the audit notebooks.
+This repository preserves the governing theory, source programs, validation notebooks, accepted inference records and current solver implementation as one DQG 1.3 research record.
 
 ## Canonical fixed density
 
 The A31 cosmology configuration records one fixed source-fed value:
 
-`Omega_D h^2 = 0.1149967320`
+\`Omega_D h² = 0.1149967320\`
 
-It is the single canonical DQG 1.3 abundance, not an MCMC-sampled parameter. R3 v1/v2/v3 moment sums remain A44 effective kinetic-equilibrium diagnostics; they are not averaged into the canonical value. The original occupation arrays are inspected as stored and are not rescaled.
+R3 v1/v2/v3 moment outputs retain their documented A44 diagnostic roles. They are not averaged into the canonical value. The original occupation arrays are inspected as stored and are not rescaled.
 
 ## Environment
 
-Python 3.10 or later, NumPy, SciPy, PyYAML, Jupyter/Google Colab. Cobaya and CAMB are required only for the separate cosmology-run workflow.
+Python 3.10 or later, NumPy, SciPy, PyYAML, Jupyter/Google Colab. Cobaya and CAMB are required for the separate cosmological-inference workflow. Test 7 pins CLASS 3.4.5.0.
 
 Install the lightweight static-check dependencies:
 
-```bash
-python -m pip install numpy scipy pyyaml requests
-```
+\`\`\`bash
+python -m pip install numpy scipy pyyaml requests pytest
+\`\`\`
 
 ## Read-only research notebooks
 
-1. `notebooks/DQG_R3_Six_Species_Source_Audit.ipynb` — checks the R3-v2 six-species phase-space archive.
-2. `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb` — checks R3 v1/v2/v3 execution sources, available Drive arrays, R27 input locations and the fixed-density setting.
-3. `notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb` — checks 21-pair transport coverage, collision matrix dimensions and saved execution summaries.
-4. `notebooks/DQG_1_3_Accepted_Inference_Record.ipynb` — displays the accepted convergence records without starting an inference chain.
-5. `notebooks/DQG13_R3_Original_Data_Integrity.ipynb` — verifies the original R3 data package.
+- notebooks/DQG_R3_Six_Species_Source_Audit.ipynb — R3 v2 occupation-array checks.
+- notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb — R3 scripts, numerical metadata and Drive source inventory.
+- notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb — R27 transport rows and matrix structure.
+- notebooks/DQG_1_3_Accepted_Inference_Record.ipynb — accepted inference summaries without starting a chain.
+- notebooks/DQG13_R3_Original_Data_Integrity.ipynb — original R3 numerical archive integrity.
 
-These audit notebooks do not rerun R3, Cobaya, CAMB or MCMC.
+These audits do not rerun R3, Cobaya, CAMB or MCMC.
 
-## Repository integrity
+## Repository checks
 
-Run from the repository root:
-
-```bash
+\`\`\`bash
 python tests/test_repository_integrity.py
 python -m compileall -q A31_MCMC
-```
+python -m pytest -q tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py tests/test_dqg_test7_controls.py
+\`\`\`
 
-The integrity tests check the canonical fixed-density value, source-manifest structure, R3 source syntax, notebook JSON/code syntax and archive utility syntax. They do not execute the scientific solvers or launch MCMC.
+These checks cover repository integrity, source syntax, and the tested transport, collisional-moment and CLASS-control contracts. They do not replace the Drive-backed physical Test 7 run.
 
-## Full numerical-data verification
+## Scientific validation sequence
 
-The companion archive is named:
+1. Run A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb for the fixed abundance, A31 registry, common-scale masses and background.
+2. Run Test 3 and Test 4 for R3 source and R27 transport integrity.
+3. Run Test 5 for the aggregate six-state background source.
+4. Run Test 6 for common-scale conservation and structural collision/streaming operator checks. The supplied record is 23 passed, zero review items; it is a structural preflight, not physical mode-time evolution.
+5. Run **the single active Test 7 notebook**: A31_MCMC/colab/DQG13_A31_Test_7.ipynb. It checks the original R3 v2 source, both R27 effective Yukawa variants and the Test 6 handoff, then executes the kinetic and CLASS controls. A full pass requires physical six-state collision evolution, metric-source coupling, conservation checks and TT/TE/EE, lensing and linear matter-transfer convergence.
 
-`DQG13_R3_A31_Original_Data_Archive_2026-12-19.zip`
+The integrated theory guide is DQG_1_3/META_THEORY.md. The detailed kinetic equation and handoff conditions are in DQG_1_3/audits/2026-12-19_Test_7_Kinetic_Hierarchy_Closure.md. There is one partial Test 7 execution record: A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md.
 
-Expected size: `174561679` bytes.  
-SHA-256: `fa415da2cb2050971a32c5a5c03a927d056646a67dc12ecefe116f680cf3d8b9`.
+## Numerical source archive
 
-The archive contains:
-- R3 v1/v2/v3 six-species occupation arrays.
-- The R3 production notebook and source programs.
-- A44 registry and channel records.
-- The separate Apex 6.89 elastic Galerkin matrix reference.
-- Archive SHA-256 manifest and audit summaries.
+The companion R3 archive is named DQG13_R3_A31_Original_Data_Archive_2026-12-19.zip. Its SHA-256, source inventories and numerical audit are recorded under A31_MCMC/source_archive/. The original R3 scripts, arrays, A44 records and separate Apex 6.89 matrix reference remain preserved with their own source identities.
 
-When the release is published, GitHub Actions downloads the asset and runs the full numerical archive verifier. The verifier checks each R3 file's SHA-256, array dimensions, finiteness, non-negativity, increasing grids, and independently recomputed number, energy and pressure moments. It also checks the SHA-256, dimensions and symmetry of the separate Apex 6.89 elastic reference matrices.
+## Inference preservation
 
-## A31 source setup and scientific validation sequence
-
-### Scientific validation sequence
-
-1. Run `A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb` to verify the fixed
-   canonical density, six-state registry, common-scale masses and background
-   quantities. It does not start MCMC.
-2. Run **Test 3**, `A31_MCMC/colab/DQG13_A31_Test_3_R3_GitHub_Source_Integrity.ipynb`,
-   and **Test 4**, `A31_MCMC/colab/DQG13_A31_Test_4_R27_Transport_Integrity.ipynb`,
-   to verify the committed R3 records and exact R27 transport source files.
-3. Run **Test 5**, `A31_MCMC/colab/DQG13_A31_Test_5_EB_Background_Source_Preflight.ipynb`,
-   to reconstruct the selected R3 v2 moments and build one aggregate six-state
-   background source at the fixed canonical abundance.
-4. Run **Test 6**, `A31_MCMC/colab/DQG13_A31_Test_6_EB_Perturbation_Operator_Preflight.ipynb`,
-   to apply the common R26 scale, check background conservation and test the
-   R27 linear collision/streaming operators at N=6 and N=10. The supplied
-   execution record reports 23 passes and zero review items.
-5. Run **Test 7**, `A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`,
-   to execute the full six-state CLASS momentum and Legendre hierarchies, both R27 21-pair effective Yukawa transport variants, their
-   velocity-resolved kinetic-decoupling boundaries, and the DQG Jordan-frame
-   regular-branch checks. The notebook compares 1,200 versus 800 momentum
-   nodes and (l_{max}=25) versus 17. A full pass requires all 13 numerical
-   checks and produces the spectra, transfer arrays, perturbation histories
-   and a machine-readable result bundle.
-6. Only after the R27 transport input, DQG Jordan-frame metric perturbation
-   source, q-dependent six-state hierarchy and numerical closure checks are
-   complete may the production manifest be advanced. A new canonical-A31
-   Cobaya/CAMB inference is a subsequent, separate run. Existing accepted
-   chains remain unchanged.
+The fixed-density MCMC configuration is separate from Test 7. Test 7 does not start MCMC. Accepted chains and their recorded convergence summaries remain unchanged.

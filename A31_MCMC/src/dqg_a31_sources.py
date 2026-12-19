@@ -71,8 +71,104 @@ class A31OccupationSource:
             raise ValueError("R3 mass vector does not map to the R26 common-scale ledger")
         if not np.array_equal(np.asarray(meta.get("degeneracies",[]),float),DEGENERACIES):
             raise ValueError("R3 degeneracies do not match canonical A31 order")
-        if meta.get("species") is not None and tuple(meta["species"])!=SPECIES:
-            raise ValueError("R3 species registry does not match canonical A31 order")
+        # Preserve the source's descriptive labels, but derive the actual
+        # six CLASS slots from the ordered mass and degeneracy ledgers above.
+        # R3 v2 carries legacy channel labels (for example "0++", "2++", ...)
+        # that are not the Revision 27 A31 state names.  They are not used to
+        # permute f_grid: the validated numerical ledgers define each slot.
+        raw_species = meta.get("species")
+        if raw_species is not None:
+            if isinstance(raw_species, str):
+                try:
+                    decoded = json.loads(raw_species)
+                except (ValueError, TypeError):
+                    decoded = None
+                raw_species = decoded if decoded is not None else [raw_species]
+            if isinstance(raw_species, dict):
+                for key in ("species", "states", "order", "registry",
+                            "species_order", "state_order"):
+                    if key in raw_species:
+                        raw_species = raw_species[key]
+                        break
+                else:
+                    raw_species = list(raw_species.values())
+            if not isinstance(raw_species, (list, tuple)) or len(raw_species) != 6:
+                raise ValueError(
+                    "R3 species metadata must describe six ordered labels; "
+                    f"received {type(raw_species).__name__}"
+                )
+
+            def _species_label(entry):
+                if isinstance(entry, str) and entry.strip():
+                    return entry.strip()
+                if isinstance(entry, dict):
+                    for field in ("symbol", "canonical_symbol", "species_symbol",
+                                  "id", "name", "label", "state", "key"):
+                        value = entry.get(field)
+                        if isinstance(value, str) and value.strip():
+                            return value.strip()
+                return None
+
+            labels = tuple(_species_label(entry) for entry in raw_species)
+            if any(label is None for label in labels) or len(set(labels)) != 6:
+                raise ValueError("R3 species metadata must contain six distinct readable labels")
+
+            def _species_key(label):
+                return re.sub(r"[^a-z0-9]+", "", str(label).strip().lower())
+
+            observed = tuple(_species_key(label) for label in labels)
+            canonical = tuple(_species_key(label) for label in SPECIES)
+            if set(observed) == set(canonical) and observed != canonical:
+                raise ValueError(
+                    "R3 metadata contains the six canonical A31 names in a different "
+                    f"order: {labels}; expected {SPECIES}"
+                )
+
+            meta["_species_registry_raw_labels"] = list(labels)
+            meta["_canonical_species_order"] = list(SPECIES)
+            meta["_species_registry_slot_source"] = (
+                "ordered R3 mass ledger after COMMON_SCALE_R26 and ordered "
+                "degeneracy ledger; both match the Revision 27 A31 registry"
+            )
+            meta["_species_registry_validation"] = (
+                "canonical A31 labels verified"
+                if observed == canonical
+                else "source labels retained; canonical slots verified "
+                     "by ordered mass and degeneracy ledgers"
+            )
+            # If metadata supplies structured species records, validate any
+            # embedded mass and spin degeneracy against the same numerical slot.
+            # Both the original R3 mass scale and the R26 common-scale mass are
+            # accepted; no occupation array is permuted or rewritten.
+            raw_masses = np.asarray(meta["masses_GeV"], float)
+            for index, entry in enumerate(raw_species):
+                if not isinstance(entry, dict):
+                    continue
+                embedded_mass = next(
+                    (entry[key] for key in ("mass_GeV", "mass", "m_GeV", "m0_GeV")
+                     if key in entry), None
+                )
+                embedded_deg = next(
+                    (entry[key] for key in ("degeneracy", "g", "spin_degeneracy")
+                     if key in entry), None
+                )
+                if embedded_mass is not None:
+                    mass_value = float(embedded_mass)
+                    if not (
+                        np.isclose(mass_value, raw_masses[index], rtol=0, atol=3e-10)
+                        or np.isclose(mass_value, MASSES_R26_GEV[index], rtol=0, atol=3e-10)
+                    ):
+                        raise ValueError(
+                            f"R3 species record {index} mass conflicts with both "
+                            "the R3 and R26 canonical ledgers"
+                        )
+                if embedded_deg is not None and not np.isclose(
+                    float(embedded_deg), float(DEGENERACIES[index]), rtol=0, atol=0
+                ):
+                    raise ValueError(
+                        f"R3 species record {index} degeneracy conflicts with the "
+                        "canonical A31 registry"
+                    )
         return cls(a,q*COMMON_SCALE_R26,f,T,digest,str(path),MASSES_R26_GEV.copy(),DEGENERACIES.copy(),float(canonical_Omega_D_h2),COMMON_SCALE_R26,meta)
 
     @property
