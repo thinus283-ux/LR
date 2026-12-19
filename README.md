@@ -44,7 +44,7 @@ The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The single canonical sour
 
 - `A31_MCMC/config/` — fixed-density Cobaya/CAMB configuration.
 - `A31_MCMC/src/` — six-state cosmology component.
-- `A31_MCMC/colab/` — read-only six-state bridge preflight, Drive source transfer, fixed-density Cobaya/CAMB preflight and production runner.
+- `A31_MCMC/colab/` — six-state bridge preflight, fixed-density Cobaya/CAMB preflight and production runner.
 - `A31_MCMC/source_archive/` — R3 source scripts, execution records, inventories, numerical audits and archive verification.
 - `notebooks/` — read-only R3, R27 transport and accepted-inference audit notebooks.
 - `tests/` — automated repository-integrity checks.
@@ -59,9 +59,6 @@ The R3 v1/v2/v3 occupation arrays, R3 production notebook and source programs, A
 - [R26 common-scale A31 ledger](A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json)
 - [Production source manifest](A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json)
 - [Archive verifier](A31_MCMC/source_archive/verify_dqg13_r3_archive.py)
-- [Publish the archive as a GitHub Release asset](notebooks/DQG13_R3_Publish_GitHub_Release.ipynb)
-
-The archive publisher checks the expected file size, SHA-256 and ZIP CRC before upload. Once published, the release-triggered workflow downloads the asset and runs the full numerical verifier.
 
 ## Observational compatibility
 
