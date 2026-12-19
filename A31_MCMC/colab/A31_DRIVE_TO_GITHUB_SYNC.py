@@ -184,6 +184,14 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         sha = digest(data)
         if dest.exists() and hashlib.sha256(dest.read_bytes()).hexdigest() == sha:
+            records.append({
+                "source":source,
+                "relative_path":str(dest.relative_to(archive.parent)),
+                "bytes":len(data),
+                "sha256":sha,
+                "category":category(rel,suffix),
+                "status":"already_archived"
+            })
             return
         if dest.exists():
             dest = dest.with_name(dest.stem + "__" + sha[:10] + dest.suffix)
