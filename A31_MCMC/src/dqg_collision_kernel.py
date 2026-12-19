@@ -164,14 +164,15 @@ class A31R27CollisionRates:
 
     def compute_report(self,n_a=48,n_q=24,mu_order=20,max_k_Mpc_inv=0.2,
                        endpoint_limit=0.1,coverage_limit=0.98):
-        """Check the collisionless tail from the source's own kinetic endpoint.
+        """Check elastic transport after the R3 chemical freeze-out marker.
 
-        R3 stores a fixed-comoving-q tail beginning at a_kinetic_endpoint. A
-        later low-rate crossing is diagnostic only: it cannot be used as the
-        CLASS start unless the distribution has been physically evolved from
-        the R3 endpoint to that crossing. This routine therefore anchors the
-        hierarchy start at the R3 endpoint and requires the R27 rate to remain
-        below the collisionless limit throughout the stored tail.
+        R3 v2 ends its A44 3-to-2 chemical network at x=M0/T_D=150 and then
+        stores a fixed-comoving-q background tail. That marker is not an
+        independently computed elastic 2-to-2 kinetic-decoupling epoch.
+        R27 elastic rates therefore determine a separate later kinetic
+        decoupling candidate. If the candidate is late, perturbation modes
+        must be evolved with a physical collisional operator through horizon
+        entry before any collisionless CLASS handoff is allowed.
 
         Velocity coverage is reported as the collision-event-weighted fraction
         of the R27 optical-depth integral over the post-endpoint interval up to
@@ -180,10 +181,10 @@ class A31R27CollisionRates:
         thermal distribution lies outside the finite tabulated velocity band,
         even when those epochs contribute negligible collision depth.
         """
-        a0=float(self.source.a_grid[0]); akd=self.source.a_kinetic_endpoint
+        a0=float(self.source.a_grid[0]); a_chem=self.source.a_chemical_endpoint
         vmin=float(self.transport.velocity_km_s[0]); vmax=float(self.transport.velocity_km_s[-1])
-        aa=np.unique(np.concatenate((np.geomspace(a0,akd,max(12,n_a//2)),
-            np.geomspace(akd,1.0,max(24,n_a//2)),[akd])))
+        aa=np.unique(np.concatenate((np.geomspace(a0,a_chem,max(12,n_a//2)),
+            np.geomspace(a_chem,1.0,max(24,n_a//2)),[a_chem])))
         qfull=self.source.q_grid_GeV
         qmin=max(float(qfull[1]),float(qfull[-1])*1e-7); qmax=float(qfull[-1])
         x,w=np.polynomial.legendre.leggauss(n_q); t=.5*(x+1)
@@ -206,10 +207,10 @@ class A31R27CollisionRates:
         coverage_history=np.asarray(coverage_history,float)
         total_collision_weight=np.asarray(total_collision_weight,float)
         covered_collision_weight=np.asarray(covered_collision_weight,float)
-        source_index=int(np.argmin(np.abs(aa-akd)))
-        if not np.isclose(aa[source_index],akd,rtol=0,atol=1e-14):
+        source_index=int(np.argmin(np.abs(aa-a_chem)))
+        if not np.isclose(aa[source_index],a_chem,rtol=0,atol=1e-14):
             raise ArithmeticError("R3 kinetic endpoint is absent from the collision-rate grid")
-        post=np.flatnonzero(aa>=akd*(1-1e-12))
+        post=np.flatnonzero(aa>=a_chem*(1-1e-12))
         if not len(post):
             raise ArithmeticError("The collision-rate grid contains no post-endpoint samples")
 
@@ -226,9 +227,19 @@ class A31R27CollisionRates:
         endpoint_q99=float(q99[source_index])
         maximum_post=float(np.max(q99[post]))
 
-        # The R3 distribution is already frozen at akd. The CLASS start must
-        # therefore be akd, not the later candidate decoupling epoch.
-        hierarchy_start=float(akd)
+        # Evaluate the later elastic-decoupling candidate against the requested
+        # k range. If it is sub-horizon, a collisionless CLASS run cannot be
+        # initialized there from primordial adiabatic initial conditions.
+        candidate_e2=(
+            self.omega_r/candidate_a**4+self.omega_b/candidate_a**3+
+            self.omega_D*self._rho_shape_ratio(candidate_a)+self.omega_lambda)
+        candidate_Hconf=candidate_a*self.H0_Mpc_inv*np.sqrt(candidate_e2)
+        candidate_kh=float(max_k_Mpc_inv/candidate_Hconf)
+        candidate_radfrac=float((self.omega_r/candidate_a**4)/candidate_e2)
+
+        # This is the initial surface for collisional perturbation evolution,
+        # not an assertion that the particles are already collisionless.
+        hierarchy_start=float(a_chem)
         Hconf=hierarchy_start*self.H0_Mpc_inv*np.sqrt(
             self.omega_r/hierarchy_start**4+self.omega_b/hierarchy_start**3+
             self.omega_D*self._rho_shape_ratio(hierarchy_start)+self.omega_lambda)
@@ -241,7 +252,7 @@ class A31R27CollisionRates:
         # numerator contains only events whose relative speeds lie in the
         # original R27 table; endpoint-held diagnostic contributions remain
         # in the denominator and never count as measured coverage.
-        tail_mask=(aa>=akd*(1-1e-12))&(aa<=candidate_a*(1+1e-12))
+        tail_mask=(aa>=a_chem*(1-1e-12))&(aa<=candidate_a*(1+1e-12))
         tail_a=aa[tail_mask]
         H_GeV=np.asarray([self.H_Mpc_inv(float(a))*MPC_INV_TO_GEV for a in tail_a])
         total_over_H=total_collision_weight[tail_mask]/H_GeV[:,None]
@@ -264,7 +275,7 @@ class A31R27CollisionRates:
 
         return DecouplingReport(
             aa.tolist(),q.tolist(),rates.tolist(),q99.tolist(),means,
-            coverage,coverage_by.tolist(),float(akd),hierarchy_start,
+            coverage,coverage_by.tolist(),float(a_chem),hierarchy_start,
             endpoint_q99,endpoint_q99,maximum_post,
             float(max_k_Mpc_inv),kh,radfrac,float(kh**2),
             passed,CANONICAL_OMEGA_D_H2,self.source.source_sha256,
@@ -283,7 +294,7 @@ class A31R27CollisionRates:
                  [self.H_Mpc_inv(float(a))*MPC_INV_TO_GEV for a in aa])[:,None]).tolist(),
              "collision_optical_depth_total_by_species":np.asarray(tau_total,float).tolist(),
              "collision_optical_depth_covered_by_species":np.asarray(tau_covered,float).tolist(),
-             "coverage_integration_interval_a":[float(akd),candidate_a],
+             "coverage_integration_interval_a":[float(a_chem),candidate_a],
              "coverage_integration_method":"collision-event-weighted integral in d ln(a), post-R3-endpoint only",
              "relative_velocity_domain_km_s":[vmin,vmax],
              "per_mass_cross_section_converted_with_pair_mean_mass":True,
@@ -299,5 +310,14 @@ class A31R27CollisionRates:
              "first_persistent_collisionless_candidate_a":candidate_a,
              "first_persistent_collisionless_candidate_found":bool(candidate_found),
              "candidate_gamma_over_H_q99":candidate_q99,
+             "first_persistent_kinetic_decoupling_candidate_a":candidate_a,
+             "candidate_k_over_conformal_H_for_requested_k_max":candidate_kh,
+             "candidate_radiation_fraction":candidate_radfrac,
+             "candidate_is_superhorizon_for_requested_k_range":bool(candidate_kh<1e-2),
+             "r3_endpoint_type":"A44 3-to-2 chemical freeze-out marker at x=M0/T_D=150",
+             "r3_endpoint_is_elastic_kinetic_decoupling":False,
+             "hierarchy_start_role":"initial surface for collisional perturbation evolution; not a collisionless CLASS start",
+             "r27_transport_role":"elastic 2-to-2 effective transport moments",
+             "full_q_angle_collision_operator_available_in_runner":False,
              "full_collision_operator_injected_into_metric_hierarchy":False,
              "no_occupation_rescaling":True,"no_mcmc":True})
