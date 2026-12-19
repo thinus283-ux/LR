@@ -91,7 +91,7 @@ def run_all():
             report=rates.compute_report(n_a=12,n_q=8,mu_order=8,max_k_Mpc_inv=.2,
                 endpoint_limit=.1,coverage_limit=.98)
             assert report.details["edge_extrapolation_is_physical_input"] is False
-            assert "coverage is the collision-flux fraction" in report.details["velocity_coverage_policy"]
+            assert "cross-section-weighted collision-rate fraction" in report.details["velocity_coverage_policy"]
             assert report.transport_sha256==r27.source_sha256
             assert report.transport_variant==r27.potential_variants[variant]
             assert report.source_kinetic_endpoint_a==src.a_kinetic_endpoint
