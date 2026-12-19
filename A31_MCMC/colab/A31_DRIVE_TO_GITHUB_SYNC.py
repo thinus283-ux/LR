@@ -8,8 +8,9 @@ from google.colab import drive
 
 REPO_URL = "https://github.com/thinus283-ux/LR.git"
 BRANCH = "main"
-MAX_FILES = 18000
+MAX_FILES = 50000
 MAX_DEPTH = 8
+PROGRESS_EVERY = 200
 MAX_FILE_BYTES = 1_900_000_000
 MAX_ZIP_MEMBER = 500_000_000
 MAX_ZIP_TOTAL = 3_000_000_000
@@ -155,7 +156,10 @@ def main():
     for p in root.iterdir():
         if p.is_dir() and any(t in p.name.lower() for t in FOLDER_TERMS):
             roots.append(p)
-    roots = sorted(set(p.resolve() for p in roots), key=lambda p: str(p).lower())
+    roots = sorted(
+        set(p.resolve() for p in roots),
+        key=lambda p: (p.name.lower() == "colab notebooks", str(p).lower())
+    )
     root_files = [p for p in root.iterdir()
                   if p.is_file() and p.suffix.lower() in ALLOWED | {".zip"}
                   and has_term(p.name) and not SECRET_RE.search(p.name)]
@@ -235,33 +239,90 @@ def main():
         seen.add(p)
         scanned += 1
         if scanned > MAX_FILES:
-            raise RuntimeError("MAX_FILES reached; narrow the Drive search.")
+            raise RuntimeError(
+                f"MAX_FILES={MAX_FILES:,} reached. "
+                "Narrow the selected DQG Drive folders and rerun Test 2."
+            )
+        if scanned % PROGRESS_EVERY == 0:
+            copied_now = sum(
+                x.get("status") in ("copied", "already_archived")
+                for x in records
+            )
+            print(
+                f"  scan progress: {scanned:,} files visited; "
+                f"{copied_now:,} source files selected; "
+                f"{zip_members:,} ZIP members inspected",
+                flush=True
+            )
+
         rel = p.relative_to(root).as_posix()
+        inner_rel = (
+            p.relative_to(project_root).as_posix()
+            if project_root is not None else p.name
+        )
+        is_colab_notebooks = (
+            project_root is not None
+            and project_root.name.lower() == "colab notebooks"
+        )
+        path_hit = has_term(inner_rel) or has_term(p.name)
+
         if any(SECRET_RE.search(x) for x in Path(rel).parts):
             return
+
         suf = p.suffix.lower()
-        if suf == ".zip":
-            inspect_zip(p, rel)
+
+        # The broad Colab Notebooks directory is searched by filename/path
+        # only. Its unrelated notebooks are never opened or copied.
+        if is_colab_notebooks and not path_hit:
             return
+
+        if suf == ".zip":
+            # DQG project archives can have generic ZIP filenames.
+            # ZIP inspection is limited to named project folders.
+            if path_hit or (
+                project_root is not None and not is_colab_notebooks
+            ):
+                inspect_zip(p, rel)
+            return
+
         if suf not in ALLOWED:
             return
-        # Preserve YAML and source under chain folders; do not archive chain samples.
-        if "chains" in [x.lower() for x in p.parts] and suf not in (".yaml",".yml",".py",".ipynb",".json"):
+
+        # Never archive chain samples; preserve only their configs/source files.
+        if "chains" in [x.lower() for x in p.parts] and suf not in (
+            ".yaml", ".yml", ".py", ".ipynb", ".json"
+        ):
             return
+
         size = p.stat().st_size
         if size > MAX_FILE_BYTES:
-            records.append({"source":str(p),"bytes":size,"status":"over_github_file_limit"})
+            records.append({
+                "source": str(p),
+                "bytes": size,
+                "status": "over_github_file_limit"
+            })
             return
-        data = p.read_bytes()
-        named_project = project_root is not None and project_root.name.lower() != "colab notebooks"
-        if not named_project and not has_term(rel):
-            if suf in TEXT and not has_term(data.decode("utf-8",errors="replace")):
+
+        # Binary production inputs are selected by their actual filename/path,
+        # not merely because they happened to sit inside a broadly named folder.
+        if suf in BINARY and not path_hit:
+            return
+
+        if path_hit:
+            data = p.read_bytes()
+        else:
+            # For text/source files, inspect a bounded prefix for DQG terms.
+            # This avoids loading very large unrelated notebook/data files.
+            sample_limit = 256 * 1024 if suf in (
+                ".csv", ".dat", ".txt"
+            ) else 2 * 1024 * 1024
+            with p.open("rb") as handle:
+                sample = handle.read(sample_limit)
+            if not has_term(sample.decode("utf-8", errors="replace")):
                 return
-            if suf not in BINARY:
-                return
+            data = p.read_bytes()
+
         save(data, rel, str(p))
-        if scanned % 250 == 0:
-            print(f"  scanned {scanned:,}; copied {sum(x.get('status')=='copied' for x in records):,}",flush=True)
 
     print("[4/7] Archive project source and numerical inputs",flush=True)
     for p in root_files:
