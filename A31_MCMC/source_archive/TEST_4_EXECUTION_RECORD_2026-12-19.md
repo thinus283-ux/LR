@@ -49,10 +49,10 @@ The stored canonical transport summary reports 18/18 configured checks, no faile
 
 ## Single-abundance handling
 
-The archived transport summary contains a historical run-context density field. Test 4 did not use that field to set the current cosmological abundance. The governing DQG 1.3 fixed-density configuration remains the sole authority for `Omega_D h^2 = 0.1149967320`. Test 5 reads that configuration directly and does not use historical summary density fields to normalize the background source.
+The archived transport summary contains a historical run-context density field. Test 4 did not use that field to set the current cosmological abundance. The governing DQG 1.3 canonical-abundance configuration remains the sole authority for `Omega_D h^2 = 0.1149967320`. Test 5 reads that configuration directly and does not use historical summary density fields to normalize the background source.
 
 ## Scope and preservation
 
-Test 4 was a read-only check of the exact seven documented Drive paths. It did not rerun the transport solver, R3, CAMB, Cobaya or MCMC. The R27 source files were not modified. The accepted inference records and the fixed canonical abundance remain unchanged.
+Test 4 was a read-only check of the exact seven documented Drive paths. It did not rerun the transport solver, R3, CAMB, Cobaya or MCMC. The R27 source files were not modified. The accepted inference records and the canonical abundance remain unchanged.
 
 **Recorded outcome:** 9 passed, 0 review items, complete schema coverage.
