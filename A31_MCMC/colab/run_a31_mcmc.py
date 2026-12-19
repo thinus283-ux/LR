@@ -121,7 +121,7 @@ def run_preflight(config_path: Path, source_dir: Path) -> None:
         if not math.isfinite(logpost):
             raise RuntimeError(f"Preflight posterior is not finite: {logpost}")
         if "omega_D_kin" in sampled_keys:
-            raise RuntimeError("omega_D_kin must remain fixed, not sampled")
+            raise RuntimeError("omega_D_kin is the canonical abundance and is not sampled")
         derived = dict(zip(model.output_params, result.derived))
         if "omch2" not in derived:
             raise RuntimeError("The Cobaya bridge did not return the derived CAMB omch2 input.")
@@ -135,7 +135,8 @@ def run_preflight(config_path: Path, source_dir: Path) -> None:
             )
         print("A31 likelihood preflight posterior:", logpost)
         print("Canonical Omega_D h^2:", f"{CANONICAL_OMEGA_D_H2:.10f}")
-    print("A44 common K32 [GeV^-5]:", f"{A44_K32_GEV_MINUS5:.12f}")
+        print("A44 common K32 [GeV^-5]:", f"{A44_K32_GEV_MINUS5:.12f}")
+        print("A44 abundance consistency residual:", f"{A44_RELATIVE_ABUNDANCE_RESIDUAL:.12e}")
         print("CAMB omch2:", f"{camb_omch2:.10f}")
         print("MCMC sampled parameters:", ", ".join(sampled_keys))
         print("Derived values:", derived)
@@ -172,7 +173,7 @@ def main():
             "The A31 source archive is present, but the physical six-species amplitudes, "
             "phase-space inputs, collision/transport source and cosmology implementation "
             "have not yet been connected to the production Cobaya/CAMB theory. "
-            "The current fixed-abundance configuration is ready, but production MCMC "
+            "The current canonical-abundance configuration is ready, but production MCMC "
             "must wait for that physical source-fed integration."
         )
     source_dir = repo_root / "src"
