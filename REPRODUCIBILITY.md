@@ -6,7 +6,7 @@ This repository preserves the governing theory, source programs, validation note
 
 The A31 cosmology configuration records the one canonical source-fed abundance:
 
-\`Omega_D h² = 0.1149967320\`
+`Omega_D h² = 0.1149967320`
 
 R3 v1/v2/v3 moment outputs retain their documented A44 diagnostic roles. They are not averaged into the canonical value. The original occupation arrays are inspected as stored and are not rescaled.
 
@@ -16,10 +16,10 @@ Python 3.11 is the repository CI runtime. The verification target uses NumPy, Sc
 
 Install the lightweight static-check dependencies:
 
-\`\`\`bash
+```bash
 make install-check-deps
 make verify
-\`\`\`
+```
 
 `make verify` is the same verification entry point used by GitHub Actions. It runs repository-integrity assertions, compiles the A31 Python source, executes the Einstein–Boltzmann numerical regressions, and runs the A31 transport, collisional-kinetics, Test 7 control and A44 rate-solution tests.
 
@@ -37,9 +37,9 @@ These audits inspect and verify the preserved R3, Cobaya, CAMB and MCMC records 
 
 ## Repository checks
 
-\`\`\`bash
+```bash
 make verify
-\`\`\`
+```
 
 These checks cover repository integrity, source syntax, and the tested transport, collisional-moment and CLASS-control contracts. They do not replace the Drive-backed physical Test 7 run.
 
