@@ -235,7 +235,7 @@ def test_test1_record_contains_supplied_output() -> None:
     assert "0.1149967320" in text
 
 
-def test_test2_drive_source_sync_is_non_inference() -> None:
+def test_drive_source_transfer_utility_is_non_inference() -> None:
     nb = read_json(ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb")
     code = "\\n".join("".join(c.get("source", [])) for c in nb["cells"] if c.get("cell_type") == "code")
     assert "A31_DRIVE_TO_GITHUB_SYNC.py" in code
@@ -260,7 +260,7 @@ def main() -> None:
         ("observational prediction policy", test_prediction_policy),
         ("notebook structure and code syntax", test_notebook_json_and_code_syntax),
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
-        ("Test 2 Drive source sync is non-inference", test_test2_drive_source_sync_is_non_inference),
+        ("Drive source transfer utility is non-inference", test_drive_source_transfer_utility_is_non_inference),
     ]
     for name, check in checks:
         check()
