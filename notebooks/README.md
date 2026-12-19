@@ -1,7 +1,10 @@
-# DQG 1.3 notebooks
+# DQG 1.3 reproducibility notebooks
 
-1. `DQG_R27_A31_Transport_Results_Audit.ipynb` — read-only audit of saved R27 pair transport and canonical integration products.
-2. `DQG_R3_Six_Species_Source_Audit.ipynb` — read-only checks of accepted R3-v2 six-species arrays.
-3. `DQG_1_3_Accepted_Inference_Record.ipynb` — displays accepted convergence records without starting another chain.
+| Notebook | Purpose | Execution |
+|---|---|---|
+| `DQG_R3_Six_Species_Source_Audit.ipynb` | Inspect the R3-v2 six-species occupation grid, species abundances, finiteness and grid order. | Read-only |
+| `DQG_1_3_R3_Source_Archive_Audit.ipynb` | Check the R3 v1/v2/v3 source scripts, available Drive arrays, R27 binary input locations and fixed density. | Read-only |
+| `DQG_R27_A31_Transport_Results_Audit.ipynb` | Check the 420-row A31 transport table, collision matrix orders and saved summary records. | Read-only |
+| `DQG_1_3_Accepted_Inference_Record.ipynb` | Display the accepted convergence records. | Read-only |
 
-All notebooks require the corresponding saved Drive datasets. They do not rerun R3 or launch MCMC.
+The audit notebooks do not rerun R3, invoke Cobaya/CAMB or start an MCMC sampler. See the repository-root `REPRODUCIBILITY.md` for setup and execution details.

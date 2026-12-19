@@ -4,15 +4,11 @@
 **Edition:** 12 December 2026  
 **Framework:** Unified four-dimensional Jordan-frame theory
 
-This repository is dedicated to **Dark Quantum Gravity 1.3**. The controlling publication is the Final Integrated Edition, Revision 27.
+Dark Quantum Gravity 1.3 is a four-dimensional Jordan-frame construction with one parent action, one dynamical metric, the Standard Model, a nonminimal Higgs-curvature interaction and one secluded pure SU(2)D gauge sector. The curvature-squared term carries the scalaron degree of freedom.
 
-## Theory architecture
+The physical sequence connects ultraviolet gravity–matter flow and primordial curved-spacetime quantum evolution to SU(2)D confinement, six-state chemistry and relativistic Boltzmann kinetics, cosmological inference, nonlinear halo evolution and galaxy observables. The six A31 configurations retain their state-specific phase-space populations; their stress tensors contribute to one dark-sector source for the common metric.
 
-DQG is a four-dimensional Jordan-frame construction with one parent action, one dynamical metric, the Standard Model, a nonminimal Higgs-curvature interaction and one secluded pure SU(2)D gauge sector. The curvature-squared term carries the scalaron degree of freedom.
-
-The physical sequence connects ultraviolet gravity–matter flow and primordial curved-spacetime quantum evolution to SU(2)D confinement, six-state chemistry and relativistic Boltzmann kinetics, cosmological inference, nonlinear halo evolution and galaxy observables. The six A31 configurations remain individually resolved in their phase-space populations; their stress tensors sum to one dark-sector source for the common metric.
-
-## Revision 27: A31 transport integration
+## Revision 27 research record
 
 - 21 unordered A31 pairs: six self-pairs and fifteen mixed pairs.
 - Two effective spin-independent central Yukawa variants.
@@ -23,28 +19,35 @@ The physical sequence connects ultraviolet gravity–matter flow and primordial 
 - 18/18 configured integration checks passed.
 - Maximum N=6/N=10 common-basis residual: 5.255505659069×10⁻¹⁷.
 
-Appendix J records this as the moment-based integration of effective Yukawa transport moments and distinguishes it from the higher-resolution microscopic differential-amplitude calculation.
+Appendix J records the moment-based integration of effective Yukawa transport moments and distinguishes it from the higher-resolution microscopic differential-amplitude calculation.
 
-## Controlling records
+## Controlling parameter record
 
-| Quantity | Revision 27 reference |
+| Quantity | Revision 27 value |
 |---|---:|
 | Mχ | 3.0 × 10¹³ GeV |
 | ζ | −245.330646335 |
 | gD(Mχ) | 0.5524739133 |
-| Canonical fixed ΩD h² | 0.1149967320 |
+| Fixed ΩD h² | **0.1149967320** |
 | R26 σevent/m₀ | 0.4406590133 cm² g⁻¹ |
 
-The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The six-state order, common-scale masses, R3 source arrays and accepted inference records are specified in the publication. The DQG 1.3 fixed density reference is ΩD h² = 0.1149967320. Original R3 occupation arrays and accepted MCMC records are kept unchanged.
+The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The six-state order, common-scale masses, R3 source arrays and accepted inference records are specified in the Revision 27 publication. The fixed cosmology parameter is recorded in `A31_MCMC/config/dqg13_a31_fixed_density.yaml`. Original R3 occupation arrays and accepted MCMC records remain unchanged.
 
-## Colab notebooks
+## Repository map
 
-- `notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb` — read-only checks of saved R27 transport and integration products.
-- `notebooks/DQG_R3_Six_Species_Source_Audit.ipynb` — read-only checks of the accepted R3-v2 six-species arrays.
-- `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb` — read-only archive and abundance-control audit for the R3 execution scripts and available Drive inputs.
-- `notebooks/DQG_1_3_Accepted_Inference_Record.ipynb` — displays the accepted convergence records without launching a new inference chain.
+- `A31_MCMC/config/` — fixed-density Cobaya/CAMB configuration.
+- `A31_MCMC/src/` — six-state cosmology component.
+- `A31_MCMC/colab/` — Colab setup, source-archive transfer and execution entry points.
+- `A31_MCMC/source_archive/` — R3 source scripts, execution records, inventories and archive manifests.
+- `notebooks/` — read-only R3, R27 transport and accepted-inference audit notebooks.
+- `tests/` — automated repository-integrity checks.
+- `.github/workflows/` — continuous integration for source/configuration/notebook integrity.
 
-These notebooks inspect existing Drive outputs. They do not rerun R3, launch Cobaya/CAMB or start MCMC.
+## Reproducibility
+
+Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md). It identifies the read-only audit path, the fixed-density configuration, software requirements and the exact commands used for static repository checks.
+
+The audit notebooks inspect saved numerical outputs. They do not start new R3 runs, Cobaya/CAMB chains or MCMC sampling. The separate A31 runner has an explicit source-readiness gate and writes any permitted run into a new directory.
 
 ## Citation
 
