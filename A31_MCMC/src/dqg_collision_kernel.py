@@ -83,13 +83,33 @@ class A31R27CollisionRates:
         e2=self.omega_r/a**4+self.omega_b/a**3+self.omega_D*shape+self.omega_lambda
         return self.H0_Mpc_inv*np.sqrt(e2)
 
+    @staticmethod
+    def _edge_hold_transport(table_velocity_km_s, table_sigma, vrel_km_s):
+        """Interpolate measured nodes and hold endpoint values outside the grid.
+
+        Endpoint holding is used only to form a finite diagnostic rate estimate.
+        It is NOT treated as measured coverage: rate_at separately records the
+        collision-flux fraction whose relative velocities lie inside the
+        original R27 tabulation. The production gate remains closed whenever
+        that in-grid fraction is below the declared coverage threshold.
+        """
+        velocity=np.asarray(table_velocity_km_s,float)
+        values=np.asarray(table_sigma,float)
+        query=np.asarray(vrel_km_s,float)
+        if velocity.ndim!=1 or values.shape!=velocity.shape or velocity.size<2:
+            raise ValueError("R27 transport interpolation requires matching one-dimensional velocity and cross-section arrays")
+        if not np.all(np.isfinite(velocity)) or not np.all(np.isfinite(values)):
+            raise ValueError("R27 transport interpolation received non-finite data")
+        if np.any(np.diff(velocity)<=0) or np.any(values<0):
+            raise ValueError("R27 transport nodes must increase and cross sections must be nonnegative")
+        return np.interp(query,velocity,values,left=float(values[0]),right=float(values[-1]))
+
     def sigma_transport_GeV2(self,i,j,vrel_km_s):
         pair=(min(i,j),max(i,j))
         index=self.pair_index[pair]
         table=(self.transport.sigma_V_over_mean_mass_cm2_g[index,self.variant_index]
                if i==j else self.transport.sigma_T_over_mean_mass_cm2_g[index,self.variant_index])
-        sigma_over_mass=np.interp(np.asarray(vrel_km_s,float),self.transport.velocity_km_s,
-                                  table,left=0.0,right=0.0)
+        sigma_over_mass=self._edge_hold_transport(self.transport.velocity_km_s,table,vrel_km_s)
         mean_mass_GeV=0.5*(self.source.masses_GeV[i]+self.source.masses_GeV[j])
         return sigma_over_mass*mean_mass_GeV*GEV_TO_GRAM/GEV_INV2_TO_CM2
 
@@ -117,7 +137,12 @@ class A31R27CollisionRates:
                     dot=np.maximum(dot,mi*mj)
                     vrel=C_KM_S*np.sqrt(np.maximum(1-(mi*mj/dot)**2,0.0))
                     vm=np.sqrt(np.maximum(dot*dot-mi*mi*mj*mj,0))/np.maximum(e1*E2[:,None],1e-300)
-                    sigma_over_mass=np.interp(vrel,self.transport.velocity_km_s,table,left=0.0,right=0.0)
+                    # Never map out-of-grid velocities to zero cross section:
+                    # that creates a false collisionless epoch. Endpoint-hold
+                    # gives a finite diagnostic estimate; the flux-weighted
+                    # in-grid fraction below remains the strict production gate.
+                    sigma_over_mass=self._edge_hold_transport(
+                        self.transport.velocity_km_s,table,vrel)
                     sigma=sigma_over_mass*conversion
                     inside=(vrel>=vmin)&(vrel<=vmax)
                     gamma[i,n]+=np.sum(partner[:,None]*wm[None,:]*vm*sigma)
@@ -187,4 +212,9 @@ class A31R27CollisionRates:
              "a_grid_for_coverage_history":aa.tolist(),"relative_velocity_domain_km_s":[vmin,vmax],
              "per_mass_cross_section_converted_with_pair_mean_mass":True,
              "transport_mass_convention":self.transport_mass_convention,
+             "velocity_interpolation_policy":"linear interpolation inside R27 nodes; constant endpoint hold outside for diagnostic rates only",
+             "velocity_coverage_policy":"coverage is the collision-flux fraction inside the original tabulated interval; extrapolated contributions never count as covered",
+             "edge_extrapolation_is_physical_input":False,
+             "edge_extrapolated_flux_fraction_by_species":(1.0-np.asarray(csp,float)).tolist(),
+             "full_collision_operator_injected_into_metric_hierarchy":False,
              "no_occupation_rescaling":True,"no_mcmc":True})
