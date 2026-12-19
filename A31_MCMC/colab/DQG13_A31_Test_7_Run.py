@@ -70,7 +70,7 @@ def locate_physical_amplitude_archives(PhysicalAmplitudeArchive):
         ROOT/"DQG_A31_GITHUB_UPLOAD"/"01_R27_21pair_effective_yukawa",
         ROOT/"DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA",
     ]
-    tokens=("amplitude","amp_","_amp","matrixelement","matrix_element","m2_","scattering_amplitude")
+    tokens=("amplitude","amp_","_amp","matrixelement","matrix_element","m2_","scattering_amplitude","yukawa","r26","pair_amplitude")
     candidates=[]
     for folder in roots:
         if folder.is_dir():
