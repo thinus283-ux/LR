@@ -21,7 +21,7 @@ The recovered six-state Cobaya component remains an aggregate moment-shape bridg
 ## Colab execution order
 
 1. Run `colab/DQG13_A31_Bridge_Preflight.ipynb`.
-2. Run `colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb` to archive the original Drive source files and numerical inputs with checksums.
+2. Run `colab/DQG13_A31_Test_2_Drive_Source_Sync.ipynb` to archive the original Drive source files and numerical inputs with SHA-256 verification.
 3. Run `../notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb` and `../notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb` to verify the saved inputs and transport outputs.
 4. Complete the physical source-fed Einstein-Boltzmann connection and update the source manifest only after all input hashes and interfaces are verified.
 5. Run `colab/DQG13_A31_MCMC.ipynb` for the Cobaya/CAMB one-point likelihood preflight and four-chain inference. The notebook remains held until step 4 is complete.
