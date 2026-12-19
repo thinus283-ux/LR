@@ -39,6 +39,7 @@ Appendix J records the moment-based integration of effective Yukawa transport mo
 | gD(Mχ) | 0.5524739133 |
 | Fixed ΩD h² | **0.1149967320** |
 | R26 σevent/m₀ | 0.4406590133 cm² g⁻¹ |
+| Common A44 K₃₂ | 2.2669148047 × 10³ GeV⁻⁵ |
 
 The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The single canonical source-fed abundance is `0.1149967320`. The three lower R3 v1/v2/v3 moment sums remain preserved as A44 effective kinetic-equilibrium diagnostics; they are not the physical source-fed spectrum, are not averaged, and do not define a second cosmological abundance. No original R3 occupation array is rescaled, and accepted MCMC records remain unchanged. The R26 common-scale state masses are recorded in `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json`.
 
