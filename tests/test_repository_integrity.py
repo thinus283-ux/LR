@@ -305,7 +305,8 @@ def test_ctp_derivation_and_r0_r5_closure_scope() -> None:
     assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in root
     assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in register
     assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in current
-    assert "full frequency-dependent non-Abelian matrix CTP/2PI calculation is not recorded as executed" in chapter
+    assert "The full DQG CTP numerical solution would require the physical common initial density operator" in chapter
+    assert "not relabelled as the full matrix-valued CTP/2PI solution" in chapter
     assert "current physical six-state collisional mode-time hierarchy" in chapter
     assert "executed R0 calculation is closed within its documented H96/K24 finite-band" in chapter
     assert "S_J=-" in chapter
