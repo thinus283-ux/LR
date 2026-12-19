@@ -2,94 +2,71 @@
 
 **Date:** 19 December 2026  
 **Notebook:** `A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`  
-**Notebook commit reported by the supplied run:** `23ca1388190e68044d9c173eaf17cb9071319830`  
-**Supplied Colab outcome:** `AWAITING_PHYSICAL_SOURCE_OR_SOLVER`
+**Canonical abundance:** `Omega_D h^2 = 0.1149967320`
 
-## Execution summary
+## Current Test 7 implementation
 
-```text
-TEST 7 SUMMARY
-Status: AWAITING_PHYSICAL_SOURCE_OR_SOLVER
-Passed checks: 3
-Review items: 3
-Physical inputs ready: False
-Metric/hierarchy solver sources ready: False
-Full physical hierarchy executed: NO
-Canonical Omega_D h^2: 0.1149967320
-MCMC started: NO
-Production source manifest changed: NO
-```
+Test 7 now uses the exact maintained R27 A31 effective transport archive:
 
-## Passed checks
+`MyDrive/DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA/DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz`
 
-1. Test 6 handoff: `PASS_LINEAR_KINETIC_OPERATOR_PREFLIGHT`, 23 passed, zero review items, and the Test 6 output bundle SHA-256 matched the digest in its result JSON.
-2. R3 v2 and R27 production-source identities: all four source files matched the recorded SHA-256 values:
-   - R3 v2: `06a743d8755744e19f71d5993ea8e65b370eb3e78508dedbd219822aa06ef3f3`
-   - R27 pair NPZ: `707919e8724a3cdcd943082f67c4dbff7cdc322a29c0fc6b92f3f31adf52416d`
-   - R27 canonical collision NPZ: `749f30a8ad8d4f46a56558f00af06d11734f324518bb75485bc4fe4b122e9a93`
-   - R27 pair CSV: `fd231baa5e84952fabbd209fa2d189e5c506a324f76ad42bd739a25f6e720c41`
-3. Six-state R3 v2 phase-space schema: `a_grid`, `q_grid_GeV` and `f_grid` found; occupation shape `(459, 6, 2401)`, increasing grids and finite nonnegative values.
+The archive represents the 21 unordered species pairs, two recorded effective Yukawa potential variants, and ten relative-velocity nodes. It contains the velocity-dependent `sigma_T_over_mean_mass_cm2_g` and `sigma_V_over_mean_mass_cm2_g` tables, the six-state mass and degeneracy registry, and the closure record.
 
-## Review items
+The six-state kinetic calculation uses the existing transport data directly:
+- identical-state pairs use the viscosity cross-section `sigma_V/m`;
+- mixed-state pairs use the momentum-transfer cross-section `sigma_T/m`;
+- the stored cross-section-per-mass values are converted to natural units using the pair mean rest mass;
+- relative collision speeds are computed from the relativistic invariant product and mapped onto the stored R27 velocity nodes;
+- both potential variants are evaluated independently;
+- the later valid decoupling boundary is selected as the common CLASS hierarchy start, and the two-variant velocity-coverage history is checked through that boundary.
 
-1. **Separate physical elastic-amplitude archive not located.** The bounded Drive discovery inspected 35 DQG/A31/R27-named roots and found zero candidate NPZ files with the configured amplitude/elastic/matrix-element/differential filename tokens. This records the outcome of that discovery pass; it does not assert that no such file exists elsewhere in Drive under another folder or filename. Required handoff: the physical archive with an increasing Mandelstam-s grid, a cos(theta) grid, 21 canonical spin-averaged `|M_ij(s,cos(theta))|^2` blocks, and metadata declaring spin averaging and the identical-final-state convention.
-2. **Jordan-frame metric perturbation source module not present** at `A31_MCMC/src/dqg_jordan_metric_perturbations.py`.
-3. **Source-selected six-state Einstein–Boltzmann module not present** at `A31_MCMC/src/dqg_source_selected_einstein_boltzmann.py`.
+The R3 v2 occupation input remains at:
 
-The effective R27 420-row Yukawa transport table and the 72x72/120x120 moment matrices were verified in earlier tests. They are not relabelled as the separate physical differential-amplitude archive required by the momentum-dependent linear collision kernel.
+`MyDrive/DQG13_R3_IndependentEntropy_v2/DQG13_R3_v2_six_species_f_q_a.npz`
 
-## Test completion state
+Its expected SHA-256 remains:
 
-**Test 7 is executed as a source-readiness gate, but its closure conditions are not met.** No physical metric-coupled Einstein–Boltzmann mode integration was performed. The DQG Jordan-frame metric equations and the six-state Newtonian-gauge hierarchy remain the implementation target, including the q-dependent collision kernel and summed six-state stress-energy sourcing the common metric.
+`06a743d8755744e19f71d5993ea8e65b370eb3e78508dedbd219822aa06ef3f3`
 
-The required next steps are to locate and SHA-verify the distinct physical amplitude archive; implement the Jordan-frame metric perturbation source from the DQG field equations; implement the six-state q-dependent Newtonian-gauge hierarchy and collision kernel; then execute and verify the physical hierarchy.
+The Test 6 handoff remains required and must retain its recorded 23 passed checks and zero review items. No R3 occupation array is rescaled or modified. The one canonical abundance remains unchanged, and accepted MCMC chains are not modified or rerun.
 
-The sole fixed abundance remains `Omega_D h^2 = 0.1149967320`. No source arrays, accepted MCMC chains or production manifest were modified. No MCMC was started.
+## Historical first input-selection attempt
 
-## Overall sequence status
+The first Test 7 attempt stopped before the collision-rate calculation and before CLASS integration. Its resolver was looking for a separate 21-block differential-amplitude file with Mandelstam-`s` and `cos(theta)` grids. It also treated unrelated paths in the production shortlist as candidate amplitude files. The resulting output showed the three R3 occupation archives and many unrelated NPZ files being rejected for not having that amplitude schema.
 
-Tests 1 and 3–6 have recorded successful execution results. Test 7 has the partial source-readiness result above and is not marked closed.
+That was a source-selection mismatch, not a CLASS hierarchy result. The 420-row R27 effective transport table and the 72×72/120×120 collision matrices were already recorded in the earlier R27 tests. The Test 7 kinetic path has therefore been changed to consume the existing R27 transport table directly. It is not relabelled as a differential-amplitude archive.
 
+## Corrected solver components
 
-## Full Einstein–Boltzmann solver implementation
+The corrected execution uses:
 
-The source-readiness run above remains as the historical record of that execution. The full Test 7 solver has since been added to the repository:
+- `A31_MCMC/src/dqg_a31_sources.py` — canonical R3 v2 occupation reader and R27 transport archive reader.
+- `A31_MCMC/src/dqg_collision_kernel.py` — two-variant six-state collision-rate calculation, velocity-domain coverage and kinetic-decoupling report.
+- `A31_MCMC/src/dqg_jordan_metric_perturbations.py` — Jordan-frame vacuum branch and metric-constraint calculations.
+- `A31_MCMC/src/dqg_class_eb.py` — six separate CLASS non-cold species, full momentum/Legendre hierarchy, spectra and transfer outputs, and source-fed Jordan-frame response checks.
+- `A31_MCMC/colab/DQG13_A31_Test_7_Run.py` — source selection, both-variant convergence comparison, common hierarchy-start selection and the 13-check result record.
 
-- `A31_MCMC/src/dqg_a31_sources.py`
-- `A31_MCMC/src/dqg_jordan_metric_perturbations.py`
-- `A31_MCMC/src/dqg_collision_kernel.py`
-- `A31_MCMC/src/dqg_class_eb.py`
-- `A31_MCMC/colab/DQG13_A31_Test_7_Run.py`
+The CLASS stage is only entered after the two R27 variant reports meet the kinetic, velocity-coverage, radiation-era and super-horizon gates. If those gates are not met, Test 7 writes a pending kinetic result and does not claim a full Einstein–Boltzmann pass.
 
-The Colab notebook now executes the physical calculation rather than stopping at file-presence checks. It validates the 21 differential-amplitude blocks, calculates the q-resolved collision rate and the super-horizon kinetic boundary, and evolves six independent full-momentum NCDM species with the CLASS Einstein–Boltzmann system. The Jordan-frame trace is evaluated from the six state-resolved density/pressure moments and the baryon trace; the scalaron and Higgs-curvature corrections are bounded on the regular cosmological branch.
+The CLASS stage runs three comparisons: 1,200 momentum nodes with (l_{max}=25), 800 momentum nodes with (l_{max}=25), and 1,200 momentum nodes with (l_{max}=17). It compares TT/EE/TE, lensing and linear (P(k)), and checks reproduction of the one canonical dark abundance.
 
-The primary CLASS run uses 1,200 momentum nodes and `l_max_ncdm=25`. Separate comparison runs use 800 momentum nodes and `l_max_ncdm=17`. The notebook records 13 closure checks covering source integrity, physical collision coverage, kinetic-boundary convergence, Jordan-frame constraints, canonical density, CMB/lensing spectra and linear matter power.
+The CLASS implementation evolves the six NCDM hierarchies and evaluates the Jordan-frame scalaron/Higgs correction against the resulting metric transfer solution. It does not report a non-negligible extra Jordan source term inside CLASS; the regular cosmological branch is required to remain within its declared GR-limit bounds.
 
-The repository's local numerical-contract test is `tests/test_dqg_einstein_boltzmann.py`. Its synthetic input test checks source immutability, canonical density, amplitude schema, pair transport, kinetic-boundary outputs, CLASS PSD generation and Jordan-frame source response. A local unit-test pass is not counted as the physical CLASS execution.
+## Automated verification
 
-**Physical execution status:** awaiting the user's Colab run with the actual R3 v2 occupation NPZ and physical 21-pair amplitude archive. The production manifest remains fail-closed until the resulting output reports `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE` with all 13 checks passed. No accepted MCMC chain is changed and no new MCMC is started.
+**Latest repository verification:** GitHub Actions run #151, ID `50504334727`, commit `f4fa5dfdaa154db83ff37c2294899d6cbbfcee92`.
 
-## Source-index resolution and automated solver verification
+Result:
+- repository integrity: **14/14 passed**;
+- R27 transport-fed Einstein–Boltzmann unit checks: **PASS**;
+- Python compilation of the A31 source tree: **PASS**.
 
-The Test 7 runner now reads the JSON and text members of the production shortlist, extracts referenced NPZ/ZIP paths, resolves those paths against the mounted A31 source locations, and inspects named nested archives. The A31 inventory is bounded to A31/R3/R27 source directories. A candidate is accepted only after its actual arrays and metadata pass the physical 21-pair differential-amplitude schema; the 420-row R27 transport table and moment matrices are not accepted as differential amplitudes.
+The unit suite exercises the R27 21-pair × two-variant × ten-velocity schema, pair-order canonicalization, both six-state rate calculations, kinetic report generation and coverage histories, CLASS PSD writing, and Jordan-frame numerical contracts. This is software and numerical-contract verification; it is not a physical Colab CLASS execution.
 
-The Test 7 notebook refreshes the current repository checkout before execution, so the latest source resolver and solver files are used on a rerun.
+## Physical execution status
 
-**Repository verification:** GitHub Actions run 123 (`50501900604`) completed successfully. All 14 repository-integrity checks passed, including the Einstein–Boltzmann synthetic numerical-contract tests and the JSON/TXT shortlist-index path-resolution test. Python compilation of the A31 source tree also passed.
+**The corrected physical Colab run is still pending.** The first attempt did not reach the collision kernel or CLASS. The corrected notebook is now connected to the existing R27 transport input, and the automated solver checks pass. The physical result must still be generated by executing the updated Colab notebook against the user's mounted R3 v2, R27 transport and Test 6 files.
 
-This is code and source-resolution verification. It is not the physical six-state hierarchy run. The supplied production-shortlist ZIP contained only `A31_PRODUCTION_SHORTLIST.json` and `A31_PRODUCTION_SHORTLIST.txt`; no differential-amplitude NPZ was a direct archive member. The updated runner follows any exact archive paths recorded in those index files on the next Colab execution.
+A full closure is recorded only when the physical run outputs `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE` with all 13 checks passed and writes the CMB/lensing spectra, linear matter transfer, perturbation arrays and result JSON.
 
-**Physical execution remains pending** until the resolver identifies exactly one actual 21-pair spin-averaged differential-amplitude archive and the resulting CLASS hierarchy completes its 13 physical closure checks. No abundance or accepted MCMC chain was changed.
-
-
-## Corrected Test 7 input and kinetic-rate path
-
-The first Test 7 runner required an s,cos(theta)-resolved 21-block differential-amplitude file. The supplied production archive contains the R3 occupation candidates, the two R27 transport packages, and unrelated NPZ candidates, but does not contain that specific differential-amplitude schema. Treating every indexed NPZ path as an amplitude candidate caused the occupation arrays and other data products to be rejected in turn.
-
-The runner has therefore been changed to use the already-recorded R27 input at DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA/DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz. It validates all 21 unordered pairs, both potential variants, ten relative-velocity nodes, sigma_T/m, sigma_V/m, the canonical six-state degeneracies and mass convention, and the archive closure record. The collision kernel uses sigma_V for identical-state pairs and sigma_T for mixed pairs, converts the stored cross-section-per-mass values to natural units using the pair mean rest mass, and evaluates the relativistic invariant relative speed against the stored velocity grid.
-
-Both potential variants are evaluated separately. The later valid decoupling boundary is used as the common start for the collisionless CLASS hierarchy; the combined gate also checks velocity-grid coverage for both variants. The R3 v2 source array, canonical abundance, and accepted MCMC records remain unchanged.
-
-Automated verification: GitHub Actions run 136 (50503666217) passed all 14 repository-integrity checks. The R27 transport reader, two-variant six-species rate calculation, exact source paths, CLASS PSD writer, and Jordan-frame numerical contracts passed the synthetic unit suite. This does not yet represent a physical Colab CLASS result.
-
-Physical run status: pending the next Colab execution with the corrected R27 transport input. This execution will report the numerical decoupling boundary and velocity-grid coverage before starting the three CLASS hierarchy comparisons. The R27 effective transport table is the kinetic input used here; this record does not relabel it as a differential-amplitude calculation.
+No new MCMC has been started. Accepted MCMC chains remain unchanged. No production manifest has been advanced by this Test 7 update.
