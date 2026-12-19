@@ -34,6 +34,13 @@ def has_term(s):
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
+def digest_file(path):
+    h=hashlib.sha256()
+    with open(path,"rb") as handle:
+        for block in iter(lambda:handle.read(1024*1024),b""):
+            h.update(block)
+    return h.hexdigest()
+
 def run(cmd, cwd=None, env=None):
     print("$", " ".join(map(str,cmd)), flush=True)
     subprocess.run(list(map(str,cmd)), cwd=cwd, env=env, check=True)
@@ -252,7 +259,7 @@ def main():
         if f.is_file() and f.stat().st_size >= LFS_THRESHOLD:
             relative=f.relative_to(repo).as_posix()
             run(["git","lfs","track",relative],cwd=repo)
-            lfs_files.append({"path":relative,"bytes":f.stat().st_size,"sha256":hashlib.sha256(f.read_bytes()).hexdigest()})
+            lfs_files.append({"path":relative,"bytes":f.stat().st_size,"sha256":digest_file(f)})
     manifest["git_lfs_files"]=lfs_files
     manifest["git_lfs_threshold_bytes"]=LFS_THRESHOLD
     (repo/"A31_MCMC"/"source_archive"/"SOURCE_ARCHIVE_MANIFEST.json").write_text(
@@ -262,7 +269,7 @@ def main():
     print("[6/7] Commit archive",flush=True)
     run(["git","config","user.name","DQG A31 Source Archive"],cwd=repo)
     run(["git","config","user.email","dqg-a31-archive@users.noreply.github.com"],cwd=repo)
-    run(["git","add","A31_MCMC/source_archive"],cwd=repo)
+    run(["git","add","A31_MCMC/source_archive",".gitattributes"],cwd=repo)
     chk=subprocess.run(["git","diff","--cached","--quiet"],cwd=repo,check=False)
     if chk.returncode != 0:
         run(["git","commit","-m","Archive DQG A31 six-species and source inputs"],cwd=repo)
