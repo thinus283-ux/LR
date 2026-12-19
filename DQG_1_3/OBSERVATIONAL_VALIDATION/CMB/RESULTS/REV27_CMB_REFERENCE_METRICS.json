@@ -40,8 +40,8 @@
       "R_minus_1": 0.023271,
       "stored_samples": 33691,
       "weighted_draws": 93002,
-      "Omega_D_h2": 0.1088852251,
-      "abundance_link": "earlier_abundance"
+      "status": "historical comparison record; not used as a current DQG 1.3 abundance or parameter set",
+      "provenance": "Original run-input details remain preserved in A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json"
     }
   ],
   "scope": {
