@@ -41,14 +41,31 @@ def test_source_manifest() -> None:
         "DQG13_R3_v3_execution.py",
     }
     for item in scripts:
-        digest = item["uploaded_source_sha256"]
+        blob_sha = item["github_blob_sha"]
+        assert len(blob_sha) == 40 and all(ch in "0123456789abcdef" for ch in blob_sha)
+
+    arrays = manifest["r3_original_arrays"]
+    assert {item["branch"] for item in arrays} == {"R3_v1", "R3_v2", "R3_v3"}
+    for item in arrays:
+        digest = item["sha256"]
         assert len(digest) == 64 and all(ch in "0123456789abcdef" for ch in digest)
+        assert item["shape"][1] == 6
+
+    matrix_ref = manifest["separate_matrix_reference"]
+    assert matrix_ref["arrays"]["6_0"] == [72, 72]
+    assert matrix_ref["arrays"]["10_0"] == [120, 120]
+    assert "not substituted" in matrix_ref["note"]
 
 
 def test_r3_source_syntax() -> None:
     source_dir = ROOT / "A31_MCMC/source_archive/R3_execution"
     for path in sorted(source_dir.glob("DQG13_R3_v*_execution.py")):
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+
+
+def test_archive_verifier_syntax() -> None:
+    path = ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py"
+    ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
 
 
 def test_notebook_json_and_code_syntax() -> None:
@@ -72,6 +89,7 @@ def main() -> None:
         ("fixed density", test_fixed_density),
         ("R3 source manifest", test_source_manifest),
         ("R3 Python source syntax", test_r3_source_syntax),
+        ("R3 archive verifier syntax", test_archive_verifier_syntax),
         ("notebook structure and code syntax", test_notebook_json_and_code_syntax),
     ]
     for name, check in checks:

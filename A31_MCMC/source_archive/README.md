@@ -22,6 +22,9 @@ The original R3 occupation arrays and their recorded numerical outputs are prese
 
 ## Numerical inputs
 
-The original occupation arrays and the R27 transport binaries remain in their supplied Drive locations. Their paths and array specifications are recorded in the source inventory. The uploaded R3 v1 array copy is separately identified by its own byte size and SHA-256 in `R3_EXECUTION_ARCHIVE_MANIFEST.json`.
+The original R3 v1/v2/v3 occupation arrays have now been checked directly. Their exact sizes, SHA-256 hashes, grid shapes and moment-recomputation residuals are recorded in `R3_EXECUTION_ARCHIVE_MANIFEST.json` and `R3_NUMERICAL_AUDIT_2026-12-19.md`. The separate Apex 6.89 matrix reference is recorded with its own source scope.
 
 Existing accepted inference records are retained unchanged. No new MCMC chain is launched by this archive.
+
+
+A companion numerical package is named `DQG13_R3_A31_Original_Data_Archive_2026-12-19.zip`. It contains the supplied R3 arrays, production notebook/source programs, A44 registry material, and the separately scoped Apex 6.89 matrix reference.

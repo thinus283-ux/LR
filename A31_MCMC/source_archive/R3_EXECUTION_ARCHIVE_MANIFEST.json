@@ -1,29 +1,26 @@
 {
   "manifest_version": "1.0",
-  "generated_at_utc": "2026-12-19T09:35:00Z",
+  "generated_at_utc": "2026-12-19T09:55:00Z",
   "theory": "Dark Quantum Gravity 1.3",
   "canonical_fixed_abundance": {
     "Omega_D_h2": 0.114996732,
-    "role": "single fixed density reference in the DQG 1.3 cosmology configuration"
+    "role": "single fixed density in the A31 cosmology configuration"
   },
   "original_R3_execution_scripts": [
     {
       "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v1_execution.py",
       "github_blob_sha": "e21784a92fb263a448194f82cb767730993b4f41",
-      "uploaded_source_sha256": "a67457595d840c66af2268285a95b3892a3db5a40671b7624f992cfe3825e3fd",
-      "uploaded_source_bytes": 32417
+      "bytes": 32416
     },
     {
       "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v2_execution.py",
       "github_blob_sha": "5948223cb11e04e8677b2f3d5ce919d5779eaca8",
-      "uploaded_source_sha256": "1bf58f2c3ead74e58a3f130a9f851b77d762cfe6883d2f603e2a31eb9b80204d",
-      "uploaded_source_bytes": 36299
+      "bytes": 36298
     },
     {
       "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v3_execution.py",
       "github_blob_sha": "858c896007a72c6863a1c065cd0384f47854f5aa",
-      "uploaded_source_sha256": "5816e9df6c5d80e6a175eab362f0418230f4b9541be7224c0f3c9d4c2a1f9d4b",
-      "uploaded_source_bytes": 41581
+      "bytes": 41580
     }
   ],
   "uploaded_R3_v1_array_copy": {
@@ -61,8 +58,74 @@
   ],
   "preservation": {
     "original_R3_arrays_modified": false,
+    "abundance_rescaling_applied": false,
     "accepted_MCMC_chains_modified": false,
     "MCMC_rerun": false,
-    "R3_rerun": false
+    "R3_solver_rerun": false
+  },
+  "r3_original_arrays": [
+    {
+      "branch": "R3_v1",
+      "filename": "DQG13_R3_A31_six_species_f_q_a.npz",
+      "bytes": 41517694,
+      "sha256": "fd7939bc979bc06b2ceb220196cd7fc49eb8a7f441648405263e4fef8f440cba",
+      "shape": [
+        419,
+        6,
+        2400
+      ],
+      "Omega_D_h2_from_saved_species_sum": 0.10796111354043984
+    },
+    {
+      "branch": "R3_v2",
+      "filename": "DQG13_R3_v2_six_species_f_q_a.npz",
+      "bytes": 44163006,
+      "sha256": "943bdf0524f57fc9ba242043dcbfbf84868daa899684e82609fab1a164e01b96",
+      "shape": [
+        459,
+        6,
+        2401
+      ],
+      "Omega_D_h2_from_saved_species_sum": 0.10934552155672378
+    },
+    {
+      "branch": "R3_v3",
+      "filename": "DQG13_R3_v3_moment_projected_f_q_a.npz",
+      "bytes": 88746281,
+      "sha256": "bb641dd8f160d2288bcd143e5eea04ad055a6a77501e9acde89e1e04e1e6f9a8",
+      "shape": [
+        2099,
+        6,
+        1201
+      ],
+      "Omega_D_h2_from_saved_species_sum": 0.10934904014629283
+    }
+  ],
+  "separate_matrix_reference": {
+    "filename": "collision_matrices688.npz",
+    "scope": "Apex 6.89 post-chemistry classical dilute elastic mixture with an isotropic common event cross section",
+    "bytes": 84032,
+    "sha256": "1d6c1d83296bdf854498500cd6d8133f4c2574757fa20419501b94b8693c8a37",
+    "arrays": {
+      "6_0": [
+        72,
+        72
+      ],
+      "6_2": [
+        72,
+        72
+      ],
+      "10_0": [
+        120,
+        120
+      ]
+    },
+    "note": "Retained in its Apex 6.89 reference scope; not substituted for the R27 A31 canonical collision-matrix output."
+  },
+  "data_archive_bundle": {
+    "filename": "DQG13_R3_A31_Original_Data_Archive_2026-12-19.zip",
+    "bytes": 174561679,
+    "sha256": "fa415da2cb2050971a32c5a5c03a927d056646a67dc12ecefe116f680cf3d8b9",
+    "contents": "Original R3 v1/v2/v3 arrays, R3 production notebook and source scripts, A44 registry/source records, and separate Apex 6.89 elastic reference data."
   }
 }
