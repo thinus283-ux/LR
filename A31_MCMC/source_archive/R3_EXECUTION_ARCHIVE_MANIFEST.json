@@ -4,8 +4,7 @@
   "theory": "Dark Quantum Gravity 1.3",
   "canonical_fixed_abundance": {
     "Omega_D_h2": 0.114996732,
-    "role": "single canonical fixed source-fed density in the DQG 1.3 cosmology record",
-    "provenance": "Accepted source-fed DQG 1.2 reference carried into DQG 1.3",
+    "role": "single canonical fixed source-fed DQG density",
     "sampled": false
   },
   "original_R3_execution_scripts": [
@@ -43,7 +42,6 @@
     "species_count": 6,
     "all_numeric_arrays_finite": true,
     "f_grid_nonnegative": true,
-    "stored_Omega_D_h2": 0.10796111354043984,
     "included_as_GitHub_binary": false
   },
   "original_drive_inventory_entry": {
@@ -75,8 +73,7 @@
         419,
         6,
         2400
-      ],
-      "Omega_D_h2_from_saved_species_sum": 0.10796111354043984
+      ]
     },
     {
       "branch": "R3_v2",
@@ -87,8 +84,7 @@
         459,
         6,
         2401
-      ],
-      "Omega_D_h2_from_saved_species_sum": 0.10934552155672378
+      ]
     },
     {
       "branch": "R3_v3",
@@ -99,8 +95,7 @@
         2099,
         6,
         1201
-      ],
-      "Omega_D_h2_from_saved_species_sum": 0.10934904014629283
+      ]
     }
   ],
   "separate_matrix_reference": {
@@ -156,5 +151,13 @@
     },
     "new_mcmc_started": false,
     "chains_modified": false
+  },
+  "r3_output_interpretation": {
+    "role": "A44 effective kinetic-equilibrium diagnostics",
+    "physical_source_fed_spectrum": false,
+    "diagnostic_values_published": false,
+    "original_arrays_modified": false,
+    "abundance_rescaling_applied": false,
+    "accepted_MCMC_chains_modified": false
   }
 }
