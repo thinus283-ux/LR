@@ -195,8 +195,10 @@ def main():
     if conv["kinetic_input_coverage_absolute_difference"]>=.01:
         blockers.append("The in-grid kinetic-input coverage changes by more than one percentage point under quadrature refinement.")
     conv["blockers"]=blockers
-    conv["passed"]=bool(not blockers and conv["both_potential_variants_evaluated"] and
-        start_q99<.1 and maximum_post<.1 and coverage>=.98)
+    # Build the conservative common-start report before evaluating blockers.
+    # latest is the fine report whose candidate start equals the maximum of
+    # both variants' candidate starts, so its horizon and radiation fractions
+    # are the values at the common start.
     fine=replace(latest,
         gamma_over_H=gamma_max.tolist(),
         weighted_q99_gamma_over_H=q99_max.tolist(),
@@ -206,12 +208,33 @@ def main():
         hierarchy_start_a=common_start,
         gamma_over_H_at_hierarchy_start_q99=start_q99,
         maximum_post_start_q99_gamma_over_H=maximum_post,
-        collisionless_hierarchy_justified=conv["passed"],
+        collisionless_hierarchy_justified=False,
         transport_variant="conservative envelope: "+", ".join(transport.potential_variants),
         details={**latest.details,"variant_reports":[r.as_dict() for r in fine_reports],
                  "conservative_common_hierarchy_start_a":common_start,
                  "both_variants_below_endpoint_limit_at_common_start":bool(start_q99<.1 and maximum_post<.1),
                  "variant_envelope_coverage_by_species":coverage_by.tolist()})
+    blockers=[]
+    if coverage<.98:
+        blockers.append("R27 velocity-domain coverage is below 98%; endpoint-held values are diagnostic only and do not count as measured transport input.")
+    if start_q99>=.1 or maximum_post>=.1:
+        blockers.append("The six-state collision rate has not been shown to remain below the collisionless threshold after the proposed start.")
+    if not np.isfinite(fine.k_over_conformal_H_at_hierarchy_start) or fine.k_over_conformal_H_at_hierarchy_start>=1e-2:
+        blockers.append("The requested k-range is not super-horizon at the proposed common hierarchy start.")
+    if fine.radiation_fraction_at_hierarchy_start<.9999:
+        blockers.append("The proposed common hierarchy start is outside the declared radiation-dominated initialization limit.")
+    if not (conv["coarse_gate_pass"] and conv["fine_gate_pass"]):
+        blockers.append("At least one R27 transport quadrature report does not authorize a collisionless hierarchy.")
+    if conv["hierarchy_start_log_a_shift"]>=.12:
+        blockers.append("The hierarchy-start boundary has not converged between coarse and fine quadrature.")
+    if conv["source_endpoint_q99_relative_difference"]>=.15 or conv["maximum_post_start_q99_relative_difference"]>=.15:
+        blockers.append("The collision-rate quadrature has not converged between coarse and fine resolutions.")
+    if conv["kinetic_input_coverage_absolute_difference"]>=.01:
+        blockers.append("The in-grid kinetic-input coverage changes by more than one percentage point under quadrature refinement.")
+    conv["blockers"]=blockers
+    conv["passed"]=bool(not blockers and conv["both_potential_variants_evaluated"] and
+        start_q99<.1 and maximum_post<.1 and coverage>=.98)
+    fine=replace(fine,collisionless_hierarchy_justified=conv["passed"])
     if not conv["passed"]:
         if coverage<.98:
             status="AWAITING_R27_VELOCITY_DOMAIN_COMPLETION"
