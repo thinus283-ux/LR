@@ -1,0 +1,225 @@
+"""Canonical six-state A31 source and physical differential-amplitude readers."""
+from __future__ import annotations
+from dataclasses import dataclass
+import hashlib, json, re
+from pathlib import Path
+from typing import Any
+import numpy as np
+from scipy.interpolate import RegularGridInterpolator
+
+CANONICAL_OMEGA_D_H2 = 0.1149967320
+SPECIES = ("G_0++_gs","Gstar_0++_ex1","T_2++_gs","P_0-+_gs","U_2-+_gs","Tstar_2++_ex1")
+DEGENERACIES = np.asarray([1,1,5,1,5,5],float)
+MASSES_R26_GEV = np.asarray([0.547349400168,0.886818943111,0.774337990488,0.871039762658,1.015802893693,1.045189809746])
+COMMON_SCALE_R26 = 1.0946663982107
+
+def sha256_file(path):
+    h=hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for block in iter(lambda:f.read(1024*1024),b""): h.update(block)
+    return h.hexdigest()
+
+def _metadata(z):
+    for key in ("metadata_json","metadata","meta_json","archive_metadata"):
+        if key in z.files:
+            a=np.asarray(z[key])
+            if a.size==1 and a.dtype.kind in "US":
+                try:
+                    v=json.loads(str(a.reshape(-1)[0]))
+                    if isinstance(v,dict): return v
+                except (ValueError,TypeError): pass
+    return {}
+
+@dataclass
+class A31OccupationSource:
+    a_grid: np.ndarray
+    q_grid_GeV: np.ndarray
+    f_grid: np.ndarray
+    T_D_grid_GeV: np.ndarray
+    source_sha256: str
+    source_path: str
+    masses_GeV: np.ndarray
+    degeneracy: np.ndarray
+    canonical_Omega_D_h2: float
+    common_scale: float
+    metadata: dict
+
+    @classmethod
+    def load(cls,path,expected_sha256=None,canonical_Omega_D_h2=CANONICAL_OMEGA_D_H2):
+        path=Path(path)
+        if not path.is_file(): raise FileNotFoundError(path)
+        digest=sha256_file(path)
+        if expected_sha256 and digest.lower()!=expected_sha256.lower():
+            raise ValueError(f"R3-v2 SHA-256 mismatch: {digest}")
+        with np.load(path,allow_pickle=False) as z:
+            req={"a_grid","q_grid_GeV","f_grid","T_D_grid_GeV"}
+            miss=req-set(z.files)
+            if miss: raise KeyError(f"R3-v2 source missing {sorted(miss)}")
+            a=np.asarray(z["a_grid"],float); q=np.asarray(z["q_grid_GeV"],float)
+            f=np.asarray(z["f_grid"],float); T=np.asarray(z["T_D_grid_GeV"],float)
+            meta=_metadata(z)
+        if f.shape!=(len(a),6,len(q)) or T.shape!=a.shape:
+            raise ValueError("R3-v2 phase-space schema does not match (a,6,q)")
+        if len(a)<20 or len(q)<100 or not np.all(np.isfinite(a)) or not np.all(np.isfinite(q)) or not np.all(np.isfinite(f)) or not np.all(np.isfinite(T)):
+            raise ValueError("R3-v2 source grids are incomplete or non-finite")
+        if np.any(np.diff(a)<=0) or np.any(np.diff(q)<=0) or np.any(f<0) or not np.isclose(a[-1],1,rtol=0,atol=1e-12):
+            raise ValueError("R3-v2 source requires increasing grids, nonnegative f and a_today=1")
+        if not np.isclose(canonical_Omega_D_h2,CANONICAL_OMEGA_D_H2,rtol=0,atol=1e-14):
+            raise ValueError("Only the canonical fixed abundance is accepted")
+        if not meta: raise ValueError("R3-v2 metadata_json is required")
+        if len(meta.get("masses_GeV",[]))!=6 or not np.allclose(np.asarray(meta["masses_GeV"],float)*COMMON_SCALE_R26,MASSES_R26_GEV,rtol=0,atol=3e-9):
+            raise ValueError("R3 mass vector does not map to the R26 common-scale ledger")
+        if not np.array_equal(np.asarray(meta.get("degeneracies",[]),float),DEGENERACIES):
+            raise ValueError("R3 degeneracies do not match canonical A31 order")
+        if meta.get("species") is not None and tuple(meta["species"])!=SPECIES:
+            raise ValueError("R3 species registry does not match canonical A31 order")
+        return cls(a,q*COMMON_SCALE_R26,f,T,digest,str(path),MASSES_R26_GEV.copy(),DEGENERACIES.copy(),float(canonical_Omega_D_h2),COMMON_SCALE_R26,meta)
+
+    @property
+    def kinetic_endpoint_index(self): return min(359,len(self.a_grid)-2)
+    @property
+    def a_kinetic_endpoint(self): return float(self.a_grid[self.kinetic_endpoint_index])
+
+    def distribution_at(self,a,q_GeV=None):
+        if not np.isfinite(a) or a<=0: raise ValueError("a must be finite and positive")
+        q=self.q_grid_GeV if q_GeV is None else np.asarray(q_GeV,float)
+        if np.any(q<0) or not np.all(np.isfinite(q)): raise ValueError("q must be finite and nonnegative")
+        xa=np.log(a); grid=np.log(self.a_grid)
+        if xa<=grid[0]: lo=hi=0; t=0.0
+        elif xa>=grid[-1]: lo=hi=len(grid)-1; t=0.0
+        else:
+            hi=int(np.searchsorted(grid,xa)); lo=hi-1; t=(xa-grid[lo])/(grid[hi]-grid[lo])
+        out=np.empty((6,q.size),float)
+        qf=q.reshape(-1)
+        for i in range(6):
+            f0=np.interp(qf,self.q_grid_GeV,self.f_grid[lo,i],left=self.f_grid[lo,i,0],right=0.0)
+            if hi==lo: out[i]=f0
+            else:
+                f1=np.interp(qf,self.q_grid_GeV,self.f_grid[hi,i],left=self.f_grid[hi,i,0],right=0.0)
+                out[i]=(1-t)*f0+t*f1
+        return out.reshape((6,)+q.shape)
+
+    def raw_species_moments(self,a):
+        f=self.distribution_at(a); q=self.q_grid_GeV
+        eps=np.sqrt(q[None,:]**2+(a*self.masses_GeV[:,None])**2)
+        rho=self.degeneracy/(2*np.pi**2*a**4)*np.trapezoid(q[None,:]**2*eps*f,x=q,axis=1)
+        p=self.degeneracy/(6*np.pi**2*a**4)*np.trapezoid(q[None,:]**4/eps*f,x=q,axis=1)
+        return rho,p
+
+    def canonical_normalization(self,rho_crit_h2_GeV4=8.0992e-47):
+        rho,_=self.raw_species_moments(1.0); total=float(np.sum(rho))
+        if not np.isfinite(total) or total<=0: raise FloatingPointError("Non-positive R3 present density")
+        return self.canonical_Omega_D_h2*rho_crit_h2_GeV4/total
+
+    def species_omega_h2(self,rho_crit_h2_GeV4=8.0992e-47):
+        rho,_=self.raw_species_moments(1.0)
+        values=rho*self.canonical_normalization(rho_crit_h2_GeV4)/rho_crit_h2_GeV4
+        if not np.isclose(np.sum(values),self.canonical_Omega_D_h2,rtol=2e-13,atol=0): raise ArithmeticError("Six state densities do not sum to the canonical abundance")
+        return values
+
+    def moments(self,a):
+        rho,p=self.raw_species_moments(a); w=self.canonical_normalization()
+        ri=rho*w; pi=p*w
+        return float(np.sum(ri)),float(np.sum(pi)),ri,pi
+
+@dataclass
+class PhysicalAmplitudeArchive:
+    s_grid_GeV2: np.ndarray
+    cos_theta_grid: np.ndarray
+    M2: np.ndarray
+    source_sha256: str
+    source_path: str
+    identical_factor_included: bool
+    spin_averaged: bool
+    pair_order: tuple
+    metadata: dict
+    _interpolators: tuple|None=None
+
+    @classmethod
+    def load(cls,path,expected_sha256=None):
+        path=Path(path)
+        if not path.is_file(): raise FileNotFoundError(path)
+        digest=sha256_file(path)
+        if expected_sha256 and digest.lower()!=expected_sha256.lower(): raise ValueError("Physical amplitude SHA-256 mismatch")
+        with np.load(path,allow_pickle=False) as z:
+            keys=list(z.files); meta=_metadata(z)
+            arrays={k:np.asarray(z[k]) for k in keys if np.asarray(z[k]).dtype.kind in "fiu"}
+            texts={k:np.asarray(z[k]) for k in keys if np.asarray(z[k]).dtype.kind in "US"}
+            bools={k:np.asarray(z[k]) for k in keys if np.asarray(z[k]).dtype.kind=="b"}
+        norm=lambda x:re.sub(r"[^a-z0-9]","",x.lower())
+        sa={"sgrid","sgridgev2","mandelstamssgrid","mandelstamssgridgev2","mandelstamgrid","mandelstamgridgev2","mandelstamsquaredgridgev2"}
+        ma={"costhetagrid","costhetagridvalues","costhetavals","cosinegrid","mugrid","angularcosinegrid","cosineofscatteringangle"}
+        sk=[k for k in arrays if norm(k) in sa]; mk=[k for k in arrays if norm(k) in ma]
+        if len(sk)!=1 or len(mk)!=1: raise ValueError(f"Amplitude file must uniquely declare s and cos(theta) grids; keys={keys}")
+        s=np.asarray(arrays[sk[0]],float).reshape(-1); mu=np.asarray(arrays[mk[0]],float).reshape(-1)
+        if len(s)<4 or len(mu)<4 or np.any(np.diff(s)<=0) or np.any(np.diff(mu)<=0) or np.min(s)<=0 or np.min(mu)<-1-1e-12 or np.max(mu)>1+1e-12:
+            raise ValueError("Amplitude grids must be increasing and physical")
+        shape=(21,len(s),len(mu)); blocks=[v for v in arrays.values() if v.shape==shape]
+        if not blocks and len(s)!=len(mu):
+            tr=[v for v in arrays.values() if v.shape==(21,len(mu),len(s))]
+            if len(tr)==1: blocks=[np.transpose(tr[0],(0,2,1))]
+        if len(blocks)!=1: raise ValueError("Expected one 21-block differential amplitude array in (pair,s,cos_theta) order")
+        M2=np.asarray(blocks[0],float)
+        if not np.all(np.isfinite(M2)) or np.any(M2<0): raise ValueError("Amplitude blocks must be finite and nonnegative")
+        pairs=tuple((i,j) for i in range(6) for j in range(i,6))
+        meta_text=json.dumps(meta,sort_keys=True).lower()
+        textvals=[str(v) for a in texts.values() for v in a.reshape(-1)]
+        meta_text+=" "+" ".join(textvals)
+        spin=meta.get("spin_averaged",meta.get("spin_average",False))
+        if not spin: spin=("spin" in meta_text and ("average" in meta_text or "averaged" in meta_text))
+        if not spin: raise ValueError("Amplitude metadata must declare spin averaging")
+        identical=meta.get("identical_final_state_factor_included",meta.get("identical_final_state_factor_applied",None))
+        if identical is None: identical=meta.get("identical_final_state_factor",None)
+        if isinstance(identical,str):
+            st=identical.strip().lower()
+            if st in ("true","yes","included","applied","1/2"): identical=True
+            elif st in ("false","no","not included","not applied","1"): identical=False
+        if identical is None:
+            if "identical final state factor included" in meta_text: identical=True
+            elif "identical final state factor not included" in meta_text: identical=False
+            else: raise ValueError("Amplitude metadata must declare the identical-final-state factor")
+        if isinstance(identical,(int,float)) and not isinstance(identical,bool):
+            if np.isclose(float(identical),0.5): identical=True
+            elif np.isclose(float(identical),1.0): identical=False
+            else: raise ValueError("Unrecognised identical-final-state factor")
+        raw=meta.get("canonical_pair_order",meta.get("pair_order"))
+        if raw is None:
+            for key in ("canonical_pair_order","pair_order","pair_indices"):
+                if key in arrays: raw=arrays[key]; break
+                if key in texts: raw=texts[key].reshape(-1)[0]; break
+        if isinstance(raw,str):
+            try: raw=json.loads(raw)
+            except ValueError: raw=None
+        if raw is not None:
+            if tuple(tuple(int(y) for y in x) for x in raw)!=pairs: raise ValueError("Amplitude pair order is not canonical")
+        elif "canonical unordered-pair order" not in meta_text and "canonical_pair_order" not in meta_text:
+            raise ValueError("Amplitude metadata must declare canonical unordered-pair order")
+        interps=tuple(RegularGridInterpolator((s,mu),M2[i],bounds_error=False,fill_value=0.0) for i in range(21))
+        return cls(s,mu,M2,digest,str(path),bool(identical),True,pairs,meta,interps)
+
+    def pair_index(self,i,j):
+        if i>j: i,j=j,i
+        if not(0<=i<6 and 0<=j<6): raise IndexError("Species index out of range")
+        return self.pair_order.index((i,j))
+
+    def amplitude_squared(self,pair_index,s_GeV2,cos_theta):
+        s,mu=np.broadcast_arrays(np.asarray(s_GeV2,float),np.asarray(cos_theta,float))
+        pts=np.column_stack((s.reshape(-1),mu.reshape(-1)))
+        return self._interpolators[pair_index](pts).reshape(s.shape)
+
+    def differential_cross_section(self,pair_index,s_GeV2,cos_theta,identical_pair=False):
+        s,mu=np.broadcast_arrays(np.asarray(s_GeV2,float),np.asarray(cos_theta,float))
+        fac=0.5 if identical_pair and not self.identical_factor_included else 1.0
+        return fac*self.amplitude_squared(pair_index,s,mu)/np.maximum(64*np.pi**2*s,1e-300)
+
+    def transport_moments(self,pair_index,s_GeV2,identical_pair=False,quadrature_order=64):
+        nodes,weights=np.polynomial.legendre.leggauss(quadrature_order)
+        s=np.asarray(s_GeV2,float); mu=np.broadcast_to(nodes,s.shape+(len(nodes),))
+        ss=np.broadcast_to(s[...,None],mu.shape)
+        ds=self.differential_cross_section(pair_index,ss,mu,identical_pair)
+        domega=2*np.pi*weights
+        sig0=np.sum(ds*domega,axis=-1)
+        sigT=np.sum(ds*domega*(1-nodes),axis=-1)
+        P2=0.5*(3*nodes**2-1)
+        sigV=np.sum(ds*domega*(1-P2),axis=-1)
+        return sig0,sigT,sigV
