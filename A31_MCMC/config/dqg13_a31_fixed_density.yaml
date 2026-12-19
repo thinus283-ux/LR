@@ -37,36 +37,36 @@ likelihood:
 params:
   omega_D_kin:
     value: 0.1149967320
-    latex: '\\Omega_D h^2'
+    latex: '\Omega_D h^2'
   omch2:
     derived: true
-    latex: '\\Omega_D h^2'
+    latex: '\Omega_D h^2'
     renames: [omegach2]
   nnu:
     derived: true
-    latex: 'N_{\\rm eff}'
+    latex: 'N_{\rm eff}'
   ombh2:
     prior: {min: 0.019, max: 0.026}
     ref: {dist: norm, loc: 0.02237, scale: 0.00015}
     proposal: 0.00012
-    latex: '\\Omega_b h^2'
+    latex: '\Omega_b h^2'
     renames: [omegabh2]
   cosmomc_theta:
     prior: {min: 0.0103, max: 0.0105}
     ref: {dist: norm, loc: 0.0104092, scale: 0.000004}
     proposal: 0.000003
-    latex: '\\theta_{\\rm MC}'
+    latex: '\theta_{\rm MC}'
   tau:
     prior: {min: 0.01, max: 0.12}
     ref: {dist: norm, loc: 0.0544, scale: 0.007}
     proposal: 0.005
-    latex: '\\tau_{\\rm reio}'
+    latex: '\tau_{\rm reio}'
   logA:
     prior: {min: 2.6, max: 3.5}
     ref: {dist: norm, loc: 3.044, scale: 0.014}
     proposal: 0.01
     drop: true
-    latex: '\\ln(10^{10}A_s)'
+    latex: '\ln(10^{10}A_s)'
   As:
     value: 'lambda logA: 1e-10*np.exp(logA)'
     derived: true
@@ -80,17 +80,17 @@ params:
     prior: {dist: norm, loc: 1.0, scale: 0.0025}
     ref: {dist: norm, loc: 1.0, scale: 0.002}
     proposal: 0.0005
-    latex: 'y_{\\rm cal}'
+    latex: 'y_{\rm cal}'
     renames: [calPlanck]
   H0: {derived: true, latex: 'H_0'}
-  sigma8: {derived: true, latex: '\\sigma_8'}
-  omegam: {derived: true, latex: '\\Omega_m'}
-  wD_rec: {derived: true, latex: 'w_D(z_{\\rm rec})'}
-  delta_Neff_D: {derived: true, latex: '\\Delta N_{\\rm eff,D}'}
-  log10_k_fs: {derived: true, latex: '\\log_{10}(k_{\\rm fs}/h\\,\\mathrm{Mpc}^{-1})'}
-  chi2__BAO: {derived: true, latex: '\\chi^2_{\\rm BAO}'}
-  chi2__CMB: {derived: true, latex: '\\chi^2_{\\rm CMB}'}
-  chi2__SN: {derived: true, latex: '\\chi^2_{\\rm SN}'}
+  sigma8: {derived: true, latex: '\sigma_8'}
+  omegam: {derived: true, latex: '\Omega_m'}
+  wD_rec: {derived: true, latex: 'w_D(z_{\rm rec})'}
+  delta_Neff_D: {derived: true, latex: '\Delta N_{\rm eff,D}'}
+  log10_k_fs: {derived: true, latex: '\log_{10}(k_{\rm fs}/h\,\mathrm{Mpc}^{-1})'}
+  chi2__BAO: {derived: true, latex: '\chi^2_{\rm BAO}'}
+  chi2__CMB: {derived: true, latex: '\chi^2_{\rm CMB}'}
+  chi2__SN: {derived: true, latex: '\chi^2_{\rm SN}'}
 
 sampler:
   mcmc:
