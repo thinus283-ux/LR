@@ -67,7 +67,6 @@ def test_archive_verifier_syntax() -> None:
     for path in [
         ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py",
         ROOT / "A31_MCMC/colab/publish_dqg13_r3_release.py",
-        ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC.py",
         ROOT / "A31_MCMC/colab/run_a31_mcmc.py",
         ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py",
     ]:
@@ -91,7 +90,6 @@ def test_notebook_json_and_code_syntax() -> None:
     notebooks = [
         ROOT / "notebooks/DQG_1_3_Accepted_Inference_Record.ipynb",
         ROOT / "notebooks/DQG13_A31_Test_1_Bridge_Preflight_Result.ipynb",
-        ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb",
         ROOT / "notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb",
         ROOT / "notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb",
         ROOT / "notebooks/DQG_R3_Six_Species_Source_Audit.ipynb",
@@ -202,19 +200,6 @@ def test_archive_verifier_reports_only_the_canonical_abundance() -> None:
     assert "0.1149967320" in content
 
 
-def test_colab_sync_preserves_canonical_metadata() -> None:
-    path = ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC.py"
-    content = path.read_text(encoding="utf-8")
-    assert 'BRANCH = "main"' in content
-    assert 'existing["drive_sync"] = manifest' in content
-    assert 'existing.setdefault("canonical_source_fed_abundance"' in content
-    assert "PROGRESS_EVERY = 200" in content
-    assert "scan progress:" in content
-    assert "ZIP progress:" in content
-    assert "Finished folder" in content
-    assert 'project_root.name.lower() == "colab notebooks"' in content
-
-
 def test_bridge_preflight_is_read_only() -> None:
     path = ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb"
     nb = read_json(path)
@@ -235,15 +220,6 @@ def test_test1_record_contains_supplied_output() -> None:
     assert "0.1149967320" in text
 
 
-def test_drive_source_transfer_utility_is_non_inference() -> None:
-    nb = read_json(ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb")
-    code = "\\n".join("".join(c.get("source", [])) for c in nb["cells"] if c.get("cell_type") == "code")
-    assert "A31_DRIVE_TO_GITHUB_SYNC.py" in code
-    assert "runpy.run_path" in code
-    assert "raw.githubusercontent.com" in code
-    assert "MCMC" in code
-    assert "--execute" not in code
-
 def main() -> None:
     checks = [
         ("fixed density", test_fixed_density),
@@ -252,7 +228,6 @@ def main() -> None:
         ("production source fail-closed policy", test_production_manifest_is_fail_closed_not_a_failed_chain),
         ("SIEP assessment and publication order preservation", test_siep_assessment_is_preserved_after_dqg),
         ("one canonical abundance in archive verifier", test_archive_verifier_reports_only_the_canonical_abundance),
-        ("Colab sync preserves DQG metadata", test_colab_sync_preserves_canonical_metadata),
         ("A31 bridge preflight is read-only", test_bridge_preflight_is_read_only),
         ("R3 source manifest", test_source_manifest),
         ("R3 Python source syntax", test_r3_source_syntax),
@@ -260,7 +235,6 @@ def main() -> None:
         ("observational prediction policy", test_prediction_policy),
         ("notebook structure and code syntax", test_notebook_json_and_code_syntax),
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
-        ("Drive source transfer utility is non-inference", test_drive_source_transfer_utility_is_non_inference),
     ]
     for name, check in checks:
         check()
