@@ -108,9 +108,9 @@ The CTP action is real on the physical diagonal \(J_\Delta=0\). Its expansion th
 \begin{aligned}
 S_{\rm IF}[J_c,J_\Delta]
 ={}&
-\int_x J_{\Delta A}(x)\,\langle{\cal O}^A(x)\rangle
+-\int_x J_{\Delta A}(x)\,\langle{\cal O}^A(x)\rangle
 \\
-&+\int_{xy}J_{\Delta A}(x)\,
+&-\int_{xy}J_{\Delta A}(x)\,
 D_R^{AB}(x,y)\,J_{cB}(y)
 \\
 &+\frac{i}{2}\int_{xy}J_{\Delta A}(x)\,
@@ -145,13 +145,15 @@ N^{AB}(x,y)
 
 The contact term is the local second variation of the operator and action with respect to the external source. It is required for the metric Ward identities; the commutator term alone is not the complete metric response.
 
-Linear response follows by differentiation:
+With this source convention the Kubo response is
 
 \[
 \delta\langle{\cal O}^A(x)\rangle
 =
 \int_y D_R^{AB}(x,y)\,\delta J_B(y).
 \]
+
+The minus signs in the influence-action expansion follow from the explicit interaction term \(S_J=-\int J_A{\cal O}^A\); they ensure that variation with respect to \(J_\Delta\) returns minus the induced source expectation. This fixes the response convention without relying on an implicit metric-sign choice.
 
 The step function makes the response retarded. The noise kernel is positive semidefinite: for any real test function \(u_A\),
 
@@ -354,6 +356,30 @@ d\Pi_a=\frac{d^3p_a}{(2\pi)^3\,2E_a}.
 \]
 
 \(S_{ijkl}\) contains the declared identical-particle and channel symmetry factors. The amplitude is spin averaged or summed according to the declared external-state convention, not by an implicit numerical normalization.
+
+For a channel \(\alpha:1+2+3\leftrightarrow4+5\), the on-shell bosonic cut for an external incoming leg 1 can be written
+\[
+\begin{aligned}
+C_{1,\alpha}^{3\leftrightarrow2}(p_1)
+={}&\frac{1}{2E_1 S_\alpha}
+\int d\Pi_2\,d\Pi_3\,d\Pi_4\,d\Pi_5\,
+(2\pi)^4\delta^{(4)}(p_1+p_2+p_3-p_4-p_5)
+\,|{\cal M}_\alpha|^2
+\,\Big[
+f_4f_5(1+f_1)(1+f_2)(1+f_3)
+\\
+&\hspace{43mm}
+-f_1f_2f_3(1+f_4)(1+f_5)
+\Big],
+\end{aligned}
+\]
+where \(S_\alpha\) contains the identical-particle and channel symmetry factors in the declared A31 normalization. Contributions with the external state on an outgoing leg are included by the corresponding inverse-channel assignment. The gain-minus-loss bracket vanishes for the detailed-balance equilibrium distributions because the Bose factors satisfy the energy-conserving equilibrium identity. Taking the species-number moments gives
+\[
+\dot n_i+3Hn_i=\sum_\alpha\nu_{i\alpha}\gamma_\alpha,
+\qquad
+\gamma_\alpha=K_\alpha(X_\alpha-Y_\alpha),
+\]
+in the dilute moment approximation used by A44. Here \(\nu_{i\alpha}\) is the stoichiometric matrix, and \(X_\alpha,Y_\alpha\) are the forward and inverse products of the appropriate equilibrium-normalised species densities. This is the operational seven-channel number/temperature system used by DQG; the coefficient \(K_{32}\) is its common moment-level normalization, not a replacement for the underlying microscopic matrix element.
 
 For the registered reversible \(3\leftrightarrow2\) reactions, the corresponding cut has three incoming and two outgoing phase-space measures, the same four-momentum delta function, and the Bose enhancement factors for all five legs. Its number moments reduce to the A44 stoichiometric network when the declared dilute/equilibrium approximation is applied. The effective common \(K_{32}\) in that reduced network is a moment-level reaction coefficient; it is not an angle-resolved, frequency-dependent replacement for the underlying non-Abelian amplitudes.
 
