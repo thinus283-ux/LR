@@ -49,6 +49,9 @@ def test_runner_uses_exact_r27_transport_paths():
         "DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA/DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz")
     assert not hasattr(module,"_walk_index")
     assert not hasattr(module,"locate_amplitude")
+    runner_text=runner.read_text(encoding="utf-8")
+    assert "common_start=float(source.a_kinetic_endpoint)" in runner_text
+    assert "R3_COLLISIONLESS_TAIL_NOT_SUPPORTED" in runner_text
 
 def test_runner_builds_common_report_before_gate_checks():
     """Regression test for the Test 7 unbound 'fine' report path."""
@@ -68,6 +71,10 @@ def test_runner_builds_common_report_before_gate_checks():
     assert fine_loads, "Test 7 must consume its conservative common-start report"
     assert min(fine_assignments) < min(fine_loads), (
         "Test 7 reads the conservative report before assigning it"
+    )
+    runner_text=runner.read_text(encoding="utf-8")
+    assert "common_start=float(source.a_kinetic_endpoint)" in runner_text, (
+        "CLASS handoff must remain anchored to the R3 kinetic endpoint"
     )
 
 
@@ -112,12 +119,29 @@ def run_all():
             report=rates.compute_report(n_a=12,n_q=8,mu_order=8,max_k_Mpc_inv=.2,
                 endpoint_limit=.1,coverage_limit=.98)
             assert report.details["edge_extrapolation_is_physical_input"] is False
-            assert "cross-section-weighted collision-rate fraction" in report.details["velocity_coverage_policy"]
+            assert "collision-event-weighted fraction" in report.details["velocity_coverage_policy"]
+            assert report.details["coverage_integration_method"].startswith("collision-event-weighted integral")
+            assert np.isclose(report.hierarchy_start_a,src.a_kinetic_endpoint,rtol=0,atol=1e-14)
+            assert "first_persistent_collisionless_candidate_a" in report.details
             assert report.transport_sha256==r27.source_sha256
             assert report.transport_variant==r27.potential_variants[variant]
             assert report.source_kinetic_endpoint_a==src.a_kinetic_endpoint
             coverage_history=np.asarray(report.details["coverage_by_species_history"])
             assert coverage_history.shape==(len(report.a_grid),6)
+            total_history=np.asarray(report.details["collision_weight_total_over_H_by_species_history"])
+            covered_history=np.asarray(report.details["collision_weight_covered_over_H_by_species_history"])
+            history_a=np.asarray(report.details["a_grid_for_coverage_history"])
+            stop=float(report.details["first_persistent_collisionless_candidate_a"])
+            interval=(history_a>=src.a_kinetic_endpoint*(1-1e-12))&(history_a<=stop*(1+1e-12))
+            xx=np.log(history_a[interval])
+            if np.count_nonzero(interval)>=2:
+                total_depth=np.trapezoid(total_history[interval],x=xx,axis=0)
+                covered_depth=np.trapezoid(covered_history[interval],x=xx,axis=0)
+            else:
+                total_depth=total_history[interval][0]
+                covered_depth=covered_history[interval][0]
+            expected_coverage=np.divide(covered_depth,total_depth,out=np.zeros(6),where=total_depth>0)
+            assert np.allclose(expected_coverage,report.kinetic_input_coverage_by_species,rtol=2e-12,atol=1e-14)
         bundle=write_class_psd_files(src,tmp/"class_psd",a_ini=src.a_kinetic_endpoint,
             class_background_initial_a=src.a_kinetic_endpoint)
         assert len(bundle.psd_files)==6 and bundle.common_distribution_normalization>0
