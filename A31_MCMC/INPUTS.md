@@ -2,11 +2,11 @@
 
 ## Fixed abundance
 
-The configuration fixes the single DQG dark-sector abundance at:
+The configuration fixes the single canonical source-fed DQG dark-sector abundance at:
 
 `Omega_D h^2 = 0.1149967320`
 
-It is not a sampled MCMC parameter. The Cobaya theory bridge checks the supplied value before computing the derived CAMB inputs.
+It is not a sampled MCMC parameter. The lower R3 v1/v2/v3 moment sums remain A44 effective kinetic-equilibrium diagnostics; they are not averaged or substituted for this value. The Cobaya bridge checks the supplied density before computing derived CAMB inputs. Its confinement scale and six masses use the R26 common-scale A31 ledger.
 
 ## Recovered source
 
