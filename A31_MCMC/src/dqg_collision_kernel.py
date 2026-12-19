@@ -135,6 +135,7 @@ class A31R27CollisionRates:
     def compute_report(self,n_a=48,n_q=24,mu_order=20,max_k_Mpc_inv=0.2,
                        endpoint_limit=0.1,coverage_limit=0.98):
         a0=float(self.source.a_grid[0]); akd=self.source.a_kinetic_endpoint
+        vmin=float(self.transport.velocity_km_s[0]); vmax=float(self.transport.velocity_km_s[-1])
         aa=np.unique(np.concatenate((np.geomspace(a0,akd,max(12,n_a//2)),
             np.geomspace(akd,1.0,max(24,n_a//2)),[akd])))
         qfull=self.source.q_grid_GeV
