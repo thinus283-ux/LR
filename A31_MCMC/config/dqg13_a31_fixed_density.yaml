@@ -9,6 +9,13 @@ stop_at_error: true
 
 theory:
   dqg_six_species.DQGGlueballSixSpecies:
+    params:
+      omega_D_kin: null
+      omch2: {derived: true}
+      nnu: {derived: true}
+      wD_rec: {derived: true}
+      delta_Neff_D: {derived: true}
+      log10_k_fs: {derived: true}
     m0_over_LambdaD: 6.35
     LambdaD_GeV: 3.0e13
     input_params: [omega_D_kin]
@@ -20,6 +27,16 @@ theory:
       - log10_k_fs
   camb:
     version: 2.0.5
+    input_params: [As, ns, omch2, nnu, ombh2, cosmomc_theta, tau]
+    output_params: [H0, sigma8, omegam]
+    renames:
+      omegabh2: ombh2
+      omegach2: omch2
+      omegal: omega_de
+      omegak: omk
+      yhe: YHe
+      yheused: YHe
+      YpBBN: Y_p
     extra_args:
       lens_potential_accuracy: 1
       num_massive_neutrinos: 1
