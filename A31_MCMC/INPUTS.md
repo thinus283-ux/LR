@@ -16,7 +16,7 @@ K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}.
 
 The A44 number/temperature moment system returns \(0.11499672078454624\), with relative residual \(-9.7528456375\times10^{-8}\) against the canonical abundance. The moment calculation preserves the original species densities and branching fractions.
 
-The Cobaya theory component reads the A44 solution record during initialization. It verifies the configured \(K_{32}\), the archived rate, the branching-fraction normalization, the canonical abundance and the moment residual. It exposes **K32_A44** and **A44_relative_abundance_residual** as derived outputs. The derived CAMB **omch2** input is the same canonical abundance \(0.1149967320\).
+The Cobaya theory component evaluates the A44 number/temperature moment system at the configured \(K_{32}\), compares the runtime result with the archived A44 solution, and verifies the branching-fraction normalization and abundance residual. It exposes **K32_A44** and **A44_relative_abundance_residual** as derived outputs. The derived CAMB **omch2** input is the same canonical abundance \(0.1149967320\).
 
 ## Accepted inference
 
