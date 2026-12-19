@@ -63,6 +63,14 @@ The publisher verifies byte size, SHA-256 and ZIP CRC before creating tag `v1.3.
 
 When the release is published, GitHub Actions downloads the asset and runs the full numerical archive verifier. The verifier checks each R3 file's SHA-256, array dimensions, finiteness, non-negativity, increasing grids, and independently recomputed number, energy and pressure moments. It also checks the SHA-256, dimensions and symmetry of the separate Apex 6.89 elastic reference matrices.
 
+## A31 Colab execution order
+
+1. Run `A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb`. It checks the fixed canonical density, canonical six-state order, degeneracies, R26 common-scale masses, confinement-scale relation, equation of state, radiation contribution and free-streaming summary. It does not start an MCMC chain.
+2. Run `A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb` to archive the actual Drive source and binary inputs. The sync records original paths and SHA-256 hashes, uses Git LFS for large inputs, writes to `main`, and preserves the canonical DQG manifest fields.
+3. Run `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb` and `notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb`. These are read-only audits of the original source arrays and the recorded R27 transport outputs.
+4. Connect and verify the physical source-fed Einstein-Boltzmann calculation. Do not set `production_integration_complete` until the actual phase-space source, physical collision inputs and derived stress-energy are connected and pass their numerical checks.
+5. Run `A31_MCMC/colab/DQG13_A31_MCMC.ipynb`. This performs a one-point Cobaya likelihood preflight before launching four chains in a new Drive directory. The production notebook intentionally refuses to run before step 4.
+
 ## A31 cosmology workflow
 
 The fixed-density YAML is at `A31_MCMC/config/dqg13_a31_fixed_density.yaml`. The Colab runner performs a one-point likelihood preflight and writes a new timestamped run directory. It does not resume or overwrite earlier chain files.
