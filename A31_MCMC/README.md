@@ -21,7 +21,11 @@ The recovered six-state Cobaya component remains an aggregate moment-shape bridg
 ## Colab execution order
 
 1. Run `colab/DQG13_A31_Bridge_Preflight.ipynb`.
-2. Run `colab/DQG13_A31_Test_2_Drive_Source_Sync.ipynb` to archive the original Drive source files and numerical inputs with SHA-256 verification.
-3. Run `../notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb` and `../notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb` to verify the saved inputs and transport outputs.
-4. Complete the physical source-fed Einstein-Boltzmann connection and update the source manifest only after all input hashes and interfaces are verified.
-5. Run `colab/DQG13_A31_MCMC.ipynb` for the Cobaya/CAMB one-point likelihood preflight and four-chain inference. The notebook remains held until step 4 is complete.
+2. Run `colab/DQG13_A31_Test_2_Drive_Source_Sync.ipynb` to transfer the specifically relevant original Drive sources and numerical inputs with SHA-256 verification.
+3. Run `colab/DQG13_A31_Test_3_R3_GitHub_Source_Integrity.ipynb` and `colab/DQG13_A31_Test_4_R27_Transport_Integrity.ipynb` for the committed R3 source records and exact R27 transport files.
+4. Run `colab/DQG13_A31_Test_5_EB_Background_Source_Preflight.ipynb` to reconstruct the R3 v2 phase-space moments and build the one fixed-density six-state background source.
+5. Run `colab/DQG13_A31_Test_6_EB_Perturbation_Operator_Preflight.ipynb` for common-scale background conservation and the R27 linear kinetic-operator structure.
+6. Complete and verify the metric-gravity perturbation source and full Einstein–Boltzmann hierarchy. Keep the production source manifest closed until the complete physical source-fed interface is connected.
+7. Run `colab/DQG13_A31_MCMC.ipynb` for the Cobaya/CAMB one-point likelihood preflight and four-chain inference only after step 6 is complete. Earlier accepted chains remain untouched.
+
+Tests 5 and 6 are source/background and kinetic-operator preflights. They do not claim that the full metric-coupled Einstein–Boltzmann perturbation hierarchy has already run.
