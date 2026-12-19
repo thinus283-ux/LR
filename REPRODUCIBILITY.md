@@ -77,13 +77,13 @@ When the release is published, GitHub Actions downloads the asset and runs the f
    R27 linear collision/streaming operators at N=6 and N=10. The supplied
    execution record reports 23 passes and zero review items.
 5. Run **Test 7**, `A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`,
-   to execute the full six-state CLASS momentum and Legendre hierarchies, the
-   physical 21-pair kinetic-decoupling boundary, and the DQG Jordan-frame
+   to execute the full six-state CLASS momentum and Legendre hierarchies, both R27 21-pair effective Yukawa transport variants, their
+   velocity-resolved kinetic-decoupling boundaries, and the DQG Jordan-frame
    regular-branch checks. The notebook compares 1,200 versus 800 momentum
    nodes and (l_{max}=25) versus 17. A full pass requires all 13 numerical
    checks and produces the spectra, transfer arrays, perturbation histories
    and a machine-readable result bundle.
-6. Only after the physical amplitude input, DQG Jordan-frame metric perturbation
+6. Only after the R27 transport input, DQG Jordan-frame metric perturbation
    source, q-dependent six-state hierarchy and numerical closure checks are
    complete may the production manifest be advanced. A new canonical-A31
    Cobaya/CAMB inference is a subsequent, separate run. Existing accepted
