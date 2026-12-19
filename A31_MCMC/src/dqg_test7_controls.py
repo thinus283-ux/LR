@@ -537,3 +537,62 @@ def inspect_r27_coefficient_payload(transport_path: str | Path) -> dict:
                     item["maximum"] = float(np.max(finite_values))
             report[key] = item
     return report
+
+
+
+def compare_gr_and_six_state_class_controls(
+    gr_output_npz: str | Path,
+    six_state_output_npz: str | Path,
+    output_json: str | Path | None = None,
+) -> dict:
+    """Quantify how close the six-state collisionless CLASS control is to GR-CDM."""
+    gr_path, six_path = Path(gr_output_npz), Path(six_state_output_npz)
+    if not gr_path.is_file() or not six_path.is_file():
+        raise FileNotFoundError("Both GR and six-state CLASS output archives are required")
+    with np.load(gr_path, allow_pickle=False) as gr, np.load(six_path, allow_pickle=False) as six:
+        ell_gr = np.asarray(gr["ell"], dtype=int)
+        ell_six = np.asarray(six["ell"], dtype=int)
+        ell = np.intersect1d(ell_gr, ell_six)
+        ell = ell[(ell >= 30) & (ell <= 2000)]
+        if ell.size < 100:
+            raise ValueError("Insufficient common CMB multipoles for a stable comparison")
+        ig = np.searchsorted(ell_gr, ell)
+        ix = np.searchsorted(ell_six, ell)
+        spectra = {}
+        for name, key in (("TT", "cl_tt"), ("EE", "cl_ee"), ("TE", "cl_te"), ("lensing_PP", "cl_pp")):
+            ref = np.asarray(gr[key], dtype=float)[ig]
+            val = np.asarray(six[key], dtype=float)[ix]
+            denom = max(float(np.sqrt(np.mean(ref * ref))), 1.0e-300)
+            spectra[name] = float(np.sqrt(np.mean((val - ref) ** 2)) / denom)
+
+        kg = np.asarray(gr["pk_k_Mpc_inv"], dtype=float)
+        ks = np.asarray(six["pk_k_Mpc_inv"], dtype=float)
+        pg = np.asarray(gr["pk_linear_Mpc3"], dtype=float)
+        ps = np.asarray(six["pk_linear_Mpc3"], dtype=float)
+        if kg.shape != ks.shape or not np.allclose(kg, ks, rtol=1e-12, atol=0.0):
+            raise ValueError("GR and six-state CLASS P(k) grids do not match")
+        pdenom = max(float(np.sqrt(np.mean(pg * pg))), 1.0e-300)
+        pk_rms = float(np.sqrt(np.mean((ps - pg) ** 2)) / pdenom)
+        ratio = np.divide(ps, pg, out=np.full_like(ps, np.nan), where=pg != 0)
+        finite_ratio = ratio[np.isfinite(ratio)]
+        pk_ratio = {
+            "minimum": float(np.min(finite_ratio)),
+            "maximum": float(np.max(finite_ratio)),
+            "at_k_0p1_Mpc_inv": float(np.interp(0.1, kg, ratio)),
+            "at_k_1_Mpc_inv": float(np.interp(1.0, kg, ratio)),
+        }
+    report = {
+        "status": "COMPARISON_COMPLETED",
+        "common_ell_count": int(ell.size),
+        "CMB_lensed_spectrum_relative_RMS": spectra,
+        "linear_matter_power_relative_RMS": pk_rms,
+        "linear_matter_power_ratio_six_state_over_GR": pk_ratio,
+        "interpretation": (
+            "This is a quantitative comparison of two CLASS executions: the "
+            "GR reference with CDM and the six-state R3 NCDM startup control. "
+            "It does not include the missing collisional perturbation term."
+        ),
+    }
+    if output_json is not None:
+        Path(output_json).write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")
+    return report
