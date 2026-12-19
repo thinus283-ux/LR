@@ -170,6 +170,10 @@ class DQGGlueballSixSpecies(Theory):
         rate_record = json.loads(A44_RATE_RECORD.read_text(encoding="utf-8"))
         rate = rate_record["A44_rate"]
         moment = rate_record["moment_system_result"]
+        from dqg_a44_abundance_rate_solution import integrate_abundance
+        computed_moment = integrate_abundance(
+            self.K32_GeV_minus5, rtol=5e-10, atol=2e-12
+        )
         recorded_k32 = float(rate["common_K32_GeV_minus5"])
         recorded_canonical = float(rate_record["canonical_abundance"]["Omega_D_h2"])
         recorded_moment = float(moment["Omega_D_h2"])
@@ -182,7 +186,20 @@ class DQGGlueballSixSpecies(Theory):
             raise ValueError("A44 moment-system result does not match its recorded solution.")
         if not math.isclose(recorded_residual, A44_RELATIVE_ABUNDANCE_RESIDUAL, rel_tol=0.0, abs_tol=1e-14):
             raise ValueError("A44 abundance-consistency residual does not match the recorded solution.")
-        self.a44_relative_abundance_residual = recorded_residual
+        computed_moment_omega = float(computed_moment["Omega_D_h2"])
+        computed_residual = float(computed_moment["relative_abundance_residual"])
+        if not math.isclose(
+            computed_moment_omega, recorded_moment, rel_tol=0.0, abs_tol=2e-9
+        ):
+            raise ValueError("The A31 runtime A44 moment result does not match the archived solution.")
+        if not math.isclose(
+            computed_residual, recorded_residual, rel_tol=0.0, abs_tol=2e-8
+        ):
+            raise ValueError("The A31 runtime A44 abundance residual does not match the archived solution.")
+        if abs(computed_residual) >= 2.0e-7:
+            raise ValueError("The A44 rate solution does not reproduce the canonical abundance within its declared tolerance.")
+        self.a44_moment_abundance = computed_moment_omega
+        self.a44_relative_abundance_residual = computed_residual
         self.a44_branch_fraction_sum = float(rate["branch_fraction_sum"])
         if not math.isclose(self.a44_branch_fraction_sum, 1.0, rel_tol=0.0, abs_tol=2e-12):
             raise ValueError("A44 branching fractions do not sum to unity.")
