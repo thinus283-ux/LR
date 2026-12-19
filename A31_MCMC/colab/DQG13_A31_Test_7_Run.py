@@ -1,6 +1,6 @@
 """Execute the DQG 1.3 six-state physical Einstein-Boltzmann closure."""
 from __future__ import annotations
-import hashlib,json,math,zipfile,os
+import hashlib,json,math,zipfile,os,re
 from pathlib import Path
 import numpy as np
 
