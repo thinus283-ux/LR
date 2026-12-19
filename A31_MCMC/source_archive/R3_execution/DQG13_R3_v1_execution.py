@@ -48,7 +48,7 @@ DEGENERACIES = np.array([
 # ============================================================ 
 # 3. ACCEPTED A44 UTDC RATE AND BRANCH FRACTIONS 
 # ============================================================ 
-K32_GEV5 = 1.2166635105e4 
+K32_GEV5 = 2.2669148047e3  # common A44 abundance-consistent reference, 2026-12-19 
 BRANCH_FRACTIONS = np.array([ 
     0.297767,   # 3G -> GG 
     0.380706,   # 3G -> GG* 
