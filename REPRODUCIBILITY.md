@@ -80,11 +80,13 @@ When the release is published, GitHub Actions downloads the asset and runs the f
    to apply the common R26 scale, check background conservation and test the
    R27 linear collision/streaming operators at N=6 and N=10. The supplied
    execution record reports 23 passes and zero review items.
-5. Run **Test 7**, `A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`.
-   The supplied run verified the Test 6 handoff, R3/R27 hashes and R3 v2 schema
-   (3 passed checks), while reporting 3 review items: the separate physical
-   differential-amplitude archive and the metric/hierarchy solver modules were
-   not located. Full physical hierarchy execution is still required.
+5. Run **Test 7**, `A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`,
+   to execute the full six-state CLASS momentum and Legendre hierarchies, the
+   physical 21-pair kinetic-decoupling boundary, and the DQG Jordan-frame
+   regular-branch checks. The notebook compares 1,200 versus 800 momentum
+   nodes and (l_{max}=25) versus 17. A full pass requires all 13 numerical
+   checks and produces the spectra, transfer arrays, perturbation histories
+   and a machine-readable result bundle.
 6. Only after the physical amplitude input, DQG Jordan-frame metric perturbation
    source, q-dependent six-state hierarchy and numerical closure checks are
    complete may the production manifest be advanced. A new canonical-A31
