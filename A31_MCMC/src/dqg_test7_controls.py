@@ -342,3 +342,198 @@ def run_gr_einstein_boltzmann_control(
         json.dumps(report, indent=2, allow_nan=False), encoding="utf-8"
     )
     return report
+
+
+def run_six_state_class_startup_control(
+    source,
+    output_directory: str | Path,
+    lmax: int = 600,
+    p_k_max_mpc_inv: float = 2.0,
+    momentum_bins: int = 400,
+    ncdm_lmax: int = 12,
+) -> dict:
+    """Execute CLASS with all six stored R3 states from the radiation-era source.
+
+    This makes CLASS startup and six-state PSD/hierarchy integration independent
+    of the later collisionless-handoff decision. Since the current R27 rate
+    integral has incomplete velocity support and the full q-angle metric-source
+    coupling is not yet connected, the returned spectra are a startup control,
+    not the interacting DQG prediction.
+    """
+    from importlib.metadata import PackageNotFoundError, version
+    from dqg_class_eb import write_class_psd_files
+
+    try:
+        from classy import Class
+    except Exception as exc:
+        raise RuntimeError("CLASS Python interface is unavailable for six-state startup") from exc
+
+    if not np.isclose(
+        float(source.canonical_Omega_D_h2),
+        CANONICAL_OMEGA_D_H2,
+        rtol=0.0,
+        atol=1.0e-14,
+    ):
+        raise ValueError("Six-state CLASS startup source does not carry the canonical abundance")
+    if np.asarray(source.f_grid).ndim != 3 or np.asarray(source.f_grid).shape[1] != 6:
+        raise ValueError("Six-state CLASS startup requires all six stored distributions")
+    if int(momentum_bins) < 100 or int(ncdm_lmax) < 4:
+        raise ValueError("CLASS startup requires at least 100 momentum bins and ncdm_lmax >= 4")
+    if not 100 <= int(lmax) <= 2500:
+        raise ValueError("CLASS startup lmax must be between 100 and 2500")
+    if not np.isfinite(p_k_max_mpc_inv) or float(p_k_max_mpc_inv) <= 0:
+        raise ValueError("CLASS startup P(k) range must be positive and finite")
+
+    out = Path(output_directory)
+    out.mkdir(parents=True, exist_ok=True)
+    a_start = float(source.a_chemical_endpoint)
+    bundle = write_class_psd_files(
+        source,
+        out,
+        a_ini=a_start,
+        class_background_initial_a=a_start,
+    )
+    parameters = dict(bundle.parameters)
+    parameters.update({
+        "l_max_scalars": int(lmax),
+        "P_k_max_1/Mpc": float(p_k_max_mpc_inv),
+        "ncdm_N_momentum_bins": int(momentum_bins),
+        "l_max_ncdm": int(ncdm_lmax),
+        "ncdm_fluid_approximation": 3,
+        "root": str((out / "dqg13_six_state_startup").resolve()),
+        "write_parameters": "yes",
+    })
+
+    cosmo = Class()
+    try:
+        cosmo.set(parameters)
+        cosmo.compute()
+        spectra = cosmo.lensed_cl(int(lmax))
+        ell = np.asarray(spectra["ell"], dtype=int)
+        cls = {
+            key: np.asarray(spectra[key], dtype=float)
+            for key in ("tt", "ee", "te", "pp")
+        }
+        k = np.geomspace(1.0e-4, float(p_k_max_mpc_inv), 192)
+        pk = np.asarray([cosmo.pk_lin(float(value), 0.0) for value in k], dtype=float)
+        background = cosmo.get_background()
+        z = np.asarray(background["z"], dtype=float)
+        H = np.asarray(background["H [1/Mpc]"], dtype=float)
+        a_background = 1.0 / (1.0 + z)
+        h = float(cosmo.h())
+        class_omega = float(cosmo.Om_ncdm(0.0)) * h * h
+        H0 = float(cosmo.Hubble(0.0)) * 299792.458
+        omega_m = float(cosmo.Omega_m())
+        sigma8 = float(cosmo.sigma8())
+
+        checks = {
+            "six_ncdm_species_loaded": (
+                len(bundle.psd_files) == 6 and int(parameters["N_ncdm"]) == 6
+            ),
+            "canonical_density_reproduced": bool(np.isclose(
+                class_omega, CANONICAL_OMEGA_D_H2, rtol=0.0,
+                atol=5.0e-5 * CANONICAL_OMEGA_D_H2
+            )),
+            "CMB_and_lensing_spectra_finite": all(
+                value.shape == ell.shape and np.all(np.isfinite(value))
+                for value in cls.values()
+            ),
+            "linear_matter_power_finite_positive": bool(
+                pk.shape == k.shape and np.all(np.isfinite(pk)) and np.all(pk > 0)
+            ),
+            "background_finite": bool(
+                a_background.ndim == 1 and H.shape == a_background.shape
+                and np.all(np.isfinite(a_background))
+                and np.all(np.isfinite(H)) and np.all(H > 0)
+            ),
+            "radiation_era_initialization_reached": bool(
+                np.min(a_background) <= a_start * (1.0 + 1.0e-6)
+            ),
+            "cosmological_parameters_finite": bool(
+                0.0 < omega_m < 1.0 and np.isfinite(sigma8) and sigma8 > 0.0
+                and np.isclose(H0, 67.4, rtol=2.0e-4)
+            ),
+        }
+        if not all(checks.values()):
+            raise ArithmeticError(f"Six-state CLASS startup checks failed: {checks}")
+
+        output_npz = out / "DQG13_A31_SIX_STATE_CLASS_STARTUP_CONTROL.npz"
+        np.savez_compressed(
+            output_npz,
+            ell=ell,
+            cl_tt=cls["tt"],
+            cl_ee=cls["ee"],
+            cl_te=cls["te"],
+            cl_pp=cls["pp"],
+            pk_k_Mpc_inv=k,
+            pk_linear_Mpc3=pk,
+            background_a=a_background,
+            background_H_Mpc_inv=H,
+            canonical_Omega_D_h2=np.asarray(CANONICAL_OMEGA_D_H2),
+            class_Omega_D_h2=np.asarray(class_omega),
+            class_H0_km_s_Mpc=np.asarray(H0),
+            distribution_reference_a=np.asarray(bundle.distribution_reference_a),
+            class_background_initial_a=np.asarray(bundle.background_initial_a),
+            species_degeneracies=np.asarray(source.degeneracy),
+            species_masses_GeV=np.asarray(source.masses_GeV),
+        )
+        try:
+            class_version = version("classy")
+        except PackageNotFoundError:
+            class_version = "version-unavailable"
+        report = {
+            "status": "PASS_SIX_STATE_CLASS_STARTUP_CONTROL",
+            "class_version": class_version,
+            "canonical_Omega_D_h2": CANONICAL_OMEGA_D_H2,
+            "class_Omega_D_h2": class_omega,
+            "H0_km_s_Mpc": H0,
+            "Omega_m": omega_m,
+            "sigma8": sigma8,
+            "species_count": 6,
+            "species_metadata_labels": list(source.metadata.get("species", ())),
+            "distribution_reference_a": bundle.distribution_reference_a,
+            "class_background_initial_a": bundle.background_initial_a,
+            "actual_background_initial_a": float(np.min(a_background)),
+            "momentum_bins": int(momentum_bins),
+            "ncdm_lmax": int(ncdm_lmax),
+            "checks": checks,
+            "output_npz": str(output_npz.resolve()),
+            "interpretation": (
+                "CLASS successfully executed the six stored NCDM species, their "
+                "background and collisionless perturbation hierarchy. This is "
+                "a numerical startup control only: without the physical "
+                "q-angle collision term and its metric-source projection, these "
+                "spectra are not the interacting DQG prediction."
+            ),
+            "physical_collisionless_handoff_authorized": False,
+        }
+    finally:
+        cosmo.struct_cleanup()
+        cosmo.empty()
+
+    (out / "DQG13_A31_SIX_STATE_CLASS_STARTUP_CONTROL.json").write_text(
+        json.dumps(report, indent=2, allow_nan=False), encoding="utf-8"
+    )
+    return report
+
+
+def inspect_r27_coefficient_payload(transport_path: str | Path) -> dict:
+    """Record the exact structure of numeric coefficients already in R27 NPZ."""
+    path = Path(transport_path)
+    report = {}
+    with np.load(path, allow_pickle=False) as archive:
+        for key in ("Y_coefficients", "sigma_total_GeV2"):
+            if key not in archive.files:
+                report[key] = {"present": False}
+                continue
+            values = np.asarray(archive[key])
+            item = {"present": True, "shape": list(values.shape), "dtype": str(values.dtype)}
+            if values.dtype.kind in "fiu":
+                finite = np.isfinite(values)
+                item["all_finite"] = bool(np.all(finite))
+                if np.any(finite):
+                    finite_values = values[finite].astype(float, copy=False)
+                    item["minimum"] = float(np.min(finite_values))
+                    item["maximum"] = float(np.max(finite_values))
+            report[key] = item
+    return report
