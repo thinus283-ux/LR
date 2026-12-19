@@ -1,0 +1,6 @@
+numpy
+scipy
+camb==2.0.5
+cobaya==3.6.2
+PyYAML
+mpi4py

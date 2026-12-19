@@ -1,0 +1,620 @@
+{
+  "release": "Dark Quantum Gravity 1.3 - R3 six-species execution update",
+  "execution_date": "2026-12-11",
+  "runtime": "Local reproducibility execution of the supplied R3 v1, v2, and v3 Colab source cells; output roots changed only to /mnt/data/dqg_final_run and species display labels normalized to the corrected A31 mapping. Numeric rates, masses, degeneracies, channel indices and evolution equations were not changed.",
+  "fixed_parent_action_inputs": {
+    "M_chi_GeV": 30000000000000.0,
+    "zeta": -245.330646335,
+    "gD_at_Mchi": 0.55175839
+  },
+  "canonical_A31_registry": [
+    {
+      "symbol": "G_0++_gs",
+      "description": "ground-state scalar glueball",
+      "mass_GeV": 0.5000148,
+      "degeneracy": 1
+    },
+    {
+      "symbol": "Gstar_0++_ex1",
+      "description": "first excited scalar glueball",
+      "mass_GeV": 0.810127126,
+      "degeneracy": 1
+    },
+    {
+      "symbol": "T_2++_gs",
+      "description": "ground-state tensor glueball",
+      "mass_GeV": 0.70737349,
+      "degeneracy": 5
+    },
+    {
+      "symbol": "P_0-+_gs",
+      "description": "ground-state pseudoscalar glueball",
+      "mass_GeV": 0.795712524,
+      "degeneracy": 1
+    },
+    {
+      "symbol": "U_2-+_gs",
+      "description": "ground-state pseudotensor glueball",
+      "mass_GeV": 0.927956586,
+      "degeneracy": 5
+    },
+    {
+      "symbol": "Tstar_2++_ex1",
+      "description": "first excited tensor glueball",
+      "mass_GeV": 0.954802131,
+      "degeneracy": 5
+    }
+  ],
+  "A44_network": {
+    "K32_GeV_minus5": 12166.635105,
+    "channels": [
+      {
+        "input_slots": [
+          0,
+          0
+        ],
+        "branch": "S",
+        "fraction": 0.297767,
+        "rate_GeV_minus5": 3622.8224353105347,
+        "label": "G G"
+      },
+      {
+        "input_slots": [
+          0,
+          1
+        ],
+        "branch": "S",
+        "fraction": 0.380706,
+        "rate_GeV_minus5": 4631.91098428413,
+        "label": "G Gstar"
+      },
+      {
+        "input_slots": [
+          0,
+          2
+        ],
+        "branch": "D",
+        "fraction": 0.181516,
+        "rate_GeV_minus5": 2208.43893771918,
+        "label": "G T"
+      },
+      {
+        "input_slots": [
+          2,
+          2
+        ],
+        "branch": "S",
+        "fraction": 0.132798,
+        "rate_GeV_minus5": 1615.70480867379,
+        "label": "T T (S)"
+      },
+      {
+        "input_slots": [
+          2,
+          2
+        ],
+        "branch": "D",
+        "fraction": 0.005254,
+        "rate_GeV_minus5": 63.92350084167,
+        "label": "T T (D)"
+      },
+      {
+        "input_slots": [
+          2,
+          2
+        ],
+        "branch": "G",
+        "fraction": 0.000208,
+        "rate_GeV_minus5": 2.53066010184,
+        "label": "T T (G)"
+      },
+      {
+        "input_slots": [
+          0,
+          5
+        ],
+        "branch": "D",
+        "fraction": 0.001751,
+        "rate_GeV_minus5": 21.303778068855,
+        "label": "G Tstar"
+      }
+    ]
+  },
+  "branches": {
+    "v1": {
+      "decision": "R3_SIX_SPECIES_KINETIC_CLOSURE_ARRAYS_CONSTRUCTED",
+      "checks": "11/11",
+      "shape": [
+        419,
+        6,
+        2400
+      ],
+      "Omega_D_h2": 0.10796111354043984,
+      "Omega_Rev9_comparison_only": 0.114996732,
+      "relative_difference_from_Rev9": 0.0611810295579544,
+      "w_today": 2.9332133128961487e-24,
+      "energy_ledger_max_relative_residual": 2.105705569973592e-16,
+      "momentum_number_max_relative_residual": 2.4910488232013167e-14,
+      "momentum_energy_max_relative_residual": 2.4400428162579286e-14,
+      "momentum_grid_refinement_relative_residual": 2.5708863780135325e-16,
+      "BDF_tolerance_relative_difference": 4.0467953852327854e-06,
+      "budget": [
+        {
+          "species": "G_0++_gs",
+          "mass_GeV": "0.5000148",
+          "degeneracy": "1",
+          "Omega_i_h2": "0.10402236215026535",
+          "fraction_of_total": "0.9635169436382376"
+        },
+        {
+          "species": "Gstar_0++_ex1",
+          "mass_GeV": "0.810127126",
+          "degeneracy": "1",
+          "Omega_i_h2": "0.0006776739923191837",
+          "fraction_of_total": "0.0062770192905183585"
+        },
+        {
+          "species": "T_2++_gs",
+          "mass_GeV": "0.70737349",
+          "degeneracy": "5",
+          "Omega_i_h2": "0.0011819858661021407",
+          "fraction_of_total": "0.010948255601859785"
+        },
+        {
+          "species": "P_0-+_gs",
+          "mass_GeV": "0.795712524",
+          "degeneracy": "1",
+          "Omega_i_h2": "0.0013733492607662591",
+          "fraction_of_total": "0.012720777099541798"
+        },
+        {
+          "species": "U_2-+_gs",
+          "mass_GeV": "0.927956586",
+          "degeneracy": "5",
+          "Omega_i_h2": "0.0007049768753927157",
+          "fraction_of_total": "0.0065299148209382535"
+        },
+        {
+          "species": "Tstar_2++_ex1",
+          "mass_GeV": "0.954802131",
+          "degeneracy": "5",
+          "Omega_i_h2": "7.653955941838176e-07",
+          "fraction_of_total": "7.089548904079406e-06"
+        }
+      ],
+      "npz_reload_validation": {
+        "keys": [
+          "a_grid",
+          "q_grid_GeV",
+          "f_grid",
+          "n_grid_GeV3",
+          "n_from_f_grid_GeV3",
+          "T_D_grid_GeV",
+          "rho_grid_GeV4",
+          "P_grid_GeV4",
+          "Omega_i_h2_today",
+          "metadata_json"
+        ],
+        "shape": [
+          419,
+          6,
+          2400
+        ],
+        "finite_nonnegative": true,
+        "strict_scale_factor_grid": true,
+        "strict_q_grid": true,
+        "min_f": 5e-324,
+        "max_f": 4.5399929762484935e-05,
+        "reloaded_npz_valid": true
+      }
+    },
+    "v2": {
+      "decision": "R3_V2_INDEPENDENT_ENTROPY_KINETIC_CLOSURE_CONSTRUCTED",
+      "checks": "16/16",
+      "shape": [
+        459,
+        6,
+        2401
+      ],
+      "Omega_D_h2": 0.10934552155672378,
+      "Omega_D_h2_doubled_q": 0.10934552155672385,
+      "relative_difference_from_Rev9": 0.0491423568738999,
+      "w_today": 2.9633957361746443e-24,
+      "energy_finite_difference_max_relative_residual": 0.00035972835644269916,
+      "entropy_ledger_max_relative_residual": 4.076212982905311e-07,
+      "phase_space_number_max_relative_residual": 4.750138402204434e-06,
+      "phase_space_energy_max_relative_residual": 1.6847870678161289e-06,
+      "phase_space_entropy_max_relative_residual": 1.6256735346038789e-06,
+      "late_comoving_number_residual": 6.661338147750939e-16,
+      "late_comoving_entropy_residual": 5.551115123125783e-16,
+      "doubled_q_relative_difference": 6.345841882795011e-16,
+      "BDF_tolerance_relative_difference": 3.117025473666795e-06,
+      "budget": [
+        {
+          "species": "G_0++_gs",
+          "mass_GeV": "0.5000148",
+          "degeneracy": "1",
+          "Omega_i_h2": "0.10535278978928893",
+          "fraction_of_total": "0.9634851824693744"
+        },
+        {
+          "species": "Gstar_0++_ex1",
+          "mass_GeV": "0.810127126",
+          "degeneracy": "1",
+          "Omega_i_h2": "0.0006881657837762937",
+          "fraction_of_total": "0.006293497657508568"
+        },
+        {
+          "species": "T_2++_gs",
+          "mass_GeV": "0.70737349",
+          "degeneracy": "5",
+          "Omega_i_h2": "0.0011986584894885142",
+          "fraction_of_total": "0.010962117811717615"
+        },
+        {
+          "species": "P_0-+_gs",
+          "mass_GeV": "0.795712524",
+          "degeneracy": "1",
+          "Omega_i_h2": "0.0013910615375232196",
+          "fraction_of_total": "0.012721705632924312"
+        },
+        {
+          "species": "U_2-+_gs",
+          "mass_GeV": "0.927956586",
+          "degeneracy": "5",
+          "Omega_i_h2": "0.0007140690603750366",
+          "fraction_of_total": "0.006530391461936629"
+        },
+        {
+          "species": "Tstar_2++_ex1",
+          "mass_GeV": "0.954802131",
+          "degeneracy": "5",
+          "Omega_i_h2": "7.768962717832902e-07",
+          "fraction_of_total": "7.104966538389683e-06"
+        }
+      ],
+      "npz_reload_validation": {
+        "keys": [
+          "a_grid",
+          "q_grid_GeV",
+          "f_grid",
+          "T_D_grid_GeV",
+          "n_number_grid_GeV3",
+          "n_from_f_grid_GeV3",
+          "rho_from_f_grid_GeV4",
+          "P_from_f_grid_GeV4",
+          "s_from_f_grid_GeV3",
+          "Omega_i_h2_today",
+          "metadata_json"
+        ],
+        "shape": [
+          459,
+          6,
+          2401
+        ],
+        "finite_nonnegative": true,
+        "strict_scale_factor_grid": true,
+        "strict_q_grid": true,
+        "min_f": 5e-324,
+        "max_f": 4.5399929762484935e-05,
+        "reloaded_npz_valid": true
+      }
+    },
+    "v3": {
+      "decision": "R3_V3_A44_MOMENT_PROJECTED_MOMENTUM_DISTRIBUTION_CONSTRUCTED",
+      "checks": "16/16",
+      "scope": "A44 seven-channel species chemistry with positive q-dependent gain/loss profiles; species number moments matched and total dark-sector collision energy moment projected to zero.",
+      "shape": [
+        2099,
+        6,
+        1201
+      ],
+      "Omega_D_h2": 0.10934904014629283,
+      "Omega_D_h2_doubled_q": 0.10938369463042671,
+      "Omega_Rev9_comparison_only": 0.114996732,
+      "relative_difference_from_Rev9": 0.04911175957336918,
+      "w_today": 3.821519225181372e-24,
+      "projected_number_residual_enforced": 4.884454765010848e-15,
+      "projected_energy_residual_enforced": 7.672579716834895e-16,
+      "phase_space_number_reconstruction_residual": 0.001642755110902947,
+      "phase_space_energy_reconstruction_residual": 0.008762305085520783,
+      "independent_finite_difference_energy_residual": 1.2947706525801336e-05,
+      "entropy_ledger_residual": 6.927448078755853e-08,
+      "collisionless_comoving_number_residual": 3.3306690738754696e-16,
+      "collisionless_comoving_entropy_residual": 4.440892098500626e-16,
+      "doubled_q_relative_difference": 0.00031691621698295904,
+      "BDF_tolerance_relative_difference": 3.259189963071905e-06,
+      "budget": [
+        {
+          "species": "G_0++_gs",
+          "mass_GeV": "0.5000148",
+          "degeneracy": "1",
+          "Omega_i_h2": "0.10524851758774556",
+          "fraction_total": "0.9625006076590944"
+        },
+        {
+          "species": "Gstar_0++_ex1",
+          "mass_GeV": "0.810127126",
+          "degeneracy": "1",
+          "Omega_i_h2": "0.0007215390150897313",
+          "fraction_total": "0.00659849427232666"
+        },
+        {
+          "species": "T_2++_gs",
+          "mass_GeV": "0.70737349",
+          "degeneracy": "5",
+          "Omega_i_h2": "0.0012716546191078515",
+          "fraction_total": "0.011629316703709203"
+        },
+        {
+          "species": "P_0-+_gs",
+          "mass_GeV": "0.795712524",
+          "degeneracy": "1",
+          "Omega_i_h2": "0.0013910615375654024",
+          "fraction_total": "0.012721296279367134"
+        },
+        {
+          "species": "U_2-+_gs",
+          "mass_GeV": "0.927956586",
+          "degeneracy": "5",
+          "Omega_i_h2": "0.0007140690603925125",
+          "fraction_total": "0.006530181329778421"
+        },
+        {
+          "species": "Tstar_2++_ex1",
+          "mass_GeV": "0.954802131",
+          "degeneracy": "5",
+          "Omega_i_h2": "2.1983263917832364e-06",
+          "fraction_total": "2.010375572425877e-05"
+        }
+      ],
+      "npz_reload_validation": {
+        "keys": [
+          "a_grid",
+          "u_grid_early",
+          "q_grid_GeV",
+          "f_grid",
+          "T_eff_early_GeV",
+          "n_moment_early_GeV3",
+          "n_from_f_GeV3",
+          "rho_from_f_GeV4",
+          "P_from_f_GeV4",
+          "s_from_f_GeV3",
+          "Omega_i_h2_today",
+          "metadata_json"
+        ],
+        "shape": [
+          2099,
+          6,
+          1201
+        ],
+        "finite_nonnegative": true,
+        "strict_scale_factor_grid": true,
+        "strict_q_grid": true,
+        "min_f": 5e-324,
+        "max_f": 4.5399929762484854e-05,
+        "reloaded_npz_valid": true
+      }
+    }
+  },
+  "supplemental_elastic_galerkin": {
+    "scope": "post-chemistry classical dilute elastic mixture; isotropic constant common event cross section; no physical mixed-channel amplitudes or relativistic transfer",
+    "quadrature_matrix_difference": 6.8833827526759706e-15,
+    "results": {
+      "6_0": {
+        "N": 6,
+        "extra": 0,
+        "invariant_residual": 3.3306690738754696e-16,
+        "symmetry": 0.0,
+        "eigen_max": 3.4153651470492585e-16,
+        "nonzero_eigen_min_abs": 0.39195062191443003,
+        "eigen_min": -1.7243702169310873,
+        "shear_numeric": -0.7856398860879479,
+        "shear_exact": -0.7856398860879491,
+        "shear_error": 1.2212453270876722e-15,
+        "rows": [
+          {
+            "k": 1000,
+            "boltzmann": 0.9999815888724437,
+            "bgk": 0.9999815959812806
+          },
+          {
+            "k": 10000,
+            "boltzmann": 0.998151861615911,
+            "bgk": 0.9981525830199252
+          },
+          {
+            "k": 30000,
+            "boltzmann": 0.9834721115729326,
+            "bgk": 0.9834772905513954
+          },
+          {
+            "k": 100000,
+            "boltzmann": 0.8291169464474935,
+            "bgk": 0.8290290566452162
+          }
+        ]
+      },
+      "6_2": {
+        "N": 6,
+        "extra": 2,
+        "invariant_residual": 2.498001805406602e-16,
+        "symmetry": 0.0,
+        "eigen_max": 2.7238082436880256e-16,
+        "nonzero_eigen_min_abs": 0.39195062191443303,
+        "eigen_min": -1.7243702169310993,
+        "shear_numeric": -0.7856398860879507,
+        "shear_exact": -0.7856398860879491,
+        "shear_error": 1.5543122344752192e-15,
+        "rows": []
+      },
+      "10_0": {
+        "N": 10,
+        "extra": 0,
+        "invariant_residual": 2.655753221503243e-16,
+        "symmetry": 0.0,
+        "eigen_max": 5.856548197979232e-16,
+        "nonzero_eigen_min_abs": 0.39189710836077674,
+        "eigen_min": -2.3401788276181645,
+        "shear_numeric": -0.7856398860879487,
+        "shear_exact": -0.7856398860879491,
+        "shear_error": 4.440892098500626e-16,
+        "rows": [
+          {
+            "k": 1000,
+            "boltzmann": 0.9999816092419869,
+            "bgk": 0.999981615632387
+          },
+          {
+            "k": 10000,
+            "boltzmann": 0.9981518793681305,
+            "bgk": 0.9981526027912888
+          },
+          {
+            "k": 30000,
+            "boltzmann": 0.9834721311856092,
+            "bgk": 0.9834773098005065
+          },
+          {
+            "k": 100000,
+            "boltzmann": 0.829117135318611,
+            "bgk": 0.8290290794080678
+          }
+        ]
+      }
+    },
+    "cross_solver": [
+      {
+        "k": 10000,
+        "bdf": 0.9981517807749459,
+        "radau": 0.9981517718229349,
+        "abs_diff": 8.95201102135701e-09
+      },
+      {
+        "k": 100000,
+        "bdf": 0.8291170550811275,
+        "radau": 0.8291170479034403,
+        "abs_diff": 7.177687222359452e-09
+      }
+    ],
+    "not_the_R3_relic_abundance_solver": true
+  },
+  "supplemental_postchemistry_BGK_response": {
+    "scope": "conditional six-species post-chemistry Newtonian response, common conserving BGK, smooth visible/radiation perturbations; not physical transfer",
+    "conservation_residual": 1.6237452192275487e-16,
+    "streaming_antisymmetry": 0.0,
+    "ballistic_error": 1.7612167280134372e-10,
+    "cross_solver": [
+      {
+        "k": 1000,
+        "bdf": 0.9999815217555189,
+        "radau": 0.999981510473278,
+        "abs_diff": 1.1282240905569745e-08
+      },
+      {
+        "k": 10000,
+        "bdf": 0.9981525061665388,
+        "radau": 0.9981524945778554,
+        "abs_diff": 1.158868343951571e-08
+      },
+      {
+        "k": 100000,
+        "bdf": 0.8290289918910593,
+        "radau": 0.8290289820694312,
+        "abs_diff": 9.821628011757711e-09
+      }
+    ],
+    "not_a_physical_relativistic_transfer_calculation": true
+  },
+  "branch_control": {
+    "accepted_Rev9_source_fed_Omega_D_h2": 0.114996732,
+    "rule": "Preserve Rev9 source-fed result separately. V1/V2/V3 outputs are not rescaled, averaged, or substituted into R4/R5. The v3 comparison value is explicitly comparison-only.",
+    "v2_to_v3_relative_difference": 3.217863446953308e-05,
+    "R4_R5": "No R4/R5 recalculation performed; accepted Rev9 likelihood and halo branches are preserved unchanged."
+  },
+  "replay_and_validation": {
+    "npz_arrays_reloaded_and_validated": {
+      "v1": {
+        "keys": [
+          "a_grid",
+          "q_grid_GeV",
+          "f_grid",
+          "n_grid_GeV3",
+          "n_from_f_grid_GeV3",
+          "T_D_grid_GeV",
+          "rho_grid_GeV4",
+          "P_grid_GeV4",
+          "Omega_i_h2_today",
+          "metadata_json"
+        ],
+        "shape": [
+          419,
+          6,
+          2400
+        ],
+        "finite_nonnegative": true,
+        "strict_scale_factor_grid": true,
+        "strict_q_grid": true,
+        "min_f": 5e-324,
+        "max_f": 4.5399929762484935e-05,
+        "reloaded_npz_valid": true
+      },
+      "v2": {
+        "keys": [
+          "a_grid",
+          "q_grid_GeV",
+          "f_grid",
+          "T_D_grid_GeV",
+          "n_number_grid_GeV3",
+          "n_from_f_grid_GeV3",
+          "rho_from_f_grid_GeV4",
+          "P_from_f_grid_GeV4",
+          "s_from_f_grid_GeV3",
+          "Omega_i_h2_today",
+          "metadata_json"
+        ],
+        "shape": [
+          459,
+          6,
+          2401
+        ],
+        "finite_nonnegative": true,
+        "strict_scale_factor_grid": true,
+        "strict_q_grid": true,
+        "min_f": 5e-324,
+        "max_f": 4.5399929762484935e-05,
+        "reloaded_npz_valid": true
+      },
+      "v3": {
+        "keys": [
+          "a_grid",
+          "u_grid_early",
+          "q_grid_GeV",
+          "f_grid",
+          "T_eff_early_GeV",
+          "n_moment_early_GeV3",
+          "n_from_f_GeV3",
+          "rho_from_f_GeV4",
+          "P_from_f_GeV4",
+          "s_from_f_GeV3",
+          "Omega_i_h2_today",
+          "metadata_json"
+        ],
+        "shape": [
+          2099,
+          6,
+          1201
+        ],
+        "finite_nonnegative": true,
+        "strict_scale_factor_grid": true,
+        "strict_q_grid": true,
+        "min_f": 5e-324,
+        "max_f": 4.5399929762484854e-05,
+        "reloaded_npz_valid": true
+      }
+    },
+    "all_original_script_checks_pass": true,
+    "A44_fractions_sum": 1.0,
+    "A31_species_count": 6
+  }
+}

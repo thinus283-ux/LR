@@ -1,0 +1,116 @@
+{
+  "species": [
+    {
+      "symbol": "G_0++_gs",
+      "description": "ground-state scalar glueball",
+      "mass_GeV": 0.5000148,
+      "degeneracy": 1
+    },
+    {
+      "symbol": "Gstar_0++_ex1",
+      "description": "first excited scalar glueball",
+      "mass_GeV": 0.810127126,
+      "degeneracy": 1
+    },
+    {
+      "symbol": "T_2++_gs",
+      "description": "ground-state tensor glueball",
+      "mass_GeV": 0.70737349,
+      "degeneracy": 5
+    },
+    {
+      "symbol": "P_0-+_gs",
+      "description": "ground-state pseudoscalar glueball",
+      "mass_GeV": 0.795712524,
+      "degeneracy": 1
+    },
+    {
+      "symbol": "U_2-+_gs",
+      "description": "ground-state pseudotensor glueball",
+      "mass_GeV": 0.927956586,
+      "degeneracy": 5
+    },
+    {
+      "symbol": "Tstar_2++_ex1",
+      "description": "first excited tensor glueball",
+      "mass_GeV": 0.954802131,
+      "degeneracy": 5
+    }
+  ],
+  "A44": {
+    "K32_GeV_minus5": 12166.635105,
+    "channels": [
+      {
+        "input_slots": [
+          0,
+          0
+        ],
+        "branch": "S",
+        "fraction": 0.297767,
+        "rate_GeV_minus5": 3622.8224353105347,
+        "label": "G G"
+      },
+      {
+        "input_slots": [
+          0,
+          1
+        ],
+        "branch": "S",
+        "fraction": 0.380706,
+        "rate_GeV_minus5": 4631.91098428413,
+        "label": "G Gstar"
+      },
+      {
+        "input_slots": [
+          0,
+          2
+        ],
+        "branch": "D",
+        "fraction": 0.181516,
+        "rate_GeV_minus5": 2208.43893771918,
+        "label": "G T"
+      },
+      {
+        "input_slots": [
+          2,
+          2
+        ],
+        "branch": "S",
+        "fraction": 0.132798,
+        "rate_GeV_minus5": 1615.70480867379,
+        "label": "T T (S)"
+      },
+      {
+        "input_slots": [
+          2,
+          2
+        ],
+        "branch": "D",
+        "fraction": 0.005254,
+        "rate_GeV_minus5": 63.92350084167,
+        "label": "T T (D)"
+      },
+      {
+        "input_slots": [
+          2,
+          2
+        ],
+        "branch": "G",
+        "fraction": 0.000208,
+        "rate_GeV_minus5": 2.53066010184,
+        "label": "T T (G)"
+      },
+      {
+        "input_slots": [
+          0,
+          5
+        ],
+        "branch": "D",
+        "fraction": 0.001751,
+        "rate_GeV_minus5": 21.303778068855,
+        "label": "G Tstar"
+      }
+    ]
+  },
+  "slot_order": "Unchanged legacy numerical slot order; names only normalized to corrected A31 identities."
+}
