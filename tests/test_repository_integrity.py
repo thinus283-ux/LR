@@ -76,17 +76,13 @@ def test_archive_verifier_syntax() -> None:
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
 
 
-def test_prediction_policy() -> None:
-    path = ROOT / "PREDICTION_POLICY.md"
+def test_observational_validation_index() -> None:
+    path = ROOT / "DQG_1_3/OBSERVATIONAL_VALIDATION/README.md"
     content = path.read_text(encoding="utf-8")
-    required = [
-        "established observational data",
-        "covariance",
-        "not described as an independent prediction",
-        "not promoted as a prediction",
-    ]
-    for phrase in required:
-        assert phrase in content
+    for phrase in ["CMB", "lensing", "matter-transfer", "SPARC", "Test 7"]:
+        assert phrase.lower() in content.lower()
+    assert not (ROOT / "PREDICTION_POLICY.md").exists()
+    assert not (ROOT / "DARTA").exists()
 
 
 def test_notebook_json_and_code_syntax() -> None:
@@ -206,12 +202,12 @@ def test_production_manifest_is_fail_closed_not_a_failed_chain() -> None:
     assert "physical source-fed integration" in runner
 
 
-def test_siep_assessment_is_preserved_after_dqg() -> None:
+def test_public_repository_landing_page_is_dqg_focused() -> None:
     root = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert root.index("Dark Quantum Gravity 1.3") < root.index("SIEP Theory Index 1.4.0")
-    audit = (ROOT / "DQG_1_3/audits/2026-12-19_execution_audit.md").read_text(encoding="utf-8")
-    assert "PASS with its previously declared UNKNOWN items retained" in audit
-    assert "SIEP source files, tests, licence, metadata and release archive are not edited" in audit
+    assert root.startswith("# Dark Quantum Gravity 1.3")
+    assert "SIEP" not in root
+    assert "DARTA" not in root
+    assert "PREDICTION_POLICY" not in root
 
 
 
@@ -363,13 +359,13 @@ def main() -> None:
         ("current R3 source hashes and archive manifest", test_current_r3_script_manifest_matches_git_blobs),
         ("canonical A31 registry and common scale", test_a31_registry_and_common_scale_alignment),
         ("production source fail-closed policy", test_production_manifest_is_fail_closed_not_a_failed_chain),
-        ("SIEP assessment and publication order preservation", test_siep_assessment_is_preserved_after_dqg),
+        ("DQG-focused public repository landing page", test_public_repository_landing_page_is_dqg_focused),
         ("one canonical abundance in archive verifier", test_archive_verifier_reports_only_the_canonical_abundance),
         ("A31 bridge preflight is read-only", test_bridge_preflight_is_read_only),
         ("R3 source manifest", test_source_manifest),
         ("R3 Python source syntax", test_r3_source_syntax),
         ("R3 archive verifier syntax", test_archive_verifier_syntax),
-        ("observational prediction policy", test_prediction_policy),
+        ("DQG observational validation index", test_observational_validation_index),
         ("notebook structure and code syntax", test_notebook_json_and_code_syntax),
         ("DQG Einstein-Boltzmann numerical contracts", test_dqg_einstein_boltzmann_numerical_contracts),
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
