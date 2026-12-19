@@ -176,7 +176,7 @@ def test_a31_registry_and_common_scale_alignment() -> None:
     )
 
 
-def test_mcmc_results_are_linked_to_their_respective_abundances() -> None:
+def test_current_inference_uses_one_canonical_abundance() -> None:
     path = ROOT / "notebooks/DQG_1_3_Accepted_Inference_Record.ipynb"
     nb = read_json(path)
     source = "\\n".join("".join(cell.get("source", [])) for cell in nb["cells"])
@@ -275,7 +275,7 @@ def test_unified_gauge_stress_energy_and_quantum_thread_chapter() -> None:
     meta = (ROOT / "DQG_1_3/META_THEORY.md").read_text(encoding="utf-8")
     root = (ROOT / "README.md").read_text(encoding="utf-8")
     for phrase in [
-        "trace anomaly", "A0(0)=1", "spin-two", "retarded",
+        "trace anomaly", "A_0(0)=1", "spin-two", "retarded",
         "posterior", "fibre-force", "0.1149967320"
     ]:
         assert phrase.lower() in chapter.lower()
@@ -357,7 +357,7 @@ def test_current_r3_script_manifest_matches_git_blobs() -> None:
 def main() -> None:
     checks = [
         ("fixed density", test_fixed_density),
-        ("MCMC results linked to their respective abundances", test_mcmc_results_are_linked_to_their_respective_abundances),
+        ("current inference uses one canonical abundance", test_current_inference_uses_one_canonical_abundance),
         ("single canonical abundance and R3 diagnostics", test_single_canonical_abundance_and_r3_diagnostics),
         ("A44 common rate solution and source alignment", test_a44_common_rate_solution_and_source_alignment),
         ("current R3 source hashes and archive manifest", test_current_r3_script_manifest_matches_git_blobs),
