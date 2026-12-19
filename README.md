@@ -8,6 +8,13 @@ Dark Quantum Gravity 1.3 is a four-dimensional Jordan-frame construction with on
 
 The physical sequence connects ultraviolet gravity–matter flow and primordial curved-spacetime quantum evolution to SU(2)D confinement, six-state chemistry and relativistic Boltzmann kinetics, cosmological inference, nonlinear halo evolution and galaxy observables. The six A31 configurations retain their state-specific phase-space populations; their stress tensors contribute to one dark-sector source for the common metric.
 
+## Publication order
+
+1. **Dark Quantum Gravity 1.3 — Final Integrated Edition, Revision 27.** This is the governing physical theory and numerical research record.
+2. **SIEP Theory Index 1.4.0.** This is the separate, theory-independent evidence-evaluation software that follows DQG in the repository publication order. Its supplied source archive, award PDF, software version, tests, licence and metadata are preserved unchanged. The directory `SIEP_Theory_Index_1_4_0/` is a release index for those original artifacts.
+
+The DQG update does not modify SIEP source code or its release contents.
+
 ## Revision 27 research record
 
 - 21 unordered A31 pairs: six self-pairs and fifteen mixed pairs.
@@ -31,7 +38,7 @@ Appendix J records the moment-based integration of effective Yukawa transport mo
 | Fixed ΩD h² | **0.1149967320** |
 | R26 σevent/m₀ | 0.4406590133 cm² g⁻¹ |
 
-The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The six-state order, common-scale masses, R3 source arrays and accepted inference records are specified in the Revision 27 publication. The fixed cosmology parameter is recorded in `A31_MCMC/config/dqg13_a31_fixed_density.yaml`. Original R3 occupation arrays and accepted MCMC records remain unchanged.
+The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The single canonical source-fed abundance is `0.1149967320`. The three lower R3 v1/v2/v3 moment sums remain preserved as A44 effective kinetic-equilibrium diagnostics; they are not the physical source-fed spectrum, are not averaged, and do not define a second cosmological abundance. No original R3 occupation array is rescaled, and accepted MCMC records remain unchanged. The R26 common-scale state masses are recorded in `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json`.
 
 ## Repository map
 
@@ -45,10 +52,12 @@ The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The six-state order, comm
 
 ## R3 numerical source archive
 
-The R3 v1/v2/v3 occupation arrays, R3 production notebook and source programs, A44 registry/channel records, and separate Apex 6.89 elastic reference data are packaged in one checksummed archive.
+The R3 v1/v2/v3 occupation arrays, R3 production notebook and source programs, A44 registry/channel records, and separate Apex 6.89 elastic reference data are described by one checksummed archive. Its GitHub Release asset is published only after the supplied original archive is uploaded and verified.
 
 - [Numerical data manifest](A31_MCMC/source_archive/R3_NUMERICAL_DATA_MANIFEST_2026-12-19.json)
 - [Numerical audit](A31_MCMC/source_archive/R3_NUMERICAL_AUDIT_2026-12-19.md)
+- [R26 common-scale A31 ledger](A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json)
+- [Production source manifest](A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json)
 - [Archive verifier](A31_MCMC/source_archive/verify_dqg13_r3_archive.py)
 - [Publish the archive as a GitHub Release asset](notebooks/DQG13_R3_Publish_GitHub_Release.ipynb)
 
