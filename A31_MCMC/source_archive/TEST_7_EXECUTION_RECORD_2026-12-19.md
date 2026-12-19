@@ -48,4 +48,4 @@ The sole fixed abundance remains `Omega_D h^2 = 0.1149967320`. No source arrays,
 
 ## Overall sequence status
 
-Tests 1 and 3–6 have recorded successful execution results. The Drive-to-GitHub source-transfer utility is separate from the scientific validation sequence. Test 7 has the partial source-readiness result above and is not marked closed.
+Tests 1 and 3–6 have recorded successful execution results. Test 7 has the partial source-readiness result above and is not marked closed.
