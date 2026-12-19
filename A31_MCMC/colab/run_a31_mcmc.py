@@ -14,7 +14,7 @@ def write_run_manifest(run_dir: Path, status: str, **updates) -> None:
     payload.update(updates)
     payload["status"] = status
     payload["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
-    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 def parse_args():
     p = argparse.ArgumentParser()
@@ -77,7 +77,7 @@ def make_config(repo_root: Path, run_dir: Path, packages_path: Path) -> Path:
         "status": "configuration_prepared",
     }
     (run_dir / "run_manifest.json").write_text(
-        json.dumps(run_record, indent=2, sort_keys=True) + "\\n",
+        json.dumps(run_record, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     return generated
