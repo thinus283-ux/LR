@@ -114,7 +114,8 @@ def test_single_canonical_abundance_and_r3_diagnostics() -> None:
     assert diagnostics["physical_source_fed_spectrum"] is False
     assert diagnostics["averaged"] is False
     assert diagnostics["rescaled"] is False
-    assert set(diagnostics["values"]) == {"v1", "v2", "v3"}
+    assert diagnostics["branches"] == ["v1", "v2", "v3"]
+    assert "values" not in diagnostics
 
     audit = (ROOT / "A31_MCMC/source_archive/R3_NUMERICAL_AUDIT_2026-12-19.md").read_text(encoding="utf-8")
     assert "not the physical source-fed spectrum" in audit
