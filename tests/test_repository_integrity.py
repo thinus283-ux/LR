@@ -99,6 +99,7 @@ def test_notebook_json_and_code_syntax() -> None:
         ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Test_7_One_Click_Registry_Fix.ipynb",
+        ROOT / "notebooks/DQG13_A31_Test_7_Kinetic_Closure.ipynb",
     ]
     for path in notebooks:
         nb = read_json(path)
