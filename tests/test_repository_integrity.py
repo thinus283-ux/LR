@@ -69,7 +69,6 @@ def test_r3_source_syntax() -> None:
 def test_archive_verifier_syntax() -> None:
     for path in [
         ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py",
-        ROOT / "A31_MCMC/colab/publish_dqg13_r3_release.py",
         ROOT / "A31_MCMC/colab/run_a31_mcmc.py",
         ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py",
     ]:
@@ -99,7 +98,6 @@ def test_notebook_json_and_code_syntax() -> None:
         ROOT / "notebooks/DQG13_R3_Original_Data_Integrity.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb",
-        ROOT / "notebooks/DQG13_R3_Publish_GitHub_Release.ipynb",
     ]
     for path in notebooks:
         nb = read_json(path)
