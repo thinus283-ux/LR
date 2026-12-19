@@ -73,7 +73,7 @@ def main():
     from dqg_collision_kernel import A31PhysicalCollisionRates
     from dqg_jordan_metric_perturbations import JordanFrameMetric,JordanFrameParameters,MPC_INV_TO_GEV
     from dqg_class_eb import (run_class_einstein_boltzmann,jordan_limit_bound,
-        evaluate_predecoupling_background_compatibility)
+        evaluate_postdecoupling_source_consistency)
     if not R3.is_file(): raise FileNotFoundError(R3)
     t6j=T6/"DQG13_A31_TEST_6_RESULT.json"; t6n=T6/"DQG13_A31_EB_PERTURBATION_PREFLIGHT.npz"
     if not t6j.is_file() or not t6n.is_file(): raise FileNotFoundError("Recorded Test 6 handoff files are absent.")
@@ -106,14 +106,14 @@ def main():
     metric_solution=metric.solve_constraints(k_Mpc_inv=.1,a=1,conformal_H_Mpc_inv=2.2e-4,
         R_background_GeV2=Rvac,delta_rho_GeV4=dR,
         momentum_density_Mpc_inv_GeV4=dR*1e-3,anisotropic_stress_GeV4=dR*1e-7)
-    pre=evaluate_predecoupling_background_compatibility(source,samples=64)
+    pre=evaluate_postdecoupling_source_consistency(source,hierarchy_start_a=source.a_kinetic_endpoint,samples=64)
     jordan=jordan_limit_bound(a_min=1e-14,delta_rho_GeV4=source.moments(source.a_kinetic_endpoint)[0])
     if vacrel>1e-12 or M_eff<=0 or metric_solution.constraint_energy_residual>1e-12:
         raise RuntimeError("Jordan-frame vacuum/metric constraint checks did not pass")
     if jordan["Mchi_over_H_at_earliest_surface"]<1e10 or jordan["abs_higgs_curvature_fraction"]>1e-20:
         raise RuntimeError("Jordan regular cosmological branch did not satisfy its bounds")
     if pre["maximum_background_back_extension_error"]>1e-4:
-        raise RuntimeError("R3 pre-endpoint background is not reproduced by the frozen endpoint distribution")
+        raise RuntimeError("R3 post-decoupling tail is not preserved by the frozen distribution")
     print("Canonical Omega_D h^2:",f"{CANONICAL_OMEGA_D_H2:.10f}")
     print("Six A31 states:",list(SPECIES))
     print("Degeneracies:",DEGENERACIES.astype(int).tolist())
@@ -121,7 +121,7 @@ def main():
     print("R3 v2 SHA-256:",source.source_sha256)
     print("21-pair amplitude SHA-256:",amps.source_sha256)
     print("Jordan vacuum trace relative residual:",vacrel)
-    print("Pre-endpoint background compatibility:",pre["maximum_background_back_extension_error"])
+    print("Post-decoupling source consistency:",pre["maximum_background_back_extension_error"])
     rates=A31PhysicalCollisionRates(source,amps)
     kmax=10.0
     coarse=rates.compute_report(n_a=48,n_q=24,mu_order=20,max_k_Mpc_inv=kmax,endpoint_limit=.1,coverage_limit=.98)
@@ -172,7 +172,7 @@ def main():
         ("physical 21-pair differential-amplitude schema",True),
         ("q-resolved collision and super-horizon boundary",fine.collisionless_hierarchy_justified),
         ("collision quadrature convergence",conv["passed"]),
-        ("pre-endpoint background compatibility",pre["maximum_background_back_extension_error"]<1e-4),
+        ("post-decoupling source consistency",pre["maximum_background_back_extension_error"]<1e-10),
         ("Jordan-frame regular branch and metric constraints",True),
         ("CLASS six-state full-q hierarchy",all(x.status=="PASS_FULL_SIX_STATE_CLASS_EINSTEIN_BOLTZMANN" for x in results.values())),
         ("CLASS canonical density reproduction",max(density.values())<5e-5),
@@ -191,7 +191,7 @@ def main():
         "masses_R26_GeV":MASSES_R26_GEV.tolist(),"common_scale_R26":COMMON_SCALE_R26,
         "R3_v2_sha256":source.source_sha256,"physical_amplitude_sha256":amps.source_sha256,
         "kinetic_endpoint_a":source.a_kinetic_endpoint,"decoupling_report":fine.as_dict(),
-        "kinetic_convergence":conv,"predecoupling_background_compatibility":pre,
+        "kinetic_convergence":conv,"postdecoupling_source_consistency":pre,
         "Jordan_frame":{"vacuum_trace_relative_residual":vacrel,"effective_Planck_coefficient_GeV2":M_eff,
             "energy_constraint_residual":metric_solution.constraint_energy_residual,"regular_vacuum_R_equals_4Lambda":True,
             "cosmological_metric_limit":"CLASS metric evolution with the bounded regular Jordan-frame correction"},
