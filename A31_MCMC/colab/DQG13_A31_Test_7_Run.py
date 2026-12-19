@@ -1,6 +1,6 @@
 """Execute the DQG 1.3 six-state physical Einstein-Boltzmann closure."""
 from __future__ import annotations
-import hashlib,json,math,zipfile
+import hashlib,json,math,zipfile,os
 from pathlib import Path
 import numpy as np
 
@@ -218,5 +218,5 @@ def main():
     return 0
 
 # Colab notebook sets this to the explicit path, if needed.
-AMPLITUDE_NPZ_PATH=""
+AMPLITUDE_NPZ_PATH=os.environ.get("DQG_A31_AMPLITUDE_NPZ_PATH","")
 if __name__=="__main__": main()
