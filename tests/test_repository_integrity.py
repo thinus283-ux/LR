@@ -440,6 +440,21 @@ def test_current_r3_script_manifest_matches_git_blobs() -> None:
     assert rate["full_q_dependent_R3_projection_reexecuted"] is False
 
 
+def test_test7_notebook_pins_revision_27_source_commit() -> None:
+    path = ROOT / "A31_MCMC/colab/DQG13_A31_Test_7.ipynb"
+    notebook = read_json(path)
+    cells = []
+    for cell in notebook["cells"]:
+        source = cell.get("source", [])
+        cells.append(source if isinstance(source, str) else "".join(source))
+    source_text = "\\n".join(cells)
+    expected_commit = "3e518fbb67c83b9f6b0c88fc706ba168b2058a15"
+    assert f"SOURCE_COMMIT = '{expected_commit}'" in source_text
+    assert "checkout', '--detach', SOURCE_COMMIT" in source_text
+    assert "rev-parse', 'HEAD'" in source_text
+    assert "dqg-1.3-conserving-collisional-modes" not in source_text
+
+
 def main() -> None:
     checks = [
         ("canonical abundance", test_canonical_abundance),
@@ -462,6 +477,7 @@ def main() -> None:
         ("DQG Einstein-Boltzmann numerical contracts", test_dqg_einstein_boltzmann_numerical_contracts),
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
         ("one active Test 7 and integrated meta-theory", test_one_active_test7_and_meta_theory),
+        ("Test 7 pins the Revision 27 source commit", test_test7_notebook_pins_revision_27_source_commit),
         ("unified gauge stress-energy and Quantum Thread chapter", test_unified_gauge_stress_energy_and_quantum_thread_chapter),
         ("CTP derivation and R0-R5 closure scope", test_ctp_derivation_and_r0_r5_closure_scope),
     ]
