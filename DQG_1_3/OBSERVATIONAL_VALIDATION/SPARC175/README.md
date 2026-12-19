@@ -62,7 +62,7 @@ The same 175 out-of-fold photometric halo states were used to generate one-halo 
 
 ## Source and reproduction files
 
-The constrained-assembly source bundle is supplied in the working research files as `DQG_SPARC175_Constrained_Assembly_Research.zip`. Its source set is:
+The source and input bundle is published in the repository as [`SPARC_SOURCE_DQG13_20261219.tar.gz`](../ARCHIVES/SPARC_SOURCE_DQG13_20261219.tar.gz) (SHA-256 `2b8ebe65c5e2eeaeaf65fcd9074d5bbac2e765b8a357b7e910277e9425fb0bab`). The numerical results/curves bundle is [`SPARC_RESULTS_DQG13_20261219.tar.gz`](../ARCHIVES/SPARC_RESULTS_DQG13_20261219.tar.gz) (SHA-256 `3de0bb347bd4898f4b10661a3ba6bc871ee0fb6a5ddd2ceed911635fb654ece5`). The source set is:
 
 - `population.py`, `king_solver.py`, `refine.py`, `assemble.py`, `diagnostics.py`
 - `SPARC175_raw_observables.csv`, `photometry.tsv`
@@ -70,4 +70,4 @@ The constrained-assembly source bundle is supplied in the working research files
 - `withheld_galaxy_results.csv`, `withheld_galaxy_curves.csv`
 - `population_physical_diagnostics.csv`, `state_correlations.csv`, `summary.json`
 
-The scripts generate the density integral lookup table if it is absent. The package README records the model assumptions, constraints, run sequence and statistical scope. The numerical summary above follows the Revision 27 monograph; the source package's own `summary.json` is retained as its separate constrained-assembly execution record. These two exercise summaries must not be substituted for one another.
+The scripts generate the density integral lookup table if it is absent. The source bundle README records model assumptions, constraints, run sequence and statistical scope. The numerical summary above follows the Revision 27 monograph; the source package's own `summary.json` is retained as its separate constrained-assembly execution record. These two exercise summaries must not be substituted for one another.
