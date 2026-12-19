@@ -1,7 +1,6 @@
+numpy
+scipy
+camb==2.0.5
 cobaya==3.6.2
-camb>=2.0.5,<2.1
-numpy>=1.26
-scipy>=1.11
-PyYAML>=6.0
-matplotlib>=3.8
-mpi4py>=3.1
+PyYAML
+mpi4py
