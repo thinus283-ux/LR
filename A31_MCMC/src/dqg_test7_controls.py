@@ -120,7 +120,10 @@ def run_r27_matrix_archive_smoke(
 
             delta_ln_a = float(np.log(a[-1] / a[0]))
             expected_norm = float(
-                np.sqrt(1.0 + np.exp(2.0 * damping_eigenvalue * delta_ln_a))
+                np.sqrt(
+                    (1.0 + np.exp(2.0 * damping_eigenvalue * delta_ln_a))
+                    / 2.0
+                )
             )
             observed_norm = float(result.final_norm / result.initial_norm)
             norm_relative_error = abs(observed_norm - expected_norm) / max(
