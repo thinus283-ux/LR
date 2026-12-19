@@ -111,3 +111,31 @@ def test_six_state_class_startup_runs_and_writes_outputs(tmp_path, monkeypatch):
     assert all(report["checks"].values())
     assert Path(report["output_npz"]).is_file()
     assert (tmp_path / "class_startup" / "DQG13_A31_SIX_STATE_CLASS_STARTUP_CONTROL.json").is_file()
+
+
+def test_gr_vs_six_state_class_comparison_reports_cmb_and_pk(tmp_path):
+    from dqg_test7_controls import compare_gr_and_six_state_class_controls
+
+    ell = np.arange(1201)
+    k = np.geomspace(1.0e-4, 2.0, 192)
+    ref = np.ones_like(ell, dtype=float)
+    model = ref * 1.01
+    pk = 100.0 / (1.0 + k * k)
+    gr = tmp_path / "gr.npz"
+    six = tmp_path / "six.npz"
+    np.savez(
+        gr, ell=ell, cl_tt=ref, cl_ee=ref, cl_te=ref,
+        cl_pp=ref, pk_k_Mpc_inv=k, pk_linear_Mpc3=pk,
+    )
+    np.savez(
+        six, ell=ell, cl_tt=model, cl_ee=model, cl_te=model,
+        cl_pp=model, pk_k_Mpc_inv=k, pk_linear_Mpc3=pk * 1.02,
+    )
+    report = compare_gr_and_six_state_class_controls(
+        gr, six, tmp_path / "comparison.json"
+    )
+    assert report["status"] == "COMPARISON_COMPLETED"
+    assert report["common_ell_count"] > 100
+    assert np.isclose(report["CMB_lensed_spectrum_relative_RMS"]["TT"], 0.01)
+    assert np.isclose(report["linear_matter_power_relative_RMS"], 0.02)
+    assert (tmp_path / "comparison.json").is_file()
