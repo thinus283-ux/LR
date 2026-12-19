@@ -45,9 +45,9 @@ GDEG = np.array([
     1, 1, 5, 1, 5, 5 
 ], dtype=float) 
 # ============================================================ 
-# 3. ACCEPTED A44 UTDC NETWORK 
+# 3. COMMON A44 UTDC NETWORK 
 # ============================================================ 
-K32 = 1.2166635105e4  # GeV^-5 
+K32 = 2.2669148047e3  # GeV^-5; common A44 reference solution, 2026-12-19 
 BRANCH = np.array([ 
     0.297767,   # 3G -> GG 
     0.380706,   # 3G -> GG* 

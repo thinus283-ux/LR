@@ -1,0 +1,73 @@
+# DQG 1.3 — SPARC-175 population evidence
+
+**Sample:** 175 galaxies and 3,391 measured radii.
+
+The Revision 27 monograph records three distinct SPARC exercises. They are preserved separately because each answers a different question.
+
+## A. Matched-nuisance per-galaxy catalogue comparison
+
+The same observational nuisance treatment is used for DQG, NFW and fixed-acceleration MOND: stellar mass-to-light scale, distance and inclination, with the registered priors and transformations. For the DQG equilibrium, the state is selected under the connected-saddle, mass and aperture constraints.
+
+| Model | Data chi-square | Median per-galaxy RMS (km/s) | Mean per-galaxy RMS (km/s) | Pooled RMS (km/s) |
+|---|---:|---:|---:|---:|
+| DQG King–Michie | 10,196.50 | 3.438 | 5.633 | 11.428 |
+| NFW, flat halo prior | 10,823.70 | 4.573 | 5.980 | 9.530 |
+| Simple MOND, fixed a0 | 14,960.56 | 6.291 | 7.902 | 11.355 |
+
+Nominal reduced data chi-square values are 4.053 (DQG), 4.302 (NFW) and 5.220 (MOND). DQG has lower data chi-square than the matched NFW comparison by 627.21 (5.79%) and than fixed-a0 MOND by 4,764.06. On a per-galaxy basis, DQG has lower data chi-square than NFW for 121/175 galaxies and lower unweighted RMS for 118/175; against MOND the counts are 158/175 and 148/175.
+
+The pooled point-weighted RMS is lower for NFW (9.530 km/s) than DQG (11.428 km/s). That result is retained alongside the galaxy-equal median and mean; the scorecard does not select one statistic and hide the others.
+
+## B. Paired whole-galaxy bootstrap and photometric transfer
+
+The paired bootstrap resamples complete galaxies, retaining all radii within each selected galaxy. It uses 20,000 resamples with seed 20261207. Intervals below are conditional on the fitted curves; they are not posterior intervals and do not refit the nuisance and halo parameters within each bootstrap resample.
+
+| Comparator | Median DQG-minus-comparator Δchi-square per galaxy [95% interval] | Median ΔRMS [95% interval] |
+|---|---:|---:|
+| NFW | -1.522 [-2.668, -0.769] | -0.709 [-1.027, -0.351] km/s |
+| Simple MOND | -9.089 [-11.632, -6.818] | -1.784 [-2.190, -1.395] km/s |
+
+A separate five-fold photometric predictor maps four dimensionless photometric/structural features to three constrained equilibrium-state coordinates. Each held-out galaxy is excluded from training and from its own state projection. Seed: 20261129.
+
+| Quantity | DQG photometry-ridge | Constant-state reference |
+|---|---:|---:|
+| Galaxies | 175 | 175 |
+| Points | 3,391 | 3,391 |
+| Pooled RMS (km/s) | 27.1030 | 72.9885 |
+| Pooled MAE (km/s) | 19.3121 | 38.3007 |
+
+The DQG predictor has lower per-galaxy RMS for 118/175 galaxies; the median per-galaxy RMS ratio is 0.7132. This is empirical out-of-fold state transfer using photometry and the conditional halo-mass relation. It is not the full cosmological assembly-history forecast.
+
+## C. Whole-galaxy five-fold comparison with external controls
+
+The Revision 26/27 out-of-fold table uses the same five-fold whole-galaxy split (seed 20261129). NFW uses c200=8; the simple MOND control uses mu(x)=x/(1+x), a0=1.2e-10 m/s^2 and stellar M/L=0.5.
+
+| Model | Pooled RMS (km/s) | Pooled MAE (km/s) | Global chi-square |
+|---|---:|---:|---:|
+| DQG photometry-ridge | 27.1030 | 19.3121 | 308,280.03 |
+| NFW, c200=8 | 46.2720 | 25.9526 | 971,994.29 |
+| Simple MOND | 24.2738 | 17.3681 | 191,961.64 |
+
+DQG has lower per-galaxy RMS than NFW in 103/175 galaxies and lower per-galaxy RMS than simple MOND in 88/175. Simple MOND has the lowest pooled RMS and pooled MAE in this out-of-fold comparison. The distinct scorecards are retained with their original controls and are not collapsed into the matched-nuisance fit.
+
+Per-galaxy mean and median RMS are 17.9455 and 12.9888 km/s for DQG; 24.8038 and 15.4492 km/s for NFW; and 17.0874 and 13.5131 km/s for MOND.
+
+## D. Frozen three-galaxy blind pilot
+
+The separate frozen pilot reports velocity RMS values of 26.1832 km/s for DDO154 (six radii), 56.8905 km/s for IC2574 (nineteen radii), and 29.9755 km/s for NGC0024 (four radii). These are not merged into the 175-galaxy cross-validation score.
+
+## E. One-halo weak-lensing forecast
+
+The same 175 out-of-fold photometric halo states were used to generate one-halo projected-density profiles over 10–1,000 kpc. The maximum direct mass-integral residual is 1.72e-8. These are predicted profile families, not a measured galaxy–galaxy lensing likelihood. The Revision 27 record explicitly distinguishes the available CMB-lensing angular spectrum from a galaxy–galaxy DeltaSigma catalogue and covariance.
+
+## Source and reproduction files
+
+The source and input bundle is available as a separate verified artifact, `SPARC_SOURCE_DQG13_20261219.tar.gz`, SHA-256 `2b8ebe65c5e2eeaeaf65fcd9074d5bbac2e765b8a357b7e910277e9425fb0bab`. The original bundle is not yet stored as binary bytes in this GitHub directory. The corresponding result metrics are machine-readable in [`REV27_SPARC_REPORTED_METRICS.json`](RESULTS/REV27_SPARC_REPORTED_METRICS.json). The source set is:
+
+- `population.py`, `king_solver.py`, `refine.py`, `assemble.py`, `diagnostics.py`
+- `SPARC175_raw_observables.csv`, `photometry.tsv`
+- `population_results.csv`, `population_curves.csv`
+- `withheld_galaxy_results.csv`, `withheld_galaxy_curves.csv`
+- `population_physical_diagnostics.csv`, `state_correlations.csv`, `summary.json`
+
+The scripts generate the density integral lookup table if it is absent. The source bundle README records model assumptions, constraints, run sequence and statistical scope. The numerical summary above follows the Revision 27 monograph; the source package's own `summary.json` is retained as its separate constrained-assembly execution record. These two exercise summaries must not be substituted for one another.

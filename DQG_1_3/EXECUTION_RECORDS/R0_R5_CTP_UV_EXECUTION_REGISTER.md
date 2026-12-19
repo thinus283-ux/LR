@@ -1,0 +1,53 @@
+# DQG 1.3 Revision 27 — R0–R5, CTP and ultraviolet execution register
+
+This register consolidates the executed scopes and numerical evidence stated in the Final Integrated Edition, Revision 27. A stage result remains attached to its actual numerical domain; an explicitly defined higher-resolution calculation is not silently substituted for an executed finite-band result.
+
+## R0 — primordial source and CTP
+
+The recorded R0 branch is the finite-band scalaron, four-component Higgs Hartree and quadratic-gauge FLRW computation with an action-matched stress-energy ledger, at the declared H96/K24 reference truncation.
+
+Recorded numerical checks include:
+- 95th-percentile normalized continuity residual: 3.5026e-5.
+- Resolution/cutoff variation below 2% in the recorded comparisons.
+- Six finite-band CTP configurations: maximum action-energy ledger relative error 2.59e-12; maximum gauge-exchange residual 2.05e-6; Higgs Wronskian residual below 7.3e-9; gauge Wronskian residual below 2e-9.
+
+## R1–R2 — pure SU(2)D confinement, spectrum and A31/A44 chemistry
+
+One pure SU(2)D sector is represented by six canonical gauge-invariant glueball configurations and seven reversible A44 number-changing channels. The Revision 27 common-scale A31 mass vector is retained. The monograph records 27/27 spectrum and threshold checks and three-loop common-scale propagation.
+
+The canonical A31 state order and degeneracies remain those in `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json`.
+
+## R3 — six-state distributions and chemistry
+
+The R3 evidence comprises the six phase-space occupations, number-changing chemistry, stress-energy moments, v1/v2/v3 execution records and their source/array integrity records. The arrays are not reordered or rescaled by this register. Their run values remain attached to their original run labels and grids; only the controlling value in the current fixed-density repository configuration is used by the current bridge.
+
+The six-state occupation-array schema and execution metadata are documented in the R3 manifests and source inventory. The physical R3 NPZ payload remains a separate input from the source programs and integrity manifests.
+
+## R4 — cosmological background, CMB and inference
+
+The archived cold-reference observables are restored in `DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/`: 2,501 CMB/lensing multipoles, 240 matter-transfer samples, TT peak at ell=220, sigma8=0.800546, S8=0.802656, CAMB/CLASS cross-check values and PRIMAT outputs.
+
+The accepted 29 November and 9 December inference records remain unchanged. These records are separate from the newer R27 Test 7 physical collisional hierarchy. Test 7's own execution record remains authoritative for that current physical handoff and convergence task.
+
+## R5 — halo and galaxy observables
+
+The Revision 27 record carries the pressure-matched inner equilibrium, Eddington initialization, live halo evolution and shared Vlasov–Boltzmann–Poisson source. The reported reference values include central density 0.0607243151 M_sun pc^-3, half-mass radius 1.15395321 kpc, and tidal radius 3.36547724 kpc; the recorded boundary residuals are below 7.2e-15.
+
+SPARC-175 results are restored in `DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/`. The matched-nuisance per-galaxy comparison, five-fold photometry-ridge exercise, out-of-fold control comparisons and three-galaxy frozen pilot remain separate scorecards. One-halo DeltaSigma profiles are forecast products; the monograph does not claim a measured galaxy–galaxy lensing likelihood.
+
+## Additional recorded spectral, Ward and CTP calculations
+
+The monograph's H.6 record includes:
+- Scalaron two-channel one-loop spectral calculation: 4,402 spectral samples; hidden-channel branching fraction 1.39279e-10; maximum optical residual 2.22e-16; maximum S-matrix modulus residual 6.66e-16.
+- Tree-level scalar-gravity vertex benchmark: 4,096 Ward samples; maximum normalized Ward error 2.14e-16.
+- Rank-one matter-bubble dressing: dressed optical residual 3.30e-16; maximum S-modulus error 4.44e-16.
+- Gluon-pressure identity suite: 4,096 finite-momentum Ward/trace checks with maxima 1.73e-16 and 1.48e-15; twenty smooth-stress integral checks with maximum 4.26e-16.
+- Reduced scalar-gravity flow benchmark: 48 trajectories; stable coupling ratio 1.26100145; maximum fixed-point/solver discrepancy below 8.5e-12.
+
+The H.6 six-configuration finite-band CTP results are the executed CTP run under the stated scalaron–Higgs–quadratic-gauge truncation.
+
+## Higher-resolution UV and real-time interfaces
+
+The monograph specifies the full matrix-valued Lorentzian spectral flow with regulator-modified BRST/Slavnov–Taylor identities and the frequency-dependent non-Abelian Kadanoff–Baym kernel. Those are the higher-resolution interfaces; the recorded finite-band, scalar one-loop, reduced-flow and Ward calculations above remain their own completed execution products.
+
+No result in this register is promoted to a different numerical domain. The preserved R0 finite-band calculations, R3 source records, accepted inference chains, R5 halo records, SPARC scorecards and R27 transport checks are all linked as one DQG 1.3 research record.

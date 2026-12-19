@@ -1,0 +1,48 @@
+{
+  "source": "Dark Quantum Gravity 1.3 Final Integrated Edition Revision 27, section 7.5",
+  "solver_crosscheck": {
+    "camb": "2.0.5",
+    "class": "3.4.3.0",
+    "multipoles": 2501,
+    "matter_transfer_samples": 240,
+    "first_tt_acoustic_peak_ell": 220,
+    "rms_relative_difference_pct": {
+      "TT": 0.03372,
+      "EE": 0.03921,
+      "TE_normalized": 0.01713,
+      "C_phi_phi": 0.03638
+    },
+    "max_difference_each_listed_spectrum_pct": 0.109
+  },
+  "cosmological_reference": {
+    "sigma8": 0.800546,
+    "S8": 0.802656
+  },
+  "primat": {
+    "D_over_H": 0.000024655,
+    "Yp": 0.246933,
+    "Neff": 3.0439773
+  },
+  "accepted_inference_records": [
+    {
+      "name": "six-state Cobaya chain",
+      "date": "2026-12-09",
+      "R_minus_1": 0.01916,
+      "accepted_samples": 4012,
+      "acceptance_fraction": 0.288,
+      "recorded_steps": 9333
+    },
+    {
+      "name": "twelve-parameter cold-reference chain",
+      "date": "2026-11-29",
+      "R_minus_1": 0.023271,
+      "stored_samples": 33691,
+      "weighted_draws": 93002
+    }
+  ],
+  "scope": {
+    "cold_reference_spectra_recorded": true,
+    "full_physical_r27_collisional_einstein_boltzmann_closure": "see A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md",
+    "new_mcmc_started_by_restoration": false
+  }
+}
