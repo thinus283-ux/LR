@@ -142,6 +142,7 @@ For galaxy-scale comparisons, the halo calculation and baryonic model must be co
 | \(m_0/\Lambda_D\) | 6.35 |
 | \(\Lambda_D\) | 0.08619675593196852 GeV |
 | Fixed source-fed abundance \(\Omega_Dh^2\) | **0.1149967320** |
+| Common A44 seven-channel coefficient \\(K_{32}\\) | 2.2669148047 × 10³ GeV⁻⁵ |
 | R26 event cross-section per \(m_0\) | 0.4406590133 cm²/g |
 
 There is one canonical abundance throughout DQG 1.3. It is a fixed cosmological input, not a sampled MCMC parameter. The original occupation arrays and accepted inference chains remain unchanged.

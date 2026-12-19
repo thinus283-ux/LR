@@ -38,7 +38,7 @@ def test_source_manifest() -> None:
         rel_tol=0.0,
         abs_tol=1e-14,
     )
-    scripts = manifest["original_R3_execution_scripts"]
+    scripts = manifest["pre_common_rate_update_R3_execution_scripts"]
     assert {Path(item["path"]).name for item in scripts} == {
         "DQG13_R3_v1_execution.py",
         "DQG13_R3_v2_execution.py",
