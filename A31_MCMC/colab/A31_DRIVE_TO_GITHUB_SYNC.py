@@ -7,7 +7,7 @@ from getpass import getpass
 from google.colab import drive
 
 REPO_URL = "https://github.com/thinus283-ux/LR.git"
-BRANCH = "dqg-1.3-revision-27"
+BRANCH = "main"
 MAX_FILES = 18000
 MAX_DEPTH = 8
 MAX_FILE_BYTES = 1_900_000_000
