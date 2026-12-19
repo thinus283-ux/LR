@@ -63,22 +63,39 @@ The publisher verifies byte size, SHA-256 and ZIP CRC before creating tag `v1.3.
 
 When the release is published, GitHub Actions downloads the asset and runs the full numerical archive verifier. The verifier checks each R3 file's SHA-256, array dimensions, finiteness, non-negativity, increasing grids, and independently recomputed number, energy and pressure moments. It also checks the SHA-256, dimensions and symmetry of the separate Apex 6.89 elastic reference matrices.
 
-## A31 Colab execution order
+## A31 source setup and scientific validation sequence
 
-1. Run `A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb`. It checks the fixed canonical density, six-state order, degeneracies, R26 common-scale masses, equation of state, radiation contribution and free-streaming summary. It does not start MCMC.
-2. Run `A31_MCMC/colab/DQG13_A31_Test_2_Drive_Source_Sync.ipynb` to transfer the specifically relevant Drive source and numerical inputs to GitHub, verify hashes and preserve the canonical source manifest.
-3. Run Test 3, `A31_MCMC/colab/DQG13_A31_Test_3_R3_GitHub_Source_Integrity.ipynb`, and Test 4, `A31_MCMC/colab/DQG13_A31_Test_4_R27_Transport_Integrity.ipynb`. These verify the committed R3 source records and the seven exact R27 source paths.
-4. Run Test 5, `A31_MCMC/colab/DQG13_A31_Test_5_EB_Background_Source_Preflight.ipynb`, to reconstruct the selected R3 v2 moments and build one homogeneous six-state stress-energy source at the fixed canonical abundance.
-5. Run Test 6, `A31_MCMC/colab/DQG13_A31_Test_6_EB_Perturbation_Operator_Preflight.ipynb`, to apply the common R26 scale to both masses and dimensionful comoving momentum, check background conservation, and test the R27 linear collision/streaming operator at N=6 and N=10. The supplied execution record reports 23 passes and zero review items.
-6. Run Test 7, `A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`, to verify the source-selected handoff. The final physical run must implement the DQG Jordan-frame metric perturbation equations and the six-state Newtonian-gauge hierarchy, using the physical 21-block spin-averaged elastic-amplitude archive to construct the q-dependent linear collision kernel. The 420-row effective Yukawa transport table is not a substitute for that amplitude archive. Do not set `production_integration_complete` until the physical source arrays, collision kernel, summed stress-energy and metric perturbation interfaces are connected and the full numerical hierarchy checks pass.
-7. Only after Test 7 has completed successfully, run `A31_MCMC/colab/DQG13_A31_MCMC.ipynb` if a new canonical-A31 likelihood posterior is required. It performs a one-point Cobaya likelihood preflight before a new four-chain run. Existing accepted chains are preserved.
+### Source-transfer utility (not a test)
 
-## A31 cosmology workflow
+When raw Drive source material needs to be copied into GitHub, run
+`A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb`. This setup utility
+invokes `A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC.py`, transfers selected source
+files, preserves the Drive originals, and records paths and SHA-256 hashes.
+It is source ingestion, not a scientific validation test, and is excluded from
+the test count.
 
-The fixed-density YAML is at `A31_MCMC/config/dqg13_a31_fixed_density.yaml`. The Colab runner performs a one-point likelihood preflight and writes a new timestamped run directory. It does not resume or overwrite earlier chain files.
+### Scientific validation sequence
 
-The A31 runner requires the production source manifest to explicitly indicate that its required source inputs have been connected. A static repository check does not change that readiness state and does not start a sampler.
-
-## Preserved numerical records
-
-The R3 execution inventory, archive coverage audit, original-source checksums and accepted inference summary are stored under `A31_MCMC/source_archive/` and `notebooks/`. A metadata entry is not a replacement for the underlying binary numerical file; the full source archive is distributed as a versioned Release asset.
+1. Run `A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb` to verify the fixed
+   canonical density, six-state registry, common-scale masses and background
+   quantities. It does not start MCMC.
+2. Run **Test 3**, `A31_MCMC/colab/DQG13_A31_Test_3_R3_GitHub_Source_Integrity.ipynb`,
+   and **Test 4**, `A31_MCMC/colab/DQG13_A31_Test_4_R27_Transport_Integrity.ipynb`,
+   to verify the committed R3 records and exact R27 transport source files.
+3. Run **Test 5**, `A31_MCMC/colab/DQG13_A31_Test_5_EB_Background_Source_Preflight.ipynb`,
+   to reconstruct the selected R3 v2 moments and build one aggregate six-state
+   background source at the fixed canonical abundance.
+4. Run **Test 6**, `A31_MCMC/colab/DQG13_A31_Test_6_EB_Perturbation_Operator_Preflight.ipynb`,
+   to apply the common R26 scale, check background conservation and test the
+   R27 linear collision/streaming operators at N=6 and N=10. The supplied
+   execution record reports 23 passes and zero review items.
+5. Run **Test 7**, `A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`.
+   The supplied run verified the Test 6 handoff, R3/R27 hashes and R3 v2 schema
+   (3 passed checks), while reporting 3 review items: the separate physical
+   differential-amplitude archive and the metric/hierarchy solver modules were
+   not located. Full physical hierarchy execution is still required.
+6. Only after the physical amplitude input, DQG Jordan-frame metric perturbation
+   source, q-dependent six-state hierarchy and numerical closure checks are
+   complete may the production manifest be advanced. A new canonical-A31
+   Cobaya/CAMB inference is a subsequent, separate run. Existing accepted
+   chains remain unchanged.
