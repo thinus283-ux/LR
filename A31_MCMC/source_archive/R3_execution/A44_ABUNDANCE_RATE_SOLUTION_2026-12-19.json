@@ -25,12 +25,12 @@
     "Omega_D_h2": 0.11499672078454624,
     "relative_residual_to_canonical": -9.752845637517273e-8,
     "Omega_i_h2": [
-      0.110465983,
-      0.000807643942,
-      0.00161682488,
-      0.001391061537,
-      0.00071406906,
-      0.00000113844211
+      0.11046598291834471,
+      0.0008076439420776809,
+      0.0016168248841128678,
+      0.0013910615375232129,
+      0.0007140690603750271,
+      0.0000011384421127422627
     ],
     "a_at_x150": 1.4494951384509663e-11,
     "chemical_freezeout_x_Gamma_chem_over_H_1": 22.210187139244766,
@@ -59,14 +59,14 @@
     }
   ],
   "method": {
-    "equations": "The six-species A44 number/temperature moment system used by R3 v3, with gamma_a=K32*B_a*n_eq,0^3*(z_0^3-z_i*z_j), the original seven channels and the original entropy, Friedmann and SM thermodynamic inputs.",
-    "abundance": "Computed from the late comoving species number densities and rest masses at x=150: sum_i m_i n_i a^3 / rho_crit,0 h^2.",
+    "equations": "The six-species A44 number/temperature moment system used by R3 v3, with gamma_a=K32*B_a*n_eq,0^3*(z_0^3-z_i*z_j), the original seven channels and the original entropy, Friedmann and Standard Model thermodynamic inputs.",
+    "abundance": "Computed from the late comoving species number densities and rest masses at x=150: sum_i m_i*n_i*a^3 / rho_crit,0*h^2.",
     "density_rescaling": false,
     "mcmc_started_or_modified": false
   },
   "scope": {
     "rate_and_moment_solution": "COMPLETED",
-    "full_q_dependent_R3_v3_distribution_run_with_updated_K32": "NOT_YET_REEXECUTED; original Drive baseline and distribution arrays remain preserved. The R3 v1/v2/v3 source runners now share the same K32 constant.",
+    "full_q_dependent_R3_v3_distribution_run_with_updated_K32": "NOT_YET_REEXECUTED; original Drive baseline and saved occupation arrays remain preserved. The R3 v1/v2/v3 source runners now share the same K32 constant.",
     "accepted_chains": "UNCHANGED",
     "canonical_abundance": "UNCHANGED"
   }
