@@ -11,7 +11,7 @@ The physical sequence connects ultraviolet gravity–matter flow and primordial 
 ## Publication order
 
 1. **Dark Quantum Gravity 1.3 — Final Integrated Edition, Revision 27.** This is the governing physical theory and numerical research record.
-2. **SIEP Theory Index 1.4.0.** This is the separate, theory-independent evidence-evaluation software that follows DQG in the repository publication order. Its supplied source archive, award PDF, software version, tests, licence and metadata are preserved unchanged. The directory `SIEP_Theory_Index_1_4_0/` is a release index for those original artifacts.
+2. **SIEP Theory Index 1.4.0.** This is the separate, theory-independent evidence-evaluation software that follows DQG in the repository publication order. Its supplied source archive, award PDF, software version, tests, licence and metadata remain unchanged. SIEP follows DQG in the repository's publication sequence.
 
 The DQG update does not modify SIEP source code or its release contents.
 
