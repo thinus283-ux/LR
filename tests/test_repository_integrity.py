@@ -208,6 +208,9 @@ def test_colab_sync_preserves_canonical_metadata() -> None:
     assert 'BRANCH = "main"' in content
     assert 'existing["drive_sync"] = manifest' in content
     assert 'existing.setdefault("canonical_source_fed_abundance"' in content
+    assert "PROGRESS_EVERY = 200" in content
+    assert "scan progress:" in content
+    assert 'project_root.name.lower() == "colab notebooks"' in content
 
 
 def test_bridge_preflight_is_read_only() -> None:
