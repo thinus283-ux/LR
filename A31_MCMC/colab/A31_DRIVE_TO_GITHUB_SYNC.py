@@ -258,7 +258,7 @@ def main():
         if scanned > MAX_FILES:
             raise RuntimeError(
                 f"MAX_FILES={MAX_FILES:,} reached. "
-                "Narrow the selected DQG Drive folders and rerun Test 2."
+                "Narrow the selected DQG Drive folders and rerun the source-transfer utility."
             )
         if scanned % PROGRESS_EVERY == 0:
             copied_now = sum(
