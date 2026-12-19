@@ -276,6 +276,11 @@ class A31R27TransportArchive:
             variants_raw=np.asarray(z["potential_variants"]).reshape(-1)
             if variants_raw.size==2:
                 variants=tuple(str(x) for x in variants_raw)
+            elif variants_raw.size==20:
+                variant_grid=variants_raw.astype(str).reshape(2,10)
+                if any(len(set(variant_grid[row].tolist()))!=1 for row in range(2)):
+                    raise ValueError("R27 potential labels change within a variant velocity block")
+                variants=tuple(str(x) for x in variant_grid[:,0])
             elif variants_raw.size==420:
                 variant_rows=variants_raw.astype(str).reshape(21,2,10)
                 for pair_index in range(21):
@@ -293,16 +298,22 @@ class A31R27TransportArchive:
             meta=_metadata(z)
             keyset=set(z.files)
         expected_pairs=tuple((i,j) for i in range(6) for j in range(i,6))
-        if velocity.size!=10 and velocity.size!=420:
-            raise ValueError(f"R27 velocity grid must contain 10 nodes or 420 row values; got {velocity.shape}")
+        if velocity.size not in (10,20,420):
+            raise ValueError(f"R27 velocity grid must contain 10 shared nodes, 20 variant nodes or 420 row values; got {velocity.shape}")
         if not np.all(np.isfinite(velocity)) or np.any(velocity<=0):
             raise ValueError("R27 velocity nodes must be finite and positive")
-        if velocity.size==420:
+        if velocity.size==10:
+            vgrid=velocity.copy()
+        elif velocity.size==20:
+            vrows=velocity.reshape(2,10)
+            if not np.allclose(vrows[0],vrows[1],rtol=0,atol=1e-10):
+                raise ValueError("R27 potential variants do not share one ten-node velocity grid")
+            vgrid=vrows[0].copy()
+        else:
             vrows=velocity.reshape(21,2,10)
             vgrid=vrows[0,0].copy()
             if not all(np.allclose(vrows[p,v],vgrid,rtol=0,atol=1e-10) for p in range(21) for v in range(2)):
                 raise ValueError("R27 repeated velocity rows do not share one ten-node grid")
-        else: vgrid=velocity.copy()
         if np.any(np.diff(vgrid)<=0):
             raise ValueError("R27 velocity nodes must be strictly increasing")
         if variants and len(set(variants))!=len(variants):
@@ -311,8 +322,10 @@ class A31R27TransportArchive:
             raise ValueError(f"R27 table must retain both named potential variants; found {variants}")
         if pi.size not in (21,420) or pj.size!=pi.size:
             raise ValueError("R27 pair_i/pair_j must describe 21 pairs or all 420 rows")
+        if pi.size and pj.size and min(int(np.min(pi)),int(np.min(pj)))>=1 and max(int(np.max(pi)),int(np.max(pj)))==6:
+            pi=pi-1; pj=pj-1
         if np.any((pi<0)|(pi>5)) or np.any((pj<0)|(pj>5)):
-            raise ValueError("R27 pair indices must lie in the canonical six-state registry")
+            raise ValueError("R27 pair indices must lie in the canonical six-state registry (zero-based or one-based)")
         if pi.size==21:
             raw_pairs=tuple((int(i),int(j)) for i,j in zip(pi,pj))
         else:
@@ -332,6 +345,8 @@ class A31R27TransportArchive:
             elif a.shape==(2,21,10): out=np.transpose(a,(1,0,2)).copy()
             elif a.shape==(21,10,2): out=np.transpose(a,(0,2,1)).copy()
             elif a.shape==(2,10,21): out=np.transpose(a,(2,0,1)).copy()
+            elif a.shape==(10,21,2): out=np.transpose(a,(1,2,0)).copy()
+            elif a.shape==(10,2,21): out=np.transpose(a,(2,1,0)).copy()
             elif a.size==420: out=a.reshape(21,2,10).copy()
             else:
                 raise ValueError(f"{name} must encode 21 × 2 × 10 R27 rows; found {a.shape}")
