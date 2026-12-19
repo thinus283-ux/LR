@@ -87,8 +87,7 @@ def main():
     archive_manifest = repo_root / "source_archive" / "SOURCE_ARCHIVE_MANIFEST.json"
     if not archive_manifest.is_file():
         raise RuntimeError(
-            "A31 MCMC is held until the complete Drive source archive is committed. "
-            "Run colab/A31_DRIVE_TO_GITHUB_SYNC.ipynb first."
+            "A31 MCMC is held until the physical source archive and source manifest are present."
         )
     archive_state = yaml.safe_load(archive_manifest.read_text(encoding="utf-8"))
     if not archive_state.get("production_integration_complete", False):
