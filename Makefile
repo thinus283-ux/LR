@@ -1,11 +1,10 @@
 PYTHON ?= python
-CHECK_PACKAGES = numpy scipy pyyaml requests pytest
 TEST_MODULES = tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py tests/test_dqg_test7_controls.py tests/test_dqg_a44_abundance_rate_solution.py
 
 .PHONY: install-check-deps verify
 
 install-check-deps:
-	$(PYTHON) -m pip install --disable-pip-version-check $(CHECK_PACKAGES)
+	$(PYTHON) -m pip install --disable-pip-version-check -r requirements-ci.txt
 
 verify:
 	$(PYTHON) tests/test_repository_integrity.py
