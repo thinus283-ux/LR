@@ -3,7 +3,6 @@
 | Notebook | Purpose | Execution |
 |---|---|---|
 | `DQG13_A31_Test_1_Bridge_Preflight_Result.ipynb` | Preserve the completed A31 six-state bridge preflight code and the supplied successful Colab output. | Executed record |
-| `../A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb` | Setup utility: transfer selected DQG/A31/R3/R27 source files from Drive to GitHub, preserving source paths and SHA-256 hashes. Not a scientific validation test. | Source-transfer utility |
 | `../A31_MCMC/colab/DQG13_A31_Test_3_R3_GitHub_Source_Integrity.ipynb` | Check the committed R3 source programs, six-state registry, common-scale ledger, fixed abundance and saved numerical metadata. | **Executed: 5 passed, 0 failed** |
 | `../A31_MCMC/colab/DQG13_A31_Test_4_R27_Transport_Integrity.ipynb` | Verify the seven specifically named R27 transport files, 420-row table, matrix dimensions and stored summaries. | **Executed: 9 passed, 0 review items** |
 | `../A31_MCMC/colab/DQG13_A31_Test_5_EB_Background_Source_Preflight.ipynb` | Reconstruct the saved R3 v2 phase-space moments, build one aggregate six-state background source at the fixed canonical density, and check R27 collision-operator structure. | **Background preflight PASS after source-identity reconciliation** |
@@ -32,4 +31,4 @@ All tests preserve the single fixed `Omega_D h^2 = 0.1149967320`. No test in thi
 
 Test 6 execution record: `A31_MCMC/source_archive/TEST_6_EXECUTION_RECORD_2026-12-19.md` (23 passed, zero review items). Test 7 notebook: `A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`; no full hierarchy result is recorded until an executed solver output is supplied.
 
-Test 7 execution record: `A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md` (3 passed, 3 review items; no full metric-coupled hierarchy executed). The Drive-to-GitHub transfer notebook is maintained separately as a setup utility and is excluded from the scientific test count.
+Test 7 execution record: `A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md` (3 passed, 3 review items; no full metric-coupled hierarchy executed).
