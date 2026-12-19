@@ -3,7 +3,7 @@
   "date": "2026-12-19",
   "canonical_abundance": {
     "Omega_D_h2": 0.114996732,
-    "source": "A31_MCMC/config/dqg13_a31_fixed_density.yaml"
+    "source": "A31_MCMC/config/dqg13_a31_current_abundance.yaml"
   },
   "A44_rate": {
     "previous_K32_GeV_minus5": 12166.635105,
