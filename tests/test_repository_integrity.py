@@ -284,6 +284,33 @@ def test_unified_gauge_stress_energy_and_quantum_thread_chapter() -> None:
 
 
 
+
+def test_ctp_derivation_and_r0_r5_closure_scope() -> None:
+    chapter_path = ROOT / "DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md"
+    chapter = chapter_path.read_text(encoding="utf-8")
+    meta = (ROOT / "DQG_1_3/META_THEORY.md").read_text(encoding="utf-8")
+    register = (ROOT / "DQG_1_3/EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md").read_text(encoding="utf-8")
+    current = (ROOT / "DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md").read_text(encoding="utf-8")
+    root = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    for phrase in [
+        "Z[g^+,g^-]", "S_IF", "Keldysh", "2PI",
+        "Kadanoff", "Sigma", "D_R", "N^{AB}",
+        "R0", "R1–R2", "R3", "R4", "R5",
+        "0.1149967320", "Test 7"
+    ]:
+        assert phrase.lower() in chapter.lower(), phrase
+
+    assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in meta
+    assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in root
+    assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in register
+    assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in current
+    assert "full frequency-dependent non-Abelian matrix CTP/2PI calculation is not recorded as executed" in chapter
+    assert "The full physical six-state collisional mode-time hierarchy" in chapter
+    assert "NOT" not in chapter.split("## 10. Canonical controls and preservation")[0].split("## 1. The common action")[0]
+    assert "0.1088852251" not in chapter
+
+
 def test_a44_common_rate_solution_and_source_alignment() -> None:
     expected_k32 = 2266.914804704392
     expected_omega = CANONICAL_OMEGA_D_H2
@@ -371,6 +398,7 @@ def main() -> None:
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
         ("one active Test 7 and integrated meta-theory", test_one_active_test7_and_meta_theory),
         ("unified gauge stress-energy and Quantum Thread chapter", test_unified_gauge_stress_energy_and_quantum_thread_chapter),
+        ("CTP derivation and R0-R5 closure scope", test_ctp_derivation_and_r0_r5_closure_scope),
     ]
     for name, check in checks:
         check()
