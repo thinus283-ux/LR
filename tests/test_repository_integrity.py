@@ -150,7 +150,7 @@ def test_a31_registry_and_common_scale_alignment() -> None:
     masses_node = assignments["GLUEBALL_MASSES_GEV"]
     assert isinstance(masses_node, ast.Call)
     masses = [float(x) for x in ast.literal_eval(masses_node.args[0])]
-    expected = [float(x) for x in common["canonical_A31_order"]]
+    expected = [float(x["mass_R26_common_scale_GeV"]) for x in common["canonical_A31_order"]]
     assert len(masses) == 6
     for actual, reference in zip(masses, expected):
         assert math.isclose(actual, reference, rel_tol=0.0, abs_tol=1e-12)
