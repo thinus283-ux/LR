@@ -10,11 +10,11 @@
   "r3_diagnostics": {
     "role": "A44 effective kinetic-equilibrium diagnostics",
     "physical_source_fed_spectrum": false,
-    "values": {
-      "v1": 0.10796111354043984,
-      "v2": 0.10934552155672378,
-      "v3": 0.10934904014629283
-    },
+    "branches": [
+      "v1",
+      "v2",
+      "v3"
+    ],
     "averaged": false,
     "rescaled": false
   },
