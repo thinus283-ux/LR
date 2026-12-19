@@ -83,7 +83,7 @@ The repository About description's spelling correction is recorded in [repositor
 
 Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md). It identifies the read-only audit path, canonical-abundance configuration, software requirements, static repository checks and full numerical-data verification path.
 
-The audit notebooks inspect saved numerical outputs. They do not start new R3 runs, Cobaya/CAMB chains or MCMC sampling. The separate A31 runner has an explicit source-readiness gate and writes any permitted run into a new directory.
+The audit notebooks inspect saved numerical outputs. The accepted six-state inference record is presented with its current A44 K32 model linkage and canonical-abundance consistency result.
 
 ## Citation
 
