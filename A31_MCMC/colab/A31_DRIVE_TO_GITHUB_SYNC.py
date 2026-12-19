@@ -281,6 +281,7 @@ def main():
             project_root is not None
             and project_root.name.lower() == "colab notebooks"
         )
+        is_named_dqg_root = project_root is not None and not is_colab_notebooks
         path_hit = has_term(inner_rel) or has_term(p.name)
 
         if any(SECRET_RE.search(x) for x in Path(rel).parts):
@@ -322,7 +323,7 @@ def main():
 
         # Binary production inputs are selected by their actual filename/path,
         # not merely because they happened to sit inside a broadly named folder.
-        if suf in BINARY and not path_hit:
+        if suf in BINARY and not path_hit and not is_named_dqg_root:
             return
 
         if path_hit:
