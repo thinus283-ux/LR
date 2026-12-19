@@ -18,7 +18,11 @@ def synthetic_inputs(tmp):
           "degeneracies":DEGENERACIES.astype(int).tolist(),
           "species":["G_0++_gs","Gstar_0++_ex1","T_2++_gs","P_0-+_gs","U_2-+_gs","Tstar_2++_ex1"]}
     occ=tmp/"occupation.npz"
-    np.savez_compressed(occ,a_grid=a,q_grid_GeV=q,f_grid=f,T_D_grid_GeV=np.geomspace(1e-3,1e-12,len(a)),metadata_json=np.asarray(json.dumps(meta)))
+    Tchem=MASS0_R3/150.0
+    Tearly=np.geomspace(MASS0_R3/10.0,Tchem,360)
+    Tlate=Tchem*(a[360:]/a[359])**-2
+    Tgrid=np.r_[Tearly,Tlate]
+    np.savez_compressed(occ,a_grid=a,q_grid_GeV=q,f_grid=f,T_D_grid_GeV=Tgrid,metadata_json=np.asarray(json.dumps(meta)))
     s=np.linspace(1.05,6,128); mu=np.linspace(-1,1,33)
     pairs=[[i,j] for i in range(6) for j in range(i,6)]
     amp_meta={"spin_averaged":True,"identical_final_state_factor_included":True,"canonical_pair_order":pairs}
@@ -50,8 +54,8 @@ def test_runner_uses_exact_r27_transport_paths():
     assert not hasattr(module,"_walk_index")
     assert not hasattr(module,"locate_amplitude")
     runner_text=runner.read_text(encoding="utf-8")
-    assert "common_start=float(source.a_kinetic_endpoint)" in runner_text
-    assert "R3_COLLISIONLESS_TAIL_NOT_SUPPORTED" in runner_text
+    assert "common_start=float(source.a_chemical_endpoint)" in runner_text
+    assert "COLLISIONALLY_COUPLED_MODE_EVOLUTION_REQUIRED" in runner_text
 
 def test_runner_builds_common_report_before_gate_checks():
     """Regression test for the Test 7 unbound 'fine' report path."""
@@ -73,7 +77,7 @@ def test_runner_builds_common_report_before_gate_checks():
         "Test 7 reads the conservative report before assigning it"
     )
     runner_text=runner.read_text(encoding="utf-8")
-    assert "common_start=float(source.a_kinetic_endpoint)" in runner_text, (
+    assert "common_start=float(source.a_chemical_endpoint)" in runner_text, (
         "CLASS handoff must remain anchored to the R3 kinetic endpoint"
     )
 
@@ -83,6 +87,9 @@ def run_all():
         tmp=Path(td); occ,amp,tr=synthetic_inputs(tmp)
         src=A31OccupationSource.load(occ)
         assert src.f_grid.shape==(459,6,161)
+        assert src.chemical_endpoint_index==359
+        assert np.isclose(src.a_chemical_endpoint,src.a_grid[359])
+        assert np.isclose(src.a_kinetic_endpoint,src.a_chemical_endpoint)
         assert np.array_equal(src.degeneracy,DEGENERACIES)
         assert np.allclose(src.q_grid_GeV,np.linspace(0,2e-9,161)*COMMON_SCALE_R26)
         saved=src.f_grid.copy()
@@ -119,20 +126,24 @@ def run_all():
             report=rates.compute_report(n_a=12,n_q=8,mu_order=8,max_k_Mpc_inv=.2,
                 endpoint_limit=.1,coverage_limit=.98)
             assert report.details["edge_extrapolation_is_physical_input"] is False
+            assert report.details["r3_endpoint_is_elastic_kinetic_decoupling"] is False
+            assert report.details["r3_endpoint_type"].startswith("A44 3-to-2 chemical freeze-out")
+            assert report.details["full_q_angle_collision_operator_available_in_runner"] is False
+            assert np.isfinite(report.details["candidate_k_over_conformal_H_for_requested_k_max"])
             assert "collision-event-weighted fraction" in report.details["velocity_coverage_policy"]
             assert report.details["coverage_integration_method"].startswith("collision-event-weighted integral")
-            assert np.isclose(report.hierarchy_start_a,src.a_kinetic_endpoint,rtol=0,atol=1e-14)
+            assert np.isclose(report.hierarchy_start_a,src.a_chemical_endpoint,rtol=0,atol=1e-14)
             assert "first_persistent_collisionless_candidate_a" in report.details
             assert report.transport_sha256==r27.source_sha256
             assert report.transport_variant==r27.potential_variants[variant]
-            assert report.source_kinetic_endpoint_a==src.a_kinetic_endpoint
+            assert report.source_kinetic_endpoint_a==src.a_chemical_endpoint
             coverage_history=np.asarray(report.details["coverage_by_species_history"])
             assert coverage_history.shape==(len(report.a_grid),6)
             total_history=np.asarray(report.details["collision_weight_total_over_H_by_species_history"])
             covered_history=np.asarray(report.details["collision_weight_covered_over_H_by_species_history"])
             history_a=np.asarray(report.details["a_grid_for_coverage_history"])
             stop=float(report.details["first_persistent_collisionless_candidate_a"])
-            interval=(history_a>=src.a_kinetic_endpoint*(1-1e-12))&(history_a<=stop*(1+1e-12))
+            interval=(history_a>=src.a_chemical_endpoint*(1-1e-12))&(history_a<=stop*(1+1e-12))
             xx=np.log(history_a[interval])
             if np.count_nonzero(interval)>=2:
                 total_depth=np.trapezoid(total_history[interval],x=xx,axis=0)
@@ -142,8 +153,8 @@ def run_all():
                 covered_depth=covered_history[interval][0]
             expected_coverage=np.divide(covered_depth,total_depth,out=np.zeros(6),where=total_depth>0)
             assert np.allclose(expected_coverage,report.kinetic_input_coverage_by_species,rtol=2e-12,atol=1e-14)
-        bundle=write_class_psd_files(src,tmp/"class_psd",a_ini=src.a_kinetic_endpoint,
-            class_background_initial_a=src.a_kinetic_endpoint)
+        bundle=write_class_psd_files(src,tmp/"class_psd",a_ini=src.a_chemical_endpoint,
+            class_background_initial_a=src.a_chemical_endpoint)
         assert len(bundle.psd_files)==6 and bundle.common_distribution_normalization>0
         assert np.isclose(bundle.canonical_abundance,CANONICAL_OMEGA_D_H2)
         assert np.array_equal(np.asarray(bundle.parameters["deg_ncdm"].split(","),float),DEGENERACIES)
@@ -153,13 +164,13 @@ def run_all():
         assert bundle.parameters["gauge"]=="newtonian" and bundle.parameters["ic"]=="ad"
         assert "omega_ncdm" not in bundle.parameters
         for i,path in enumerate(bundle.psd_files):
-            d=np.loadtxt(path); expected=src.distribution_at(src.a_kinetic_endpoint)[i]
+            d=np.loadtxt(path); expected=src.distribution_at(src.a_chemical_endpoint)[i]
             assert d.shape==(len(src.q_grid_GeV),2) and np.all(np.diff(d[:,0])>0) and np.all(d[:,1]>=0)
             assert np.allclose(d[:,1],expected*norm,rtol=1e-14,atol=0)
-        assert np.isclose(bundle.distribution_reference_a,src.a_kinetic_endpoint)
-        assert np.isclose(bundle.background_initial_a,src.a_kinetic_endpoint)
+        assert np.isclose(bundle.distribution_reference_a,src.a_chemical_endpoint)
+        assert np.isclose(bundle.background_initial_a,src.a_chemical_endpoint)
         assert float(bundle.parameters["tol_ncdm_initial_w"])<=1e-3
-        compatibility=evaluate_postdecoupling_source_consistency(src,hierarchy_start_a=src.a_kinetic_endpoint,samples=18)
+        compatibility=evaluate_postdecoupling_source_consistency(src,hierarchy_start_a=src.a_chemical_endpoint,samples=18)
         assert compatibility["sample_count"]>=18 and compatibility["maximum_background_back_extension_error"]<1e-10
         test_runner_uses_exact_r27_transport_paths()
         test_runner_builds_common_report_before_gate_checks()
@@ -167,7 +178,7 @@ def run_all():
         assert '"background_compatibility":post' in class_source
         assert '"background_compatibility":pre' not in class_source
         snapshots=[]; kh=np.asarray([.001,.01,.1,1.,10.])
-        for a in np.geomspace(src.a_kinetic_endpoint,1,5):
+        for a in np.geomspace(src.a_chemical_endpoint,1,5):
             tr={"k (h/Mpc)":kh,"phi":np.full_like(kh,1e-5),"psi":np.full_like(kh,1e-5),"d_b":np.full_like(kh,1e-5)}
             for i in range(6): tr[f"d_ncdm[{i}]"]=np.full_like(kh,1e-5*(i+1))
             snapshots.append({"a":float(a),"z":1/float(a)-1,"transfer":tr})
