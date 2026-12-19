@@ -294,7 +294,7 @@ def test_ctp_derivation_and_r0_r5_closure_scope() -> None:
     root = (ROOT / "README.md").read_text(encoding="utf-8")
 
     for phrase in [
-        "Z[g^+,g^-]", "S_IF", "Keldysh", "2PI",
+        "Z[g^+,g^-]", "S_{\\rm IF}", "Keldysh", "2PI",
         "Kadanoff", "Sigma", "D_R", "N^{AB}",
         "R0", "R1–R2", "R3", "R4", "R5",
         "0.1149967320", "Test 7"
@@ -306,8 +306,9 @@ def test_ctp_derivation_and_r0_r5_closure_scope() -> None:
     assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in register
     assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in current
     assert "full frequency-dependent non-Abelian matrix CTP/2PI calculation is not recorded as executed" in chapter
-    assert "The full physical six-state collisional mode-time hierarchy" in chapter
-    assert "R0 is executed and closed at its finite-band" in chapter
+    assert "current physical six-state collisional mode-time hierarchy" in chapter
+    assert "executed R0 calculation is closed within its documented H96/K24 finite-band" in chapter
+    assert "S_J=-" in chapter
     assert "R4" in chapter and "Test 7" in chapter
     assert "0.1088852251" not in chapter
 
