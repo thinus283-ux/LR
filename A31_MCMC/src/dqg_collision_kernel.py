@@ -113,7 +113,7 @@ class A31R27CollisionRates:
         mean_mass_GeV=0.5*(self.source.masses_GeV[i]+self.source.masses_GeV[j])
         return sigma_over_mass*mean_mass_GeV*GEV_TO_GRAM/GEV_INV2_TO_CM2
 
-    def rate_at(self,a,q_nodes_GeV,q_weights_GeV,mu_order=20):
+    def rate_at(self,a,q_nodes_GeV,q_weights_GeV,mu_order=20,return_integrals=False):
         q=np.asarray(q_nodes_GeV,float); qw=np.asarray(q_weights_GeV,float)
         if q.ndim!=1 or q.shape!=qw.shape or np.any(q<=0) or np.any(qw<=0):
             raise ValueError("q nodes and weights must be positive vectors")
@@ -155,6 +155,8 @@ class A31R27CollisionRates:
         gamma_over_H=gamma/(self.H_Mpc_inv(a)*MPC_INV_TO_GEV)
         coverage_by=np.divide(covered_i,total_i,out=np.zeros(6),where=total_i>0)
         coverage=float(np.min(coverage_by))
+        if return_integrals:
+            return gamma_over_H,coverage,coverage_by,total_i,covered_i
         return gamma_over_H,coverage,coverage_by
 
     def _rho_shape_ratio(self,a):
@@ -162,6 +164,22 @@ class A31R27CollisionRates:
 
     def compute_report(self,n_a=48,n_q=24,mu_order=20,max_k_Mpc_inv=0.2,
                        endpoint_limit=0.1,coverage_limit=0.98):
+        """Check the collisionless tail from the source's own kinetic endpoint.
+
+        R3 stores a fixed-comoving-q tail beginning at a_kinetic_endpoint. A
+        later low-rate crossing is diagnostic only: it cannot be used as the
+        CLASS start unless the distribution has been physically evolved from
+        the R3 endpoint to that crossing. This routine therefore anchors the
+        hierarchy start at the R3 endpoint and requires the R27 rate to remain
+        below the collisionless limit throughout the stored tail.
+
+        Velocity coverage is reported as the collision-event-weighted fraction
+        of the R27 optical-depth integral over the post-endpoint interval up to
+        the first persistent low-rate crossing. Taking the minimum of the
+        instantaneous coverage at every epoch would force zero whenever the
+        thermal distribution lies outside the finite tabulated velocity band,
+        even when those epochs contribute negligible collision depth.
+        """
         a0=float(self.source.a_grid[0]); akd=self.source.a_kinetic_endpoint
         vmin=float(self.transport.velocity_km_s[0]); vmax=float(self.transport.velocity_km_s[-1])
         aa=np.unique(np.concatenate((np.geomspace(a0,akd,max(12,n_a//2)),
@@ -170,54 +188,116 @@ class A31R27CollisionRates:
         qmin=max(float(qfull[1]),float(qfull[-1])*1e-7); qmax=float(qfull[-1])
         x,w=np.polynomial.legendre.leggauss(n_q); t=.5*(x+1)
         q=qmin*(qmax/qmin)**t; qw=.5*w*q*np.log(qmax/qmin)
-        allrate=[]; q99=[]; means=[]; coverage_history=[]; coverage_species=[]
+        allrate=[]; q99=[]; means=[]; coverage_history=[]
+        total_collision_weight=[]; covered_collision_weight=[]
         for a in aa:
-            ratio,cov,csp=self.rate_at(float(a),q,qw,mu_order)
+            ratio,cov,csp,total_i,covered_i=self.rate_at(
+                float(a),q,qw,mu_order,return_integrals=True)
             f=self.source.distribution_at(float(a),q)
             weights=DEGENERACIES[:,None]*q[None,:]**2*qw[None,:]*f
             per=np.asarray([_weighted_percentile(ratio[i],weights[i],.99) for i in range(6)])
             allrate.append(ratio); q99.append(float(np.max(per)))
             means.append(float(np.sum(ratio*weights)/max(np.sum(weights),1e-300)))
-            coverage_history.append(cov); coverage_species.append(csp)
+            coverage_history.append(csp)
+            total_collision_weight.append(total_i)
+            covered_collision_weight.append(covered_i)
+
         rates=np.asarray(allrate); q99=np.asarray(q99)
-        endpoint_q99=float(np.interp(np.log(akd),np.log(aa),q99))
+        coverage_history=np.asarray(coverage_history,float)
+        total_collision_weight=np.asarray(total_collision_weight,float)
+        covered_collision_weight=np.asarray(covered_collision_weight,float)
+        source_index=int(np.argmin(np.abs(aa-akd)))
+        if not np.isclose(aa[source_index],akd,rtol=0,atol=1e-14):
+            raise ArithmeticError("R3 kinetic endpoint is absent from the collision-rate grid")
         post=np.flatnonzero(aa>=akd*(1-1e-12))
-        chosen=None
+        if not len(post):
+            raise ArithmeticError("The collision-rate grid contains no post-endpoint samples")
+
+        candidate_index=None
         for idx in post:
-            if np.all(q99[idx:]<endpoint_limit): chosen=int(idx); break
-        if chosen is None:
-            astart=float(aa[-1]); start_rate=float(q99[-1]); maxpost=float(np.max(q99[post])) if len(post) else start_rate
-            kh=float("inf"); radfrac=0.0
+            if np.all(q99[idx:]<endpoint_limit):
+                candidate_index=int(idx)
+                break
+        candidate_found=candidate_index is not None
+        if candidate_index is None:
+            candidate_index=len(aa)-1
+        candidate_a=float(aa[candidate_index])
+        candidate_q99=float(q99[candidate_index])
+        endpoint_q99=float(q99[source_index])
+        maximum_post=float(np.max(q99[post]))
+
+        # The R3 distribution is already frozen at akd. The CLASS start must
+        # therefore be akd, not the later candidate decoupling epoch.
+        hierarchy_start=float(akd)
+        Hconf=hierarchy_start*self.H0_Mpc_inv*np.sqrt(
+            self.omega_r/hierarchy_start**4+self.omega_b/hierarchy_start**3+
+            self.omega_D*self._rho_shape_ratio(hierarchy_start)+self.omega_lambda)
+        kh=float(max_k_Mpc_inv/Hconf)
+        e2=self.omega_r/hierarchy_start**4+self.omega_b/hierarchy_start**3+\
+           self.omega_D*self._rho_shape_ratio(hierarchy_start)+self.omega_lambda
+        radfrac=float((self.omega_r/hierarchy_start**4)/e2)
+
+        # Integrate collision-event weights in d ln(a), dividing by H. The
+        # numerator contains only events whose relative speeds lie in the
+        # original R27 table; endpoint-held diagnostic contributions remain
+        # in the denominator and never count as measured coverage.
+        tail_mask=(aa>=akd*(1-1e-12))&(aa<=candidate_a*(1+1e-12))
+        tail_a=aa[tail_mask]
+        H_GeV=np.asarray([self.H_Mpc_inv(float(a))*MPC_INV_TO_GEV for a in tail_a])
+        total_over_H=total_collision_weight[tail_mask]/H_GeV[:,None]
+        covered_over_H=covered_collision_weight[tail_mask]/H_GeV[:,None]
+        if len(tail_a)>=2:
+            tau_total=np.trapezoid(total_over_H,x=np.log(tail_a),axis=0)
+            tau_covered=np.trapezoid(covered_over_H,x=np.log(tail_a),axis=0)
         else:
-            astart=float(aa[chosen]); start_rate=float(q99[chosen]); maxpost=float(np.max(q99[chosen:]))
-            Hconf=astart*self.H0_Mpc_inv*np.sqrt(
-                self.omega_r/astart**4+self.omega_b/astart**3+
-                self.omega_D*self._rho_shape_ratio(astart)+self.omega_lambda)
-            kh=max_k_Mpc_inv/Hconf
-            e2=self.omega_r/astart**4+self.omega_b/astart**3+self.omega_D*self._rho_shape_ratio(astart)+self.omega_lambda
-            radfrac=(self.omega_r/astart**4)/e2
-        mask=aa<=astart*(1+1e-12)
-        csp=np.min(np.asarray(coverage_species)[mask],axis=0) if np.any(mask) else np.zeros(6)
-        coverage=float(np.min(csp))
-        passed=(chosen is not None and start_rate<endpoint_limit and maxpost<endpoint_limit and
-                coverage>=coverage_limit and kh<1e-2 and radfrac>=0.9999 and np.all(np.isfinite(rates)))
+            tau_total=total_over_H[0]
+            tau_covered=covered_over_H[0]
+        coverage_by=np.divide(tau_covered,tau_total,out=np.zeros(6),where=tau_total>0)
+        coverage=float(np.min(coverage_by))
+        minimum_instantaneous_coverage=np.min(coverage_history[tail_mask],axis=0)
+        collisionless_tail_justified=bool(
+            endpoint_q99<endpoint_limit and maximum_post<endpoint_limit)
+        passed=bool(
+            candidate_found and collisionless_tail_justified and
+            coverage>=coverage_limit and kh<1e-2 and radfrac>=0.9999 and
+            np.all(np.isfinite(rates)))
+
         return DecouplingReport(
             aa.tolist(),q.tolist(),rates.tolist(),q99.tolist(),means,
-            coverage,csp.tolist(),float(akd),astart,endpoint_q99,start_rate,maxpost,
-            float(max_k_Mpc_inv),float(kh),float(radfrac),float(kh**2) if np.isfinite(kh) else float("inf"),
-            bool(passed),CANONICAL_OMEGA_D_H2,self.source.source_sha256,
+            coverage,coverage_by.tolist(),float(akd),hierarchy_start,
+            endpoint_q99,endpoint_q99,maximum_post,
+            float(max_k_Mpc_inv),kh,radfrac,float(kh**2),
+            passed,CANONICAL_OMEGA_D_H2,self.source.source_sha256,
             self.transport.source_sha256,self.variant,
             {"pair_count":21,"species_count":6,"variant_count":2,"velocity_node_count":10,
              "transport_variant_index":self.variant_index,"transport_variant":self.variant,
              "kinetic_input_kind":"R27 effective Yukawa transport moments",
              "identical_pair_moment":"sigma_V","mixed_pair_moment":"sigma_T",
-             "coverage_by_species":csp.tolist(),"coverage_by_species_history":np.asarray(coverage_species).tolist(),
-             "a_grid_for_coverage_history":aa.tolist(),"relative_velocity_domain_km_s":[vmin,vmax],
+             "coverage_by_species":coverage_by.tolist(),
+             "coverage_by_species_history":coverage_history.tolist(),
+             "minimum_instantaneous_coverage_by_species":minimum_instantaneous_coverage.tolist(),
+             "a_grid_for_coverage_history":aa.tolist(),
+             "collision_weight_total_over_H_by_species_history":(total_collision_weight/np.asarray(
+                 [self.H_Mpc_inv(float(a))*MPC_INV_TO_GEV for a in aa])[:,None]).tolist(),
+             "collision_weight_covered_over_H_by_species_history":(covered_collision_weight/np.asarray(
+                 [self.H_Mpc_inv(float(a))*MPC_INV_TO_GEV for a in aa])[:,None]).tolist(),
+             "collision_optical_depth_total_by_species":np.asarray(tau_total,float).tolist(),
+             "collision_optical_depth_covered_by_species":np.asarray(tau_covered,float).tolist(),
+             "coverage_integration_interval_a":[float(akd),candidate_a],
+             "coverage_integration_method":"collision-event-weighted integral in d ln(a), post-R3-endpoint only",
+             "relative_velocity_domain_km_s":[vmin,vmax],
              "per_mass_cross_section_converted_with_pair_mean_mass":True,
              "transport_mass_convention":self.transport_mass_convention,
              "velocity_interpolation_policy":"linear interpolation inside R27 nodes; constant endpoint hold outside for diagnostic rates only",
-             "velocity_coverage_policy":"coverage is the cross-section-weighted collision-rate fraction inside the original tabulated interval; extrapolated contributions never count as covered",
+             "velocity_coverage_policy":"post-endpoint coverage is the collision-event-weighted fraction of the integrated R27 collision depth supported by the original tabulated interval; edge-held contributions are excluded from the covered numerator",
              "edge_extrapolation_is_physical_input":False,
-             "edge_extrapolated_flux_fraction_by_species":(1.0-np.asarray(csp,float)).tolist(),
+             "edge_extrapolated_flux_fraction_by_species":(1.0-coverage_by).tolist(),
+             "source_tail_collisionless_justified":collisionless_tail_justified,
+             "source_tail_collisionless_threshold":float(endpoint_limit),
+             "source_endpoint_gamma_over_H_q99":endpoint_q99,
+             "maximum_post_endpoint_gamma_over_H_q99":maximum_post,
+             "first_persistent_collisionless_candidate_a":candidate_a,
+             "first_persistent_collisionless_candidate_found":bool(candidate_found),
+             "candidate_gamma_over_H_q99":candidate_q99,
              "full_collision_operator_injected_into_metric_hierarchy":False,
              "no_occupation_rescaling":True,"no_mcmc":True})
