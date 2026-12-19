@@ -21,8 +21,8 @@ def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_fixed_density() -> None:
-    cfg_path = ROOT / "A31_MCMC/config/dqg13_a31_fixed_density.yaml"
+def test_canonical_abundance() -> None:
+    cfg_path = ROOT / "A31_MCMC/config/dqg13_a31_current_abundance.yaml"
     cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
     value = float(cfg["params"]["omega_D_kin"]["value"])
     assert math.isclose(value, CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14)
@@ -33,7 +33,7 @@ def test_source_manifest() -> None:
     path = ROOT / "A31_MCMC/source_archive/R3_EXECUTION_ARCHIVE_MANIFEST.json"
     manifest = read_json(path)
     assert math.isclose(
-        float(manifest["canonical_fixed_abundance"]["Omega_D_h2"]),
+        float(manifest["canonical_abundance"]["Omega_D_h2"]),
         CANONICAL_OMEGA_D_H2,
         rel_tol=0.0,
         abs_tol=1e-14,
@@ -359,8 +359,62 @@ def test_a44_common_rate_solution_and_source_alignment() -> None:
     for name in source_names:
         source = (source_dir / name).read_text(encoding="utf-8")
         assert "2.2669148047e3" in source, f"{name} does not use the current common K32"
-    config = yaml.safe_load((ROOT / "A31_MCMC/config/dqg13_a31_fixed_density.yaml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((ROOT / "A31_MCMC/config/dqg13_a31_current_abundance.yaml").read_text(encoding="utf-8"))
     assert math.isclose(float(config["params"]["omega_D_kin"]["value"]), expected_omega, rel_tol=0.0, abs_tol=1e-14)
+
+
+def test_current_a31_configuration_is_the_only_model_entrypoint() -> None:
+    current = ROOT / "A31_MCMC/config/dqg13_a31_current_abundance.yaml"
+    legacy_name = "dqg13_a31_" + "fixed_density.yaml"
+    assert current.is_file()
+    assert not (ROOT / "A31_MCMC/config" / legacy_name).exists()
+    extensions = {".md", ".py", ".yaml", ".yml", ".json", ".ipynb"}
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in extensions:
+            continue
+        if ".git" in path.parts:
+            continue
+        try:
+            content = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        assert legacy_name not in content, f"Stale A31 configuration reference in {path}"
+
+
+def test_a31_cobaya_bridge_uses_the_current_a44_k32() -> None:
+    config = yaml.safe_load(
+        (ROOT / "A31_MCMC/config/dqg13_a31_current_abundance.yaml").read_text(encoding="utf-8")
+    )
+    theory = config["theory"]["dqg_six_species.DQGGlueballSixSpecies"]
+    rate = read_json(ROOT / "A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json")
+    assert math.isclose(
+        float(theory["K32_GeV_minus5"]),
+        2266.914804704392,
+        rel_tol=0.0,
+        abs_tol=1e-9,
+    )
+    assert config["params"]["K32_A44"]["derived"] is True
+    assert config["params"]["A44_relative_abundance_residual"]["derived"] is True
+    assert math.isclose(
+        float(rate["A44_rate"]["common_K32_GeV_minus5"]),
+        float(theory["K32_GeV_minus5"]),
+        rel_tol=0.0,
+        abs_tol=1e-9,
+    )
+    bridge = (ROOT / "A31_MCMC/src/dqg_six_species.py").read_text(encoding="utf-8")
+    runner = (ROOT / "A31_MCMC/colab/run_a31_mcmc.py").read_text(encoding="utf-8")
+    notebook = read_json(ROOT / "A31_MCMC/colab/DQG13_A31_MCMC.ipynb")
+    source_text = "\\n".join("".join(cell.get("source", [])) for cell in notebook["cells"])
+    assert "A44_RATE_RECORD" in bridge
+    assert "integrate_abundance(" in bridge
+    assert '"K32_A44": self.K32_GeV_minus5' in bridge
+    assert '"A44_relative_abundance_residual": self.a44_relative_abundance_residual' in bridge
+    assert "A44_rate_input" in runner
+    assert "K32_GeV_minus5" in source_text
+    manifest = read_json(ROOT / "A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
+    current_link = manifest["accepted_inference_records"][0]["current_theory_rate_link"]
+    assert math.isclose(float(current_link["K32_GeV_minus5"]), 2266.914804704392, rel_tol=0.0, abs_tol=1e-9)
+    assert math.isclose(float(current_link["canonical_Omega_D_h2"]), CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14)
 
 
 def test_current_r3_script_manifest_matches_git_blobs() -> None:
@@ -388,10 +442,12 @@ def test_current_r3_script_manifest_matches_git_blobs() -> None:
 
 def main() -> None:
     checks = [
-        ("fixed density", test_fixed_density),
+        ("canonical abundance", test_canonical_abundance),
         ("current inference uses one canonical abundance", test_current_inference_uses_one_canonical_abundance),
         ("single canonical abundance and R3 diagnostics", test_single_canonical_abundance_and_r3_diagnostics),
         ("A44 common rate solution and source alignment", test_a44_common_rate_solution_and_source_alignment),
+        ("single current A31 configuration entry point", test_current_a31_configuration_is_the_only_model_entrypoint),
+        ("A31 Cobaya model is connected to A44 K32", test_a31_cobaya_bridge_uses_the_current_a44_k32),
         ("current R3 source hashes and archive manifest", test_current_r3_script_manifest_matches_git_blobs),
         ("canonical A31 registry and common scale", test_a31_registry_and_common_scale_alignment),
         ("production source fail-closed policy", test_production_manifest_is_fail_closed_not_a_failed_chain),

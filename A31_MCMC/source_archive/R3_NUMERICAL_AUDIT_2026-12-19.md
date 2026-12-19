@@ -2,7 +2,7 @@
 
 **Single canonical source-fed abundance:** `Omega_D h^2 = 0.1149967320`
 
-This is the sole governing cosmological abundance in DQG 1.3. It is fixed in `A31_MCMC/config/dqg13_a31_fixed_density.yaml` and is not sampled by MCMC.
+This is the sole governing cosmological abundance in DQG 1.3. It is defined in `A31_MCMC/config/dqg13_a31_current_abundance.yaml` and is the single abundance used by the A31 Cobaya/CAMB model.
 
 ## R3 execution records
 

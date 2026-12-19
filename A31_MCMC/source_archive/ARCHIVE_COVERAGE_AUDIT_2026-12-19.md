@@ -83,4 +83,4 @@ This audit is committed to `thinus283-ux/LR`, branch `dqg-1.3-revision-27`. Earl
 
 ## 8. Abundance preservation
 
-The current A31 fixed-density configuration records `Omega_D h^2 = 0.1149967320`. The source inventory and this audit do not rewrite the source NPZ arrays, alter accepted chains, or replace that fixed-density setting with abundance values from other R3 records.
+The current A31 canonical-abundance configuration records `Omega_D h^2 = 0.1149967320`. The source inventory and this audit do not rewrite the source NPZ arrays, alter accepted chains, or replace the canonical abundance with abundance values from other R3 records.

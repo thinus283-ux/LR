@@ -44,7 +44,19 @@
     "scope": "aggregate six-state moment-shape mapping",
     "loads_R3_occupation_NPZ": false,
     "loads_full_21_pair_physical_amplitudes": false,
-    "source_fed_spectrum_connected": false
+    "source_fed_spectrum_connected": false,
+    "A44_rate_link": {
+      "K32_GeV_minus5": 2266.914804704392,
+      "canonical_Omega_D_h2": 0.114996732,
+      "moment_system_Omega_D_h2": 0.11499672078454624,
+      "relative_abundance_residual": -9.752845637517273e-8,
+      "model_outputs": [
+        "K32_A44",
+        "A44_relative_abundance_residual"
+      ],
+      "CAMB_omch2": 0.114996732,
+      "record": "A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json"
+    }
   },
   "required_production_inputs": [
     {
@@ -99,7 +111,15 @@
       "acceptance_fraction": 0.288,
       "Omega_D_h2": 0.114996732,
       "abundance_link": "current_DQG_1_3_canonical_abundance",
-      "status": "accepted; preserved unchanged"
+      "status": "accepted; preserved unchanged",
+      "current_theory_rate_link": {
+        "K32_GeV_minus5": 2266.914804704392,
+        "canonical_Omega_D_h2": 0.114996732,
+        "moment_system_relative_abundance_residual": -9.752845637517273e-8,
+        "model_component": "A31_MCMC/src/dqg_six_species.py",
+        "model_configuration": "A31_MCMC/config/dqg13_a31_current_abundance.yaml",
+        "linkage": "The current Cobaya theory component reads and verifies the A44 common-rate record and exposes K32_A44 and A44_relative_abundance_residual as derived outputs."
+      }
     },
     {
       "name": "twelve-parameter cold-reference chain",

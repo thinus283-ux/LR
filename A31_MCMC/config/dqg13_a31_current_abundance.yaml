@@ -1,8 +1,8 @@
-# DQG 1.3 - six-state fixed-density Cobaya/CAMB configuration.
-# One source-fed abundance is fixed; the three lower R3 A44 outputs remain diagnostics.
+# DQG 1.3 - six-state Cobaya/CAMB model using the current A44-linked abundance.
+# One canonical dark-sector abundance is shared by the A31 model and CAMB.
 
 packages_path: /content/packages
-output: /content/dqg13_a31_fixed_density_RUN_PATH_SET_BY_COLAB
+output: /content/dqg13_a31_canonical_abundance_RUN_PATH_SET_BY_COLAB
 stop_at_error: true
 
 # Pin the software versions used by the recovered six-state run.
@@ -10,6 +10,7 @@ theory:
   dqg_six_species.DQGGlueballSixSpecies:
     m0_over_LambdaD: 6.35
     LambdaD_GeV: 0.08619675593196852
+    K32_GeV_minus5: 2266.914804704392
   camb:
     version: 2.0.5
     extra_args:
@@ -38,13 +39,13 @@ likelihood:
     use_abs_mag: false
 
 params:
-  # Single canonical source-fed DQG abundance; not an MCMC parameter.
-  # R3 v1/v2/v3 A44 kinetic-equilibrium outputs are preserved diagnostics.
+  # Current canonical DQG abundance derived and checked against the A44 common K32 solution.
+  # It is the single dark-sector abundance used by the six-state model and CAMB.
   omega_D_kin:
     value: 0.1149967320
     latex: '\Omega_D h^2'
 
-  # Supplied by DQGGlueballSixSpecies and routed to CAMB.
+  # The A31 model supplies this abundance to CAMB and records its A44 K32 input.
   omch2:
     derived: true
     latex: '\Omega_D h^2'
@@ -114,6 +115,13 @@ params:
   log10_k_fs:
     derived: true
     latex: '\log_{10}(k_{\rm fs}/h\,\mathrm{Mpc}^{-1})'
+
+  K32_A44:
+    derived: true
+    latex: 'K_{32}'
+  A44_relative_abundance_residual:
+    derived: true
+    latex: '\epsilon_{\Omega,A44}'
 
   chi2__BAO:
     derived: true

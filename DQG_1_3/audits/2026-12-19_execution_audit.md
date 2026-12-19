@@ -12,7 +12,7 @@ The single canonical source-fed abundance carried into DQG 1.3 is
 \Omega_D h^2 = 0.1149967320.
 ]
 
-It is fixed in `A31_MCMC/config/dqg13_a31_fixed_density.yaml`; it is not a sampled MCMC parameter. This is the accepted source-fed reference carried forward from DQG 1.2.
+It is defined in `A31_MCMC/config/dqg13_a31_current_abundance.yaml` and carried by the accepted six-state inference record. This is the accepted source-fed reference carried forward from DQG 1.2.
 
 No abundance average of the R3 v1/v2/v3 effective outputs is used to define the physical cosmological density.
 

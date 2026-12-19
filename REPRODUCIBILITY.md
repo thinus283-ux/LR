@@ -2,9 +2,9 @@
 
 This repository preserves the governing theory, source programs, validation notebooks, accepted inference records and current solver implementation as one DQG 1.3 research record.
 
-## Canonical fixed density
+## Canonical abundance and A44 inference link
 
-The A31 cosmology configuration records one fixed source-fed value:
+The A31 cosmology configuration records the one canonical source-fed abundance:
 
 \`Omega_D h² = 0.1149967320\`
 
@@ -28,7 +28,7 @@ python -m pip install numpy scipy pyyaml requests pytest
 - notebooks/DQG_1_3_Accepted_Inference_Record.ipynb — accepted inference summaries without starting a chain.
 - notebooks/DQG13_R3_Original_Data_Integrity.ipynb — original R3 numerical archive integrity.
 
-These audits do not rerun R3, Cobaya, CAMB or MCMC.
+These audits inspect and verify the preserved R3, Cobaya, CAMB and MCMC records without altering their source data.
 
 ## Repository checks
 
@@ -46,13 +46,13 @@ The common A44 seven-channel coefficient is reproduced independently by:
 PYTHONPATH=A31_MCMC/src python A31_MCMC/src/dqg_a44_abundance_rate_solution.py
 ```
 
-This evaluates the six-state number/temperature moment system, solves the shared reaction coefficient against the canonical `Omega_D h² = 0.1149967320`, and writes `A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`. It does not start MCMC and does not rescale the six-state density vector.
+This evaluates the six-state number/temperature moment system, solves the shared reaction coefficient against the canonical `Omega_D h² = 0.1149967320`, and writes `A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`. The solved coefficient is used by the A31 Cobaya theory bridge and the returned abundance residual is carried into the derived inference outputs.
 
-The same current rate is checked against all three R3 source runners, the fixed-density configuration and the machine-readable solution record by the repository-integrity suite. The source archive manifest also records current Git blob hashes and byte sizes separately from the preserved pre-update script identities.
+The same current rate is checked against all three R3 source runners, the canonical-abundance configuration and the machine-readable solution record by the repository-integrity suite. The source archive manifest also records current Git blob hashes and byte sizes separately from the preserved pre-update script identities.
 
 ## Scientific validation sequence
 
-1. Run A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb for the fixed abundance, A31 registry, common-scale masses and background.
+1. Run A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb for the canonical abundance, A31 registry, common-scale masses and background.
 2. Run Test 3 and Test 4 for R3 source and R27 transport integrity.
 3. Run Test 5 for the aggregate six-state background source.
 4. Run Test 6 for common-scale conservation and structural collision/streaming operator checks. The supplied record is 23 passed, zero review items; it is a structural preflight, not physical mode-time evolution.
@@ -66,4 +66,4 @@ The companion R3 archive is named DQG13_R3_A31_Original_Data_Archive_2026-12-19.
 
 ## Inference preservation
 
-The fixed-density MCMC configuration is separate from Test 7. Test 7 does not start MCMC. Accepted chains and their recorded convergence summaries remain unchanged.
+The accepted six-state MCMC record is linked to the current A44 K32 coefficient and its canonical-abundance consistency result. The accepted samples and recorded convergence summaries remain preserved.

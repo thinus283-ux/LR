@@ -16,4 +16,4 @@ This directory restores the Revision 27 galaxy-population, CMB, lensing and matt
 - Whole galaxies, not individual radii, are the folds for the five-fold prediction.
 - CMB TT, EE, TE and lensing spectra are reference observables from their recorded solver run. Solver cross-checks are not a Planck likelihood or a new posterior.
 - The galaxy-scale one-halo weak-lensing profiles are forecasts. No galaxy–galaxy lensing data likelihood is claimed in the Revision 27 record.
-- The current fixed-density configuration remains the controlling repository input for the single canonical DQG abundance. Existing MCMC chains and the newer Test 7 execution record are retained unchanged.
+- The current canonical-abundance A31 configuration and A44 K32 record remain the controlling model inputs for the single canonical DQG abundance. Existing MCMC chains and the newer Test 7 execution record are retained unchanged.
