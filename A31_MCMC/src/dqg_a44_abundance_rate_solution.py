@@ -236,6 +236,6 @@ def solve_common_k32() -> dict:
 if __name__ == "__main__":
     result = solve_common_k32()
     result["status"] = "ABUNDANCE_CONSISTENT_A44_K32_SOLUTION"
-    out_path = Path("A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json")
+    out_path = Path(__file__).resolve().parents[1] / "source_archive" / "R3_execution" / "A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json"
     out_path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, allow_nan=False))
