@@ -123,7 +123,7 @@ def test_single_canonical_abundance_and_r3_diagnostics() -> None:
     assert "Omega" not in diagnostics
 
     audit = (ROOT / "A31_MCMC/source_archive/R3_NUMERICAL_AUDIT_2026-12-19.md").read_text(encoding="utf-8")
-    assert "not the physical source-fed spectrum" in audit
+    assert "not represented as the physical source-fed spectrum" in audit
     assert "not averaged" in audit
     assert "not rescaled" in audit
     assert "0.1149967320" in audit
