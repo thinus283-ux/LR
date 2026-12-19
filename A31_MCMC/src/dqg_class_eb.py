@@ -217,7 +217,7 @@ def run_class_einstein_boltzmann(source,decoupling,output_directory,lmax=2500,
     bundle=write_class_psd_files(source,out,a_ini=decoupling.hierarchy_start_a,
                                  class_background_initial_a=decoupling.hierarchy_start_a)
     params=dict(bundle.parameters); params.update({"l_max_scalars":int(lmax),
-        "P_k_max_1/Mpc":float(p_k_max),"ncdm_N_momentum_bins":int(momentum_bins),
+        "P_k_max_1/Mpc":float(p_k_max),"ncdm_N_momentum_bins":",".join([str(int(momentum_bins))]*6),
         "l_max_ncdm":int(ncdm_lmax),"ncdm_fluid_approximation":3,
         "root":str((out/"dqg13_a31_class").resolve()),"write_parameters":"yes"})
     try:
