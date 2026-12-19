@@ -1,274 +1,187 @@
-# DQG 1.3 — Meta-Theory and the Quantum Thread
+# Dark Quantum Gravity 1.3 — integrated meta-theory
 
 **Governing framework:** Dark Quantum Gravity 1.3, Final Integrated Edition, Revision 27  
-**Author:** Thinus Pieterse  
-**Meta-theory source:** *The Yang–Mills Mass Gap and the DQG Quantum Thread*, Version 9.0, 19 December 2026  
-**Purpose:** define the mathematical architecture that joins the DQG parent action, hidden gauge sector, quantum stress-energy, causal metric response, lattice spectral programme, and cosmological calculations.
+**Purpose:** a single, readable map of the theory's ontology, parent action, physical chain, numerical components, observables and evidence status.
 
-This document records the meta-theory as part of the one DQG framework. It does not create a second theory, a second metric, an additional material sector, or an independent force. The Quantum Thread is the reciprocal retarded response of the same four-dimensional metric to the complete renormalised stress-energy.
+## 1. The central idea
 
-## 1. One parent action and one geometry
+DQG 1.3 is one four-dimensional theory with one parent action and one dynamical Jordan-frame metric. The Standard Model and one secluded pure \(SU(2)_D\) gauge sector participate in the same gravitational system. The curvature-squared term supplies the scalaron degree of freedom. The hidden gauge sector confines and produces six state-resolved glueball configurations. Their phase-space populations are tracked separately, but their stress-energy is summed once into one dark-sector source.
 
-DQG is formulated on one four-dimensional Lorentzian spacetime with one dynamical metric (g_{mu
-u}). Its supplied Revision 27 parent action is
+The DQG Quantum Thread describes the causal, reciprocal response of this same metric to the complete renormalised stress-energy. It is not an additional matter field, second metric or separate force.
 
-[
-S_{mathrm{DQG}}=int d^4x,sqrt{-g}left{
-rac{M_{mathrm{Pl}}^2}{2}
-left[R+rac{R^2}{6M_chi^2}-2Lambdaight]
-+mathcal L_{mathrm{SM}}
-+zeta R X
--rac14 G^a_{D,mu
-u}G_D^{a,mu
-u}
-ight},
-qquad X=H^dagger H .
-]
+The organising structure is:
 
-The action contains:
-- the four-dimensional Einstein–Starobinsky gravitational sector;
-- the Standard Model;
-- the stated nonminimal Higgs-curvature interaction;
-- one secluded pure (SU(2)_D) gauge sector.
+**One parent action → one metric → one hidden gauge sector → six state-resolved populations → one summed dark-sector stress-energy → one cosmological and gravitational evolution.**
 
-The curvature-squared term carries the scalaron degree of freedom. It is part of the metric sector already present in the parent action. The hidden sector is pure gauge; visible quarks remain in the Standard Model (SU(3)) sector.
+## 2. Parent action and gravitational sector
 
-The hidden gauge-field strength is
-[
-G^a_{D,mu
-u}
-=partial_mu A^a_{D,
-u}-partial_
-u A^a_{D,mu}
-+g_D,epsilon^{abc}A^b_{D,mu}A^c_{D,
-u}.
-]
+The Revision 27 parent action is written in the Jordan frame:
 
-The nonminimal term (zeta R X) is varied exactly once. It may be kept explicitly on the source side of the metric equation or included in an effective gravitational tensor, but it must not be counted in both places.
+\[
+S_{\rm DQG}=\int d^4x\,\sqrt{-g}\left\{
+\frac{M_{\rm Pl}^2}{2}
+\left[R+\frac{R^2}{6M_\chi^2}-2\Lambda\right]
++\mathcal L_{\rm SM}
++\zeta R X
+-\frac14 G^a_{D\,\mu\nu}G_D^{a\,\mu\nu}
+\right\},
+\qquad X=H^\dagger H .
+\]
 
-For the vacuum branch of the supplied (R+R^2) sector, the trace equation gives
-[
-(Box-M_chi^2)(R-4Lambda)=0.
-]
-This identifies the propagating scalaron response contained in the same curvature-squared metric action.
+Here \(M_\chi\) is the scalaron mass, \(\zeta\) is the Higgs-curvature coefficient, \(X\) is the Higgs bilinear, and \(G^a_{D\,\mu\nu}\) is the field strength of the secluded pure \(SU(2)_D\) sector. The cosmological constant \(\Lambda\) remains the dark-energy term. The construction uses four spacetime dimensions.
 
-## 2. The hidden (SU(2)_D) gauge dynamics
+For the \(f(R)\) part,
 
-With Hermitian generators and the adjoint covariant derivative, the non-Abelian field strength is the commutator of covariant derivatives. The pure-gauge action yields
-[
-(D_mu G^{mu
-u})^a=0,
-qquad
-D_mu G^a_{
-uho}
-+D_
-u G^a_{homu}
-+D_ho G^a_{mu
-u}=0 .
-]
+\[
+f(R)=R+\frac{R^2}{6M_\chi^2}-2\Lambda,
+\qquad
+F(R)=\frac{df}{dR}=1+\frac{R}{3M_\chi^2}.
+\]
 
-The gauge-invariant stress-energy tensor in the Lorentzian convention used by DQG is
-[
-T_{mu
-u}^{D}
-=G^a_{mualpha}G_
-u^{a alpha}
--rac14 g_{mu
-u}G^a_{alphaeta}G^{a,alphaeta}.
-]
-On the Yang–Mills equations of motion it obeys
-[
+Metric variation gives the Jordan-frame \(f(R)\) operator together with the Higgs-curvature variation. The \(\zeta R X\) contribution is included exactly once: it can be written explicitly on the source side or incorporated into an effective gravitational tensor, but it is not counted in both places. The scalaron is the propagating degree of freedom already carried by the \(R^2\) term.
 
-abla^mu T_{mu
-u}^{D}=0.
-]
+The FLRW background, scalar perturbations and weak-field limits are all obtained from this same action. The GR vacuum branch is retained where the DQG source terms vanish or become negligible.
 
-The renormalised quantum trace contains the scale anomaly,
-[
-T^mu_{ mu}
-=rac{eta(g_D)}{2g_D}
-ig[G^a_{alphaeta}G^{a,alphaeta}ig]_{mathrm R},
-]
-up to the equation-of-motion operators and scheme-dependent contact terms specified in the source manuscript. The running coupling generates the Yang–Mills dimensional-transmutation scale. This is the gauge-theory origin of a nonperturbative mass scale; dimensional transmutation alone is not a proof of a positive spectral gap.
+## 3. One hidden sector and its six canonical configurations
 
-The distinction between pure hidden (SU(2)_D) and visible (SU(3)) QCD is maintained throughout. They have different field content and different physical roles.
+The six A31 configurations are confined, gauge-invariant states of one pure \(SU(2)_D\) sector. They are state-resolved populations, not six independent gauge theories.
 
-## 3. The six-state A31 representation of one hidden sector
-
-The six A31 configurations are state-resolved gauge-invariant configurations of the one pure (SU(2)_D) sector. Their state stress tensors are summed once to form the single hidden-sector source in the common metric equation.
-
-| Slot | Canonical A31 state | Degeneracy | Revision 27 mass (GeV) |
+| Slot | Canonical configuration | Degeneracy | R26 common-scale mass (GeV) |
 |---:|---|---:|---:|
-| 1 | (G_{0^{++}}) ground | 1 | 0.547349400168 |
-| 2 | (G^*_{0^{++}}) first excited | 1 | 0.886818943111 |
-| 3 | (T_{2^{++}}) ground | 5 | 0.774337990488 |
-| 4 | (P_{0^{-+}}) ground | 1 | 0.871039762658 |
-| 5 | (U_{2^{-+}}) ground | 5 | 1.015802893693 |
-| 6 | (T^*_{2^{++}}) first excited | 5 | 1.045189809746 |
+| 1 | \(G_{0^{++}}\), ground | 1 | 0.547349400168 |
+| 2 | \(G_{0^{++}}^*\), first excited | 1 | 0.886818943111 |
+| 3 | \(T_{2^{++}}\), ground | 5 | 0.774337990488 |
+| 4 | \(P_{0^{-+}}\), ground | 1 | 0.871039762658 |
+| 5 | \(U_{2^{-+}}\), ground | 5 | 1.015802893693 |
+| 6 | \(T_{2^{++}}^*\), first excited | 5 | 1.045189809746 |
 
-The canonical ordering and common-scale masses are recorded in `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json`. The original R3 phase-space arrays retain their stored slot ordering. Their metadata labels are preserved as source labels; the canonical A31 slot names are read from the ordered mass and degeneracy ledger. No occupation array is reordered by the metadata reader.
+The order is controlled by the R26 common-scale A31 ledger. For the selected R3 v2 input, the numerical mass vector and degeneracy vector establish the six occupation-array slots in this order. Descriptive labels stored in R3 metadata are retained as source labels; they do not reorder the six distributions. Structured metadata records are checked against the numerical mass and degeneracy ledger whenever those fields are present.
 
-The single fixed cosmological abundance is
-[
-oxed{Omega_D h^2=0.1149967320.}
-]
-It is not an MCMC-sampled parameter. The six state-resolved contributions combine into this one dark-sector abundance and one total stress-energy source.
+The dark-sector stress-energy is formed by summing the six contributions once:
 
-## 4. The DQG Quantum Thread: reciprocal retarded metric response
+\[
+T_D^{\mu\nu}=\sum_{i=1}^{6}T_i^{\mu\nu},
+\qquad
+\rho_D=\sum_{i=1}^{6}\rho_i,
+\qquad
+P_D=\sum_{i=1}^{6}P_i .
+\]
 
-The Quantum Thread is the retarded functional response of the same common metric to the complete renormalised stress-energy. It is defined through the matter effective action and the metric equation; it is not an additional material field.
+This is the single dark-sector source for the common metric.
 
-For the matter effective action (Gamma_m), the inverse-metric variation convention is
-[
-rac{deltaGamma_m}{delta g^{mu
-u}(x)}
-=-rac12sqrt{-g(x)},langle T_{mu
-u}(x)angle .
-]
+## 4. The physical calculation chain
 
-Differentiating with respect to a matter-field coordinate (Phi^A) gives the mixed matter–metric response vertex,
-[
-rac{delta^2Gamma_m}
-{deltaPhi^A(z),delta g^{mu
-u}(x)}
-=-rac12
-rac{delta!left[sqrt{-g(x)}
-langle T_{mu
-u}(x)angleight]}{deltaPhi^A(z)}.
-]
-This vertex is derived from the same effective action that determines matter propagation and the metric source. It is not inserted a second time as a separate interaction.
+Each stage supplies the quantities used by the next stage. The framework remains one coupled calculation.
 
-Let the complete gauge-fixed and constraint-reduced metric equation be
-[
-E_A[g](x)=T_A(x),
-]
-where (A) denotes a symmetric tensor index pair in a fixed convention. Linearisation about a background (ar g) defines the retarded metric operator
-[
-delta E_A(x)=int d^4z,K^R_{AB}(x,z)h^B(z),
-qquad
-K^R_{AB}(x,z)=
-left.rac{delta E_A(x)}{delta g^B(z)}ight|_{ar g,mathrm{ret}} .
-]
-On the physical response subspace, after gauge and constraint identities have been imposed, its retarded inverse is
-[
-chi^R_{AB}(x,y)=ig[(K^R)^{-1}ig]_{AB}(x,y).
-]
-The metric response is therefore
-[
-h^A(x)=int d^4y,sqrt{-g(y)},
-chi^R_{AB}(x,y),deltalangle T^B(y)angle,
-]
-or, in the DQG index convention,
-[
-chi^R_{mu
-u}{}^{alphaeta}(x,y)
-=left.
-rac{delta g_{mu
-u}(x)}
-{deltalangle T_{alphaeta}(y)angle}
-ight|_{mathrm{ret}} .
-]
+### 4.1 Quantum and renormalisation layer
 
-Retarded support restricts the response to the causal past. Its physical channels include spin-2 response, the scalaron trace response, matrix mixing and matter polarisation. Momentum dependence describes the wavelength dependence of the response; it does not introduce a second metric or a new matter-energy component.
+The ultraviolet gravity–matter description uses the matrix-valued Lorentzian functional-renormalisation-group (FRG) and BRST structure. The BRST identities track gauge consistency; the matrix-valued flow tracks coupled gravitational and matter sectors. Non-Abelian propagators and vertices provide the interface to the secluded gauge sector.
 
-## 5. Real-time quantum dynamics and the stress-energy feedback
+The real-time sector uses the closed-time-path (CTP) / two-particle-irreducible (2PI) formulation. Its Kadanoff–Baym equations carry causal, time- and frequency-dependent correlation functions. Self-energies and collision terms must be built from the same vertices and amplitudes used by the scattering calculation.
 
-The closed-time-path (CTP) / two-particle-irreducible (2PI) description supplies causal real-time evolution. The non-Abelian Kadanoff–Baym equations encode the time-dependent correlation functions, while the action-derived renormalised stress-energy supplies the source in the common metric equation. The reciprocal feedback is:
+### 4.2 Confinement, amplitudes, scattering and lattice matching
 
-1. the parent action defines the matter and metric equations;
-2. the real-time quantum dynamics determines the evolving matter correlations;
-3. the complete renormalised stress-energy is obtained from that dynamics;
-4. the retarded Quantum Thread response determines the metric response;
-5. the updated geometry acts on the same matter sector.
+The pure \(SU(2)_D\) gauge dynamics generate the confined spectrum. The six A31 configurations are represented with state-specific masses, degeneracies and phase-space populations. Pairwise scattering is organised over all 21 unordered pairs.
 
-The matter–metric vertex, stress tensor and retarded metric kernel are linked by functional differentiation. They are not independent terms to be counted more than once.
+The amplitude and scattering layer includes channel amplitudes, partial waves, spin averages, propagator and vertex factors, screening prescriptions and transport integrals. The effective Yukawa transport moments are a distinct numerical product: they encode integrated transport information and are not angle-resolved amplitudes. Lattice evidence supplies nonperturbative matching data and uncertainties; it is not replaced by a hand-chosen fit.
 
-The wider DQG programme retains its functional renormalisation-group and BRST structure, the non-Abelian real-time quantum dynamics, multichannel hidden-sector chemistry, relativistic kinetic evolution and the coupled metric response. Their source definitions and implementation records remain part of this repository's research chain.
+### 4.3 Number-changing chemistry and elastic transport
 
-## 6. Lattice Yang–Mills and the continuum spectral programme
+The A44 network describes the number-changing \(3\leftrightarrow2\) chemistry that establishes the species populations and the stored R3 source. The R3 v1/v2/v3 execution records, source programs, occupation arrays and associated validation records remain part of the DQG research evidence under their recorded meanings.
 
-The pure (SU(2)) Yang–Mills analysis uses the Wilson lattice action
-[
-S_W[U]=eta_Wsum_p
-left[1-rac12operatorname{ReTr}U_pight],
-qquad
-eta_W=rac{4}{g_0^2},
-]
-with Haar probability measure on each link. Transfer-matrix and correlation-function criteria connect a nonzero continuum theory to a positive physical spectral gap.
+The R27 A31 transport record contains 21 unordered pairs, two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, and 420 pair/variant/velocity entries. The transport archive stores momentum-transfer and viscosity moments and its closure record. The collision matrices and invariants remain attached to their own R27 source identity.
 
-The supplied Version 8 core and Version 9.0 update develop a conditional synthesis of:
-- the independently assessed construction of a selected nontrivial Wightman continuum component;
-- the one-cube and block-Poincare conditional spectral-gap implications;
-- Osterwalder–Schrader positivity and a nonzero trace-packet transfer ratio;
-- a common Wilson-sequence and operator-insertion matching condition;
-- multiscale composition criteria for preserving a positive block-Poincare constant.
+Chemical freeze-out and elastic kinetic decoupling are distinct physical events. The R3 \(x=M_0/T_D=150\) marker is the A44 chemical-network endpoint. It is not automatically the elastic kinetic-decoupling time. The R27 elastic rate determines that boundary.
 
-For a matched common sequence, a uniform one-cube estimate (D_G(n_k,alpha_G)), with (n_k a_kleqell_G) and (0<alpha_G<1), implies the conditional bound
-[
-Delta_Ggeqrac{log(1/alpha_G)}{2ell_G}>0.
-]
-The block-Poincare route gives the corresponding conditional lower bound in terms of its positive block constant. These implications are stated with their hypotheses; the numerical lower bounds are not asserted until those hypotheses are verified along the required continuum sequence.
+### 4.4 Background and perturbation evolution
 
-## 7. Version 9.0 proof-frontier additions
+The six stored distributions \(f_i(q,a)\) determine the state-resolved background moments. One common normalisation connects their summed density to the fixed cosmological abundance. The occupation arrays themselves are not rescaled or reordered.
 
-The Version 9.0 addendum strengthens the conditional route through explicit intermediate estimates:
+For perturbations, the six momentum-dependent Boltzmann equations are coupled to the metric and visible-sector perturbations. During the collisional era, the linearised collision operator evolves with the monopole, dipole and higher angular moments. Its energy and momentum exchange sums must conserve the total dark-sector quantities, and its dissipative part must have the correct sign in the distribution-weighted inner product.
 
-- a posterior-tilt stability lemma for conditional laws under bounded reweighting;
-- a posterior block-influence estimate derived from path-density control;
-- finite-range Dobrushin covariance decay for path scores;
-- an explicit insertion into the Proposition 168 all-volume (H^1) criterion;
-- an exact fibre-force decorrelation alternative for obtaining the (H^1) / block-Poincare condition;
-- quantitative split-parameter, overlap and multiscale-composition thresholds;
-- a continuum trace-packet positivity argument and a common-sequence matching checklist.
+A collisionless CLASS hierarchy is appropriate only after the physical elastic collision rate has become negligible for the modes being evolved. Modes that enter the horizon while the species remain collisional must be evolved through that interval before the collisionless handoff.
 
-These are derived implications with stated assumptions. The uniform off-path block-contraction estimate (or the corresponding force-decorrelation estimate), the weak-coupling (H^2) bounds, and the common-sequence continuum adapter remain explicit research targets. The manuscript does not claim an unconditional Clay mass-gap proof.
+### 4.5 Metric response and the Quantum Thread
 
-## 8. Numerical and observational interface
+Let \(K^R\) be the gauge- and constraint-reduced retarded linear metric operator. On the physical subspace where the retarded inverse exists, the Quantum Thread susceptibility is
 
-The theory's numerical programme is represented in the repository by the original source definitions, ledgers, execution notebooks, solver modules and validation records. The connected work includes:
+\[
+\chi^R=(K^R)^{-1},
+\qquad
+h_{\mu\nu}(x)=
+\int d^4y\,\sqrt{-g(y)}\,
+\chi^R_{\mu\nu}{}^{\alpha\beta}(x,y)\,
+\delta\langle T_{\alpha\beta}(y)\rangle_{\rm ret}.
+\]
 
-- R3 six-state phase-space source and its source-integrity checks;
-- the R26 common-scale six-state mass and degeneracy ledger;
-- R27 21-pair transport for both effective Yukawa variants;
-- collision-kernel and conserving collisional-moment calculations;
-- Jordan-frame metric perturbation equations and the CLASS Einstein–Boltzmann interface;
-- CMB temperature, polarisation and lensing spectra, linear matter transfer and power;
-- BBN inputs, Planck likelihoods, DESI BAO and supernova likelihood configuration;
-- accepted inference records and their read-only reproduction notebook.
+The complete renormalised stress-energy is the source. CTP/2PI dynamics supplies its causal history; the action-derived stress tensor feeds it back into the same metric. Spin-2 response, scalaron trace response, matrix mixing and matter polarisation are channels of this one response structure.
 
-The currently recorded R27 transport table contains 21 unordered pairs, two potential variants and ten relative-velocity nodes, for 420 pair/variant/velocity entries. The recorded collision-matrix resolutions are 72×72 and 120×120, with ten collision invariants. These source-defined data and structural checks are retained as part of DQG's evidence chain.
+### 4.6 Observable predictions
 
-The Test 6 result is a structural collision/streaming-operator preflight. The Test 7 full physical result is a separate requirement: it must evolve the physically normalised momentum-resolved collision operator with the metric-source projection through the collisional era, then validate the CLASS handoff and convergence of the CMB, lensing and matter-transfer outputs. A startup control or a repository unit-test pass is not reported as that physical closure.
+The background and perturbation solution feeds the standard cosmological observables:
 
-## 9. Canonical repository components
+- primordial light-element abundances through the BBN calculation and helium fraction;
+- CMB temperature and polarisation spectra \(TT\), \(TE\), \(EE\);
+- CMB lensing;
+- linear matter power and transfer functions;
+- BAO and supernova distance observables;
+- structure growth, halo formation, galaxy dynamics and lensing.
 
-| Component | Authoritative repository location |
-|---|---|
-| Unified DQG overview and release identity | `README.md`, `RELEASE_NOTES.md` |
-| Meta-theory and Quantum Thread | `DQG_1_3/META_THEORY.md` |
-| A31 canonical mass/degeneracy ledger | `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json` |
-| R3 execution sources and registry | `A31_MCMC/source_archive/R3_execution/` |
-| Source and numerical manifests | `A31_MCMC/source_archive/` |
-| Six-state source and R27 readers | `A31_MCMC/src/dqg_a31_sources.py` |
-| Physical transport calculation | `A31_MCMC/src/dqg_physical_transport.py` |
-| Collision kernel and rates | `A31_MCMC/src/dqg_collision_kernel.py` |
-| Collisional moment evolution | `A31_MCMC/src/dqg_collisional_kinetics.py` |
-| Jordan-frame metric perturbations | `A31_MCMC/src/dqg_jordan_metric_perturbations.py` |
-| CLASS Einstein–Boltzmann interface | `A31_MCMC/src/dqg_class_eb.py` |
-| Test 3–7 execution notebooks and runner | `A31_MCMC/colab/` |
-| Accepted inference and source audit notebooks | `notebooks/` |
-| Automated numerical and integrity checks | `tests/` |
+For galaxy-scale comparisons, the halo calculation and baryonic model must be connected to the same cosmological solution. A background calculation or an isolated halo run alone does not complete the whole prediction chain.
 
-The original execution notebooks, validation results, replay records, source manifests, research audits and accepted inference records remain part of DQG's research record. They are not disposable duplicates and are not removed by the repository organisation work.
+## 5. The canonical numerical record
 
-## 10. Preservation and reporting rules
+| Quantity | Value |
+|---|---:|
+| Scalaron mass \(M_\chi\) | \(3.0\times10^{13}\) GeV |
+| Higgs-curvature coefficient \(\zeta\) | \(-245.330646335\) |
+| Hidden coupling \(g_D(M_\chi)\) | 0.5524739133 |
+| \(m_0/\Lambda_D\) | 6.35 |
+| \(\Lambda_D\) | 0.08619675593196852 GeV |
+| Fixed source-fed abundance \(\Omega_Dh^2\) | **0.1149967320** |
+| R26 event cross-section per \(m_0\) | 0.4406590133 cm²/g |
 
-1. Preserve the one four-dimensional DQG framework, its parent action, one common metric and one summed hidden-sector stress-energy source.
-2. Preserve all six A31 states, their original occupation arrays, canonical ordering, masses and degeneracies.
-3. Preserve both R27 effective Yukawa variants and all available scattering, collision, vertex, lattice, FRG/BRST, CTP/2PI, Kadanoff–Baym, BBN and CMB materials.
-4. Preserve accepted MCMC chains and their records. Repository verification does not start, replace or reinterpret those chains.
-5. Preserve prior validation notebooks and execution outputs with their dates, source identities and declared scope.
-6. Do not fill a missing source archive or a missing numerical calculation with generated data presented as a physical result.
-7. Distinguish source/code checks, structural operator checks, CLASS startup controls and complete physical Einstein–Boltzmann closure.
+There is one canonical abundance throughout DQG 1.3. It is a fixed cosmological input, not a sampled MCMC parameter. The original occupation arrays and accepted inference chains remain unchanged.
 
-This meta-theory is part of DQG 1.3. The repository index points to its equations and connected implementations; it does not replace the original source manuscripts or numerical records.
+## 6. What each validation stage establishes
+
+| Stage | What it checks | Evidence status |
+|---|---|---|
+| Bridge preflight | Fixed abundance, six-state order, common-scale masses and background quantities | Recorded pass |
+| Test 3 | R3 execution-source and registry integrity | Recorded 5 checks passed |
+| Test 4 | R27 transport inputs, pair coverage and recorded matrix metadata | Recorded 9 checks passed |
+| Test 5 | R3 background moments and one aggregate six-state background source | Recorded background preflight pass |
+| Test 6 | Common-scale conservation and structural collision/streaming identities at \(N=6\) and \(N=10\) | Recorded 23 checks passed; structural operator preflight |
+| Test 7 | Physical kinetic boundary, collisional mode evolution, metric-source connection, CLASS handoff and observable convergence | **Partial; full physical closure not yet recorded** |
+
+The supplied Test 7 run established the GR/CLASS reference control and archived R27 matrix-propagation control. The six-species CLASS startup stopped on a per-species quadrature-list configuration error. The maintained source now supplies the quadrature entries for all six species, and repository regression tests check the input vectors. A new Drive-backed physical Test 7 run is still required to verify the corrected runtime path.
+
+The supplied kinetic report found event-weighted R27 velocity-domain coverage of about 10.04% for the tested post-chemical-endpoint history. Endpoint-held values are diagnostic only and do not count as measured input. The physical collisional operator and its metric-source projection have not yet been demonstrated in mode-time evolution. These are the specific Test 7 closure tasks; they do not alter the accepted MCMC, R3, R27 or Test 6 records.
+
+## 7. The Quantum Thread and the Yang–Mills proof programme
+
+The companion manuscript *The Yang–Mills Mass Gap and the DQG Quantum Thread*, Version 9.0 (19 December 2026), develops the pure \(SU(2)\) Yang–Mills field equations, stress-energy, trace anomaly, dimensional transmutation, lattice transfer-matrix criteria and the retarded Quantum Thread response.
+
+Its connection to DQG is through the hidden pure-gauge sector and the stress-energy source for the common metric. The pure-gauge mass-gap programme and the cosmological DQG solver are related but distinct mathematical tasks. The Version 9.0 synthesis is conditional: it states precise block-mixing, force-decorrelation and continuum-matching requirements. It does not claim an unconditional Clay mass-gap proof. Those qualifications preserve the exact scope of the mathematical results while keeping their DQG interface explicit.
+
+## 8. Current operating sequence
+
+Use this sequence when running the software:
+
+1. Bridge preflight.
+2. Test 3 — R3 source and registry integrity.
+3. Test 4 — R27 transport integrity.
+4. Test 5 — six-state background source.
+5. Test 6 — perturbation-operator structural preflight.
+6. **Test 7 — the single active notebook** at A31_MCMC/colab/DQG13_A31_Test_7.ipynb.
+
+Test 7 does not start MCMC. Accepted chains are maintained separately. The source archives, notebooks, validation records, scattering and transport calculations, lattice evidence, CMB/BBN interfaces and solver components remain part of the DQG 1.3 research record.
+
+## 9. Reading guide
+
+- Start with the repository README for the framework overview and publication structure.
+- Read this document for the integrated physical chain and shared notation.
+- Read A31_MCMC/README.md for the numerical solver and validation order.
+- Read A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json for exact six-state identities.
+- Read DQG_1_3/audits/2026-12-19_Test_7_Kinetic_Hierarchy_Closure.md for the linearised kinetic equation and handoff conditions.
+- Read the Version 9.0 Quantum Thread manuscript for the detailed pure-gauge derivations and conditional spectral-gap proof programme.

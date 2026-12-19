@@ -97,9 +97,7 @@ def test_notebook_json_and_code_syntax() -> None:
         ROOT / "notebooks/DQG_R3_Six_Species_Source_Audit.ipynb",
         ROOT / "notebooks/DQG13_R3_Original_Data_Integrity.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb",
-        ROOT / "A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb",
-        ROOT / "A31_MCMC/colab/DQG13_A31_Test_7_One_Click_Registry_Fix.ipynb",
-        ROOT / "notebooks/DQG13_A31_Test_7_Kinetic_Closure.ipynb",
+        ROOT / "A31_MCMC/colab/DQG13_A31_Test_7.ipynb",
     ]
     for path in notebooks:
         nb = read_json(path)
@@ -235,6 +233,23 @@ def test_dqg_einstein_boltzmann_numerical_contracts() -> None:
 
 
 
+def test_one_active_test7_and_meta_theory() -> None:
+    colab = ROOT / "A31_MCMC/colab"
+    active = sorted(path.name for path in colab.glob("DQG13_A31_Test_7*.ipynb"))
+    assert active == ["DQG13_A31_Test_7.ipynb"]
+    assert (colab / "archive" / "source_selected_solver_reference.ipynb").is_file()
+    assert (colab / "archive" / "registry_fix_development_reference.ipynb").is_file()
+    assert (ROOT / "notebooks/archive/kinetic_closure_preflight_reference.ipynb").is_file()
+    meta = (ROOT / "DQG_1_3/META_THEORY.md").read_text(encoding="utf-8")
+    for phrase in [
+        "one parent action", "one dynamical Jordan-frame metric",
+        "one pure", "Quantum Thread", "A44", "R27",
+        "TT", "TE", "EE", "BBN", "0.1149967320"
+    ]:
+        assert phrase.lower() in meta.lower()
+    assert "PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE" in meta
+
+
 def main() -> None:
     checks = [
         ("fixed density", test_fixed_density),
@@ -251,6 +266,7 @@ def main() -> None:
         ("notebook structure and code syntax", test_notebook_json_and_code_syntax),
         ("DQG Einstein-Boltzmann numerical contracts", test_dqg_einstein_boltzmann_numerical_contracts),
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
+        ("one active Test 7 and integrated meta-theory", test_one_active_test7_and_meta_theory),
     ]
     for name, check in checks:
         check()

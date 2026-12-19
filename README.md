@@ -1,5 +1,7 @@
 # Dark Quantum Gravity 1.3 — Final Integrated Edition, Revision 27
 
+**Integrated theory guide:** [DQG 1.3 Meta-Theory](DQG_1_3/META_THEORY.md) — one parent action, one Jordan-frame metric, one SU(2)D sector, six state-resolved configurations, one summed dark-sector source and the causal Quantum Thread response.
+
 **Author:** Thinus Pieterse  
 **Edition:** 12 December 2026  
 **Framework:** Unified four-dimensional Jordan-frame theory
