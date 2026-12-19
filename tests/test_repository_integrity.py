@@ -67,6 +67,9 @@ def test_archive_verifier_syntax() -> None:
     for path in [
         ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py",
         ROOT / "A31_MCMC/colab/publish_dqg13_r3_release.py",
+        ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC.py",
+        ROOT / "A31_MCMC/colab/run_a31_mcmc.py",
+        ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py",
     ]:
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
 
@@ -91,6 +94,7 @@ def test_notebook_json_and_code_syntax() -> None:
         ROOT / "notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb",
         ROOT / "notebooks/DQG_R3_Six_Species_Source_Audit.ipynb",
         ROOT / "notebooks/DQG13_R3_Original_Data_Integrity.ipynb",
+        ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb",
         ROOT / "notebooks/DQG13_R3_Publish_GitHub_Release.ipynb",
     ]
     for path in notebooks:
@@ -116,6 +120,7 @@ def test_single_canonical_abundance_and_r3_diagnostics() -> None:
     assert diagnostics["rescaled"] is False
     assert diagnostics["branches"] == ["v1", "v2", "v3"]
     assert "values" not in diagnostics
+    assert "Omega" not in diagnostics
 
     audit = (ROOT / "A31_MCMC/source_archive/R3_NUMERICAL_AUDIT_2026-12-19.md").read_text(encoding="utf-8")
     assert "not the physical source-fed spectrum" in audit
@@ -187,6 +192,32 @@ def test_siep_assessment_is_preserved_after_dqg() -> None:
     assert "SIEP source files, tests, licence, metadata and release archive are not edited" in audit
 
 
+
+def test_archive_verifier_reports_only_the_canonical_abundance() -> None:
+    path = ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py"
+    content = path.read_text(encoding="utf-8")
+    assert "Omega_D_h2_from_saved_species_sum" not in content
+    assert "0.1149967320" in content
+
+
+def test_colab_sync_preserves_canonical_metadata() -> None:
+    path = ROOT / "A31_MCMC/colab/A31_DRIVE_TO_GITHUB_SYNC.py"
+    content = path.read_text(encoding="utf-8")
+    assert 'BRANCH = "main"' in content
+    assert 'existing["drive_sync"] = manifest' in content
+    assert 'existing.setdefault("canonical_source_fed_abundance"' in content
+
+
+def test_bridge_preflight_is_read_only() -> None:
+    path = ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb"
+    nb = read_json(path)
+    text = "\\n".join("".join(cell.get("source", [])) for cell in nb["cells"])
+    assert "0.1149967320" in text
+    assert "GLUEBALL_MASSES_GEV" in text
+    assert "GLUEBALL_STATES" in text
+    assert "MCMC" in text
+    assert "--execute" not in text
+
 def main() -> None:
     checks = [
         ("fixed density", test_fixed_density),
@@ -194,6 +225,9 @@ def main() -> None:
         ("canonical A31 registry and common scale", test_a31_registry_and_common_scale_alignment),
         ("production source fail-closed policy", test_production_manifest_is_fail_closed_not_a_failed_chain),
         ("SIEP assessment and publication order preservation", test_siep_assessment_is_preserved_after_dqg),
+        ("one canonical abundance in archive verifier", test_archive_verifier_reports_only_the_canonical_abundance),
+        ("Colab sync preserves DQG metadata", test_colab_sync_preserves_canonical_metadata),
+        ("A31 bridge preflight is read-only", test_bridge_preflight_is_read_only),
         ("R3 source manifest", test_source_manifest),
         ("R3 Python source syntax", test_r3_source_syntax),
         ("R3 archive verifier syntax", test_archive_verifier_syntax),
