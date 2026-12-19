@@ -47,6 +47,9 @@ def test_six_state_class_startup_runs_and_writes_outputs(tmp_path, monkeypatch):
             q_maximum = self.parameters["ncdm_maximum_q"].split(",")
             assert len(q_maximum) == 6
             assert all(np.isclose(float(value), 24.0) for value in q_maximum)
+            q_bins = self.parameters["ncdm_N_momentum_bins"].split(",")
+            assert len(q_bins) == 6
+            assert all(value.strip() == "100" for value in q_bins)
 
         def lensed_cl(self, lmax):
             ell = np.arange(lmax + 1)
