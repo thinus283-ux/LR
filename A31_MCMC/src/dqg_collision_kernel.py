@@ -146,7 +146,10 @@ class A31R27CollisionRates:
                     sigma=sigma_over_mass*conversion
                     inside=(vrel>=vmin)&(vrel<=vmax)
                     gamma[i,n]+=np.sum(partner[:,None]*wm[None,:]*vm*sigma)
-                    flux=DEGENERACIES[i]*q[n]**2*qw[n]*f[i,n]*partner[:,None]*wm[None,:]*vm
+                    # Weight coverage by the actual collision contribution
+                    # (relative flux × cross section), not by particle flux alone.
+                    flux=(DEGENERACIES[i]*q[n]**2*qw[n]*f[i,n]
+                          *partner[:,None]*wm[None,:]*vm*sigma)
                     total_i[i]+=float(np.sum(flux))
                     covered_i[i]+=float(np.sum(flux*inside))
         gamma_over_H=gamma/(self.H_Mpc_inv(a)*MPC_INV_TO_GEV)
@@ -213,7 +216,7 @@ class A31R27CollisionRates:
              "per_mass_cross_section_converted_with_pair_mean_mass":True,
              "transport_mass_convention":self.transport_mass_convention,
              "velocity_interpolation_policy":"linear interpolation inside R27 nodes; constant endpoint hold outside for diagnostic rates only",
-             "velocity_coverage_policy":"coverage is the collision-flux fraction inside the original tabulated interval; extrapolated contributions never count as covered",
+             "velocity_coverage_policy":"coverage is the cross-section-weighted collision-rate fraction inside the original tabulated interval; extrapolated contributions never count as covered",
              "edge_extrapolation_is_physical_input":False,
              "edge_extrapolated_flux_fraction_by_species":(1.0-np.asarray(csp,float)).tolist(),
              "full_collision_operator_injected_into_metric_hierarchy":False,
