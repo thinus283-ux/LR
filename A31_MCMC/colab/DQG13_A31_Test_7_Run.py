@@ -70,7 +70,7 @@ def locate_physical_amplitude_archives(PhysicalAmplitudeArchive):
         ROOT/"DQG_A31_GITHUB_UPLOAD"/"01_R27_21pair_effective_yukawa",
         ROOT/"DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA",
     ]
-    tokens=("amplitude","amp_","_amp","matrixelement","matrix_element","m2_","scattering_amplitude","yukawa","r26","pair_amplitude")
+    tokens=("amplitude","amp_","_amp","matrixelement","matrix_element","m2_","scattering_amplitude","differential_amplitude","pair_amplitude")
     candidates=[]
     for folder in roots:
         if folder.is_dir():
@@ -81,6 +81,17 @@ def locate_physical_amplitude_archives(PhysicalAmplitudeArchive):
     unreadable=[]
     unlabelled=[]
     for path in candidates:
+        # The R27 transport NPZ contains velocity nodes and already-integrated
+        # sigma_T/m and sigma_V/m arrays. It is deliberately not an amplitude
+        # archive and must not be reported as one.
+        try:
+            with np.load(path,allow_pickle=False) as raw:
+                raw_keys=set(raw.files)
+            if {"velocity_km_s","sigma_T_over_mean_mass_cm2_g","sigma_V_over_mean_mass_cm2_g"}.issubset(raw_keys):
+                continue
+        except Exception as exc:
+            unreadable.append((str(path),f"NPZ inspection failed: {exc}"))
+            continue
         try:
             archive=PhysicalAmplitudeArchive.load(path)
         except Exception as exc:
