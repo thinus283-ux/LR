@@ -1,24 +1,25 @@
-# DQG 1.3 A31 - fixed-density Cobaya/CAMB run
+# DQG 1.3 A31 — source archive and MCMC preparation
 
-This directory contains the executable theory module, production YAML, Colab launcher, package requirements, and source/input register for the DQG 1.3 A31 fixed-density MCMC setup.
+This directory is the permanent GitHub home for DQG 1.3 A31 source material, numerical inputs, the Cobaya/CAMB implementation, and reproducible Colab execution.
 
-## One canonical density
+## One-time source sync
 
-Omega_D h^2 = 0.1149967320 is fixed in config/dqg13_a31_fixed_density.yaml. It is not sampled. All four chains use the same value.
+Run [A31_DRIVE_TO_GITHUB_SYNC.ipynb](colab/A31_DRIVE_TO_GITHUB_SYNC.ipynb) first. It copies the actual DQG/A31/R27 Drive source, six-species phase-space arrays, physical amplitude/matrix-element files, elastic/Yukawa/scattering inputs, collision kernels, transport tables, theory code, and relevant YAML/notebook sources into source_archive. Original Drive files and existing chains are not modified.
 
-## Run in Google Colab
+The sync requires a GitHub fine-grained token with Contents read/write permission for this repository. Store it in Colab Secrets as GITHUB_TOKEN or enter it at the hidden prompt. Never share it in chat.
 
-1. Open colab/DQG13_A31_MCMC.ipynb from this repository on branch dqg-1.3-revision-27.
-2. Run the notebook cells from top to bottom.
-3. The notebook installs dependencies and likelihood packages, mounts Drive, runs a one-point likelihood preflight, and then starts four independent MPI chains in a new timestamped run directory.
+## A31 MCMC launch state
 
-The saved R4 checkpoint and accepted chains are not used as output destinations and are not modified.
+The current Cobaya bridge and fixed-density YAML are recorded in src/ and config/. The bridge recovered from the older MCMC notebook contains a six-state integrated moment model; it does not by itself load the complete R27 species-resolved amplitudes and phase-space tables. The A31 runner therefore stops until the actual source archive has been committed and the physical inputs have been connected to the production theory.
 
-## Contents
+The single canonical density requested for DQG 1.3 is Omega_D h^2 = 0.1149967320. The intended cosmology likelihood set includes Planck 2018 TT/EE/TE, Planck lensing, DESI DR2 BAO and Pantheon+.
 
-- src/dqg_six_species.py - recovered Cobaya six-species theory bridge.
-- config/dqg13_a31_fixed_density.yaml - fixed-density Planck + DESI DR2 + Pantheon+ configuration.
-- colab/DQG13_A31_MCMC.ipynb - executable Colab workflow.
-- colab/run_a31_mcmc.py - reusable runner/preflight implementation.
-- requirements.txt - Python dependencies.
-- INPUTS.md - source provenance and execution scope.
+## Verification still required before MCMC
+
+- Confirm all six species' physical amplitude and collision/transport data are present in source_archive.
+- Connect the selected six-species phase-space arrays and R27 mass/degeneracy registry to the Cobaya/CAMB theory.
+- Confirm BBN, CMB TT/TE/EE, acoustic spectra, CMB lensing and matter-power outputs in the integrated implementation.
+- Add and execute the PPN/solar-system test suite.
+- Run deterministic source and likelihood preflight, then launch the four-chain A31 MCMC in a new output directory.
+
+Existing accepted chains remain untouched.
