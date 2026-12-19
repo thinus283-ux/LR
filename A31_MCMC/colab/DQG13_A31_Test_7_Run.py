@@ -134,19 +134,28 @@ def main():
     fine_reports=[r.compute_report(n_a=64,n_q=32,mu_order=24,max_k_Mpc_inv=kmax,
         endpoint_limit=.1,coverage_limit=.98) for r in rates]
     rel=lambda x,y:abs(float(x)-float(y))/max(abs(float(x)),abs(float(y)),1e-12)
+
+    def candidate_a(report):
+        return float(report.details["first_persistent_collisionless_candidate_a"])
+
     variant_convergence=[]
     for idx,(coarse,fine_variant) in enumerate(zip(coarse_reports,fine_reports)):
         variant_convergence.append({
             "variant":transport.potential_variants[idx],
-            "hierarchy_start_log_a_shift":abs(math.log(fine_variant.hierarchy_start_a/coarse.hierarchy_start_a)),
+            "candidate_decoupling_log_a_shift":abs(math.log(candidate_a(fine_variant)/candidate_a(coarse))),
             "source_endpoint_q99_relative_difference":rel(fine_variant.gamma_over_H_at_source_endpoint_q99,coarse.gamma_over_H_at_source_endpoint_q99),
-            "maximum_post_start_q99_relative_difference":rel(fine_variant.maximum_post_start_q99_gamma_over_H,coarse.maximum_post_start_q99_gamma_over_H),
+            "maximum_post_endpoint_q99_relative_difference":rel(fine_variant.maximum_post_start_q99_gamma_over_H,coarse.maximum_post_start_q99_gamma_over_H),
             "kinetic_input_coverage_absolute_difference":abs(fine_variant.kinetic_input_coverage_fraction-coarse.kinetic_input_coverage_fraction),
             "coarse_gate_pass":coarse.collisionless_hierarchy_justified,
             "fine_gate_pass":fine_variant.collisionless_hierarchy_justified,
         })
-    common_start=max(r.hierarchy_start_a for r in fine_reports)
-    latest_index=int(np.argmax([r.hierarchy_start_a for r in fine_reports]))
+
+    # The distribution in the selected R3 v2 source is frozen at its recorded
+    # kinetic endpoint. CLASS must start there if that frozen tail is valid;
+    # it must not be moved forward to a later decoupling crossing.
+    common_start=float(source.a_kinetic_endpoint)
+    common_candidate=max(candidate_a(r) for r in fine_reports)
+    latest_index=int(np.argmax([candidate_a(r) for r in fine_reports]))
     latest=fine_reports[latest_index]
     q99_arrays=[np.asarray(r.weighted_q99_gamma_over_H,float) for r in fine_reports]
     a_grid=np.asarray(latest.a_grid,float)
@@ -158,29 +167,42 @@ def main():
     gamma_max=np.maximum.reduce(gamma_stack)
     q99_max=np.maximum.reduce(q99_arrays)
     mean_max=np.maximum.reduce([np.asarray(r.weighted_mean_gamma_over_H,float) for r in fine_reports])
-    coverage_by_variants=[]
-    for report in fine_reports:
-        history=np.asarray(report.details["coverage_by_species_history"],float)
-        history_a=np.asarray(report.details["a_grid_for_coverage_history"],float)
-        mask=history_a<=common_start*(1+1e-12)
-        coverage_by_variants.append(np.min(history[mask],axis=0))
+
+    def integrated_coverage(report,stop_a):
+        details=report.details
+        aa=np.asarray(details["a_grid_for_coverage_history"],float)
+        total=np.asarray(details["collision_weight_total_over_H_by_species_history"],float)
+        covered=np.asarray(details["collision_weight_covered_over_H_by_species_history"],float)
+        mask=(aa>=common_start*(1-1e-12))&(aa<=stop_a*(1+1e-12))
+        if not np.any(mask):
+            return np.zeros(6)
+        x=np.log(aa[mask])
+        if np.count_nonzero(mask)>=2:
+            total_depth=np.trapezoid(total[mask],x=x,axis=0)
+            covered_depth=np.trapezoid(covered[mask],x=x,axis=0)
+        else:
+            total_depth=total[mask][0]
+            covered_depth=covered[mask][0]
+        return np.divide(covered_depth,total_depth,out=np.zeros(6),where=total_depth>0)
+
+    coverage_by_variants=[integrated_coverage(r,common_candidate) for r in fine_reports]
     coverage_by=np.minimum.reduce(coverage_by_variants)
     coverage=float(np.min(coverage_by))
     conv={
         "variant_results":variant_convergence,
-        "hierarchy_start_log_a_shift":max(x["hierarchy_start_log_a_shift"] for x in variant_convergence),
+        "hierarchy_start_log_a_shift":max(x["candidate_decoupling_log_a_shift"] for x in variant_convergence),
         "source_endpoint_q99_relative_difference":max(x["source_endpoint_q99_relative_difference"] for x in variant_convergence),
-        "maximum_post_start_q99_relative_difference":max(x["maximum_post_start_q99_relative_difference"] for x in variant_convergence),
+        "maximum_post_start_q99_relative_difference":max(x["maximum_post_endpoint_q99_relative_difference"] for x in variant_convergence),
         "kinetic_input_coverage_absolute_difference":max(x["kinetic_input_coverage_absolute_difference"] for x in variant_convergence),
-        "potential_variant_hierarchy_start_log_separation":abs(math.log(fine_reports[0].hierarchy_start_a/fine_reports[1].hierarchy_start_a)),
-        "coarse_gate_pass":all(x["coarse_gate_pass"] for x in variant_convergence),
-        "fine_gate_pass":all(x["fine_gate_pass"] for x in variant_convergence),
+        "potential_variant_hierarchy_start_log_separation":abs(math.log(candidate_a(fine_reports[0])/candidate_a(fine_reports[1]))),
         "both_potential_variants_evaluated":len(fine_reports)==2,
+        "common_candidate_decoupling_a":common_candidate,
+        "R3_source_kinetic_endpoint_a":common_start,
+        "coverage_integration_interval_a":[common_start,common_candidate],
     }
-    # Build the conservative common-start report before evaluating blockers.
-    # latest is the fine report whose candidate start equals the maximum of
-    # both variants' candidate starts, so its horizon and radiation fractions
-    # are the values at the common start.
+    conv["coarse_gate_pass"]=all(x["coarse_gate_pass"] for x in variant_convergence)
+    conv["fine_gate_pass"]=all(x["fine_gate_pass"] for x in variant_convergence)
+
     fine=replace(latest,
         gamma_over_H=gamma_max.tolist(),
         weighted_q99_gamma_over_H=q99_max.tolist(),
@@ -194,25 +216,27 @@ def main():
         transport_variant="conservative envelope: "+", ".join(transport.potential_variants),
         details={**latest.details,"variant_reports":[r.as_dict() for r in fine_reports],
                  "conservative_common_hierarchy_start_a":common_start,
-                 "both_variants_below_endpoint_limit_at_common_start":bool(start_q99<.1 and maximum_post<.1),
+                 "common_candidate_decoupling_a":common_candidate,
+                 "source_tail_collisionless_justified":bool(start_q99<.1 and maximum_post<.1),
+                 "both_variants_below_endpoint_limit_at_source_endpoint":bool(start_q99<.1 and maximum_post<.1),
                  "variant_envelope_coverage_by_species":coverage_by.tolist()})
     blockers=[]
     if coverage<.98:
-        blockers.append("R27 velocity-domain coverage is below 98%; endpoint-held values are diagnostic only and do not count as measured transport input.")
+        blockers.append("R27 velocity-domain coverage is below 98% of the post-endpoint collision optical depth; endpoint-held contributions remain diagnostic and do not count as measured transport input.")
     if start_q99>=.1 or maximum_post>=.1:
-        blockers.append("The six-state collision rate has not been shown to remain below the collisionless threshold after the proposed start.")
+        blockers.append("The R3 v2 occupation is frozen at its recorded kinetic endpoint, but the R27 diagnostic collision rate remains above the collisionless threshold in the stored tail. A later low-rate crossing cannot initialize CLASS unless the distribution is physically evolved through that interval.")
     if not np.isfinite(fine.k_over_conformal_H_at_hierarchy_start) or fine.k_over_conformal_H_at_hierarchy_start>=1e-2:
-        blockers.append("The requested k-range is not super-horizon at the proposed common hierarchy start.")
+        blockers.append("The requested k-range is not super-horizon at the R3 kinetic endpoint.")
     if fine.radiation_fraction_at_hierarchy_start<.9999:
-        blockers.append("The proposed common hierarchy start is outside the declared radiation-dominated initialization limit.")
+        blockers.append("The R3 kinetic endpoint is outside the declared radiation-dominated initialization limit.")
     if not (conv["coarse_gate_pass"] and conv["fine_gate_pass"]):
-        blockers.append("At least one R27 transport quadrature report does not authorize a collisionless hierarchy.")
+        blockers.append("At least one R27 transport quadrature report does not validate the collisionless R3 tail at its recorded endpoint.")
     if conv["hierarchy_start_log_a_shift"]>=.12:
-        blockers.append("The hierarchy-start boundary has not converged between coarse and fine quadrature.")
+        blockers.append("The later persistent collisionless crossing has not converged between coarse and fine quadrature.")
     if conv["source_endpoint_q99_relative_difference"]>=.15 or conv["maximum_post_start_q99_relative_difference"]>=.15:
         blockers.append("The collision-rate quadrature has not converged between coarse and fine resolutions.")
     if conv["kinetic_input_coverage_absolute_difference"]>=.01:
-        blockers.append("The in-grid kinetic-input coverage changes by more than one percentage point under quadrature refinement.")
+        blockers.append("The post-endpoint collision optical-depth coverage changes by more than one percentage point under quadrature refinement.")
     conv["blockers"]=blockers
     conv["passed"]=bool(not blockers and conv["both_potential_variants_evaluated"] and
         start_q99<.1 and maximum_post<.1 and coverage>=.98)
@@ -220,6 +244,8 @@ def main():
     if not conv["passed"]:
         if coverage<.98:
             status="AWAITING_R27_VELOCITY_DOMAIN_COMPLETION"
+        elif start_q99>=.1 or maximum_post>=.1:
+            status="R3_COLLISIONLESS_TAIL_NOT_SUPPORTED"
         elif (fine.k_over_conformal_H_at_hierarchy_start>=1e-2 or
               fine.radiation_fraction_at_hierarchy_start<.9999):
             status="COLLISIONAL_PERTURBATION_HIERARCHY_REQUIRED"
@@ -235,8 +261,11 @@ def main():
             "kinetic_convergence":conv,
             "hierarchy_initialization_assessment":{
                 "requested_k_max_Mpc_inv":kmax,
+                "R3_source_kinetic_endpoint_a":common_start,
+                "first_persistent_collisionless_candidate_a":common_candidate,
                 "k_over_conformal_H_at_common_start":fine.k_over_conformal_H_at_hierarchy_start,
                 "radiation_fraction_at_common_start":fine.radiation_fraction_at_hierarchy_start,
+                "R3_frozen_tail_collisionless_justified":bool(start_q99<.1 and maximum_post<.1),
                 "required_superhorizon_bound":1e-2,
                 "required_radiation_fraction":.9999,
                 "collisionless_initialization_authorized":False,
@@ -255,9 +284,12 @@ def main():
         print("Status:",status)
         print("Canonical Omega_D h^2:",f"{CANONICAL_OMEGA_D_H2:.10f}")
         print("R27 variants:",", ".join(transport.potential_variants))
-        print("In-grid collision-flux coverage:",f"{coverage:.6e}")
-        print("Gamma_tr/H q99 at proposed start:",f"{start_q99:.6e}")
-        print("k/(aH) at proposed start:",f"{fine.k_over_conformal_H_at_hierarchy_start:.6e}")
+        print("Post-endpoint optical-depth-weighted R27 coverage:",f"{coverage:.6e}")
+        print("R3 kinetic endpoint a:",f"{common_start:.6e}")
+        print("First persistent low-rate candidate a:",f"{common_candidate:.6e}")
+        print("Gamma_tr/H q99 at R3 endpoint:",f"{start_q99:.6e}")
+        print("Maximum post-endpoint Gamma_tr/H q99:",f"{maximum_post:.6e}")
+        print("k/(aH) at R3 endpoint:",f"{fine.k_over_conformal_H_at_hierarchy_start:.6e}")
         print("Radiation fraction:",f"{fine.radiation_fraction_at_hierarchy_start:.6e}")
         print("CLASS hierarchy started: NO — collisionless initial conditions are not authorized.")
         print("Blockers:")
@@ -265,10 +297,12 @@ def main():
         print("Full machine-readable report:",result_path)
         print("MCMC: unchanged; no new chain started.")
         return 0
-    print("Conservative R27 kinetic boundary:",fine.hierarchy_start_a)
-    print("Gamma_tr/H q99 at boundary, both variants:",fine.gamma_over_H_at_hierarchy_start_q99)
-    print("Maximum k/(aH) at boundary:",fine.k_over_conformal_H_at_hierarchy_start)
-    print("R27 velocity-grid coverage:",fine.kinetic_input_coverage_fraction)
+    print("R3 source-defined collisionless boundary:",fine.hierarchy_start_a)
+    print("First persistent low-rate candidate:",common_candidate)
+    print("Gamma_tr/H q99 at R3 endpoint, both variants:",fine.gamma_over_H_at_hierarchy_start_q99)
+    print("Maximum post-endpoint Gamma_tr/H q99:",fine.maximum_post_start_q99_gamma_over_H)
+    print("Maximum k/(aH) at source boundary:",fine.k_over_conformal_H_at_hierarchy_start)
+    print("Post-endpoint optical-depth-weighted R27 coverage:",fine.kinetic_input_coverage_fraction)
     runs=[
         ("NCDM_1200_L25",1200,25),
         ("NCDM_800_L25",800,25),
