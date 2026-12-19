@@ -49,7 +49,8 @@ The implementation is committed in:
 - `src/dqg_class_eb.py` — six separate full-momentum CLASS NCDM hierarchies,
   visible-sector perturbations, CMB/lensing and linear matter-transfer output.
 - `colab/DQG13_A31_Test_7_Run.py` — source-selected execution, shortlist-index
-  resolution, bounded A31 archive inventory and convergence record writer.
+  resolution, bounded A31 archive inventory and convergence record writer. The
+  source index can be inspected independently without mounting Drive.
 
 The notebook pins CLASS 3.4.5.0. Its primary hierarchy uses 1,200 momentum
 nodes and `l_max_ncdm=25`, with independent 800-node and 17-multipole comparison
