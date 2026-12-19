@@ -8,7 +8,7 @@ The configuration fixes the single canonical source-fed DQG dark-sector abundanc
 
 It is fixed, not sampled. The value is defined in `config/dqg13_a31_fixed_density.yaml`; the runner verifies it before constructing the runtime YAML, and the Cobaya preflight verifies that derived CAMB `omch2` equals the same value. The lower R3 v1/v2/v3 moment sums remain A44 effective kinetic-equilibrium diagnostics; they are not averaged or substituted for this value. Its confinement scale and six masses use the R26 common-scale A31 ledger.
 
-The earlier accepted DQG 1.2 chains used `Omega_D h^2 = 0.1088852251`. Their convergence statistics remain preserved in `../notebooks/DQG_1_3_Accepted_Inference_Record.ipynb` as historical results. They are not labelled as current-abundance DQG 1.3 chains and are never resumed or overwritten by the current runner.
+The two accepted MCMC results are linked separately in `../notebooks/DQG_1_3_Accepted_Inference_Record.ipynb`: the better six-state Cobaya/CAMB result (`R-1 = 0.019160`) is linked to the current `0.1149967320` abundance; the twelve-parameter cold-reference result (`R-1 = 0.023271`) remains linked to the earlier `0.1088852251` abundance. Both convergence records are preserved unchanged.
 
 ## Recovered source
 
@@ -30,4 +30,4 @@ The R3 `f_grid(a, species, q)` NPZ files and the A31 21-pair transport tables ar
 
 ## Reproducibility
 
-`colab/DQG13_A31_MCMC.ipynb` checks the fixed YAML value, confirms that the abundance is not sampled, verifies the derived CAMB `omch2`, and checks the physical source-integration manifest. `colab/run_a31_mcmc.py` creates a new four-chain run in an abundance-labelled directory. Each new run receives a `run_manifest.json` containing the exact abundance, configuration hashes, CAMB input convention, chain count and execution status. It does not resume, overwrite, or modify the historical DQG 1.2 chain files.
+`colab/DQG13_A31_MCMC.ipynb` checks the fixed YAML value, confirms that the abundance is not sampled, verifies the derived CAMB `omch2`, and checks the physical source-integration manifest. `colab/run_a31_mcmc.py` creates a new four-chain run in an abundance-labelled directory. Each new run receives a `run_manifest.json` containing the exact abundance, configuration hashes, CAMB input convention, chain count and execution status. It does not resume, overwrite, or modify either accepted MCMC chain.
