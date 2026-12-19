@@ -19,6 +19,7 @@ There is one canonical abundance. The R3 v1/v2/v3 stored moment sums remain thei
 | Review area | Primary repository record |
 |---|---|
 | Theory architecture and parent action | `DQG_1_3/META_THEORY.md` |
+| Gauge-to-geometry source and response | `DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md` — trace anomaly, A31 composite stress-energy, retarded susceptibility and non-perturbative correlation estimates |
 | Quantitative prediction policy | `PREDICTION_POLICY.md` |
 | Revision 27 numerical claims | Root `README.md` and `DQG_1_3/audits/2026-12-19_execution_audit.md` |
 | R3 source programs and inventories | `A31_MCMC/source_archive/R3_execution/` and `R3_NPZ_SOURCE_INVENTORY_2026-12-19.json` |
