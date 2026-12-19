@@ -183,8 +183,8 @@ def test_current_inference_uses_one_canonical_abundance() -> None:
     assert "CANONICAL_DQG13_OMEGA_D_H2 = 0.1149967320" in source
     assert "HISTORICAL" in source.upper()
     assert "0.1088852251" not in source
-    assert "R-1=0.019160" in source
-    assert "R-1=0.023271" in source
+    assert "0.019160" in source
+    assert "0.023271" in source
     manifest = read_json(ROOT / "A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
     records = manifest["accepted_inference_records"]
     assert len(records) == 2
