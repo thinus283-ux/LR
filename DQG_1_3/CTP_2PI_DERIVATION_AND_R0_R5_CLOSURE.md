@@ -94,7 +94,7 @@ g_c=\frac12(g^++g^-),
 g_\Delta=g^+-g^- .
 \]
 
-For any source \(J_A\) coupled linearly to a renormalised operator \({\cal O}^A\), write
+For any source \(J_A\) coupled to a renormalised operator through \(S_J=-\int_x J_A(x){\cal O}^A(x)\), write
 
 \[
 J_c=\frac12(J^++J^-),
