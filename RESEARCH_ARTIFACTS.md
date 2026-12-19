@@ -15,6 +15,7 @@ This register identifies the source code, configurations, numerical evidence and
 | Original R3 archive | GitHub Release asset, tag `v1.3.27-r3-data` | Original occupation arrays, R3 production notebook/source and A44 records |
 | Accepted inference record | `notebooks/DQG_1_3_Accepted_Inference_Record.ipynb` | Read-only accepted inference summaries |
 | R27 transport audit | `notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb` | Read-only saved R27 transport audit |
+| Observational prediction standard | `PREDICTION_POLICY.md` | Admission rules for observationally compatible, reproducible predictions |
 
 ## Original R3 occupation arrays
 

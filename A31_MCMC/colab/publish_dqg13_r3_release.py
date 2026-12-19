@@ -19,7 +19,7 @@ REPOSITORY = "thinus283-ux/LR"
 TAG = "v1.3.27-r3-data"
 ASSET_NAME = "DQG13_R3_A31_Original_Data_Archive_2026-12-19.zip"
 EXPECTED_SHA256 = "fa415da2cb2050971a32c5a5c03a927d056646a67dc12ecefe116f680cf3d8b9"
-EXPECTED_BYTES = 174632347
+EXPECTED_BYTES = 174561679
 DRIVE_PATH = Path("/content/drive/MyDrive") / ASSET_NAME
 API = "https://api.github.com"
 

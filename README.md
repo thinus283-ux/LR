@@ -54,6 +54,10 @@ The R3 v1/v2/v3 occupation arrays, R3 production notebook and source programs, A
 
 The archive publisher checks the expected file size, SHA-256 and ZIP CRC before upload. Once published, the release-triggered workflow downloads the asset and runs the full numerical verifier.
 
+## Observational compatibility
+
+Quantitative predictions are admitted only when their derivation is traceable and their values agree with established observational data within the published uncertainty and statistical comparison. Results that conflict with established observations are not presented as successful predictions. See [PREDICTION_POLICY.md](PREDICTION_POLICY.md).
+
 ## Reproducibility
 
 Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md). It identifies the read-only audit path, fixed-density configuration, software requirements, static repository checks and full numerical-data verification path.

@@ -71,6 +71,19 @@ def test_archive_verifier_syntax() -> None:
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
 
 
+def test_prediction_policy() -> None:
+    path = ROOT / "PREDICTION_POLICY.md"
+    content = path.read_text(encoding="utf-8")
+    required = [
+        "established observational data",
+        "covariance",
+        "not described as an independent prediction",
+        "not promoted as a prediction",
+    ]
+    for phrase in required:
+        assert phrase in content
+
+
 def test_notebook_json_and_code_syntax() -> None:
     notebooks = [
         ROOT / "notebooks/DQG_1_3_Accepted_Inference_Record.ipynb",
@@ -95,6 +108,7 @@ def main() -> None:
         ("R3 source manifest", test_source_manifest),
         ("R3 Python source syntax", test_r3_source_syntax),
         ("R3 archive verifier syntax", test_archive_verifier_syntax),
+        ("observational prediction policy", test_prediction_policy),
         ("notebook structure and code syntax", test_notebook_json_and_code_syntax),
     ]
     for name, check in checks:
