@@ -8,7 +8,7 @@ The configuration fixes the single canonical source-fed DQG dark-sector abundanc
 
 It is fixed, not sampled. The value is defined in `config/dqg13_a31_fixed_density.yaml`; the runner verifies it before constructing the runtime YAML, and the Cobaya preflight verifies that derived CAMB `omch2` equals the same value. The lower R3 v1/v2/v3 moment sums remain A44 effective kinetic-equilibrium diagnostics; they are not averaged or substituted for this value. Its confinement scale and six masses use the R26 common-scale A31 ledger.
 
-The two accepted MCMC results are linked separately in `../notebooks/DQG_1_3_Accepted_Inference_Record.ipynb`: the better six-state Cobaya/CAMB result (`R-1 = 0.019160`) is linked to the current `0.1149967320` abundance; the twelve-parameter cold-reference result (`R-1 = 0.023271`) remains linked to the earlier `0.1088852251` abundance. Both convergence records are preserved unchanged.
+The current DQG 1.3 inference reference is the six-state Cobaya/CAMB result (`R-1 = 0.019160`) at the fixed `0.1149967320` abundance. The twelve-parameter cold-reference chain (`R-1 = 0.023271`) remains preserved as a historical comparison record; it is not a second current DQG abundance or an alternative parameter set. Both convergence records are preserved unchanged.
 
 ## Recovered source
 
