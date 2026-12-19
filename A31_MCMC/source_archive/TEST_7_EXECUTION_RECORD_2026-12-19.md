@@ -49,3 +49,22 @@ The sole fixed abundance remains `Omega_D h^2 = 0.1149967320`. No source arrays,
 ## Overall sequence status
 
 Tests 1 and 3–6 have recorded successful execution results. Test 7 has the partial source-readiness result above and is not marked closed.
+
+
+## Full Einstein–Boltzmann solver implementation
+
+The source-readiness run above remains as the historical record of that execution. The full Test 7 solver has since been added to the repository:
+
+- `A31_MCMC/src/dqg_a31_sources.py`
+- `A31_MCMC/src/dqg_jordan_metric_perturbations.py`
+- `A31_MCMC/src/dqg_collision_kernel.py`
+- `A31_MCMC/src/dqg_class_eb.py`
+- `A31_MCMC/colab/DQG13_A31_Test_7_Run.py`
+
+The Colab notebook now executes the physical calculation rather than stopping at file-presence checks. It validates the 21 differential-amplitude blocks, calculates the q-resolved collision rate and the super-horizon kinetic boundary, and evolves six independent full-momentum NCDM species with the CLASS Einstein–Boltzmann system. The Jordan-frame trace is evaluated from the six state-resolved density/pressure moments and the baryon trace; the scalaron and Higgs-curvature corrections are bounded on the regular cosmological branch.
+
+The primary CLASS run uses 1,200 momentum nodes and `l_max_ncdm=25`. Separate comparison runs use 800 momentum nodes and `l_max_ncdm=17`. The notebook records 13 closure checks covering source integrity, physical collision coverage, kinetic-boundary convergence, Jordan-frame constraints, canonical density, CMB/lensing spectra and linear matter power.
+
+The repository's local numerical-contract test is `tests/test_dqg_einstein_boltzmann.py`. Its synthetic input test checks source immutability, canonical density, amplitude schema, pair transport, kinetic-boundary outputs, CLASS PSD generation and Jordan-frame source response. A local unit-test pass is not counted as the physical CLASS execution.
+
+**Physical execution status:** awaiting the user's Colab run with the actual R3 v2 occupation NPZ and physical 21-pair amplitude archive. The production manifest remains fail-closed until the resulting output reports `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE` with all 13 checks passed. No accepted MCMC chain is changed and no new MCMC is started.
