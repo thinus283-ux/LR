@@ -1,6 +1,6 @@
 """Numerical-contract tests for the DQG 1.3 six-state Einstein-Boltzmann solver."""
 from __future__ import annotations
-import json,tempfile
+import ast,json,tempfile,zipfile
 from pathlib import Path
 import numpy as np
 from dqg_a31_sources import A31OccupationSource,PhysicalAmplitudeArchive,CANONICAL_OMEGA_D_H2,COMMON_SCALE_R26,DEGENERACIES,MASSES_R26_GEV
@@ -25,6 +25,28 @@ def synthetic_inputs(tmp):
     amp=tmp/"amplitudes.npz"
     np.savez_compressed(amp,s_grid_GeV2=s,cos_theta_grid=mu,M2_ij=np.full((21,len(s),len(mu)),1e-3),metadata_json=np.asarray(json.dumps(amp_meta)))
     return occ,amp
+
+def test_shortlist_index_resolves_source_paths():
+    from pathlib import Path
+    import importlib.util
+    runner=Path(__file__).resolve().parents[1]/"A31_MCMC/colab/DQG13_A31_Test_7_Run.py"
+    ast.parse(runner.read_text(encoding="utf-8"),filename=str(runner))
+    spec=importlib.util.spec_from_file_location("dqg_test7_run",runner)
+    module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    with tempfile.TemporaryDirectory(prefix="dqg_index_") as td:
+        root=Path(td); target=root/"physical_A31_21pair_amplitudes.npz"
+        target.write_bytes(b"synthetic archive path marker")
+        index=root/"shortlist.zip"
+        payload={"physical_elastic_amplitudes":{
+            "file_name":target.name,"path":str(target),
+            "metadata":{"spin_averaged":True,"canonical_pair_order":"21 unordered pairs"}}}
+        with zipfile.ZipFile(index,"w",compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr("A31_PRODUCTION_SHORTLIST.json",json.dumps(payload))
+            z.writestr("A31_PRODUCTION_SHORTLIST.txt",f"physical amplitude file: {target}")
+        refs,text=module._candidate_files_from_index(index)
+        relevant=[x for x in refs if str(x["value"]).endswith(".npz") or x.get("relevant")]
+        assert relevant
+        assert any(str(target) in x["value"] for x in relevant)
 
 def run_all():
     with tempfile.TemporaryDirectory(prefix="dqg13_eb_") as td:
@@ -71,6 +93,7 @@ def run_all():
         assert float(bundle.parameters["tol_ncdm_initial_w"])<=1e-3
         compatibility=evaluate_postdecoupling_source_consistency(src,hierarchy_start_a=src.a_kinetic_endpoint,samples=18)
         assert compatibility["sample_count"]>=18 and compatibility["maximum_background_back_extension_error"]<1e-10
+        test_shortlist_index_resolves_source_paths()
         snapshots=[]; kh=np.asarray([.001,.01,.1,1.,10.])
         for a in np.geomspace(src.a_kinetic_endpoint,1,5):
             tr={"k (h/Mpc)":kh,"phi":np.full_like(kh,1e-5),"psi":np.full_like(kh,1e-5),"d_b":np.full_like(kh,1e-5)}
