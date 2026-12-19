@@ -240,7 +240,7 @@ def test_drive_source_transfer_utility_is_non_inference() -> None:
     code = "\\n".join("".join(c.get("source", [])) for c in nb["cells"] if c.get("cell_type") == "code")
     assert "A31_DRIVE_TO_GITHUB_SYNC.py" in code
     assert "runpy.run_path" in code
-    assert "production_integration_complete" in code
+    assert "raw.githubusercontent.com" in code
     assert "MCMC" in code
     assert "--execute" not in code
 
