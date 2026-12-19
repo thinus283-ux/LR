@@ -1,5 +1,7 @@
 # DQG 1.3 — research and validation notebooks
 
+All notebooks in this directory are DQG 1.3 research records. They cover the A31 bridge, six-state source data, R27 transport, accepted inference or reproducibility audits. The maintained execution notebooks live under `A31_MCMC/colab/`.
+
 | Notebook | Purpose | Role |
 |---|---|---|
 | DQG13_A31_Test_1_Bridge_Preflight_Result.ipynb | Supplied bridge-preflight code and recorded output. | Preserved validation record |
