@@ -274,7 +274,18 @@ class A31R27TransportArchive:
             pi=np.asarray(z["pair_i"],int).reshape(-1)
             pj=np.asarray(z["pair_j"],int).reshape(-1)
             variants_raw=np.asarray(z["potential_variants"]).reshape(-1)
-            variants=tuple(str(x) for x in variants_raw)
+            if variants_raw.size==2:
+                variants=tuple(str(x) for x in variants_raw)
+            elif variants_raw.size==420:
+                variant_rows=variants_raw.astype(str).reshape(21,2,10)
+                for pair_index in range(21):
+                    if any(len(set(variant_rows[pair_index,variant_index].tolist()))!=1 for variant_index in range(2)):
+                        raise ValueError("R27 per-row potential labels change within a velocity block")
+                    if tuple(variant_rows[pair_index,:,0].tolist())!=tuple(variant_rows[0,:,0].tolist()):
+                        raise ValueError("R27 potential-variant ordering changes between species pairs")
+                variants=tuple(str(x) for x in variant_rows[0,:,0])
+            else:
+                raise ValueError(f"R27 potential_variants must contain 2 labels or 420 row labels; found {variants_raw.size}")
             st_raw=np.asarray(z["sigma_T_over_mean_mass_cm2_g"],float)
             sv_raw=np.asarray(z["sigma_V_over_mean_mass_cm2_g"],float)
             masses=np.asarray(z["masses_GeV"],float).reshape(-1)
