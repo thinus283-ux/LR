@@ -6,7 +6,7 @@ import numpy as np
 from dqg_a31_sources import A31OccupationSource,PhysicalAmplitudeArchive,CANONICAL_OMEGA_D_H2,COMMON_SCALE_R26,DEGENERACIES,MASSES_R26_GEV
 from dqg_jordan_metric_perturbations import JordanFrameMetric,JordanFrameParameters
 from dqg_collision_kernel import A31PhysicalCollisionRates
-from dqg_class_eb import write_class_psd_files,jordan_limit_bound,evaluate_jordan_trace_on_class_transfer_snapshots,evaluate_predecoupling_background_compatibility
+from dqg_class_eb import write_class_psd_files,jordan_limit_bound,evaluate_jordan_trace_on_class_transfer_snapshots,evaluate_postdecoupling_source_consistency
 
 def synthetic_inputs(tmp):
     a=np.geomspace(1e-8,1.0,48); q=np.linspace(0,2e-9,161)
@@ -51,7 +51,8 @@ def run_all():
         assert len(report.amplitude_coverage_by_species)==6
         assert report.source_kinetic_endpoint_a==src.a_kinetic_endpoint
         assert report.hierarchy_start_a>=report.source_kinetic_endpoint_a
-        bundle=write_class_psd_files(src,tmp/"class_psd",a_ini=src.a_kinetic_endpoint)
+        bundle=write_class_psd_files(src,tmp/"class_psd",a_ini=src.a_kinetic_endpoint,
+            class_background_initial_a=src.a_kinetic_endpoint)
         assert len(bundle.psd_files)==6 and bundle.common_distribution_normalization>0
         assert np.isclose(bundle.canonical_abundance,CANONICAL_OMEGA_D_H2)
         assert np.array_equal(np.asarray(bundle.parameters["deg_ncdm"].split(","),float),DEGENERACIES)
@@ -65,10 +66,10 @@ def run_all():
             assert d.shape==(len(src.q_grid_GeV),2) and np.all(np.diff(d[:,0])>0) and np.all(d[:,1]>=0)
             assert np.allclose(d[:,1],expected*norm,rtol=1e-14,atol=0)
         assert np.isclose(bundle.distribution_reference_a,src.a_kinetic_endpoint)
-        assert np.isclose(bundle.background_initial_a,1e-14)
+        assert np.isclose(bundle.background_initial_a,src.a_kinetic_endpoint)
         assert float(bundle.parameters["tol_ncdm_initial_w"])<=1e-3
-        compatibility=evaluate_predecoupling_background_compatibility(src,samples=18)
-        assert compatibility["sample_count"]>=18 and np.isfinite(compatibility["maximum_background_back_extension_error"])
+        compatibility=evaluate_postdecoupling_source_consistency(src,hierarchy_start_a=src.a_kinetic_endpoint,samples=18)
+        assert compatibility["sample_count"]>=18 and compatibility["maximum_background_back_extension_error"]<1e-10
         snapshots=[]; kh=np.asarray([.001,.01,.1,1.,10.])
         for a in np.geomspace(src.a_kinetic_endpoint,1,5):
             tr={"k (h/Mpc)":kh,"phi":np.full_like(kh,1e-5),"psi":np.full_like(kh,1e-5),"d_b":np.full_like(kh,1e-5)}
