@@ -158,22 +158,36 @@ class PhysicalAmplitudeArchive:
         if not blocks and len(s)!=len(mu):
             tr=[v for v in arrays.values() if v.shape==(21,len(mu),len(s))]
             if len(tr)==1: blocks=[np.transpose(tr[0],(0,2,1))]
-        if len(blocks)!=1: raise ValueError("Expected one 21-block differential amplitude array in (pair,s,cos_theta) order")
-        M2=np.asarray(blocks[0],float)
+        if len(blocks)==1:
+            M2=np.asarray(blocks[0],float)
+        else:
+            named=[]
+            for i in range(6):
+                for j in range(i,6):
+                    aliases={f"m2{i}{j}",f"mij{i}{j}",f"amp{i}{j}",f"amplitude{i}{j}"}
+                    match=[v for k,v in arrays.items() if norm(k) in aliases]
+                    if len(match)!=1 or match[0].shape!=(len(s),len(mu)):
+                        raise ValueError("Expected 21 pair-resolved differential amplitude blocks")
+                    named.append(np.asarray(match[0],float))
+            M2=np.stack(named,axis=0)
         if not np.all(np.isfinite(M2)) or np.any(M2<0): raise ValueError("Amplitude blocks must be finite and nonnegative")
         pairs=tuple((i,j) for i in range(6) for j in range(i,6))
         meta_text=json.dumps(meta,sort_keys=True).lower()
         textvals=[str(v) for a in texts.values() for v in a.reshape(-1)]
         meta_text+=" "+" ".join(textvals)
-        spin=meta.get("spin_averaged",meta.get("spin_average",False))
+        spin=meta.get("spin_averaged",meta.get("spin_average",meta.get("spin_average_declared",False)))
         if not spin: spin=("spin" in meta_text and ("average" in meta_text or "averaged" in meta_text))
         if not spin: raise ValueError("Amplitude metadata must declare spin averaging")
         identical=meta.get("identical_final_state_factor_included",meta.get("identical_final_state_factor_applied",None))
         if identical is None: identical=meta.get("identical_final_state_factor",None)
         if isinstance(identical,str):
             st=identical.strip().lower()
-            if st in ("true","yes","included","applied","1/2"): identical=True
-            elif st in ("false","no","not included","not applied","1"): identical=False
+            if st in ("true","yes","included","applied","1/2","0.5"): identical=True
+            elif st in ("false","no","not included","not applied","1","1.0"): identical=False
+        if isinstance(identical,(int,float)) and not isinstance(identical,bool):
+            if np.isclose(float(identical),0.5): identical=True
+            elif np.isclose(float(identical),1.0): identical=False
+            else: raise ValueError("Unrecognised identical-final-state factor")
         if identical is None:
             if "identical final state factor included" in meta_text: identical=True
             elif "identical final state factor not included" in meta_text: identical=False
@@ -191,8 +205,12 @@ class PhysicalAmplitudeArchive:
             try: raw=json.loads(raw)
             except ValueError: raw=None
         if raw is not None:
-            if tuple(tuple(int(y) for y in x) for x in raw)!=pairs: raise ValueError("Amplitude pair order is not canonical")
-        elif "canonical unordered-pair order" not in meta_text and "canonical_pair_order" not in meta_text:
+            if isinstance(raw,str):
+                try: raw=json.loads(raw)
+                except ValueError: raw=None
+            if raw is not None and tuple(tuple(int(y) for y in x) for x in raw)!=pairs:
+                raise ValueError("Amplitude pair order is not canonical")
+        if raw is None and "canonical unordered-pair order" not in meta_text and "canonical_pair_order" not in meta_text:
             raise ValueError("Amplitude metadata must declare canonical unordered-pair order")
         interps=tuple(RegularGridInterpolator((s,mu),M2[i],bounds_error=False,fill_value=0.0) for i in range(21))
         return cls(s,mu,M2,digest,str(path),bool(identical),True,pairs,meta,interps)
