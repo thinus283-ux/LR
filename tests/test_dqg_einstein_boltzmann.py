@@ -79,7 +79,7 @@ def test_runner_builds_common_report_before_gate_checks():
     )
     runner_text=runner.read_text(encoding="utf-8")
     assert "common_start=float(source.a_chemical_endpoint)" in runner_text, (
-        "CLASS handoff must remain anchored to the R3 kinetic endpoint"
+        "R3 chemical endpoint must be used as the initial collisional-perturbation surface"
     )
 
 
@@ -128,6 +128,8 @@ def run_all():
                 endpoint_limit=.1,coverage_limit=.98)
             assert report.details["edge_extrapolation_is_physical_input"] is False
             assert report.details["r3_endpoint_is_elastic_kinetic_decoupling"] is False
+            assert report.details["candidate_is_physical_kinetic_decoupling_time"] is False
+            assert report.details["candidate_uses_frozen_R3_occupation"] is True
             assert report.details["r3_endpoint_type"].startswith("A44 3-to-2 chemical freeze-out")
             assert report.details["full_q_angle_collision_operator_available_in_runner"] is False
             assert np.isfinite(report.details["candidate_k_over_conformal_H_for_requested_k_max"])
