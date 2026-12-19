@@ -116,6 +116,13 @@ params:
     derived: true
     latex: '\log_{10}(k_{\rm fs}/h\,\mathrm{Mpc}^{-1})'
 
+  K32_A44:
+    derived: true
+    latex: 'K_{32}'
+  A44_relative_abundance_residual:
+    derived: true
+    latex: '\\epsilon_{\\Omega,A44}'
+
   chi2__BAO:
     derived: true
     latex: '\chi^2_{\rm BAO}'
