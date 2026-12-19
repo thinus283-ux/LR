@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "theory": "Dark Quantum Gravity 1.3 - Revision 27",
+  "last_reviewed": "2026-12-19",
+  "canonical_source_fed_abundance": {
+    "Omega_D_h2": 0.114996732,
+    "sampled": false,
+    "purpose": "single fixed cosmological abundance"
+  },
+  "r3_diagnostics": {
+    "role": "A44 effective kinetic-equilibrium diagnostics",
+    "physical_source_fed_spectrum": false,
+    "values": {
+      "v1": 0.10796111354043984,
+      "v2": 0.10934552155672378,
+      "v3": 0.10934904014629283
+    },
+    "averaged": false,
+    "rescaled": false
+  },
+  "a31_registry": {
+    "states": 6,
+    "order_file": "A31_MCMC/source_archive/R3_execution/DQG_1_3_A31_Canonical_Registry_2026-12-11.json",
+    "common_scale_file": "A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json",
+    "degeneracies": [
+      1,
+      1,
+      5,
+      1,
+      5,
+      5
+    ],
+    "common_scale_masses_GeV": [
+      0.547349400168,
+      0.886818943111,
+      0.774337990488,
+      0.871039762658,
+      1.015802893693,
+      1.045189809746
+    ]
+  },
+  "current_bridge": {
+    "file": "A31_MCMC/src/dqg_six_species.py",
+    "scope": "aggregate six-state moment-shape mapping",
+    "loads_R3_occupation_NPZ": false,
+    "loads_full_21_pair_physical_amplitudes": false,
+    "source_fed_spectrum_connected": false
+  },
+  "required_production_inputs": [
+    {
+      "name": "Canonical six-state R3 occupation NPZ arrays",
+      "status": "hashes and dimensions recorded; binary production inputs not yet connected to the runner"
+    },
+    {
+      "name": "Complete 21-pair physical spin-averaged differential amplitudes",
+      "status": "not connected"
+    },
+    {
+      "name": "R27 transport and collision-matrix production payloads",
+      "status": "execution record preserved; source payload integration into the runner remains open"
+    },
+    {
+      "name": "Source-fed Einstein-Boltzmann theory implementation",
+      "status": "not connected to the current Cobaya bridge"
+    }
+  ],
+  "production_integration_complete": false,
+  "fail_closed_reason": "Do not start a new A31 production MCMC chain until all required physical source inputs and the source-fed Einstein-Boltzmann implementation are present, hash-verified, connected and tested.",
+  "preservation": {
+    "accepted_six_state_chain_R_minus_1": 0.01916,
+    "accepted_twelve_parameter_chain_R_minus_1": 0.023271,
+    "accepted_MCMC_chains_modified": false,
+    "new_MCMC_chain_started": false,
+    "R3_arrays_modified": false,
+    "abundance_rescaling_applied": false
+  }
+}
