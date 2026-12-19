@@ -121,6 +121,61 @@ def test_six_state_class_startup_runs_and_writes_outputs(tmp_path, monkeypatch):
     assert (tmp_path / "class_startup" / "DQG13_A31_SIX_STATE_CLASS_STARTUP_CONTROL.json").is_file()
 
 
+def test_r3_descriptive_labels_do_not_permute_canonical_slots(tmp_path):
+    import json
+    from dqg_a31_sources import A31OccupationSource, COMMON_SCALE_R26
+
+    a = np.linspace(1.0e-12, 1.0, 24)
+    q = np.linspace(0.0, 2.0e-9, 128)
+    f_grid = np.ones((len(a), 6, len(q)), dtype=float)
+    t_grid = np.geomspace(1.0e-12, 1.0e-3, len(a))
+    metadata = {
+        "masses_GeV": (MASSES_R26_GEV / COMMON_SCALE_R26).tolist(),
+        "degeneracies": DEGENERACIES.astype(int).tolist(),
+        "species": ["0++", "2++", "0-+", "2-+", "1+-", "3++"],
+    }
+    source_path = tmp_path / "r3_source.npz"
+    np.savez_compressed(
+        source_path,
+        a_grid=a,
+        q_grid_GeV=q,
+        f_grid=f_grid,
+        T_D_grid_GeV=t_grid,
+        metadata_json=np.asarray(json.dumps(metadata)),
+    )
+    source = A31OccupationSource.load(source_path)
+    assert source.metadata["_species_registry_raw_labels"] == metadata["species"]
+    assert source.metadata["_canonical_species_order"] == list(SPECIES)
+    assert "ordered mass and degeneracy ledgers" in source.metadata["_species_registry_validation"]
+    assert source.f_grid.shape == (len(a), 6, len(q))
+    assert np.array_equal(source.degeneracy, DEGENERACIES)
+
+
+def test_r3_rejects_permuted_canonical_species_labels(tmp_path):
+    import json
+    import pytest
+    from dqg_a31_sources import A31OccupationSource, COMMON_SCALE_R26
+
+    a = np.linspace(1.0e-12, 1.0, 24)
+    q = np.linspace(0.0, 2.0e-9, 128)
+    metadata = {
+        "masses_GeV": (MASSES_R26_GEV / COMMON_SCALE_R26).tolist(),
+        "degeneracies": DEGENERACIES.astype(int).tolist(),
+        "species": [SPECIES[1], SPECIES[0], *SPECIES[2:]],
+    }
+    path = tmp_path / "r3_permuted.npz"
+    np.savez_compressed(
+        path,
+        a_grid=a,
+        q_grid_GeV=q,
+        f_grid=np.ones((len(a), 6, len(q))),
+        T_D_grid_GeV=np.geomspace(1.0e-12, 1.0e-3, len(a)),
+        metadata_json=np.asarray(json.dumps(metadata)),
+    )
+    with pytest.raises(ValueError, match="different order"):
+        A31OccupationSource.load(path)
+
+
 def test_gr_vs_six_state_class_comparison_reports_cmb_and_pk(tmp_path):
     from dqg_test7_controls import compare_gr_and_six_state_class_controls
 
