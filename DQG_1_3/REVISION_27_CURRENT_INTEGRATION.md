@@ -6,20 +6,20 @@
 
 ## 1. Governing physical structure
 
-DQG 1.3 is one four-dimensional Jordan-frame theory with one parent action, one dynamical metric, the Standard Model, one secluded pure (SU(2)_D) gauge sector, and the scalaron already carried by the (R^2) term. The six A31 entries are state-resolved configurations of that one hidden gauge sector. Their distributions are tracked separately for kinetic calculations, while their stress tensors are summed once to form the unique dark-sector source for the common metric.
+DQG 1.3 is one four-dimensional Jordan-frame theory with one parent action, one dynamical metric, the Standard Model, one secluded pure $SU(2)_D$ gauge sector, and the scalaron already carried by the $R^2$ term. The six A31 entries are state-resolved configurations of that one hidden gauge sector. Their distributions are tracked separately for kinetic calculations, while their stress tensors are summed once to form the unique dark-sector source for the common metric.
 
 The six-state order and degeneracies remain fixed:
 
 | Slot | A31 configuration | Degeneracy | R26 common-scale mass (GeV) |
 |---:|---|---:|---:|
-| 1 | (G_{0^{++}}), ground | 1 | 0.547349400168 |
-| 2 | (G_{0^{++}}^*), first excited | 1 | 0.886818943111 |
-| 3 | (T_{2^{++}}), ground | 5 | 0.774337990488 |
-| 4 | (P_{0^{-+}}), ground | 1 | 0.871039762658 |
-| 5 | (U_{2^{-+}}), ground | 5 | 1.015802893693 |
-| 6 | (T_{2^{++}}^*), first excited | 5 | 1.045189809746 |
+| 1 | $G_{0^{++}}$, ground | 1 | 0.547349400168 |
+| 2 | $G_{0^{++}}^*$, first excited | 1 | 0.886818943111 |
+| 3 | $T_{2^{++}}$, ground | 5 | 0.774337990488 |
+| 4 | $P_{0^{-+}}$, ground | 1 | 0.871039762658 |
+| 5 | $U_{2^{-+}}$, ground | 5 | 1.015802893693 |
+| 6 | $T_{2^{++}}^*$, first excited | 5 | 1.045189809746 |
 
-The common parent-boundary vector remains (M_\chi=3.0\times10^{13}\,\mathrm{GeV}), (\zeta=-245.330646335), and (g_D(M_\chi)=0.5524739133). The common-scale masses and confinement scale are defined in `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json`.
+The common parent-boundary vector remains $M_\chi=3.0\times10^{13}\,\mathrm{GeV}$, $\zeta=-245.330646335$, and $g_D(M_\chi)=0.5524739133$. The common-scale masses and confinement scale are defined in `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json`.
 
 ## 2. Controlling A44 cannibalism result
 
@@ -31,19 +31,19 @@ The current DQG 1.3 cosmological record uses one fixed source-fed abundance:
 
 This is the value in `A31_MCMC/config/dqg13_a31_fixed_density.yaml`. It is not a sampled MCMC parameter.
 
-The 19 December A44 update reduces the common seven-channel (3\leftrightarrow2) reaction coefficient while preserving the existing channel branching fractions:
+The 19 December A44 update reduces the common seven-channel $3\leftrightarrow2$ reaction coefficient while preserving the existing channel branching fractions:
 
 | Quantity | Current result |
 |---|---:|
-| Previous common (K_{32}) (GeV\(^{-5}\)) | 12,166.635105 |
-| Current common (K_{32}) (GeV\(^{-5}\)) | 2,266.914804704392 |
-| Reduction in (K_{32}) | 81.3677751889% |
+| Previous common $K_{32}$ (GeV\(^{-5}\)) | 12,166.635105 |
+| Current common $K_{32}$ (GeV\(^{-5}\)) | 2,266.914804704392 |
+| Reduction in $K_{32}$ | 81.3677751889% |
 | Branching-fraction sum | 0.9999999999999999 |
 | Six-species moment-system result | 0.11499672078454624 |
 | Relative residual to fixed abundance | \(-9.7528456375\times10^{-8}\) |
-| Chemical relaxation crossing (\Gamma_{\rm chem}/H=1) | (x=M_0/T_D\simeq22.2102) |
+| Chemical relaxation crossing (\Gamma_{\rm chem}/H=1) | $x=M_0/T_D\simeq22.2102$ |
 
-The numerical method solves the six-species number/temperature moment equations with the seven original A44 channels, the original branching vector, entropy and Friedmann inputs. The coefficient is changed inside the reaction rates; the final six-state density vector is not rescaled. The three R3 source programs now share the same current (K_{32}).
+The numerical method solves the six-species number/temperature moment equations with the seven original A44 channels, the original branching vector, entropy and Friedmann inputs. The coefficient is changed inside the reaction rates; the final six-state density vector is not rescaled. The three R3 source programs now share the same current $K_{32}$.
 
 The reproducible implementation is `A31_MCMC/src/dqg_a44_abundance_rate_solution.py`; its recorded result is `A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`. The fixed cosmology configuration, theory guide, source archive manifests and regression tests all point to the same controlling abundance.
 
@@ -62,8 +62,8 @@ The R3 NPZ binaries are not stored in the current Git tree. Their filenames, siz
 | Stage | Integrated result | Current evidence boundary |
 |---|---|---|
 | R0 — primordial source | Finite-band scalaron, four-component Higgs Hartree and quadratic-gauge evolution with an action-matched stress-energy ledger; H96/K24 reference; 95th-percentile normalized continuity residual (3.5026\times10^{-5}); recorded resolution/cutoff variations below 2%. | Closed at the stated finite-band Hartree/gauge truncation and its recorded conservation/convergence checks. |
-| R1–R2 — confinement and A31/A44 | One pure (SU(2)_D) sector, six canonical configurations, seven reversible A44 channels, common-scale mass propagation and 27/27 spectrum/threshold checks. | Executed results are retained at their stated spectrum, threshold and common-scale scope. |
-| R3 — chemistry and six-state source | Common A44 rate solved with the reduced (K_{32}); six-species moment result agrees with the fixed canonical abundance to (9.75\times10^{-8}) relative. | Moment-network rate solution completed. Full (q)-dependent R3 projection with the updated coefficient remains a separate pending run; original NPZ arrays remain untouched. |
+| R1–R2 — confinement and A31/A44 | One pure $SU(2)_D$ sector, six canonical configurations, seven reversible A44 channels, common-scale mass propagation and 27/27 spectrum/threshold checks. | Executed results are retained at their stated spectrum, threshold and common-scale scope. |
+| R3 — chemistry and six-state source | Common A44 rate solved with the reduced $K_{32}$; six-species moment result agrees with the fixed canonical abundance to (9.75\times10^{-8}) relative. | Moment-network rate solution completed. Full (q)-dependent R3 projection with the updated coefficient remains a separate pending run; original NPZ arrays remain untouched. |
 | R4 — background, perturbations and inference | Archived 2,501 CMB/lensing multipoles, 240 matter-transfer samples, CAMB/CLASS cold-reference comparisons, PRIMAT outputs, and the two accepted MCMC convergence records. | Accepted chains are preserved. The current A31 bridge is an aggregate moment-shape bridge, not yet the complete R3-array-fed collisional Einstein–Boltzmann hierarchy. |
 | R5 — nonlinear structure and galaxies | Pressure-matched halo reference, live halo records, 175-galaxy SPARC population work, out-of-fold controls and one-halo weak-lensing forecasts. | Galaxy–galaxy lensing forecasts are not a measured (\Delta\Sigma) likelihood; the corresponding observational catalogue and covariance are not present in the current record. |
 

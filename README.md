@@ -12,7 +12,7 @@ The physical sequence connects ultraviolet gravity–matter flow and primordial 
 
 ## Current controlling DQG 1.3 record — 19 December 2026
 
-The current single source-fed abundance is **\\(\\Omega_D h^2=0.1149967320\\)**. This is the result of the 19 December common A44 cannibalism-rate solution: the seven-channel coefficient is now `K32 = 2.266914804704392e3 GeV^-5`, an 81.3678% reduction from the prior coefficient, with the branching fractions unchanged. The six-species moment solver reproduces the fixed value to a relative residual of approximately `9.75e-8`. The updated coefficient is shared by all three R3 source runners; the preserved R3 occupation arrays were not rescaled or overwritten.
+The current single source-fed abundance is **$\\Omega_D h^2=0.1149967320$**. This is the result of the 19 December common A44 cannibalism-rate solution: the seven-channel coefficient is now `K32 = 2.266914804704392e3 GeV^-5`, an 81.3678% reduction from the prior coefficient, with the branching fractions unchanged. The six-species moment solver reproduces the fixed value to a relative residual of approximately `9.75e-8`. The updated coefficient is shared by all three R3 source runners; the preserved R3 occupation arrays were not rescaled or overwritten.
 
 This repository record supersedes the older abundance entry in the 12 December manuscript PDF. The current integration status, stage-by-stage evidence boundaries, pending physical input handoffs, and exact reproduction links are in [DQG 1.3 Revision 27 — current integrated record](DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md).
 

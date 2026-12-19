@@ -305,7 +305,7 @@ def test_current_r3_script_manifest_matches_git_blobs() -> None:
         source_path = ROOT / item["path"]
         data = source_path.read_bytes()
         git_blob_sha = hashlib.sha1(
-            b"blob " + str(len(data)).encode("ascii") + b"\\0" + data
+            b"blob " + str(len(data)).encode("ascii") + bytes([0]) + data
         ).hexdigest()
         assert item["github_blob_sha"] == git_blob_sha
         assert item["bytes"] == len(data)
