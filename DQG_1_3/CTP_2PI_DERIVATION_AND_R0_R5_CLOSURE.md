@@ -344,8 +344,6 @@ F_{AB}(t_0,t_0)&=\frac12
 
 For vector and gauge fields these relations are imposed on the physical constrained subspace, with the corresponding transverse projectors, gauge-fixing/ghost sectors and canonical brackets. Fermionic components use their graded anticommutator spectral data. The constraint equations and Gauss-law conditions are part of the initial surface data. Specifying \(\widehat\rho_0\), these equal-time moments and the renormalised self-energies fixes the causal initial-value problem; omitting them leaves the two-time system underdetermined.
 
-The spectral function obeys its equal-time commutator and canonical-momentum conditions. The statistical function is fixed by the initial field covariance, field-momentum covariance and momentum covariance. These data, together with the renormalised self-energies, make the initial-value problem well posed.
-
 For a physical non-Abelian solution, \(F_{AB}\), \(\rho_{AB}\), \(\Sigma_{F,AB}\) and \(\Sigma_{\rho,AB}\) retain their full matrix structure. The index set includes hidden gauge components, Lorentz projections, ghost contributions, scalaron-induced vertices and every retained memory channel. A scalar or diagonal entry can be used only after its projection has been derived from the complete matrix system.
 
 The finite-band H96/K24 R0 calculation is the executed scalaron–Higgs Hartree and quadratic-gauge approximation to this structure. The equations above define the frequency- and time-dependent extension. They do not convert an unexecuted full matrix kernel into an executed result.
