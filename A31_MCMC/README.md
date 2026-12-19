@@ -46,6 +46,15 @@ The branching fractions and channel endpoints remain unchanged. A reproducible s
 
 The detailed Test 7 kinetic equation and handoff conditions are in ../DQG_1_3/audits/2026-12-19_Test_7_Kinetic_Hierarchy_Closure.md. The single partial execution record is source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md.
 
-## MCMC preservation
+## MCMC abundance links and preservation
 
-The production inference runner remains fail-closed until the source-fed cosmology implementation and required physical inputs are connected and verified. It does not overwrite or resume accepted chains. Test 7 does not start MCMC.
+The two accepted MCMC results have distinct abundance links:
+
+| Accepted result | Convergence | Linked abundance |
+|---|---:|---:|
+| Six-state Cobaya/CAMB — best result | (R-1 = 0.019160) | (Omega_D h^2 = 0.1149967320) — current DQG 1.3 |
+| Twelve-parameter cold-reference | (R-1 = 0.023271) | (Omega_D h^2 = 0.1088852251) — earlier result |
+
+The six-state result retains its recorded 4,012 accepted samples, 9,333 steps and 28.8% acceptance. The twelve-parameter result retains its recorded 33,691 stored samples and 93,002 weighted draws. Both chains remain preserved; this association update does not restart or alter either chain.
+
+The current fixed-density YAML and new-run runner use (0.1149967320). New runs are written to abundance-labelled directories and receive a `run_manifest.json` containing the fixed value and configuration hashes. The production run remains gated until the physical source-fed cosmology implementation and required inputs are connected and verified.
