@@ -12,31 +12,25 @@ It is a fixed configuration value, not an MCMC sampled parameter. The original R
 
 ## Environment
 
-- Python 3.10 or later
-- NumPy
-- SciPy
-- PyYAML
-- Jupyter / Google Colab for notebook execution
-- Cobaya and CAMB only for the separate cosmology-run workflow
+Python 3.10 or later, NumPy, SciPy, PyYAML, Jupyter/Google Colab. Cobaya and CAMB are required only for the separate cosmology-run workflow.
 
 Install the lightweight static-check dependencies:
 
 ```bash
-python -m pip install numpy scipy pyyaml
+python -m pip install numpy scipy pyyaml requests
 ```
 
 ## Read-only research notebooks
 
-Open these notebooks from the repository in Google Colab or Jupyter:
-
 1. `notebooks/DQG_R3_Six_Species_Source_Audit.ipynb` — checks the R3-v2 six-species phase-space archive.
-2. `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb` — checks R3 v1/v2/v3 execution source, available Drive arrays, R27 input locations and the fixed-density setting.
+2. `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb` — checks R3 v1/v2/v3 execution sources, available Drive arrays, R27 input locations and the fixed-density setting.
 3. `notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb` — checks 21-pair transport coverage, collision matrix dimensions and saved execution summaries.
-4. `notebooks/DQG_1_3_Accepted_Inference_Record.ipynb` — displays the two accepted convergence records without starting an inference chain.
+4. `notebooks/DQG_1_3_Accepted_Inference_Record.ipynb` — displays the accepted convergence records without starting an inference chain.
+5. `notebooks/DQG13_R3_Original_Data_Integrity.ipynb` — verifies the original R3 data package.
 
-The R3 and R27 audit notebooks expect the corresponding source-data folders to be available in the user's Google Drive at the paths recorded in the notebook cells.
+These audit notebooks do not rerun R3, Cobaya, CAMB or MCMC.
 
-## Static validation
+## Repository integrity
 
 Run from the repository root:
 
@@ -45,7 +39,29 @@ python tests/test_repository_integrity.py
 python -m compileall -q A31_MCMC
 ```
 
-The integrity test checks the canonical fixed-density value, JSON/Notebook structure, and Python syntax for the archived R3 execution source. It does not execute the scientific solvers or launch MCMC.
+The integrity tests check the canonical fixed-density value, source-manifest structure, R3 source syntax, notebook JSON/code syntax and archive utility syntax. They do not execute the scientific solvers or launch MCMC.
+
+## Full numerical-data verification
+
+The companion archive is named:
+
+`DQG13_R3_A31_Original_Data_Archive_2026-12-19.zip`
+
+Expected size: `174632347` bytes.  
+SHA-256: `fa415da2cb2050971a32c5a5c03a927d056646a67dc12ecefe116f680cf3d8b9`.
+
+The archive contains:
+- R3 v1/v2/v3 six-species occupation arrays.
+- The R3 production notebook and source programs.
+- A44 registry and channel records.
+- The separate Apex 6.89 elastic Galerkin matrix reference.
+- Archive SHA-256 manifest and audit summaries.
+
+To publish the archive as a GitHub Release asset, open `notebooks/DQG13_R3_Publish_GitHub_Release.ipynb` in Google Colab. Place the ZIP in the root of Google Drive as shown in the notebook, and store a fine-grained repository token in Colab Secrets under `GITHUB_TOKEN` with Contents: Read and write for this repository. Never place the token in a notebook cell, repository file or chat.
+
+The publisher verifies byte size, SHA-256 and ZIP CRC before creating tag `v1.3.27-r3-data` on `main` and uploading the ZIP. It will not overwrite an existing release asset.
+
+When the release is published, GitHub Actions downloads the asset and runs the full numerical archive verifier. The verifier checks each R3 file's SHA-256, array dimensions, finiteness, non-negativity, increasing grids, and independently recomputed number, energy and pressure moments. It also checks the SHA-256, dimensions and symmetry of the separate Apex 6.89 elastic reference matrices.
 
 ## A31 cosmology workflow
 
@@ -55,4 +71,4 @@ The A31 runner requires the production source manifest to explicitly indicate th
 
 ## Preserved numerical records
 
-The R3 execution inventory, archive coverage audit, original-source checksums and accepted inference summary are stored under `A31_MCMC/source_archive/` and `notebooks/`. The archive audit reports file identity and schema; a metadata entry is not a replacement for the underlying binary numerical file.
+The R3 execution inventory, archive coverage audit, original-source checksums and accepted inference summary are stored under `A31_MCMC/source_archive/` and `notebooks/`. A metadata entry is not a replacement for the underlying binary numerical file; the full source archive is distributed as a versioned Release asset.

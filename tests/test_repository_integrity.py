@@ -64,8 +64,11 @@ def test_r3_source_syntax() -> None:
 
 
 def test_archive_verifier_syntax() -> None:
-    path = ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py"
-    ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    for path in [
+        ROOT / "A31_MCMC/source_archive/verify_dqg13_r3_archive.py",
+        ROOT / "A31_MCMC/colab/publish_dqg13_r3_release.py",
+    ]:
+        ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
 
 
 def test_notebook_json_and_code_syntax() -> None:
@@ -75,6 +78,7 @@ def test_notebook_json_and_code_syntax() -> None:
         ROOT / "notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb",
         ROOT / "notebooks/DQG_R3_Six_Species_Source_Audit.ipynb",
         ROOT / "notebooks/DQG13_R3_Original_Data_Integrity.ipynb",
+        ROOT / "notebooks/DQG13_R3_Publish_GitHub_Release.ipynb",
     ]
     for path in notebooks:
         nb = read_json(path)

@@ -1,4 +1,4 @@
-# DQG 1.3 — Revision 27 repository release
+# DQG 1.3 — Final Integrated Edition, Revision 27
 
 ## Integrated research record
 
@@ -14,13 +14,16 @@
 - The value is stored in `A31_MCMC/config/dqg13_a31_fixed_density.yaml`.
 - Original R3 occupation arrays and accepted inference records are preserved without modification.
 
+## R3 data archive
+
+The companion R3 archive contains the original v1/v2/v3 occupation arrays, R3 production notebook and source programs, A44 registry/channel records, and the separately identified Apex 6.89 elastic matrix reference. Its SHA-256 and full contents inventory are recorded under `A31_MCMC/source_archive/`.
+
+The Colab publisher notebook creates the versioned GitHub Release asset after validating the archive hash and ZIP integrity. A release-triggered GitHub Actions workflow then runs the complete numerical archive verifier.
+
 ## Reproducibility package
 
 - R3 v1/v2/v3 execution source and replay records.
-- A31 fixed-density configuration and six-state theory module.
+- A31 fixed-density configuration and six-state cosmology component.
 - Read-only notebooks for R3 input arrays, R27 transport outputs, archive coverage and accepted inference records.
 - Automated repository-integrity tests and GitHub Actions validation.
-
-## Compatibility
-
-The audit notebooks are read-only. The separate A31 execution workflow uses an explicit source-readiness gate and creates new output directories for any new run. No existing accepted chain is resumed or overwritten by the repository-integrity workflow.
+- Versioned numerical source archive publication path.

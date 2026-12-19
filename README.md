@@ -37,23 +37,26 @@ The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The six-state order, comm
 
 - `A31_MCMC/config/` — fixed-density Cobaya/CAMB configuration.
 - `A31_MCMC/src/` — six-state cosmology component.
-- `A31_MCMC/colab/` — Colab setup, source-archive transfer and execution entry points.
-- `A31_MCMC/source_archive/` — R3 source scripts, execution records, inventories and archive manifests.
+- `A31_MCMC/colab/` — Colab setup, source-archive transfer and release-publication entry points.
+- `A31_MCMC/source_archive/` — R3 source scripts, execution records, inventories, numerical audits and archive verification.
 - `notebooks/` — read-only R3, R27 transport and accepted-inference audit notebooks.
 - `tests/` — automated repository-integrity checks.
-- `.github/workflows/` — continuous integration for source/configuration/notebook integrity.
+- `.github/workflows/` — continuous integration and release-data verification.
 
-## R3 numerical source records
+## R3 numerical source archive
 
-- [R3 numerical-data manifest](A31_MCMC/source_archive/R3_NUMERICAL_DATA_MANIFEST_2026-12-19.json)
-- [R3 moment and data audit](A31_MCMC/source_archive/R3_NUMERICAL_AUDIT_2026-12-19.md)
-- [R3 archive verifier](A31_MCMC/source_archive/verify_dqg13_r3_archive.py)
+The R3 v1/v2/v3 occupation arrays, R3 production notebook and source programs, A44 registry/channel records, and separate Apex 6.89 elastic reference data are packaged in one checksummed archive.
 
-A companion archive contains the original v1/v2/v3 NPZ arrays, the R3 production notebook and Python programs, A44 registry records, and the separately scoped Apex 6.89 matrix reference. The checksums are recorded in the manifest.
+- [Numerical data manifest](A31_MCMC/source_archive/R3_NUMERICAL_DATA_MANIFEST_2026-12-19.json)
+- [Numerical audit](A31_MCMC/source_archive/R3_NUMERICAL_AUDIT_2026-12-19.md)
+- [Archive verifier](A31_MCMC/source_archive/verify_dqg13_r3_archive.py)
+- [Publish the archive as a GitHub Release asset](notebooks/DQG13_R3_Publish_GitHub_Release.ipynb)
+
+The archive publisher checks the expected file size, SHA-256 and ZIP CRC before upload. Once published, the release-triggered workflow downloads the asset and runs the full numerical verifier.
 
 ## Reproducibility
 
-Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md). It identifies the read-only audit path, the fixed-density configuration, software requirements and the exact commands used for static repository checks.
+Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md). It identifies the read-only audit path, fixed-density configuration, software requirements, static repository checks and full numerical-data verification path.
 
 The audit notebooks inspect saved numerical outputs. They do not start new R3 runs, Cobaya/CAMB chains or MCMC sampling. The separate A31 runner has an explicit source-readiness gate and writes any permitted run into a new directory.
 

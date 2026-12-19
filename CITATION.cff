@@ -8,3 +8,11 @@ version: "1.3"
 date-released: 2026-12-12
 type: software
 repository-code: "https://github.com/thinus283-ux/LR"
+abstract: "A four-dimensional Jordan-frame construction connecting a curvature-squared gravity sector, a secluded pure SU(2)D gauge sector, six-state glueball dynamics, cosmological inference and nonlinear structure calculations. Revision 27 includes A31 effective transport integration and a reproducibility archive."
+keywords:
+  - quantum gravity
+  - cosmology
+  - SU(2) gauge theory
+  - Boltzmann kinetics
+  - dark matter
+  - reproducibility
