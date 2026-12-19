@@ -208,7 +208,18 @@ def main():
         total = 0
         try:
             with zipfile.ZipFile(p,"r") as z:
-                for m in z.infolist():
+                members = z.infolist()
+                print(
+                    f"  Inspecting ZIP {p.name}: {len(members):,} members",
+                    flush=True
+                )
+                for member_index, m in enumerate(members, start=1):
+                    if member_index % 100 == 0:
+                        print(
+                            f"    ZIP progress: {member_index:,}/{len(members):,} members; "
+                            f"{zip_members:,} relevant members read",
+                            flush=True
+                        )
                     if m.is_dir():
                         continue
                     if m.file_size > MAX_ZIP_MEMBER:
@@ -223,6 +234,12 @@ def main():
                     total += m.file_size
                     if total > MAX_ZIP_TOTAL:
                         break
+                    if m.file_size >= 10 * 1024 * 1024:
+                        print(
+                            f"    Reading relevant archive member: {m.filename} "
+                            f"({m.file_size:,} bytes)",
+                            flush=True
+                        )
                     data = z.read(m)
                     zip_members += 1
                     text_hit = suf in TEXT and has_term(data.decode("utf-8",errors="replace"))
@@ -338,6 +355,16 @@ def main():
                 dirs[:] = []
             for fn in files:
                 visit(cp/fn,base)
+        selected_here = sum(
+            x.get("status") in ("copied", "already_archived")
+            for x in records
+        )
+        print(
+            f"  Finished folder {base.name}: "
+            f"{selected_here:,} files selected so far; "
+            f"{scanned:,} files visited",
+            flush=True
+        )
 
     copied = [r for r in records if r.get("status")=="copied"]
     manifest = {
