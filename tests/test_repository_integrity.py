@@ -74,6 +74,7 @@ def test_notebook_json_and_code_syntax() -> None:
         ROOT / "notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb",
         ROOT / "notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb",
         ROOT / "notebooks/DQG_R3_Six_Species_Source_Audit.ipynb",
+        ROOT / "notebooks/DQG13_R3_Original_Data_Integrity.ipynb",
     ]
     for path in notebooks:
         nb = read_json(path)

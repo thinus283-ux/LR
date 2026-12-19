@@ -8,3 +8,5 @@
 | `DQG_1_3_Accepted_Inference_Record.ipynb` | Display the accepted convergence records. | Read-only |
 
 The audit notebooks do not rerun R3, invoke Cobaya/CAMB or start an MCMC sampler. See the repository-root `REPRODUCIBILITY.md` for setup and execution details.
+
+5. `DQG13_R3_Original_Data_Integrity.ipynb` — verify the supplied R3 data archive, original array hashes and moment values. Read-only.

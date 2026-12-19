@@ -43,6 +43,14 @@ The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The six-state order, comm
 - `tests/` — automated repository-integrity checks.
 - `.github/workflows/` — continuous integration for source/configuration/notebook integrity.
 
+## R3 numerical source records
+
+- [R3 numerical-data manifest](A31_MCMC/source_archive/R3_NUMERICAL_DATA_MANIFEST_2026-12-19.json)
+- [R3 moment and data audit](A31_MCMC/source_archive/R3_NUMERICAL_AUDIT_2026-12-19.md)
+- [R3 archive verifier](A31_MCMC/source_archive/verify_dqg13_r3_archive.py)
+
+A companion archive contains the original v1/v2/v3 NPZ arrays, the R3 production notebook and Python programs, A44 registry records, and the separately scoped Apex 6.89 matrix reference. The checksums are recorded in the manifest.
+
 ## Reproducibility
 
 Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md). It identifies the read-only audit path, the fixed-density configuration, software requirements and the exact commands used for static repository checks.
