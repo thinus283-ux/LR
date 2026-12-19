@@ -65,7 +65,7 @@ class A31PhysicalCollisionRates:
         return np.interp(np.asarray(s,float),self.amplitudes.s_grid_GeV2,self.sigma_tables[idx],left=0.0,right=0.0)
 
     def H_Mpc_inv(self,a):
-        rho,_=self.source.moments(a); rho0,_=self.source.moments(1.0)
+        rho,_,_,_=self.source.moments(a); rho0,_,_,_=self.source.moments(1.0)
         shape=rho/rho0
         e2=self.omega_r/a**4+self.omega_b/a**3+self.omega_D*shape+self.omega_lambda
         return self.H0_Mpc_inv*np.sqrt(e2)
