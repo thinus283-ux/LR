@@ -106,12 +106,12 @@ def main():
     vacuum=metric.vacuum_trace_residual(Rvac,Lam)
     vacrel=abs(vacuum)/max(abs(metric.F_of_R(Rvac)*Rvac),1e-300)
     M_eff=metric.effective_planck_mass_squared(Rvac)
-    dR=1e-5*source.moments(source.a_kinetic_endpoint)[0]
+    dR=1e-5*source.moments(source.a_chemical_endpoint)[0]
     metric_solution=metric.solve_constraints(k_Mpc_inv=.1,a=1,conformal_H_Mpc_inv=2.2e-4,
         R_background_GeV2=Rvac,delta_rho_GeV4=dR,
         momentum_density_Mpc_inv_GeV4=dR*1e-3,anisotropic_stress_GeV4=dR*1e-7)
-    pre=evaluate_postdecoupling_source_consistency(source,hierarchy_start_a=source.a_kinetic_endpoint,samples=64)
-    jordan=jordan_limit_bound(a_min=1e-14,delta_rho_GeV4=source.moments(source.a_kinetic_endpoint)[0])
+    pre=evaluate_postdecoupling_source_consistency(source,hierarchy_start_a=source.a_chemical_endpoint,samples=64)
+    jordan=jordan_limit_bound(a_min=1e-14,delta_rho_GeV4=source.moments(source.a_chemical_endpoint)[0])
     if vacrel>1e-12 or M_eff<=0 or metric_solution.constraint_energy_residual>1e-12:
         raise RuntimeError("Jordan-frame vacuum/metric constraint checks did not pass")
     if jordan["Mchi_over_H_at_earliest_surface"]<1e10 or jordan["abs_higgs_curvature_fraction"]>1e-20:
@@ -153,7 +153,7 @@ def main():
     # The distribution in the selected R3 v2 source is frozen at its recorded
     # kinetic endpoint. CLASS must start there if that frozen tail is valid;
     # it must not be moved forward to a later decoupling crossing.
-    common_start=float(source.a_kinetic_endpoint)
+    common_start=float(source.a_chemical_endpoint)
     common_candidate=max(candidate_a(r) for r in fine_reports)
     latest_index=int(np.argmax([candidate_a(r) for r in fine_reports]))
     latest=fine_reports[latest_index]
@@ -188,6 +188,10 @@ def main():
     coverage_by_variants=[integrated_coverage(r,common_candidate) for r in fine_reports]
     coverage_by=np.minimum.reduce(coverage_by_variants)
     coverage=float(np.min(coverage_by))
+    candidate_kh=max(float(r.details["candidate_k_over_conformal_H_for_requested_k_max"])
+                     for r in fine_reports)
+    candidate_radfrac=min(float(r.details["candidate_radiation_fraction"])
+                           for r in fine_reports)
     conv={
         "variant_results":variant_convergence,
         "hierarchy_start_log_a_shift":max(x["candidate_decoupling_log_a_shift"] for x in variant_convergence),
@@ -198,6 +202,13 @@ def main():
         "both_potential_variants_evaluated":len(fine_reports)==2,
         "common_candidate_decoupling_a":common_candidate,
         "R3_source_kinetic_endpoint_a":common_start,
+        "R3_chemical_freezeout_marker_a":common_start,
+        "R3_endpoint_role":"A44 3-to-2 chemical freeze-out at x=M0/T_D=150; not elastic kinetic decoupling",
+        "first_persistent_kinetic_decoupling_candidate_a":common_candidate,
+        "candidate_k_over_conformal_H_for_requested_k_max":candidate_kh,
+        "candidate_radiation_fraction":candidate_radfrac,
+        "collisional_mode_time_evolution_required":bool(start_q99>=.1 or maximum_post>=.1),
+        "physical_q_angle_collision_operator_connected":False,
         "coverage_integration_interval_a":[common_start,common_candidate],
     }
     conv["coarse_gate_pass"]=all(x["coarse_gate_pass"] for x in variant_convergence)
@@ -224,11 +235,14 @@ def main():
     if coverage<.98:
         blockers.append("R27 velocity-domain coverage is below 98% of the post-endpoint collision optical depth; endpoint-held contributions remain diagnostic and do not count as measured transport input.")
     if start_q99>=.1 or maximum_post>=.1:
-        blockers.append("The R3 v2 occupation is frozen at its recorded kinetic endpoint, but the R27 diagnostic collision rate remains above the collisionless threshold in the stored tail. A later low-rate crossing cannot initialize CLASS unless the distribution is physically evolved through that interval.")
+        blockers.append("The R3 endpoint is the A44 3-to-2 chemical freeze-out marker, not an elastic kinetic-decoupling boundary. The R27 elastic-rate diagnostic remains above the collisionless threshold, so the perturbations require collisional mode-time evolution before a free-streaming CLASS handoff.")
+        blockers.append("The current R27 input contains effective sigma_T/m and sigma_V/m moments, but the six-state q-, angle- and mode-resolved differential collision operator is not connected to the metric hierarchy.")
+    if candidate_kh>=1e-2 and (start_q99>=.1 or maximum_post>=.1):
+        blockers.append("By the first persistent low-rate candidate, the requested k_max mode is already inside the horizon; a collisionless CLASS run cannot be initialized there from primordial adiabatic initial conditions. Evolve the collisional perturbation hierarchy from the chemical endpoint through horizon entry and kinetic decoupling.")
     if not np.isfinite(fine.k_over_conformal_H_at_hierarchy_start) or fine.k_over_conformal_H_at_hierarchy_start>=1e-2:
-        blockers.append("The requested k-range is not super-horizon at the R3 kinetic endpoint.")
+        blockers.append("The initial perturbation surface is not super-horizon for the requested k-range.")
     if fine.radiation_fraction_at_hierarchy_start<.9999:
-        blockers.append("The R3 kinetic endpoint is outside the declared radiation-dominated initialization limit.")
+        blockers.append("The initial perturbation surface is outside the declared radiation-dominated initialization limit.")
     if not (conv["coarse_gate_pass"] and conv["fine_gate_pass"]):
         blockers.append("At least one R27 transport quadrature report does not validate the collisionless R3 tail at its recorded endpoint.")
     if conv["hierarchy_start_log_a_shift"]>=.12:
@@ -245,7 +259,7 @@ def main():
         if coverage<.98:
             status="AWAITING_R27_VELOCITY_DOMAIN_COMPLETION"
         elif start_q99>=.1 or maximum_post>=.1:
-            status="R3_COLLISIONLESS_TAIL_NOT_SUPPORTED"
+            status="COLLISIONALLY_COUPLED_MODE_EVOLUTION_REQUIRED"
         elif (fine.k_over_conformal_H_at_hierarchy_start>=1e-2 or
               fine.radiation_fraction_at_hierarchy_start<.9999):
             status="COLLISIONAL_PERTURBATION_HIERARCHY_REQUIRED"
@@ -262,10 +276,17 @@ def main():
             "hierarchy_initialization_assessment":{
                 "requested_k_max_Mpc_inv":kmax,
                 "R3_source_kinetic_endpoint_a":common_start,
+                "R3_chemical_freezeout_marker_a":common_start,
+                "R3_endpoint_role":"A44 3-to-2 chemical freeze-out at x=M0/T_D=150; not elastic kinetic decoupling",
                 "first_persistent_collisionless_candidate_a":common_candidate,
+                "first_persistent_kinetic_decoupling_candidate_a":common_candidate,
                 "k_over_conformal_H_at_common_start":fine.k_over_conformal_H_at_hierarchy_start,
+                "k_over_conformal_H_at_candidate":candidate_kh,
                 "radiation_fraction_at_common_start":fine.radiation_fraction_at_hierarchy_start,
+                "radiation_fraction_at_candidate":candidate_radfrac,
                 "R3_frozen_tail_collisionless_justified":bool(start_q99<.1 and maximum_post<.1),
+                "collisional_mode_time_evolution_required":bool(start_q99>=.1 or maximum_post>=.1),
+                "physical_q_angle_collision_operator_connected":False,
                 "required_superhorizon_bound":1e-2,
                 "required_radiation_fraction":.9999,
                 "collisionless_initialization_authorized":False,
@@ -285,7 +306,7 @@ def main():
         print("Canonical Omega_D h^2:",f"{CANONICAL_OMEGA_D_H2:.10f}")
         print("R27 variants:",", ".join(transport.potential_variants))
         print("Post-endpoint optical-depth-weighted R27 coverage:",f"{coverage:.6e}")
-        print("R3 kinetic endpoint a:",f"{common_start:.6e}")
+        print("R3 chemical freeze-out marker a:",f"{common_start:.6e}")
         print("First persistent low-rate candidate a:",f"{common_candidate:.6e}")
         print("Gamma_tr/H q99 at R3 endpoint:",f"{start_q99:.6e}")
         print("Maximum post-endpoint Gamma_tr/H q99:",f"{maximum_post:.6e}")
@@ -346,7 +367,7 @@ def main():
         "masses_R26_GeV":MASSES_R26_GEV.tolist(),"common_scale_R26":COMMON_SCALE_R26,
         "R3_v2_sha256":source.source_sha256,"R27_transport_sha256":transport.source_sha256,
         "R27_transport_variants":list(transport.potential_variants),
-        "kinetic_endpoint_a":source.a_kinetic_endpoint,"decoupling_report":fine.as_dict(),
+        "kinetic_endpoint_a":source.a_chemical_endpoint,"decoupling_report":fine.as_dict(),
         "kinetic_convergence":conv,"postdecoupling_source_consistency":pre,
         "Jordan_frame":{"vacuum_trace_relative_residual":vacrel,"effective_Planck_coefficient_GeV2":M_eff,
             "energy_constraint_residual":metric_solution.constraint_energy_residual,"regular_vacuum_R_equals_4Lambda":True,
