@@ -42,7 +42,7 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 - Preserved the original channel branching fractions and applied the coefficient consistently across the R3 v1/v2/v3 source runners.
 - The six-species number/temperature moment solver reproduces the one canonical abundance `Omega_D h² = 0.1149967320` with relative residual `9.75e-8`.
 - No saved R3 occupation array was rescaled or overwritten; the full q-dependent projection with the new coefficient remains a separately identified run.
-- Both accepted MCMC records are preserved unchanged; no new chain was started.
+- Both accepted MCMC records and their convergence summaries are preserved unchanged.
 - Added a current integrated status and source-manifest checks for rate, abundance, script hashes and byte sizes.
 
 
