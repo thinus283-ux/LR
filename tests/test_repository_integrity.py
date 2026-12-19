@@ -310,6 +310,12 @@ def test_ctp_derivation_and_r0_r5_closure_scope() -> None:
     assert "current physical six-state collisional mode-time hierarchy" in chapter
     assert "executed R0 calculation is closed within its documented H96/K24 finite-band" in chapter
     assert "S_J=-" in chapter
+    assert "Scale-dependent effective action and gauge identities" in chapter
+    assert "modified Slavnov–Taylor identity" in chapter
+    assert "effective average action" in chapter
+    assert "equal-time covariances" in chapter
+    assert "a^3(t_0)" in chapter
+    assert "C_{1,\\\\alpha}^{3\\\\leftrightarrow2}" in chapter
     assert "R4" in chapter and "Test 7" in chapter
     assert "0.1088852251" not in chapter
 
