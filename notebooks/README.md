@@ -7,7 +7,7 @@
 | `../A31_MCMC/colab/DQG13_A31_Test_4_R27_Transport_Integrity.ipynb` | Verify the seven specifically named R27 transport files, 420-row table, matrix dimensions and stored summaries. | **Executed: 9 passed, 0 review items** |
 | `../A31_MCMC/colab/DQG13_A31_Test_5_EB_Background_Source_Preflight.ipynb` | Reconstruct the saved R3 v2 phase-space moments, build one aggregate six-state background source at the fixed canonical density, and check R27 collision-operator structure. | **Background preflight PASS after source-identity reconciliation** |
 | `../A31_MCMC/colab/DQG13_A31_Test_6_EB_Perturbation_Operator_Preflight.ipynb` | Apply the common R26 energy-scale mapping to both masses and comoving momentum, verify moment scale covariance and background energy conservation, then test the R27 linear streaming/collision operator at N=6 and N=10. | **Executed: 23 passed, 0 review items** |
-| `../A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb` | Verify the Test 6 output, exact R3/R27 source identities, the separate 21-block physical elastic-amplitude input, and the Jordan-frame metric/hierarchy solver before the physical mode integration. | **Executed: 3 passed, 3 review items; closure pending** |
+| `../A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb` | Execute the full six-state CLASS momentum/Legendre hierarchy, physical 21-pair kinetic boundary, Jordan-frame checks, CMB/lensing and linear matter-transfer convergence. | Solver committed; full physical Colab execution pending |
 | `DQG_R3_Six_Species_Source_Audit.ipynb` | Inspect the R3-v2 six-species occupation array, shape, grid order and occupation positivity. | Read-only |
 | `DQG_1_3_R3_Source_Archive_Audit.ipynb` | Check R3 v1/v2/v3 source scripts, available Drive arrays, R27 binary input locations and the one canonical density. | Read-only |
 | `../A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb` | Verify the canonical A31 species order, degeneracies, common-scale masses, equation of state, derived radiation and free-streaming values. | Read-only |
@@ -31,4 +31,4 @@ All tests preserve the single fixed `Omega_D h^2 = 0.1149967320`. No test in thi
 
 Test 6 execution record: `A31_MCMC/source_archive/TEST_6_EXECUTION_RECORD_2026-12-19.md` (23 passed, zero review items). Test 7 notebook: `A31_MCMC/colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`; no full hierarchy result is recorded until an executed solver output is supplied.
 
-Test 7 execution record: `A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md` (3 passed, 3 review items; no full metric-coupled hierarchy executed).
+Test 7 execution record: `A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md` (the original source-readiness run is retained; the full solver implementation and physical-run status are recorded separately).
