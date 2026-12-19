@@ -97,7 +97,7 @@ def test_six_state_class_startup_runs_and_writes_outputs(tmp_path, monkeypatch):
         metadata={"species": list(SPECIES)},
         source_sha256="test-source-sha",
         distribution_at=lambda a: np.full((6, len(q)), 0.1),
-        canonical_normalization=lambda: 1.0,
+        canonical_normalization=lambda rho_crit_h2_GeV4=8.0992e-47: 1.0,
     )
     report = run_six_state_class_startup_control(
         source,
