@@ -146,7 +146,8 @@ def main():
     from dqg_class_eb import (run_class_einstein_boltzmann,jordan_limit_bound,
         evaluate_postdecoupling_source_consistency)
     from dqg_test7_controls import (run_gr_einstein_boltzmann_control,
-        run_r27_matrix_archive_smoke)
+        run_r27_matrix_archive_smoke,run_six_state_class_startup_control,
+        inspect_r27_coefficient_payload)
     if not R3.is_file(): raise FileNotFoundError(R3)
     t6j=T6/"DQG13_A31_TEST_6_RESULT.json"; t6n=T6/"DQG13_A31_EB_PERTURBATION_PREFLIGHT.npz"
     if not t6j.is_file() or not t6n.is_file(): raise FileNotFoundError("Recorded Test 6 handoff files are absent.")
@@ -194,6 +195,9 @@ def main():
     # Einstein-equation or CLASS failure. Canonical density is represented as
     # CDM for this control only; these spectra are not a DQG prediction.
     independent_controls={}
+    payload_path=locate_transport(A31R27TransportArchive)
+    independent_controls["R27_coefficient_payload"]=inspect_r27_coefficient_payload(payload_path)
+    print("R27 Y/sigma coefficient structure:",json.dumps(independent_controls["R27_coefficient_payload"],sort_keys=True))
     try:
         independent_controls["gr_einstein_boltzmann"]=run_gr_einstein_boltzmann_control(
             OUT/"GR_REFERENCE_CONTROL",lmax=1200,p_k_max_mpc_inv=2.0)
@@ -209,6 +213,14 @@ def main():
     except Exception as exc:
         independent_controls["r27_matrix_propagator"]={"status":"REVIEW_R27_MATRIX_CONTROL","error":str(exc)}
         print("R27 matrix propagator control could not complete:",repr(exc))
+    try:
+        independent_controls["six_state_class_startup"]=run_six_state_class_startup_control(
+            source,OUT/"SIX_STATE_CLASS_STARTUP_CONTROL",lmax=600,
+            p_k_max_mpc_inv=2.0,momentum_bins=400,ncdm_lmax=12)
+        print("Six-state CLASS startup:",independent_controls["six_state_class_startup"]["status"])
+    except Exception as exc:
+        independent_controls["six_state_class_startup"]={"status":"REVIEW_SIX_STATE_CLASS_STARTUP","error":str(exc)}
+        print("Six-state CLASS startup could not complete:",repr(exc))
 
     f_original=source.f_grid.copy()
     rho0,p0,rhoi,pi=source.moments(1.0)
@@ -425,11 +437,14 @@ def main():
             "component_status":{
                 "GR_Einstein_Boltzmann_control":independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"),
                 "R27_matrix_propagator_control":independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"),
+                "six_state_CLASS_startup":independent_controls.get("six_state_class_startup",{}).get("status","NOT_RUN"),
                 "DQG_full_metric_collision_hierarchy":"PENDING_PHYSICAL_METRIC_SOURCE_PROJECTION",
             },
             "physical_metric_source_projection_connected":False,
+        "six_state_CLASS_startup_ran":independent_controls.get("six_state_class_startup",{}).get("status")=="PASS_SIX_STATE_CLASS_STARTUP_CONTROL",
             "class_hierarchy_started":False,
             "gr_reference_class_ran":independent_controls.get("gr_einstein_boltzmann",{}).get("status")=="PASS_GR_EINSTEIN_BOLTZMANN_CONTROL",
+            "six_state_CLASS_startup_ran":independent_controls.get("six_state_class_startup",{}).get("status")=="PASS_SIX_STATE_CLASS_STARTUP_CONTROL",
             "full_metric_perturbation_hierarchy_run":False,
             "accepted_MCMC_chains_modified":False,
             "new_MCMC_started":False,
@@ -451,6 +466,7 @@ def main():
         print("DQG collisionless CLASS hierarchy started: NO — the physical kinetic handoff is not authorized.")
         print("Independent GR Einstein-Boltzmann control:",independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"))
         print("R27 archived-matrix propagator control:",independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"))
+        print("Six-state CLASS startup control:",independent_controls.get("six_state_class_startup",{}).get("status","NOT_RUN"))
         print("Blockers:")
         for item in blockers: print(" -",item)
         print("Full machine-readable report:",result_path)
@@ -514,9 +530,11 @@ def main():
         "component_status":{
             "GR_Einstein_Boltzmann_control":independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"),
             "R27_matrix_propagator_control":independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"),
+            "six_state_CLASS_startup":independent_controls.get("six_state_class_startup",{}).get("status","NOT_RUN"),
             "DQG_full_metric_collision_hierarchy":"PENDING_PHYSICAL_METRIC_SOURCE_PROJECTION",
         },
         "physical_metric_source_projection_connected":False,
+        "six_state_CLASS_startup_ran":independent_controls.get("six_state_class_startup",{}).get("status")=="PASS_SIX_STATE_CLASS_STARTUP_CONTROL",
         "kinetic_endpoint_a":source.a_chemical_endpoint,"decoupling_report":fine.as_dict(),
         "kinetic_convergence":conv,"postdecoupling_source_consistency":pre,
         "Jordan_frame":{"vacuum_trace_relative_residual":vacrel,"effective_Planck_coefficient_GeV2":M_eff,
