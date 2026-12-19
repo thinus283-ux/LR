@@ -50,6 +50,27 @@ def test_runner_uses_exact_r27_transport_paths():
     assert not hasattr(module,"_walk_index")
     assert not hasattr(module,"locate_amplitude")
 
+def test_runner_builds_common_report_before_gate_checks():
+    """Regression test for the Test 7 unbound 'fine' report path."""
+    runner=Path(__file__).resolve().parents[1]/"A31_MCMC/colab/DQG13_A31_Test_7_Run.py"
+    tree=ast.parse(runner.read_text(encoding="utf-8"),filename=str(runner))
+    main=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=="main")
+    fine_assignments=[
+        node.lineno for node in ast.walk(main)
+        if isinstance(node,ast.Assign)
+        and any(isinstance(target,ast.Name) and target.id=="fine" for target in node.targets)
+    ]
+    fine_loads=[
+        node.lineno for node in ast.walk(main)
+        if isinstance(node,ast.Name) and node.id=="fine" and isinstance(node.ctx,ast.Load)
+    ]
+    assert fine_assignments, "Test 7 must construct its conservative common-start report"
+    assert fine_loads, "Test 7 must consume its conservative common-start report"
+    assert min(fine_assignments) < min(fine_loads), (
+        "Test 7 reads the conservative report before assigning it"
+    )
+
+
 def run_all():
     with tempfile.TemporaryDirectory(prefix="dqg13_eb_") as td:
         tmp=Path(td); occ,amp,tr=synthetic_inputs(tmp)
@@ -117,6 +138,7 @@ def run_all():
         compatibility=evaluate_postdecoupling_source_consistency(src,hierarchy_start_a=src.a_kinetic_endpoint,samples=18)
         assert compatibility["sample_count"]>=18 and compatibility["maximum_background_back_extension_error"]<1e-10
         test_runner_uses_exact_r27_transport_paths()
+        test_runner_builds_common_report_before_gate_checks()
         class_source=(Path(__file__).resolve().parents[1]/"A31_MCMC/src/dqg_class_eb.py").read_text(encoding="utf-8")
         assert '"background_compatibility":post' in class_source
         assert '"background_compatibility":pre' not in class_source
