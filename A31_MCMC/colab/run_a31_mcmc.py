@@ -133,10 +133,21 @@ def run_preflight(config_path: Path, source_dir: Path) -> None:
                 f"CAMB omch2={camb_omch2:.12f} does not match the canonical "
                 f"abundance {CANONICAL_OMEGA_D_H2:.10f}"
             )
+        if "K32_A44" not in derived or "A44_relative_abundance_residual" not in derived:
+            raise RuntimeError("The A31 Cobaya bridge did not export the current A44 rate link.")
+        camb_k32 = float(derived["K32_A44"])
+        abundance_residual = float(derived["A44_relative_abundance_residual"])
+        if not math.isclose(camb_k32, A44_K32_GEV_MINUS5, rel_tol=0.0, abs_tol=1e-9):
+            raise RuntimeError("The derived Cobaya K32 does not match the current A44 common rate.")
+        if not math.isclose(
+            abundance_residual, A44_RELATIVE_ABUNDANCE_RESIDUAL,
+            rel_tol=0.0, abs_tol=1e-14
+        ):
+            raise RuntimeError("The derived A44 abundance residual does not match the archived solution.")
         print("A31 likelihood preflight posterior:", logpost)
         print("Canonical Omega_D h^2:", f"{CANONICAL_OMEGA_D_H2:.10f}")
-        print("A44 common K32 [GeV^-5]:", f"{A44_K32_GEV_MINUS5:.12f}")
-        print("A44 abundance consistency residual:", f"{A44_RELATIVE_ABUNDANCE_RESIDUAL:.12e}")
+        print("A44 common K32 [GeV^-5]:", f"{camb_k32:.12f}")
+        print("A44 abundance consistency residual:", f"{abundance_residual:.12e}")
         print("CAMB omch2:", f"{camb_omch2:.10f}")
         print("MCMC sampled parameters:", ", ".join(sampled_keys))
         print("Derived values:", derived)
