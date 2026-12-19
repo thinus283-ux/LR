@@ -180,14 +180,16 @@ def test_mcmc_results_are_linked_to_their_respective_abundances() -> None:
     path = ROOT / "notebooks/DQG_1_3_Accepted_Inference_Record.ipynb"
     nb = read_json(path)
     source = "\\n".join("".join(cell.get("source", [])) for cell in nb["cells"])
-    assert "CURRENT_DQG13_OMEGA_D_H2 = 0.1149967320" in source
-    assert "EARLIER_OMEGA_D_H2 = 0.1088852251" in source
+    assert "CANONICAL_DQG13_OMEGA_D_H2 = 0.1149967320" in source
+    assert "HISTORICAL" in source.upper()
+    assert "0.1088852251" not in source
     assert "R-1=0.019160" in source
     assert "R-1=0.023271" in source
     manifest = read_json(ROOT / "A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
     records = manifest["accepted_inference_records"]
     assert len(records) == 2
     assert math.isclose(float(records[0]["Omega_D_h2"]), CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14)
+    # The exact historical run input remains in the provenance manifest, not as a second current theory abundance.
     assert math.isclose(float(records[1]["Omega_D_h2"]), 0.1088852251, rel_tol=0.0, abs_tol=1e-14)
     assert records[0]["R_minus_1"] == 0.019160
     assert records[1]["R_minus_1"] == 0.023271
@@ -266,6 +268,23 @@ def test_one_active_test7_and_meta_theory() -> None:
     ]:
         assert phrase.lower() in meta.lower()
     assert "PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE" in meta
+
+
+def test_unified_gauge_stress_energy_and_quantum_thread_chapter() -> None:
+    chapter = (ROOT / "DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md").read_text(encoding="utf-8")
+    meta = (ROOT / "DQG_1_3/META_THEORY.md").read_text(encoding="utf-8")
+    root = (ROOT / "README.md").read_text(encoding="utf-8")
+    for phrase in [
+        "trace anomaly", "A0(0)=1", "spin-two", "retarded",
+        "posterior", "fibre-force", "0.1149967320"
+    ]:
+        assert phrase.lower() in chapter.lower()
+    assert "GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md" in meta
+    assert "GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md" in root
+    assert "0.1149967320" in chapter
+    assert "0.1088852251" not in chapter
+    assert "mass gap" not in meta.lower()
+    assert "mass gap" not in root.lower()
 
 
 
@@ -355,6 +374,7 @@ def main() -> None:
         ("DQG Einstein-Boltzmann numerical contracts", test_dqg_einstein_boltzmann_numerical_contracts),
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
         ("one active Test 7 and integrated meta-theory", test_one_active_test7_and_meta_theory),
+        ("unified gauge stress-energy and Quantum Thread chapter", test_unified_gauge_stress_energy_and_quantum_thread_chapter),
     ]
     for name, check in checks:
         check()
