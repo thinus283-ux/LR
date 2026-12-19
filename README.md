@@ -32,15 +32,16 @@ Appendix J records this as the moment-based integration of effective Yukawa tran
 | Mχ | 3.0 × 10¹³ GeV |
 | ζ | −245.330646335 |
 | gD(Mχ) | 0.5524739133 |
-| Accepted ΩD h² | 0.1088852251 |
+| Canonical fixed ΩD h² | 0.1149967320 |
 | R26 σevent/m₀ | 0.4406590133 cm² g⁻¹ |
 
-The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The six-state order, common-scale masses, accepted R3 arrays and accepted inference records are specified in the publication.
+The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The six-state order, common-scale masses, R3 source arrays and accepted inference records are specified in the publication. The DQG 1.3 fixed density reference is ΩD h² = 0.1149967320. Original R3 occupation arrays and accepted MCMC records are kept unchanged.
 
 ## Colab notebooks
 
 - `notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb` — read-only checks of saved R27 transport and integration products.
 - `notebooks/DQG_R3_Six_Species_Source_Audit.ipynb` — read-only checks of the accepted R3-v2 six-species arrays.
+- `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb` — read-only archive and abundance-control audit for the R3 execution scripts and available Drive inputs.
 - `notebooks/DQG_1_3_Accepted_Inference_Record.ipynb` — displays the accepted convergence records without launching a new inference chain.
 
 These notebooks inspect existing Drive outputs. They do not rerun R3, launch Cobaya/CAMB or start MCMC.
