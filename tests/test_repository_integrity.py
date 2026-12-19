@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import hashlib
 import json
 import math
 import os
@@ -250,10 +251,79 @@ def test_one_active_test7_and_meta_theory() -> None:
     assert "PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE" in meta
 
 
+
+def test_a44_common_rate_solution_and_source_alignment() -> None:
+    expected_k32 = 2266.914804704392
+    expected_omega = CANONICAL_OMEGA_D_H2
+    rate_path = ROOT / "A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json"
+    rate = read_json(rate_path)
+    assert math.isclose(
+        float(rate["canonical_abundance"]["Omega_D_h2"]),
+        expected_omega, rel_tol=0.0, abs_tol=1e-14
+    )
+    assert math.isclose(
+        float(rate["A44_rate"]["common_K32_GeV_minus5"]),
+        expected_k32, rel_tol=0.0, abs_tol=1e-9
+    )
+    assert math.isclose(
+        float(rate["moment_system_result"]["Omega_D_h2"]),
+        0.11499672078454624, rel_tol=0.0, abs_tol=1e-12
+    )
+    assert math.isclose(
+        float(rate["moment_system_result"]["relative_residual_to_canonical"]),
+        -9.752845637517273e-8, rel_tol=0.0, abs_tol=1e-12
+    )
+    assert math.isclose(
+        float(rate["A44_rate"]["reduction_percent"]),
+        81.36777518894456, rel_tol=0.0, abs_tol=1e-10
+    )
+    assert math.isclose(float(rate["A44_rate"]["branch_fraction_sum"]), 1.0, rel_tol=0.0, abs_tol=2e-15)
+    assert rate["method"]["density_rescaling"] is False
+    assert rate["method"]["mcmc_started_or_modified"] is False
+    assert rate["scope"]["full_q_dependent_R3_v3_distribution_run_with_updated_K32"].startswith("NOT_YET_REEXECUTED")
+
+    source_dir = ROOT / "A31_MCMC/source_archive/R3_execution"
+    source_names = [
+        "DQG13_R3_v1_execution.py",
+        "DQG13_R3_v2_execution.py",
+        "DQG13_R3_v3_execution.py",
+    ]
+    for name in source_names:
+        source = (source_dir / name).read_text(encoding="utf-8")
+        assert "2.2669148047e3" in source, f"{name} does not use the current common K32"
+    config = yaml.safe_load((ROOT / "A31_MCMC/config/dqg13_a31_fixed_density.yaml").read_text(encoding="utf-8"))
+    assert math.isclose(float(config["params"]["omega_D_kin"]["value"]), expected_omega, rel_tol=0.0, abs_tol=1e-14)
+
+
+def test_current_r3_script_manifest_matches_git_blobs() -> None:
+    path = ROOT / "A31_MCMC/source_archive/R3_EXECUTION_ARCHIVE_MANIFEST.json"
+    manifest = read_json(path)
+    assert len(manifest["pre_common_rate_update_R3_execution_scripts"]) == 3
+    current = manifest["current_R3_execution_scripts"]
+    assert len(current) == 3
+    for item in current:
+        source_path = ROOT / item["path"]
+        data = source_path.read_bytes()
+        git_blob_sha = hashlib.sha1(
+            b"blob " + str(len(data)).encode("ascii") + b"\\0" + data
+        ).hexdigest()
+        assert item["github_blob_sha"] == git_blob_sha
+        assert item["bytes"] == len(data)
+        assert math.isclose(float(item["K32_GeV_minus5"]), 2266.9148047, rel_tol=0.0, abs_tol=1e-10)
+
+    source_manifest = read_json(ROOT / "A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
+    rate = source_manifest["a44_common_rate_solution"]
+    assert math.isclose(float(rate["canonical_Omega_D_h2"]), CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14)
+    assert math.isclose(float(rate["K32_GeV_minus5"]), 2266.914804704392, rel_tol=0.0, abs_tol=1e-9)
+    assert rate["full_q_dependent_R3_projection_reexecuted"] is False
+
+
 def main() -> None:
     checks = [
         ("fixed density", test_fixed_density),
         ("single canonical abundance and R3 diagnostics", test_single_canonical_abundance_and_r3_diagnostics),
+        ("A44 common rate solution and source alignment", test_a44_common_rate_solution_and_source_alignment),
+        ("current R3 source hashes and archive manifest", test_current_r3_script_manifest_matches_git_blobs),
         ("canonical A31 registry and common scale", test_a31_registry_and_common_scale_alignment),
         ("production source fail-closed policy", test_production_manifest_is_fail_closed_not_a_failed_chain),
         ("SIEP assessment and publication order preservation", test_siep_assessment_is_preserved_after_dqg),

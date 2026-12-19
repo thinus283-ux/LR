@@ -35,7 +35,7 @@ These audits do not rerun R3, Cobaya, CAMB or MCMC.
 \`\`\`bash
 python tests/test_repository_integrity.py
 python -m compileall -q A31_MCMC
-python -m pytest -q tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py tests/test_dqg_test7_controls.py
+python -m pytest -q tests/test_dqg_a44_abundance_rate_solution.py tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py tests/test_dqg_test7_controls.py
 \`\`\`
 
 These checks cover repository integrity, source syntax, and the tested transport, collisional-moment and CLASS-control contracts. They do not replace the Drive-backed physical Test 7 run.
@@ -47,6 +47,8 @@ PYTHONPATH=A31_MCMC/src python A31_MCMC/src/dqg_a44_abundance_rate_solution.py
 ```
 
 This evaluates the six-state number/temperature moment system, solves the shared reaction coefficient against the canonical `Omega_D h² = 0.1149967320`, and writes `A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`. It does not start MCMC and does not rescale the six-state density vector.
+
+The same current rate is checked against all three R3 source runners, the fixed-density configuration and the machine-readable solution record by the repository-integrity suite. The source archive manifest also records current Git blob hashes and byte sizes separately from the preserved pre-update script identities.
 
 ## Scientific validation sequence
 

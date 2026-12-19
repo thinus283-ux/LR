@@ -7,23 +7,6 @@
     "role": "single canonical fixed source-fed DQG density",
     "sampled": false
   },
-  "original_R3_execution_scripts": [
-    {
-      "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v1_execution.py",
-      "github_blob_sha": "e21784a92fb263a448194f82cb767730993b4f41",
-      "bytes": 32416
-    },
-    {
-      "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v2_execution.py",
-      "github_blob_sha": "5948223cb11e04e8677b2f3d5ce919d5779eaca8",
-      "bytes": 36298
-    },
-    {
-      "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v3_execution.py",
-      "github_blob_sha": "858c896007a72c6863a1c065cd0384f47854f5aa",
-      "bytes": 41580
-    }
-  ],
   "uploaded_R3_v1_array_copy": {
     "filename": "DQG13_R3_A31_six_species_f_q_a.npz",
     "uploaded_copy_bytes": 41517694,
@@ -159,5 +142,52 @@
     "original_arrays_modified": false,
     "abundance_rescaling_applied": false,
     "accepted_MCMC_chains_modified": false
+  },
+  "pre_common_rate_update_R3_execution_scripts": [
+    {
+      "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v1_execution.py",
+      "github_blob_sha": "e21784a92fb263a448194f82cb767730993b4f41",
+      "bytes": 32416
+    },
+    {
+      "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v2_execution.py",
+      "github_blob_sha": "5948223cb11e04e8677b2f3d5ce919d5779eaca8",
+      "bytes": 36298
+    },
+    {
+      "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v3_execution.py",
+      "github_blob_sha": "858c896007a72c6863a1c065cd0384f47854f5aa",
+      "bytes": 41580
+    }
+  ],
+  "current_R3_execution_scripts": [
+    {
+      "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v1_execution.py",
+      "github_blob_sha": "f8b4cbca5fe3b2832f55887fb0acc1f42065c560",
+      "bytes": 32466,
+      "K32_GeV_minus5": 2266.9148047
+    },
+    {
+      "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v2_execution.py",
+      "github_blob_sha": "bc34f9860c245e6406badc707a481339cb6716eb",
+      "bytes": 36335,
+      "K32_GeV_minus5": 2266.9148047
+    },
+    {
+      "path": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v3_execution.py",
+      "github_blob_sha": "053b39fcc3b0b3b6433fc88367b875fdf849630a",
+      "bytes": 41621,
+      "K32_GeV_minus5": 2266.9148047
+    }
+  ],
+  "common_A44_rate_update": {
+    "date": "2026-12-19",
+    "previous_K32_GeV_minus5": 12166.635105,
+    "current_K32_GeV_minus5": 2266.914804704392,
+    "reduction_percent": 81.36777518894456,
+    "canonical_Omega_D_h2": 0.114996732,
+    "moment_system_Omega_D_h2": 0.11499672078454624,
+    "full_q_dependent_R3_projection_reexecuted": false,
+    "saved_R3_arrays_modified": false
   }
 }

@@ -23,6 +23,10 @@ The R3 evidence comprises the six phase-space occupations, number-changing chemi
 
 The six-state occupation-array schema and execution metadata are documented in the R3 manifests and source inventory. The physical R3 NPZ payload remains a separate input from the source programs and integrity manifests.
 
+The 19 December common A44 rate solution uses (K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}), an 81.3678% reduction from the prior coefficient, with the seven-channel branching fractions unchanged. The six-species number/temperature moment solve returns (\Omega_Dh^2=0.11499672078454624), within (9.75\times10^{-8}) relative of the one fixed canonical abundance (\Omega_Dh^2=0.1149967320). All three R3 source runners carry this shared coefficient. The solver changes the reaction rate, not the final density vector by rescaling.
+
+The stored R3 occupation arrays remain byte-for-byte unchanged and retain their original checksums. The full (q)-dependent R3 projection has not yet been re-executed with the updated coefficient; its output is a distinct pending execution product. The current fixed-density cosmology configuration uses the single value (0.1149967320), and no MCMC chain was started or changed by the rate update.
+
 ## R4 — cosmological background, CMB and inference
 
 The archived cold-reference observables are restored in `DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/`: 2,501 CMB/lensing multipoles, 240 matter-transfer samples, TT peak at ell=220, sigma8=0.800546, S8=0.802656, CAMB/CLASS cross-check values and PRIMAT outputs.
