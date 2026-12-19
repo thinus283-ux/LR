@@ -40,7 +40,7 @@ with the canonical branching fractions. The six-species number/temperature momen
 
 The moment solution retains the species densities and reproduces the canonical DQG abundance to the recorded numerical residual.
 
-The current A31 Cobaya/CAMB model reads this A44 record directly during theory initialization. The theory component verifies:
+The current A31 Cobaya/CAMB model evaluates the A44 six-species number/temperature moment system at its configured K32 during theory initialization, then checks the result against the archived A44 record. The theory component verifies:
 
 1. The configured \(K_{32}\) equals the common A44 coefficient.
 2. The recorded A44 branching fractions sum to unity.
