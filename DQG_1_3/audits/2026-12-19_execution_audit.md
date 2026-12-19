@@ -49,15 +49,7 @@ The bridge remains an aggregate moment-shape implementation. It does not yet loa
 
 This is a preserved execution boundary. It does not invalidate the previously accepted MCMC records or the executed R27 transport checks.
 
-## 5. SIEP evaluation status
-
-The prior DQG 1.3 evaluation under SIEP remains **PASS with its previously declared UNKNOWN items retained**. The abundance correction does not change the original evaluation protocol, gate definitions or acceptance criteria. No replacement score or more restrictive protocol is introduced by this update.
-
-SIEP Theory Index 1.4.0 is the separate evidence-evaluation software. Its own release validation records 88/88 application tests in both source and clean-wheel environments and 56/56 historical regression checks in both environments. Those are SIEP software-release checks; they are not a new DQG candidate score.
-
-The DQG SIEP assessment remains after the DQG 1.3 theory record in the repository's publication order. SIEP source files, tests, licence, metadata and release archive are not edited by this DQG update.
-
-## 6. Publication status and preserved scope
+## 5. Publication status and preserved scope
 
 The DQG 1.3 Revision 27 publication is presented as one four-dimensional theory with one parent action, one metric, one secluded SU(2)D sector represented by six state-resolved configurations, and one summed dark-sector stress-energy source.
 
