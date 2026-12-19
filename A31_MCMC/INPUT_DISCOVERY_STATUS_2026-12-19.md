@@ -1,56 +1,42 @@
-# DQG 1.3 A31 production package status — 19 December 2026
+# DQG 1.3 A31 — repository status, 19 December 2026
 
 ## Canonical abundance
 
-The A31 configuration fixes the single DQG density at:
+The A31 cosmology configuration retains the single requested density:
 
 `Omega_D h^2 = 0.1149967320`
 
-The YAML supplies this value as a fixed input. It is not sampled by MCMC, and all four chains use the same value.
+## What is in GitHub now
 
-## Source recovery completed
+- The recovered six-state Cobaya moment bridge.
+- A fixed-density YAML with CAMB, the PArthENoPE BBN predictor setting, Planck low-l TT and EE, Planck high-l TTTEEE, Planck lensing, DESI DR2 BAO and Pantheon+.
+- The Colab setup and source-sync workflow.
+- A four-chain runner with a readiness guard.
+- A source register and reproducibility instructions.
 
-The exact project MCMC notebook source was recovered from the user's Drive audit package. The six-state theory component is:
+The current YAML routes the derived dark-sector density and effective radiation quantity to CAMB. The CMB TT/TE/EE spectra and CMB lensing likelihoods are included through the listed Planck likelihoods.
 
-- `SixSpeciesGlueballSolver`
-- `DQGGlueballSixSpecies`
+## What is not yet in the production implementation
 
-The recovered implementation and the fixed-density configuration are now committed to the `dqg-1.3-revision-27` branch.
+The currently committed six-state bridge contains the six species labels, degeneracy factors, mass ratios and a common effective moment-shape calculation. It does not contain the physical six-species amplitude tables or species-resolved collision/scattering amplitudes.
 
-## Committed production files
+The three R3 NPZ products identified by the earlier input audit are listed as provenance only. The current bridge does not load or interpolate those arrays.
 
-- `A31_MCMC/src/dqg_six_species.py` — Cobaya theory module.
-- `A31_MCMC/config/dqg13_a31_fixed_density.yaml` — Planck 2018 TT/EE/Plik, Planck lensing, DESI DR2 BAO and Pantheon+ configuration; density is fixed at 0.1149967320.
-- `A31_MCMC/requirements.txt` — Python dependencies.
-- `A31_MCMC/colab/run_a31_mcmc.py` — preflight and four-chain runner.
-- `A31_MCMC/colab/DQG13_A31_MCMC.ipynb` — executable Colab workflow.
-- `A31_MCMC/INPUTS.md` — input provenance and execution scope.
-- `A31_MCMC/README.md` — run instructions.
+The current YAML does not request a matter-power spectrum output or add a dedicated matter-power likelihood. It does not contain a PPN/solar-system calculation. Acoustic peak constraints enter through the CMB spectra likelihoods; a separate peak-extraction/test module is not currently committed.
 
-## Six-species R3 array provenance
+The extraction report contains a later R27 A31 Colab workflow that identifies the R27 species mass vector, tests the unmodified six-species distribution against the common density, and preserves files associated with amplitudes, elastic scattering, collision data, Yukawa interactions, transport, kernels, vertices and scattering. Those underlying Drive assets were not embedded in the PDF as full binary files.
 
-The source audit identified the following six-species data products:
+## Permanent source archive path
 
-| File | f-grid shape |
-|---|---:|
-| `DQG13_R3_Boltzmann_Production/DQG13_R3_A31_six_species_f_q_a.npz` | `(419, 6, 2400)` |
-| `DQG13_R3_IndependentEntropy_v2/DQG13_R3_v2_six_species_f_q_a.npz` | `(459, 6, 2401)` |
-| `DQG13_R3_MomentumProjected_v3/DQG13_R3_v3_moment_projected_f_q_a.npz` | `(2099, 6, 1201)` |
+The one-time Drive-to-GitHub sync is now committed:
 
-The recovered Cobaya bridge is the implementation from the production MCMC notebook: it computes its effective six-state moments internally. It does not load or interpolate the above NPZ files inside CAMB. These files remain registered as A31 input provenance; the current inference package does not modify or rescale their arrays.
+- `colab/A31_DRIVE_TO_GITHUB_SYNC.ipynb`
+- `colab/A31_DRIVE_TO_GITHUB_SYNC.py`
 
-## Checks completed locally
+Run that notebook once from Colab. It copies the actual matching source and numerical input files from Google Drive into `A31_MCMC/source_archive/drive_material/`, records original paths and SHA-256 hashes, and pushes them to this branch. It excludes chain-output files and does not modify Drive originals.
 
-- YAML parsed successfully.
-- The canonical density is exactly 0.1149967320.
-- The density has no prior and is absent from the sampled-parameter list by configuration.
-- The convergence threshold is R-1 = 0.03.
-- The six-state solver's numerical smoke checks returned finite results.
-- Python source compiled successfully.
-- The Colab notebook JSON parsed and contains the complete setup, likelihood installation, preflight and four-chain launch sequence.
+The source archive manifest starts with `production_integration_complete: false`. The A31 MCMC notebook and runner will refuse to launch until the physical inputs and cosmology implementation have been connected and the manifest is deliberately updated after review.
 
-The full Cobaya/CAMB likelihood preflight and MCMC are run by the uploaded Colab notebook after it installs the external likelihood packages.
+## Current execution status
 
-## Chain preservation
-
-The new Colab runner uses a fresh timestamped output directory under `MyDrive/DQG13_A31_MCMC_RUNS/`. It does not write to `DQG_R4/chains` and does not overwrite accepted chains.
+No new A31 MCMC chain has been launched. Existing accepted chains remain untouched.
