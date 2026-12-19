@@ -147,7 +147,7 @@ def main():
         evaluate_postdecoupling_source_consistency)
     from dqg_test7_controls import (run_gr_einstein_boltzmann_control,
         run_r27_matrix_archive_smoke,run_six_state_class_startup_control,
-        inspect_r27_coefficient_payload)
+        inspect_r27_coefficient_payload,compare_gr_and_six_state_class_controls)
     if not R3.is_file(): raise FileNotFoundError(R3)
     t6j=T6/"DQG13_A31_TEST_6_RESULT.json"; t6n=T6/"DQG13_A31_EB_PERTURBATION_PREFLIGHT.npz"
     if not t6j.is_file() or not t6n.is_file(): raise FileNotFoundError("Recorded Test 6 handoff files are absent.")
@@ -215,12 +215,23 @@ def main():
         print("R27 matrix propagator control could not complete:",repr(exc))
     try:
         independent_controls["six_state_class_startup"]=run_six_state_class_startup_control(
-            source,OUT/"SIX_STATE_CLASS_STARTUP_CONTROL",lmax=600,
+            source,OUT/"SIX_STATE_CLASS_STARTUP_CONTROL",lmax=1200,
             p_k_max_mpc_inv=2.0,momentum_bins=400,ncdm_lmax=12)
         print("Six-state CLASS startup:",independent_controls["six_state_class_startup"]["status"])
     except Exception as exc:
         independent_controls["six_state_class_startup"]={"status":"REVIEW_SIX_STATE_CLASS_STARTUP","error":str(exc)}
         print("Six-state CLASS startup could not complete:",repr(exc))
+    if (independent_controls.get("gr_einstein_boltzmann",{}).get("status")=="PASS_GR_EINSTEIN_BOLTZMANN_CONTROL"
+            and independent_controls.get("six_state_class_startup",{}).get("status")=="PASS_SIX_STATE_CLASS_STARTUP_CONTROL"):
+        try:
+            independent_controls["GR_vs_six_state_comparison"]=compare_gr_and_six_state_class_controls(
+                independent_controls["gr_einstein_boltzmann"]["output_npz"],
+                independent_controls["six_state_class_startup"]["output_npz"],
+                OUT/"DQG13_A31_GR_VS_SIX_STATE_CLASS_COMPARISON.json")
+            print("GR versus six-state CLASS comparison:",json.dumps(independent_controls["GR_vs_six_state_comparison"],sort_keys=True))
+        except Exception as exc:
+            independent_controls["GR_vs_six_state_comparison"]={"status":"REVIEW_CLASS_COMPARISON","error":str(exc)}
+            print("GR versus six-state comparison could not complete:",repr(exc))
 
     f_original=source.f_grid.copy()
     rho0,p0,rhoi,pi=source.moments(1.0)
