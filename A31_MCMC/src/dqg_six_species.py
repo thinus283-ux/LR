@@ -39,93 +39,97 @@ class SixSpeciesGlueballSolver:
     def _shape_F0(x: float, x_star: float) -> float:
         u = x / x_star
         weight = float(np.sum(GLUEBALL_G * (GLUEBALL_M_RATIO ** 4)))
-        return weiYÚ
-ˆ
-H
-ŠˆKJH
-ˆœ™^
-JH
-ŠˆŠJB‚‚ˆYˆÜÛÛ™WÞÜÝ\ŠÙ[‹WÜ™XÎˆ›Ø]\™Ù]Ý×Ü™XÎˆ›Ø]
-HOˆ›Ø]‚ˆYˆ™\ÚYX[
-ÙÌLÞÎˆ›Ø]
-HOˆ›Ø]‚ˆÈHLŒ
-ŠˆÙÌLÞÂˆ×Ý˜[HÙ[‹™\]X][Û—ÛÙ—ÜÝ]JWÜ™XËÜÝ\—ÛÝ™\œšYO^ÊBˆYˆ›Ýœš\Ùš[š]J×Ý˜[
-HÜˆ×Ý˜[HŒ‚ˆ˜Z\ÙH˜[YQ\œ›ÜŠ•HÚ^\Ý]H\]X][Û‹[Ù‹\Ý]H[YÜ˜[\È›ÝÜÚ]]™H[™š[š]KˆŠBˆ™]\›ˆœ›ÙÌL
-×Ý˜[
-HHœ›ÙÌL
-\™Ù]Ý×Ü™XÊB‚ˆ™]\›ˆLŒ
-Šˆœ™[J™\ÚYX[LMKŒLËŒ
-B‚ˆYˆ\]X][Û—ÛÙ—ÜÝ]JÙ[‹Nˆ›Ø]ÜÝ\—ÛÝ™\œšYNˆ›Ø]›Û™HH›Û™JHOˆ›Ø]‚ˆHH›Ø]
-JBˆYˆ›Ýœš\Ùš[š]JJHÜˆHHŒ‚ˆ˜Z\ÙH˜[YQ\œ›ÜŠ”ØØ[H˜XÝÜˆH]\Ý™HÜÚ]]™H[™š[š]KˆŠB‚ˆÈHÙ[‹žÜÝ\ˆYˆÜÝ\—ÛÝ™\œšYH\È›Û™H[ÙH›Ø]
-ÜÝ\—ÛÝ™\œšYJBˆX^HL‹Œ
-ˆÂ‚ˆYˆ[ÜšÊˆ›Ø]
-HOˆ›Ø]‚ˆ™]\›ˆ
-
-ŠˆŠH
-ˆœœÜ\
-
-Šˆˆ
-ÈH
-ŠˆŠH
-ˆÙ[‹—ÜÚ\WÑŒ
-ÊB‚ˆYˆ[Ü™\ÜÝ\™Jˆ›Ø]
-HOˆ›Ø]‚ˆ™]\›ˆ
+        return weight * (u ** 1.5) * np.exp(-(u ** 2))
 
-
-Šˆ
-HÈœœÜ\
-
-Šˆˆ
-ÈH
-ŠˆŠJH
-ˆÙ[‹—ÜÚ\WÑŒ
-ÊB‚ˆš×Ý[››Ü›KÈH]XY
-[ÜšËŒX^\ØXœÏLŒˆ\Ü™[LYKLL[Z]LŒ
-Bˆ™\ÜÝ\™WÝ[››Ü›KÈH]XY
-[Ü™\ÜÝ\™KŒX^\ØXœÏLŒˆ\Ü™[LYKLL[Z]LŒ
-BˆYˆ›Ýœš\Ùš[š]Jš×Ý[››Ü›JHÜˆš×Ý[››Ü›HHŒ‚ˆ˜Z\ÙH˜[YQ\œ›ÜŠ•HÚ^\Ý]H[™\™ÞKY[œÚ]H[YÜ˜[\È›ÝÜÚ]]™H[™š[š]KˆŠBˆ™]\›ˆ›Ø]
-™\ÜÝ\™WÝ[››Ü›HÈ
-ËŒ
-ˆš×Ý[››Ü›JJB‚ˆYˆ[WÛ™Y™—Ø]ÌSYUŠÙ[‹ÛYYØWÑÚŽˆ›Ø]
-HOˆ›Ø]‚ˆWÌSY]ˆHÑÑUˆÈKŒKLÂˆ×ÌSY]ˆHÙ[‹™\]X][Û—ÛÙ—ÜÝ]JWÌSY]ŠBˆš×ÑÌSY]ˆH
-›Ø]
-ÛYYØWÑÚŠH
-ˆ’S×ÐÔ’UÒ—ÑÑU
-HÈ
-WÌSY]ˆ
-ŠˆÊBˆš×ÛWÌSY]ˆH
-ˆ
-ËŒÈŒ
-Bˆ
-ˆ
+    def _solve_x_star(self, a_rec: float, target_w_rec: float) -> float:
+        def residual(log10_xs: float) -> float:
+            xs = 10.0 ** log10_xs
+            w_val = self.equation_of_state(a_rec, x_star_override=xs)
+            if not np.isfinite(w_val) or w_val <= 0.0:
+                raise ValueError("The six-state equation-of-state integral is not positive and finite.")
+            return np.log10(w_val) - np.log10(target_w_rec)
 
-ŒÈLKŒ
-H
-Šˆ
-ŒÈËŒ
-JBˆ
-ˆ
-œœH
-ŠˆˆÈMKŒ
-Bˆ
-ˆ
-KŒKLÈ
-Šˆ
-Bˆ
-Bˆ™]\›ˆ›Ø]
+        return 10.0 ** brentq(residual, -15.0, -3.0)
 
-ËŒ
-ˆ×ÌSY]ˆ
-ˆš×ÑÌSY]ŠHÈš×ÛWÌSY]ŠB‚ˆYˆœ™YWÜÝ™X[Z[™×ÝØ]™[[X™\ŠÙ[ŠHOˆ›Ø]‚ˆWÙ\HHKŒÈÍŒˆ×Ù\HHÙ[‹™\]X][Û—ÛÙ—ÜÝ]JWÙ\JBˆ—Ù\HHœœÜ\
-ËŒ
-ˆ×Ù\JBˆ™]\›ˆ›Ø]
-ŒLÈÈX^
-—Ù\KYKLÌ
-JB‚‚˜Û\ÜÈQÑÛYX˜[Ú^ÜXÚY\Ê[ÜžJN‚ˆˆˆÛØ˜^XHœšYÙHœ›ÛHHÚ^\Ý]HQÈ[Ù[ÈÐSPˆ˜XÚÙÜ›Ý[™[œ]Ëˆˆˆ‚‚ˆ\˜[\ÈHÂˆ›ÛYYØWÑÚÚ[ˆŽˆ›Û™Kˆ›ÛXÚˆŽˆÈ™\š]™YŽˆY_Kˆ››HŽˆÈ™\š]™YŽˆY_KˆÑÜ™XÈŽˆÈ™\š]™YŽˆY_Kˆ™[WÓ™Y™—ÑŽˆÈ™\š]™YŽˆY_Kˆ›ÙÌLÚ×ÙœÈŽˆÈ™\š]™YŽˆY_KˆB‚ˆLÛÝ™\—Ó[X™Qˆ›Ø]H‹ŒÍBˆ[X™QÑÙUŽˆ›Ø]HËŒLLÂ‚ˆYˆ[š]X[^™JÙ[ŠHOˆ›Û™N‚ˆÙ[‹œÛÛ™\ˆHÚ^ÜXÚY\ÑÛYX˜[ÛÛ™\ŠˆLÛÝ™\—Ó[X™Q\Ù[‹›LÛÝ™\—Ó[X™Qˆ[X™QÑÙU\Ù[‹“[X™QÑÙU‹ˆ
-B‚ˆYˆØ[Ý[]JÙ[‹Ý]KØ[Ù\š]™YUYK
-Šœ\˜[\×Ý˜[Y\×ÙXÝ
-HOˆ›Û™N‚ˆÛYYØWÑH›Ø]
-Ù[‹œ›ÝšY\‹™Ù]Ü\˜[J›ÛYYØWÑÚÚ[ˆŠJBˆYˆ›Ýœš\ØÛÜÙJÛYYØWÑÐS“Ó’PÐSÓÓQQÐWÑÒ‹ÛLŒ]ÛMYKLLÊN‚ˆ˜Z\ÙH˜[YQ\œ›ÜŠˆ›ÛYYØWÑÚÚ[ˆ]\Ý\]X[HQÈØ[›ÛšXØ[˜[YH‚ˆˆžÐÐS“Ó’PÐSÓÓQQÐWÑÒŽ‹ŒLŸNÈ™XÙZ]™YÛÛYYØWÑ‹ŒL™ŸKˆ‚ˆ
-B‚ˆ×Ü™XÈHÙ[‹œÛÛ™\‹™\]X][Û—ÛÙ—ÜÝ]JKŒÈLLKŒ
-Bˆ[WÛ™Y™ˆHÙ[‹œÛÛ™\‹™[WÛ™Y™—Ø]ÌSYUŠÛYYØWÑ
-Bˆ×ÙœÈHÙ[‹œÛÛ™\‹™œ™YWÜÝ™X[Z[™×ÝØ]™[[X™[Š
+    def equation_of_state(self, a: float,
+                          x_star_override: float | None = None) -> float:
+        a = float(a)
+        if not np.isfinite(a) or a <= 0.0:
+            raise ValueError("Scale factor a must be positive and finite.")
+
+        xs = self.x_star if x_star_override is None else float(x_star_override)
+        xmax = 12.0 * xs
+
+        def int_rho(x: float) -> float:
+            return (x ** 2) * np.sqrt(x ** 2 + a ** 2) * self._shape_F0(x, xs)
+
+        def int_pressure(x: float) -> float:
+            return ((x ** 4) / np.sqrt(x ** 2 + a ** 2)) * self._shape_F0(x, xs)
+
+        rho_unnorm, _ = quad(int_rho, 0.0, xmax, epsabs=0.0,
+                             epsrel=1e-10, limit=200)
+        pressure_unnorm, _ = quad(int_pressure, 0.0, xmax, epsabs=0.0,
+                                  epsrel=1e-10, limit=200)
+        if not np.isfinite(rho_unnorm) or rho_unnorm <= 0.0:
+            raise ValueError("The six-state energy-density integral is not positive and finite.")
+        return float(pressure_unnorm / (3.0 * rho_unnorm))
+
+    def delta_neff_at_1MeV(self, omega_D_h2: float) -> float:
+        a_1Mev = T0_GEV / 1.0e-3
+        w_1MeV = self.equation_of_state(a_1Mev)
+        rho_D_1MeV = (float(omega_D_h2) * RHO_CRIT_H2_GEV4) / (a_1Mev ** 3)
+        rho_nu_1MeV = (
+            (7.0 / 8.0)
+            * ((4.0 / 11.0) ** (4.0 / 3.0))
+            * (np.pi ** 2 / 15.0)
+            * (1.0e-3 ** 4)
+        )
+        return float((3.0 * w_1MeV * rho_D_1MeV) / rho_nu_1MeV)
+
+    def free_streaming_wavenumber(self) -> float:
+        a_eq = 1.0 / 3400.0
+        w_eq = self.equation_of_state(a_eq)
+        v_eq = np.sqrt(3.0 * w_eq)
+        return float(0.0103 / max(v_eq, 1e-30))
+
+
+class DQGGlueballSixSpecies(Theory):
+    """Cobaya bridge from the six-state DQG model to CAMB background inputs."""
+
+    params = {
+        "omega_D_kin": None,
+        "omch2": {"derived": True},
+        "nnu": {"derived": True},
+        "wD_rec": {"derived": True},
+        "delta_Neff_D": {"derived": True},
+        "log10_k_fs": {"derived": True},
+    }
+
+    m0_over_LambdaD: float = 6.35
+    LambdaD_GeV: float = 3.0e13
+
+    def initialize(self) -> None:
+        self.solver = SixSpeciesGlueballSolver(
+            m0_over_LambdaD=self.m0_over_LambdaD,
+            LambdaD_GeV=self.LambdaD_GeV,
+        )
+
+    def calculate(self, state, want_derived=True, **params_values_dict) -> None:
+        omega_D = float(self.provider.get_param("omega_D_kin"))
+        if not np.isclose(omega_D, CANONICAL_OMEGA_D_H2, rtol=0.0, atol=5e-13):
+            raise ValueError(
+                "omega_D_kin must equal the DQG canonical value "
+                f"{CANONICAL_OMEGA_D_H2:.10f}; received {omega_D:.12f}."
+            )
+
+        w_rec = self.solver.equation_of_state(1.0 / 1091.0)
+        delta_neff = self.solver.delta_neff_at_1MeV(omega_D)
+        k_fs = self.solver.free_streaming_wavenumber()
+
+        state["derived"] = {
+            "omch2": omega_D,
+            "nnu": BASELINE_N_EFF + delta_neff,
+            "wD_rec": w_rec,
+            "delta_Neff_D": delta_neff,
+            "log10_k_fs": np.log10(k_fs),
+        }
