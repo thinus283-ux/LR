@@ -35,7 +35,7 @@ jobs:
       - name: Run A31 amplitude transport and collisional moment tests
         env:
           PYTHONPATH: A31_MCMC/src
-        run: python -m pytest -q tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py
+        run: python -m pytest -q tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py tests/test_dqg_test7_controls.py
       - name: Download and verify published R3 data release
         if: github.event_name == 'release'
         env:
