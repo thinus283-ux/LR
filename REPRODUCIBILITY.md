@@ -57,10 +57,6 @@ The archive contains:
 - The separate Apex 6.89 elastic Galerkin matrix reference.
 - Archive SHA-256 manifest and audit summaries.
 
-To publish the archive as a GitHub Release asset, open `notebooks/DQG13_R3_Publish_GitHub_Release.ipynb` in Google Colab. Place the ZIP in the root of Google Drive as shown in the notebook, and store a fine-grained repository token in Colab Secrets under `GITHUB_TOKEN` with Contents: Read and write for this repository. Never place the token in a notebook cell, repository file or chat.
-
-The publisher verifies byte size, SHA-256 and ZIP CRC before creating tag `v1.3.27-r3-data` on `main` and uploading the ZIP. It will not overwrite an existing release asset.
-
 When the release is published, GitHub Actions downloads the asset and runs the full numerical archive verifier. The verifier checks each R3 file's SHA-256, array dimensions, finiteness, non-negativity, increasing grids, and independently recomputed number, energy and pressure moments. It also checks the SHA-256, dimensions and symmetry of the separate Apex 6.89 elastic reference matrices.
 
 ## A31 source setup and scientific validation sequence
