@@ -164,11 +164,25 @@ def main():
         "fine_gate_pass":all(x["fine_gate_pass"] for x in variant_convergence),
         "both_potential_variants_evaluated":len(fine_reports)==2,
     }
-    conv["passed"]=bool(conv["hierarchy_start_log_a_shift"]<.12 and
-        conv["source_endpoint_q99_relative_difference"]<.15 and
-        conv["maximum_post_start_q99_relative_difference"]<.15 and
-        conv["kinetic_input_coverage_absolute_difference"]<.01 and
-        conv["coarse_gate_pass"] and conv["fine_gate_pass"] and conv["both_potential_variants_evaluated"] and
+    blockers=[]
+    if coverage<.98:
+        blockers.append("R27 velocity-domain coverage is below 98%; the edge-held portions are diagnostic estimates, not measured transport input.")
+    if start_q99>=.1 or maximum_post>=.1:
+        blockers.append("The six-state collision rate has not been shown to remain below the collisionless threshold after the proposed start.")
+    if not np.isfinite(fine.k_over_conformal_H_at_hierarchy_start) or fine.k_over_conformal_H_at_hierarchy_start>=1e-2:
+        blockers.append("The requested k-range is not super-horizon at the proposed common hierarchy start.")
+    if fine.radiation_fraction_at_hierarchy_start<.9999:
+        blockers.append("The proposed common hierarchy start is outside the declared radiation-dominated initialization limit.")
+    if not (conv["coarse_gate_pass"] and conv["fine_gate_pass"]):
+        blockers.append("At least one R27 transport quadrature report does not authorize a collisionless hierarchy.")
+    if conv["hierarchy_start_log_a_shift"]>=.12:
+        blockers.append("The hierarchy-start boundary has not converged between coarse and fine quadrature.")
+    if conv["source_endpoint_q99_relative_difference"]>=.15 or conv["maximum_post_start_q99_relative_difference"]>=.15:
+        blockers.append("The collision-rate quadrature has not converged between coarse and fine resolutions.")
+    if conv["kinetic_input_coverage_absolute_difference"]>=.01:
+        blockers.append("The in-grid kinetic-input coverage changes by more than one percentage point under quadrature refinement.")
+    conv["blockers"]=blockers
+    conv["passed"]=bool(not blockers and conv["both_potential_variants_evaluated"] and
         start_q99<.1 and maximum_post<.1 and coverage>=.98)
     fine=replace(latest,
         gamma_over_H=gamma_max.tolist(),
@@ -186,14 +200,53 @@ def main():
                  "both_variants_below_endpoint_limit_at_common_start":bool(start_q99<.1 and maximum_post<.1),
                  "variant_envelope_coverage_by_species":coverage_by.tolist()})
     if not conv["passed"]:
-        result={"status":"AWAITING_R27_TRANSPORT_QUADRATURE_OR_COVERAGE",
-            "canonical_Omega_D_h2":CANONICAL_OMEGA_D_H2,"transport_sha256":transport.source_sha256,
+        if coverage<.98:
+            status="AWAITING_R27_VELOCITY_DOMAIN_COMPLETION"
+        elif (fine.k_over_conformal_H_at_hierarchy_start>=1e-2 or
+              fine.radiation_fraction_at_hierarchy_start<.9999):
+            status="COLLISIONAL_PERTURBATION_HIERARCHY_REQUIRED"
+        else:
+            status="AWAITING_R27_KINETIC_QUADRATURE_CLOSURE"
+        result={
+            "test":"DQG 1.3 Revision 27 six-state Einstein-Boltzmann closure",
+            "status":status,
+            "canonical_Omega_D_h2":CANONICAL_OMEGA_D_H2,
+            "transport_sha256":transport.source_sha256,
             "transport_variants":list(transport.potential_variants),
-            "decoupling_report":fine.as_dict(),"kinetic_convergence":conv,
+            "decoupling_report":fine.as_dict(),
+            "kinetic_convergence":conv,
+            "hierarchy_initialization_assessment":{
+                "requested_k_max_Mpc_inv":kmax,
+                "k_over_conformal_H_at_common_start":fine.k_over_conformal_H_at_hierarchy_start,
+                "radiation_fraction_at_common_start":fine.radiation_fraction_at_hierarchy_start,
+                "required_superhorizon_bound":1e-2,
+                "required_radiation_fraction":.9999,
+                "collisionless_initialization_authorized":False,
+                "physical_mode_time_collision_operator_connected":False,
+            },
+            "blockers":blockers,
+            "class_hierarchy_started":False,
             "full_metric_perturbation_hierarchy_run":False,
-            "accepted_MCMC_chains_modified":False,"new_MCMC_started":False}
-        (OUT/"DQG13_A31_TEST_7_RESULT.json").write_text(json.dumps(result,indent=2))
-        print(json.dumps(result,indent=2)); return 0
+            "accepted_MCMC_chains_modified":False,
+            "new_MCMC_started":False,
+            "original_R3_f_grid_modified":False,
+        }
+        result_path=OUT/"DQG13_A31_TEST_7_RESULT.json"
+        result_path.write_text(json.dumps(result,indent=2,allow_nan=False))
+        print("\nTEST 7 — KINETIC/HIERARCHY GATE")
+        print("Status:",status)
+        print("Canonical Omega_D h^2:",f"{CANONICAL_OMEGA_D_H2:.10f}")
+        print("R27 variants:",", ".join(transport.potential_variants))
+        print("In-grid collision-flux coverage:",f"{coverage:.6e}")
+        print("Gamma_tr/H q99 at proposed start:",f"{start_q99:.6e}")
+        print("k/(aH) at proposed start:",f"{fine.k_over_conformal_H_at_hierarchy_start:.6e}")
+        print("Radiation fraction:",f"{fine.radiation_fraction_at_hierarchy_start:.6e}")
+        print("CLASS hierarchy started: NO — collisionless initial conditions are not authorized.")
+        print("Blockers:")
+        for item in blockers: print(" -",item)
+        print("Full machine-readable report:",result_path)
+        print("MCMC: unchanged; no new chain started.")
+        return 0
     print("Conservative R27 kinetic boundary:",fine.hierarchy_start_a)
     print("Gamma_tr/H q99 at boundary, both variants:",fine.gamma_over_H_at_hierarchy_start_q99)
     print("Maximum k/(aH) at boundary:",fine.k_over_conformal_H_at_hierarchy_start)
