@@ -2,6 +2,8 @@
 
 This register consolidates the executed scopes and numerical evidence stated in the Final Integrated Edition, Revision 27. A stage result remains attached to its actual numerical domain; an explicitly defined higher-resolution calculation is not silently substituted for an executed finite-band result.
 
+The formal CTP/2PI derivation and its links to the six-state kinetic system, the Einstein–Boltzmann hierarchy and the halo equation are collected in [CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md](../CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md). The matrix contour equations are the formal DQG real-time system; the finite-band R0 run is the executed approximation recorded below.
+
 ## R0 — primordial source and CTP
 
 The recorded R0 branch is the finite-band scalaron, four-component Higgs Hartree and quadratic-gauge FLRW computation with an action-matched stress-energy ledger, at the declared H96/K24 reference truncation.
@@ -48,10 +50,15 @@ The monograph's H.6 record includes:
 - Gluon-pressure identity suite: 4,096 finite-momentum Ward/trace checks with maxima 1.73e-16 and 1.48e-15; twenty smooth-stress integral checks with maximum 4.26e-16.
 - Reduced scalar-gravity flow benchmark: 48 trajectories; stable coupling ratio 1.26100145; maximum fixed-point/solver discrepancy below 8.5e-12.
 
-The H.6 six-configuration finite-band CTP results are the executed CTP run under the stated scalaron–Higgs–quadratic-gauge truncation.
+The H.6 six-configuration finite-band CTP results are the executed CTP run under the stated scalaron–Higgs–quadratic-gauge truncation. They close R0 at that declared approximation and its tested convergence/ledger conditions. The full frequency-dependent non-Abelian matrix CTP/2PI calculation is not recorded as executed.
 
 ## Higher-resolution UV and real-time interfaces
 
 The monograph specifies the full matrix-valued Lorentzian spectral flow with regulator-modified BRST/Slavnov–Taylor identities and the frequency-dependent non-Abelian Kadanoff–Baym kernel. Those are the higher-resolution interfaces; the recorded finite-band, scalar one-loop, reduced-flow and Ward calculations above remain their own completed execution products.
 
 No result in this register is promoted to a different numerical domain. The preserved R0 finite-band calculations, R3 source records, accepted inference chains, R5 halo records, SPARC scorecards and R27 transport checks are all linked as one DQG 1.3 research record.
+
+## Closure interpretation
+
+The R0–R5 chain is integrated as one physical sequence and its component calculations are closed at the scopes in the execution matrix. The phrase “closed at the stated scopes” does not assert that every highest-resolution solver has completed one end-to-end source-fed run. The full physical R3 distribution update, Test 7 collisional metric-source evolution, full matrix-valued FRG/BRST and non-Abelian Kadanoff–Baym solution, and observed galaxy–galaxy lensing score remain separate continuation products. The accepted finite-band, source, inference, halo, SPARC and R27 outputs remain valid under their own execution records.
+
