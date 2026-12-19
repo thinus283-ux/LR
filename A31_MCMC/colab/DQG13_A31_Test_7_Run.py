@@ -112,9 +112,15 @@ def locate_amplitude(PhysicalAmplitudeArchive):
                         provenance[str(target)]={"context":item["context"],"value":f"{resolved}::{member.filename}"}
     # Search the index's recovery directory and named source folders for NPZs
     # whose paths were omitted from a JSON field but whose archive names are diagnostic.
-    search_roots=[zpath.parent,ROOT/"DQG13_A31_FAST_RECOVERY_20261219_052314",ROOT]
+    search_roots=[zpath.parent,ROOT/"DQG13_A31_FAST_RECOVERY_20261219_052314",
+        ROOT/"DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA",ROOT/"DQG_A31_R27_CANONICAL_TRANSPORT",
+        ROOT/"DQG13_R3_IndependentEntropy_v2"]
+    # Include only top-level A31-named directories. Avoid scanning unrelated Drive data.
+    try: search_roots.extend([p for p in ROOT.glob("*A31*") if p.is_dir()])
+    except OSError: pass
     seen={str(p.resolve()) for p in candidates if p.exists()}
-    for sr in search_roots:
+    inspected_archives=set()
+    for sr in dict.fromkeys(search_roots):
         if not sr.exists(): continue
         try:
             for p in sr.rglob("*.npz"):
@@ -122,8 +128,25 @@ def locate_amplitude(PhysicalAmplitudeArchive):
                 if sp in seen: continue
                 low=(str(p.parent)+" "+p.name).lower()
                 if any(t in low for t in ("amplitude","elastic","matrix_element","differential","scattering","21pair","21_pair","mij")):
-                    candidates.append(p); provenance[sp]={"context":"Drive filename inventory","value":sp}
+                    candidates.append(p); provenance[sp]={"context":"A31 source inventory","value":sp}
                     seen.add(sp)
+            for zp in sr.rglob("*.zip"):
+                zkey=str(zp.resolve())
+                if zkey in inspected_archives: continue
+                inspected_archives.add(zkey)
+                try:
+                    with zipfile.ZipFile(zp,"r") as archive:
+                        for member in archive.infolist():
+                            if not member.is_dir() and member.filename.lower().endswith(".npz"):
+                                low=(str(zp)+" "+member.filename).lower()
+                                if not any(t in low for t in ("amplitude","elastic","matrix_element","differential","scattering","21pair","21_pair","mij")):
+                                    continue
+                                target=OUT/f"inventory_{len(candidates)}_{Path(member.filename).name}"
+                                target.write_bytes(archive.read(member))
+                                candidates.append(target)
+                                provenance[str(target)]={"context":"A31 nested archive inventory","value":f"{zp}::{member.filename}"}
+                except (OSError,zipfile.BadZipFile) as exc:
+                    print("Archive inventory note:",zp,str(exc))
         except (OSError,PermissionError) as exc:
             print("Inventory note:",sr,str(exc))
     # Some manifest entries use a file id or an opaque key; print their related
