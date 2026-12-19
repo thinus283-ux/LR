@@ -81,7 +81,7 @@
     "Omega_D_h2": 0.114996732,
     "role": "single canonical source-fed cosmological abundance",
     "sampled": false,
-    "configuration": "A31_MCMC/config/dqg13_a31_fixed_density.yaml"
+    "configuration": "A31_MCMC/config/dqg13_a31_current_abundance.yaml"
   },
   "diagnostic_policy": {
     "preserve_original_arrays": true,
