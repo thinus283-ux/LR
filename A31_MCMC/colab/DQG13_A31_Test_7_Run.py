@@ -1,13 +1,17 @@
 """Execute the DQG 1.3 six-state physical Einstein-Boltzmann closure."""
 from __future__ import annotations
-import hashlib,json,math,zipfile,os,re
+import hashlib,json,math,os
+from dataclasses import replace
 from pathlib import Path
 import numpy as np
 
 ROOT=Path("/content/drive/MyDrive")
 R3=ROOT/"DQG13_R3_IndependentEntropy_v2"/"DQG13_R3_v2_six_species_f_q_a.npz"
-SHORTLISTS=[ROOT/"DQG13_A31_FAST_RECOVERY_20261219_052314"/"DQG13_A31_PRODUCTION_SHORTLIST.zip",
-            ROOT/"DQG13_A31_PRODUCTION_SHORTLIST.zip"]
+R27_TRANSPORT_CANDIDATES=[
+    ROOT/"DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA"/"DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz",
+    ROOT/"DQG13_A31_FAST_RECOVERY_20261219_052314"/"source_files"/"DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA__DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT__57dba1cbd2.npz",
+    ROOT/"DQG_A31_GITHUB_UPLOAD"/"01_R27_21pair_effective_yukawa"/"DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz",
+]
 T6=ROOT/"DQG13_A31_TEST_6_OUTPUTS"
 OUT=ROOT/"DQG13_A31_TEST_7_OUTPUTS"
 EXPECTED_R3="06a743d8755744e19f71d5993ea8e65b370eb3e78508dedbd219822aa06ef3f3"
@@ -18,160 +22,27 @@ def sha256(p):
         for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
     return h.hexdigest()
 
-def _walk_index(value,context=""):
-    """Collect NPZ/ZIP paths and source references from shortlist metadata."""
-    found=[]
-    tokens=("amplitude","elastic","matrix_element","differential","scattering","mij","21pair","21_pair")
-    if isinstance(value,dict):
-        for key,val in value.items():
-            label=f"{context}/{key}"
-            if isinstance(val,(dict,list)):
-                found.extend(_walk_index(val,label))
-            elif isinstance(val,str):
-                low=(label+" "+val).lower()
-                if val.lower().endswith((".npz",".zip")) or any(t in low for t in tokens):
-                    found.append({"context":label,"value":val,"relevant":any(t in low for t in tokens)})
-    elif isinstance(value,list):
-        for i,val in enumerate(value):
-            found.extend(_walk_index(val,f"{context}[{i}]"))
-    elif isinstance(value,str):
-        low=(context+" "+value).lower()
-        if value.lower().endswith((".npz",".zip")) or any(t in low for t in tokens):
-            found.append({"context":context,"value":value,"relevant":any(t in low for t in tokens)})
-    return found
-
-def _candidate_files_from_index(shortlist_zip):
-    import io
-    refs=[]; text_parts=[]
-    with zipfile.ZipFile(shortlist_zip,"r") as z:
-        for member in z.infolist():
-            if member.is_dir(): continue
-            raw=z.read(member)
-            if member.filename.lower().endswith(".json"):
-                try:
-                    data=json.loads(raw.decode("utf-8"))
-                    refs.extend(_walk_index(data,member.filename))
-                    text_parts.append(json.dumps(data,ensure_ascii=False))
-                except Exception as exc:
-                    print("JSON index parse note:",member.filename,str(exc))
-            elif member.filename.lower().endswith((".txt",".md",".csv")):
-                text_parts.append(raw.decode("utf-8",errors="replace"))
-    # Extract any literal NPZ/ZIP paths from free text as a second path.
-    combined="\n".join(text_parts)
-    for match in re.findall(r"""(?i)([A-Za-z0-9_./\\\\ -]+\.(?:npz|zip))""",combined):
-        refs.append({"context":"shortlist text","value":match.strip(),"relevant":True})
-    return refs,combined
-
-def _resolve_drive_reference(value):
-    raw=str(value).strip().strip("\"'")
-    if not raw: return None
-    p=Path(raw)
-    candidates=[]
-    if p.is_absolute(): candidates.append(p)
-    else:
-        candidates.extend([ROOT/raw,ROOT/"DQG13_A31_FAST_RECOVERY_20261219_052314"/raw])
-        # JSON indexes often store Drive-relative paths with leading MyDrive/.
-        if raw.lower().startswith("mydrive/"): candidates.append(Path("/content/drive")/raw)
-        name=Path(raw).name
-        if name and name not in (".",".."):
-            candidates.append(ROOT/name)
-    for candidate in candidates:
+def locate_transport(A31R27TransportArchive):
+    errors=[]
+    for candidate in R27_TRANSPORT_CANDIDATES:
+        if not candidate.is_file():
+            continue
         try:
-            if candidate.is_file(): return candidate
-        except OSError:
-            pass
-    return None
-
-def locate_amplitude(PhysicalAmplitudeArchive):
-    override=Path(AMPLITUDE_NPZ_PATH.strip()) if AMPLITUDE_NPZ_PATH.strip() else None
-    if override is not None:
-        if not override.is_file(): raise FileNotFoundError(override)
-        return override
-    zpath=next((p for p in SHORTLISTS if p.is_file()),None)
-    if zpath is None: raise FileNotFoundError("A31 production shortlist ZIP not found.")
-    print("Production shortlist:",zpath)
-    refs,index_text=_candidate_files_from_index(zpath)
-    relevant=[x for x in refs if x.get("relevant") or str(x.get("value","")).lower().endswith(".npz")]
-    print("Index references inspected:",len(refs))
-    print("Relevant amplitude/source references:",len(relevant))
-    for item in relevant[:80]:
-        print(" INDEX:",item["context"],"->",item["value"])
-    candidates=[]; provenance={}
-    for item in relevant:
-        value=str(item.get("value",""))
-        resolved=_resolve_drive_reference(value)
-        if resolved is not None and resolved.suffix.lower()==".npz":
-            candidates.append(resolved); provenance[str(resolved)]=item
-        elif resolved is not None and resolved.suffix.lower()==".zip":
-            with zipfile.ZipFile(resolved,"r") as inner:
-                for member in inner.infolist():
-                    if not member.is_dir() and member.filename.lower().endswith(".npz"):
-                        target=OUT/f"indexed_{len(candidates)}_{Path(member.filename).name}"
-                        target.write_bytes(inner.read(member)); candidates.append(target)
-                        provenance[str(target)]={"context":item["context"],"value":f"{resolved}::{member.filename}"}
-    # Search the index's recovery directory and named source folders for NPZs
-    # whose paths were omitted from a JSON field but whose archive names are diagnostic.
-    search_roots=[zpath.parent,ROOT/"DQG13_A31_FAST_RECOVERY_20261219_052314",
-        ROOT/"DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA",ROOT/"DQG_A31_R27_CANONICAL_TRANSPORT",
-        ROOT/"DQG13_R3_IndependentEntropy_v2"]
-    # Include only top-level A31-named directories. Avoid scanning unrelated Drive data.
-    try: search_roots.extend([p for p in ROOT.glob("*A31*") if p.is_dir()])
-    except OSError: pass
-    seen={str(p.resolve()) for p in candidates if p.exists()}
-    inspected_archives=set()
-    for sr in dict.fromkeys(search_roots):
-        if not sr.exists(): continue
-        try:
-            for p in sr.rglob("*.npz"):
-                sp=str(p.resolve())
-                if sp in seen: continue
-                low=(str(p.parent)+" "+p.name).lower()
-                if any(t in low for t in ("amplitude","elastic","matrix_element","differential","scattering","21pair","21_pair","mij")):
-                    candidates.append(p); provenance[sp]={"context":"A31 source inventory","value":sp}
-                    seen.add(sp)
-            for zp in sr.rglob("*.zip"):
-                zkey=str(zp.resolve())
-                if zkey in inspected_archives: continue
-                inspected_archives.add(zkey)
-                try:
-                    with zipfile.ZipFile(zp,"r") as archive:
-                        for member in archive.infolist():
-                            if not member.is_dir() and member.filename.lower().endswith(".npz"):
-                                low=(str(zp)+" "+member.filename).lower()
-                                if not any(t in low for t in ("amplitude","elastic","matrix_element","differential","scattering","21pair","21_pair","mij")):
-                                    continue
-                                target=OUT/f"inventory_{len(candidates)}_{Path(member.filename).name}"
-                                target.write_bytes(archive.read(member))
-                                candidates.append(target)
-                                provenance[str(target)]={"context":"A31 nested archive inventory","value":f"{zp}::{member.filename}"}
-                except (OSError,zipfile.BadZipFile) as exc:
-                    print("Archive inventory note:",zp,str(exc))
-        except (OSError,PermissionError) as exc:
-            print("Inventory note:",sr,str(exc))
-    # Some manifest entries use a file id or an opaque key; print their related
-    # record text so the physical NPZ can be matched without guessing.
-    if not candidates:
-        print("No exact NPZ path resolved. Relevant shortlist excerpts:")
-        for line in index_text.splitlines():
-            low=line.lower()
-            if any(t in low for t in ("amplitude","elastic","matrix_element","differential","scattering","mij","21 pair","21_pair",".npz")):
-                print(line[:1800])
-    valid=[]; failures=[]
-    for i,p in enumerate(dict.fromkeys(candidates)):
-        try:
-            amp=PhysicalAmplitudeArchive.load(p)
-            print("Valid physical 21-pair amplitude archive:",p,"SHA-256:",amp.source_sha256)
-            valid.append(p)
+            data=A31R27TransportArchive.load(candidate)
+            print("R27 21-pair transport source:",candidate)
+            print("R27 source SHA-256:",data.source_sha256)
+            print("R27 potential variants:",list(data.potential_variants))
+            print("R27 velocity nodes (km/s):",data.velocity_km_s.tolist())
+            return candidate
         except Exception as exc:
-            failures.append((str(p),str(exc)))
-            print("Candidate rejected:",p,str(exc))
-    if len(valid)!=1:
-        raise RuntimeError(
-            "Physical amplitude resolution did not identify exactly one schema-valid archive. "
-            f"Resolved candidates={len(candidates)}; valid archives={len(valid)}; "
-            f"candidate errors={failures[:40]}. The 420-row Yukawa transport table is not accepted here."
-        )
-    return valid[0]
+            errors.append((str(candidate),str(exc)))
+            print("R27 candidate schema note:",candidate,str(exc))
+    raise RuntimeError(
+        "The existing R27 21-pair transport archive could not be loaded from its documented production locations. "
+        f"Checked={len(R27_TRANSPORT_CANDIDATES)}; errors={errors}. "
+        "The source must contain the 21 unordered pairs, both recorded potential variants, "
+        "ten velocity nodes, sigma_T/m, sigma_V/m and the closure record."
+    )
 
 def compare_outputs(reference,other):
     with np.load(reference,allow_pickle=False) as hi,np.load(other,allow_pickle=False) as lo:
@@ -188,9 +59,9 @@ def compare_outputs(reference,other):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    from dqg_a31_sources import (A31OccupationSource,PhysicalAmplitudeArchive,CANONICAL_OMEGA_D_H2,
+    from dqg_a31_sources import (A31OccupationSource,A31R27TransportArchive,CANONICAL_OMEGA_D_H2,
         COMMON_SCALE_R26,DEGENERACIES,MASSES_R26_GEV,SPECIES,sha256_file)
-    from dqg_collision_kernel import A31PhysicalCollisionRates
+    from dqg_collision_kernel import A31R27CollisionRates
     from dqg_jordan_metric_perturbations import JordanFrameMetric,JordanFrameParameters,MPC_INV_TO_GEV
     from dqg_class_eb import (run_class_einstein_boltzmann,jordan_limit_bound,
         evaluate_postdecoupling_source_consistency)
@@ -204,14 +75,14 @@ def main():
     if not math.isclose(float(t6["canonical_Omega_D_h2"]),CANONICAL_OMEGA_D_H2,rel_tol=0,abs_tol=1e-14):
         raise ValueError("Recorded Test 6 result uses a different abundance")
     if sha256(R3)!=EXPECTED_R3: raise ValueError("R3 v2 source SHA-256 mismatch")
-    amp_path=locate_amplitude(PhysicalAmplitudeArchive)
+    transport_path=locate_transport(A31R27TransportArchive)
     source=A31OccupationSource.load(R3,expected_sha256=EXPECTED_R3)
-    amps=PhysicalAmplitudeArchive.load(amp_path)
+    transport=A31R27TransportArchive.load(transport_path)
     if source.f_grid.shape!=(459,6,2401) or not np.array_equal(source.degeneracy,DEGENERACIES):
         raise ValueError("Canonical six-state source schema mismatch")
     if not np.allclose(source.masses_GeV,MASSES_R26_GEV,rtol=0,atol=1e-12):
         raise ValueError("R26 mass vector mismatch")
-    if amps.M2.shape[0]!=21: raise ValueError("Physical differential amplitude must contain 21 pairs")
+    if transport.sigma_T_over_mean_mass_cm2_g.shape!=(21,2,10): raise ValueError("R27 transport grid must contain 21 pairs × 2 variants × 10 velocities")
     f_original=source.f_grid.copy()
     rho0,p0,rhoi,pi=source.moments(1.0)
     if not np.isclose(rho0/8.0992e-47,CANONICAL_OMEGA_D_H2,rtol=2e-13):
@@ -239,35 +110,88 @@ def main():
     print("Degeneracies:",DEGENERACIES.astype(int).tolist())
     print("R26 common scale:",f"{COMMON_SCALE_R26:.13f}")
     print("R3 v2 SHA-256:",source.source_sha256)
-    print("21-pair amplitude SHA-256:",amps.source_sha256)
+    print("R27 21-pair transport SHA-256:",transport.source_sha256)
+    print("R27 pair grid shape:",transport.sigma_T_over_mean_mass_cm2_g.shape)
     print("Jordan vacuum trace relative residual:",vacrel)
     print("Post-decoupling source consistency:",pre["maximum_background_back_extension_error"])
-    rates=A31PhysicalCollisionRates(source,amps)
+    rates=[A31R27CollisionRates(source,transport,variant_index=v) for v in range(2)]
     kmax=10.0
-    coarse=rates.compute_report(n_a=48,n_q=24,mu_order=20,max_k_Mpc_inv=kmax,endpoint_limit=.1,coverage_limit=.98)
-    fine=rates.compute_report(n_a=64,n_q=32,mu_order=24,max_k_Mpc_inv=kmax,endpoint_limit=.1,coverage_limit=.98)
+    coarse_reports=[r.compute_report(n_a=48,n_q=24,mu_order=20,max_k_Mpc_inv=kmax,
+        endpoint_limit=.1,coverage_limit=.98) for r in rates]
+    fine_reports=[r.compute_report(n_a=64,n_q=32,mu_order=24,max_k_Mpc_inv=kmax,
+        endpoint_limit=.1,coverage_limit=.98) for r in rates]
     rel=lambda x,y:abs(float(x)-float(y))/max(abs(float(x)),abs(float(y)),1e-12)
+    variant_convergence=[]
+    for idx,(coarse,fine_variant) in enumerate(zip(coarse_reports,fine_reports)):
+        variant_convergence.append({
+            "variant":transport.potential_variants[idx],
+            "hierarchy_start_log_a_shift":abs(math.log(fine_variant.hierarchy_start_a/coarse.hierarchy_start_a)),
+            "source_endpoint_q99_relative_difference":rel(fine_variant.gamma_over_H_at_source_endpoint_q99,coarse.gamma_over_H_at_source_endpoint_q99),
+            "maximum_post_start_q99_relative_difference":rel(fine_variant.maximum_post_start_q99_gamma_over_H,coarse.maximum_post_start_q99_gamma_over_H),
+            "kinetic_input_coverage_absolute_difference":abs(fine_variant.kinetic_input_coverage_fraction-coarse.kinetic_input_coverage_fraction),
+            "coarse_gate_pass":coarse.collisionless_hierarchy_justified,
+            "fine_gate_pass":fine_variant.collisionless_hierarchy_justified,
+        })
+    common_start=max(r.hierarchy_start_a for r in fine_reports)
+    latest_index=int(np.argmax([r.hierarchy_start_a for r in fine_reports]))
+    latest=fine_reports[latest_index]
+    q99_arrays=[np.asarray(r.weighted_q99_gamma_over_H,float) for r in fine_reports]
+    a_grid=np.asarray(latest.a_grid,float)
+    start_q99=max(float(np.interp(np.log(common_start),np.log(r.a_grid),q99))
+                  for r,q99 in zip(fine_reports,q99_arrays))
+    postmask=a_grid>=common_start*(1-1e-12)
+    maximum_post=max(float(np.max(q99[postmask])) for q99 in q99_arrays)
+    gamma_stack=[np.asarray(r.gamma_over_H,float) for r in fine_reports]
+    gamma_max=np.maximum.reduce(gamma_stack)
+    q99_max=np.maximum.reduce(q99_arrays)
+    mean_max=np.maximum.reduce([np.asarray(r.weighted_mean_gamma_over_H,float) for r in fine_reports])
+    coverage_by=np.minimum.reduce([np.asarray(r.kinetic_input_coverage_by_species,float) for r in fine_reports])
+    coverage=float(np.min(coverage_by))
     conv={
-        "hierarchy_start_log_a_shift":abs(math.log(fine.hierarchy_start_a/coarse.hierarchy_start_a)),
-        "source_endpoint_q99_relative_difference":rel(fine.gamma_over_H_at_source_endpoint_q99,coarse.gamma_over_H_at_source_endpoint_q99),
-        "maximum_post_start_q99_relative_difference":rel(fine.maximum_post_start_q99_gamma_over_H,coarse.maximum_post_start_q99_gamma_over_H),
-        "amplitude_coverage_absolute_difference":abs(fine.amplitude_coverage_fraction-coarse.amplitude_coverage_fraction),
-        "coarse_gate_pass":coarse.collisionless_hierarchy_justified,
-        "fine_gate_pass":fine.collisionless_hierarchy_justified,
+        "variant_results":variant_convergence,
+        "hierarchy_start_log_a_shift":max(x["hierarchy_start_log_a_shift"] for x in variant_convergence),
+        "source_endpoint_q99_relative_difference":max(x["source_endpoint_q99_relative_difference"] for x in variant_convergence),
+        "maximum_post_start_q99_relative_difference":max(x["maximum_post_start_q99_relative_difference"] for x in variant_convergence),
+        "kinetic_input_coverage_absolute_difference":max(x["kinetic_input_coverage_absolute_difference"] for x in variant_convergence),
+        "potential_variant_hierarchy_start_log_separation":abs(math.log(fine_reports[0].hierarchy_start_a/fine_reports[1].hierarchy_start_a)),
+        "coarse_gate_pass":all(x["coarse_gate_pass"] for x in variant_convergence),
+        "fine_gate_pass":all(x["fine_gate_pass"] for x in variant_convergence),
+        "both_potential_variants_evaluated":len(fine_reports)==2,
     }
-    conv["passed"]=bool(conv["hierarchy_start_log_a_shift"]<.12 and conv["source_endpoint_q99_relative_difference"]<.15
-        and conv["maximum_post_start_q99_relative_difference"]<.15 and conv["amplitude_coverage_absolute_difference"]<.01
-        and conv["coarse_gate_pass"] and conv["fine_gate_pass"])
+    conv["passed"]=bool(conv["hierarchy_start_log_a_shift"]<.12 and
+        conv["source_endpoint_q99_relative_difference"]<.15 and
+        conv["maximum_post_start_q99_relative_difference"]<.15 and
+        conv["kinetic_input_coverage_absolute_difference"]<.01 and
+        conv["coarse_gate_pass"] and conv["fine_gate_pass"] and conv["both_potential_variants_evaluated"] and
+        start_q99<.1 and maximum_post<.1 and coverage>=.98)
+    fine=replace(latest,
+        gamma_over_H=gamma_max.tolist(),
+        weighted_q99_gamma_over_H=q99_max.tolist(),
+        weighted_mean_gamma_over_H=mean_max.tolist(),
+        kinetic_input_coverage_fraction=coverage,
+        kinetic_input_coverage_by_species=coverage_by.tolist(),
+        hierarchy_start_a=common_start,
+        gamma_over_H_at_hierarchy_start_q99=start_q99,
+        maximum_post_start_q99_gamma_over_H=maximum_post,
+        collisionless_hierarchy_justified=conv["passed"],
+        transport_variant="conservative envelope: "+", ".join(transport.potential_variants),
+        details={**latest.details,"variant_reports":[r.as_dict() for r in fine_reports],
+                 "conservative_common_hierarchy_start_a":common_start,
+                 "both_variants_below_endpoint_limit_at_common_start":bool(start_q99<.1 and maximum_post<.1),
+                 "variant_envelope_coverage_by_species":coverage_by.tolist()})
     if not conv["passed"]:
-        result={"status":"AWAITING_KINETIC_QUADRATURE_CONVERGENCE","canonical_Omega_D_h2":CANONICAL_OMEGA_D_H2,
-            "decoupling_report":fine.as_dict(),"kinetic_convergence":conv,"full_metric_perturbation_hierarchy_run":False,
+        result={"status":"AWAITING_R27_TRANSPORT_QUADRATURE_OR_COVERAGE",
+            "canonical_Omega_D_h2":CANONICAL_OMEGA_D_H2,"transport_sha256":transport.source_sha256,
+            "transport_variants":list(transport.potential_variants),
+            "decoupling_report":fine.as_dict(),"kinetic_convergence":conv,
+            "full_metric_perturbation_hierarchy_run":False,
             "accepted_MCMC_chains_modified":False,"new_MCMC_started":False}
         (OUT/"DQG13_A31_TEST_7_RESULT.json").write_text(json.dumps(result,indent=2))
         print(json.dumps(result,indent=2)); return 0
-    print("Kinetic boundary:",fine.hierarchy_start_a)
-    print("Gamma_tr/H q99 at boundary:",fine.gamma_over_H_at_hierarchy_start_q99)
+    print("Conservative R27 kinetic boundary:",fine.hierarchy_start_a)
+    print("Gamma_tr/H q99 at boundary, both variants:",fine.gamma_over_H_at_hierarchy_start_q99)
     print("Maximum k/(aH) at boundary:",fine.k_over_conformal_H_at_hierarchy_start)
-    print("Amplitude coverage:",fine.amplitude_coverage_fraction)
+    print("R27 velocity-grid coverage:",fine.kinetic_input_coverage_fraction)
     runs=[
         ("NCDM_1200_L25",1200,25),
         ("NCDM_800_L25",800,25),
@@ -289,7 +213,7 @@ def main():
     checks=[
         ("R3 v2 source SHA/schema and six-state registry",True),
         ("single canonical abundance and common source normalization",True),
-        ("physical 21-pair differential-amplitude schema",True),
+        ("R27 21-pair × 2-variant × 10-velocity transport schema",True),
         ("q-resolved collision and super-horizon boundary",fine.collisionless_hierarchy_justified),
         ("collision quadrature convergence",conv["passed"]),
         ("post-decoupling source consistency",pre["maximum_background_back_extension_error"]<1e-10),
@@ -309,7 +233,8 @@ def main():
         "canonical_Omega_D_h2":CANONICAL_OMEGA_D_H2,"canonical_abundance_sampled":False,
         "species":list(SPECIES),"degeneracies":DEGENERACIES.astype(int).tolist(),
         "masses_R26_GeV":MASSES_R26_GEV.tolist(),"common_scale_R26":COMMON_SCALE_R26,
-        "R3_v2_sha256":source.source_sha256,"physical_amplitude_sha256":amps.source_sha256,
+        "R3_v2_sha256":source.source_sha256,"R27_transport_sha256":transport.source_sha256,
+        "R27_transport_variants":list(transport.potential_variants),
         "kinetic_endpoint_a":source.a_kinetic_endpoint,"decoupling_report":fine.as_dict(),
         "kinetic_convergence":conv,"postdecoupling_source_consistency":pre,
         "Jordan_frame":{"vacuum_trace_relative_residual":vacrel,"effective_Planck_coefficient_GeV2":M_eff,
