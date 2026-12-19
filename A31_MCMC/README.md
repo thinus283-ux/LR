@@ -18,14 +18,37 @@ Start from a fresh Google Colab runtime, open `colab/DQG13_A31_MCMC_Run.py`, and
 
 The recovered six-state Cobaya component remains an aggregate moment-shape bridge. It does not load the separate R3 occupation-grid NPZ or the complete 21-pair physical amplitude/transport inputs. The production runner stays fail-closed until those physical inputs and the source-fed cosmology implementation are connected. See `INPUTS.md` for exact scope.
 
-## Colab execution order
+## Source setup and validation sequence
 
-1. Run `colab/DQG13_A31_Bridge_Preflight.ipynb`.
-2. Run `colab/DQG13_A31_Test_2_Drive_Source_Sync.ipynb` to transfer the specifically relevant original Drive sources and numerical inputs with SHA-256 verification.
-3. Run `colab/DQG13_A31_Test_3_R3_GitHub_Source_Integrity.ipynb` and `colab/DQG13_A31_Test_4_R27_Transport_Integrity.ipynb` for the committed R3 source records and exact R27 transport files.
-4. Run `colab/DQG13_A31_Test_5_EB_Background_Source_Preflight.ipynb` to reconstruct the R3 v2 phase-space moments and build the one fixed-density six-state background source.
-5. Run `colab/DQG13_A31_Test_6_EB_Perturbation_Operator_Preflight.ipynb` for common-scale background conservation and the R27 linear kinetic-operator structure. **Recorded result: 23 passed, 0 review items.**
-6. Run `colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb`. The 19 December execution returned 3 passed checks and 3 review items: Test 6 handoff, R3/R27 hashes and R3 v2 schema passed; the separate physical amplitude archive was not located in the targeted search, and the Jordan-frame metric and source-selected hierarchy modules were not present. See `source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md`.
-7. Complete the physical amplitude source handoff and implement/execute the metric-coupled six-state Einstein–Boltzmann hierarchy. Only after its numerical closure checks pass may the production source manifest be advanced and a new Cobaya/CAMB inference considered. Earlier accepted chains remain untouched.
+### Source-transfer utility (not a validation test)
 
-Tests 5 and 6 are source/background and kinetic-operator preflights. Test 7 is the final A31 physical source-to-metric Einstein–Boltzmann closure gate; it must not report completion unless the physical differential-amplitude input and full hierarchy are actually executed.
+When original Drive source files need to be copied into the repository, run
+`colab/A31_DRIVE_TO_GITHUB_SYNC_FRESH.ipynb`. It uses the committed
+`colab/A31_DRIVE_TO_GITHUB_SYNC.py` utility to copy matching source material,
+preserve original Drive files, record source paths and SHA-256 hashes, and push
+the archive to GitHub. This transfer operation is setup/ingestion work; it is
+not counted as one of the DQG scientific tests.
+
+### Scientific validation notebooks
+
+1. `colab/DQG13_A31_Bridge_Preflight.ipynb` — checks the fixed canonical density,
+   six-state order, degeneracies, R26 common-scale masses and derived background
+   quantities. It does not start MCMC.
+2. **Test 3:** `colab/DQG13_A31_Test_3_R3_GitHub_Source_Integrity.ipynb` —
+   verifies the committed R3 source records and metadata.
+3. **Test 4:** `colab/DQG13_A31_Test_4_R27_Transport_Integrity.ipynb` —
+   verifies the exact R27 transport files, 420-row table and matrix dimensions.
+4. **Test 5:** `colab/DQG13_A31_Test_5_EB_Background_Source_Preflight.ipynb` —
+   reconstructs the R3 v2 moments and builds one fixed-density six-state source.
+5. **Test 6:** `colab/DQG13_A31_Test_6_EB_Perturbation_Operator_Preflight.ipynb` —
+   checks common-scale background conservation and the linear kinetic operator.
+   **Recorded result: 23 passed, 0 review items.**
+6. **Test 7:** `colab/DQG13_A31_Test_7_Source_Selected_Einstein_Boltzmann_Closure.ipynb` —
+   checks the physical amplitude source and the DQG Jordan-frame metric/hierarchy
+   implementation. The supplied execution record has 3 passed checks and 3
+   review items; full metric-coupled integration is not yet closed.
+
+Complete the physical amplitude source handoff and the metric-coupled six-state
+Einstein–Boltzmann hierarchy before advancing the production source manifest or
+starting a new canonical-A31 inference. Previously accepted MCMC chains remain
+untouched.
