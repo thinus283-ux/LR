@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
 """Preflight and four-chain runner for DQG 1.3 A31 in Google Colab."""
 from __future__ import annotations
-import argparse, math, os, shutil, subprocess, sys
+import argparse, hashlib, json, math, os, shutil, subprocess, sys
+from datetime import datetime, timezone
 from pathlib import Path
 import yaml
 
 CANONICAL_OMEGA_D_H2 = 0.1149967320
+
+def write_run_manifest(run_dir: Path, status: str, **updates) -> None:
+    path = run_dir / "run_manifest.json"
+    payload = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    payload.update(updates)
+    payload["status"] = status
+    payload["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
 
 def parse_args():
     p = argparse.ArgumentParser()
@@ -21,7 +30,14 @@ def make_config(repo_root: Path, run_dir: Path, packages_path: Path) -> Path:
     info = yaml.safe_load(src.read_text(encoding="utf-8"))
     omega = float(info["params"]["omega_D_kin"]["value"])
     if not math.isclose(omega, CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14):
-        raise RuntimeError(f"Unexpected DQG abundance in YAML: {omega:.12f}")
+        raise RuntimeError(
+            f"Unexpected DQG 1.3 abundance in YAML: {omega:.12f}; "
+            f"expected {CANONICAL_OMEGA_D_H2:.10f}"
+        )
+    if info["params"].get("omch2", {}).get("derived") is not True:
+        raise RuntimeError("CAMB omch2 must be derived from the fixed DQG abundance.")
+    if "omega_D_kin" in info.get("sampler", {}).get("mcmc", {}).get("params", {}):
+        raise RuntimeError("omega_D_kin must remain fixed and must not be sampled.")
     info["packages_path"] = str(packages_path)
     info["output"] = str(run_dir / "dqg13_a31_fixed_density")
     info["force"] = False
@@ -31,6 +47,39 @@ def make_config(repo_root: Path, run_dir: Path, packages_path: Path) -> Path:
     run_dir.mkdir(parents=True, exist_ok=False)
     generated = run_dir / "dqg13_a31_fixed_density.runtime.yaml"
     generated.write_text(yaml.safe_dump(info, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+    archive_manifest = repo_root / "source_archive" / "SOURCE_ARCHIVE_MANIFEST.json"
+    run_record = {
+        "theory": "Dark Quantum Gravity 1.3",
+        "run_scope": "A31 fixed-density Cobaya/CAMB MCMC",
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "fixed_abundance": {
+            "parameter": "omega_D_kin",
+            "symbol": "Omega_D h^2",
+            "value": CANONICAL_OMEGA_D_H2,
+            "sampled": False,
+        },
+        "CAMB_input": {
+            "parameter": "omch2",
+            "source": "derived from omega_D_kin",
+            "expected_value": CANONICAL_OMEGA_D_H2,
+        },
+        "chain_count": 4,
+        "historical_chain_policy": "Do not resume, overwrite or mix the preserved DQG 1.2 chains.",
+        "source_config": str(src.relative_to(repo_root)),
+        "source_config_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+        "runtime_config": generated.name,
+        "runtime_config_sha256": hashlib.sha256(generated.read_bytes()).hexdigest(),
+        "source_archive_manifest_sha256": (
+            hashlib.sha256(archive_manifest.read_bytes()).hexdigest()
+            if archive_manifest.is_file() else None
+        ),
+        "status": "configuration_prepared",
+    }
+    (run_dir / "run_manifest.json").write_text(
+        json.dumps(run_record, indent=2, sort_keys=True) + "\\n",
+        encoding="utf-8",
+    )
     return generated
 
 def run_preflight(config_path: Path, source_dir: Path) -> None:
@@ -58,10 +107,22 @@ def run_preflight(config_path: Path, source_dir: Path) -> None:
             raise RuntimeError(f"Preflight posterior is not finite: {logpost}")
         if "omega_D_kin" in sampled_keys:
             raise RuntimeError("omega_D_kin must remain fixed, not sampled")
+        derived = dict(zip(model.output_params, result.derived))
+        if "omch2" not in derived:
+            raise RuntimeError("The Cobaya bridge did not return the derived CAMB omch2 input.")
+        camb_omch2 = float(derived["omch2"])
+        if not math.isclose(
+            camb_omch2, CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-12
+        ):
+            raise RuntimeError(
+                f"CAMB omch2={camb_omch2:.12f} does not match the canonical "
+                f"abundance {CANONICAL_OMEGA_D_H2:.10f}"
+            )
         print("A31 likelihood preflight posterior:", logpost)
         print("Fixed Omega_D h^2:", f"{CANONICAL_OMEGA_D_H2:.10f}")
+        print("CAMB omch2:", f"{camb_omch2:.10f}")
         print("MCMC sampled parameters:", ", ".join(sampled_keys))
-        print("Derived values:", dict(zip(model.output_params, result.derived)))
+        print("Derived values:", derived)
     finally:
         model.close()
 
@@ -95,7 +156,8 @@ def main():
             "The A31 source archive is present, but the physical six-species amplitudes, "
             "phase-space inputs, collision/transport source and cosmology implementation "
             "have not yet been connected to the production Cobaya/CAMB theory. "
-            "Do not run MCMC with the current six-state moment bridge."
+            "The current fixed-abundance configuration is ready, but production MCMC "
+            "must wait for that physical source-fed integration."
         )
     source_dir = repo_root / "src"
     run_dir = Path(a.run_dir).resolve()
@@ -107,11 +169,22 @@ def main():
     config = make_config(repo_root, run_dir, packages_path)
     print("Runtime YAML:", config)
     print("New run directory:", run_dir)
-    run_preflight(config, source_dir)
-    print("A31 likelihood preflight PASSED")
-    if a.execute:
-        run_mpi(config, a.chains, source_dir)
-        print("Four-chain Cobaya execution returned.")
+    print("Canonical Omega_D h^2:", f"{CANONICAL_OMEGA_D_H2:.10f}")
+    print("Run manifest:", run_dir / "run_manifest.json")
+    try:
+        run_preflight(config, source_dir)
+        write_run_manifest(run_dir, "preflight_passed")
+        print("A31 likelihood preflight PASSED")
+        if a.execute:
+            write_run_manifest(run_dir, "running")
+            run_mpi(config, a.chains, source_dir)
+            write_run_manifest(run_dir, "completed")
+            print("Four-chain Cobaya execution returned.")
+        else:
+            print("Preflight passed. No MCMC chain was started.")
+    except Exception as exc:
+        write_run_manifest(run_dir, "execution_error", error=str(exc))
+        raise
 
 if __name__ == "__main__":
     main()
