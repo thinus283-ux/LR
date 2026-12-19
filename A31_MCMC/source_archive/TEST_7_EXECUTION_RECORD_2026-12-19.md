@@ -80,3 +80,16 @@ The Test 7 notebook refreshes the current repository checkout before execution, 
 This is code and source-resolution verification. It is not the physical six-state hierarchy run. The supplied production-shortlist ZIP contained only `A31_PRODUCTION_SHORTLIST.json` and `A31_PRODUCTION_SHORTLIST.txt`; no differential-amplitude NPZ was a direct archive member. The updated runner follows any exact archive paths recorded in those index files on the next Colab execution.
 
 **Physical execution remains pending** until the resolver identifies exactly one actual 21-pair spin-averaged differential-amplitude archive and the resulting CLASS hierarchy completes its 13 physical closure checks. No abundance or accepted MCMC chain was changed.
+
+
+## Corrected Test 7 input and kinetic-rate path
+
+The first Test 7 runner required an s,cos(theta)-resolved 21-block differential-amplitude file. The supplied production archive contains the R3 occupation candidates, the two R27 transport packages, and unrelated NPZ candidates, but does not contain that specific differential-amplitude schema. Treating every indexed NPZ path as an amplitude candidate caused the occupation arrays and other data products to be rejected in turn.
+
+The runner has therefore been changed to use the already-recorded R27 input at DQG_A31_R27_21PAIR_EFFECTIVE_YUKAWA/DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz. It validates all 21 unordered pairs, both potential variants, ten relative-velocity nodes, sigma_T/m, sigma_V/m, the canonical six-state degeneracies and mass convention, and the archive closure record. The collision kernel uses sigma_V for identical-state pairs and sigma_T for mixed pairs, converts the stored cross-section-per-mass values to natural units using the pair mean rest mass, and evaluates the relativistic invariant relative speed against the stored velocity grid.
+
+Both potential variants are evaluated separately. The later valid decoupling boundary is used as the common start for the collisionless CLASS hierarchy; the combined gate also checks velocity-grid coverage for both variants. The R3 v2 source array, canonical abundance, and accepted MCMC records remain unchanged.
+
+Automated verification: GitHub Actions run 136 (50503666217) passed all 14 repository-integrity checks. The R27 transport reader, two-variant six-species rate calculation, exact source paths, CLASS PSD writer, and Jordan-frame numerical contracts passed the synthetic unit suite. This does not yet represent a physical Colab CLASS result.
+
+Physical run status: pending the next Colab execution with the corrected R27 transport input. This execution will report the numerical decoupling boundary and velocity-grid coverage before starting the three CLASS hierarchy comparisons. The R27 effective transport table is the kinetic input used here; this record does not relabel it as a differential-amplitude calculation.
