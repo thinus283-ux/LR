@@ -81,6 +81,13 @@ def run_all():
             assert ratio.shape==(6,8) and csp.shape==(6,) and np.all(np.isfinite(ratio)) and np.all(ratio>=0)
             assert 0<=cov<=1 and np.all((csp>=0)&(csp<=1))
             assert np.all(rates.sigma_transport_GeV2(0,1,qn*0+1000)>0)
+            report=rates.compute_report(n_a=12,n_q=8,mu_order=8,max_k_Mpc_inv=.2,
+                endpoint_limit=.1,coverage_limit=.98)
+            assert report.transport_sha256==r27.source_sha256
+            assert report.transport_variant==r27.potential_variants[variant]
+            assert report.source_kinetic_endpoint_a==src.a_kinetic_endpoint
+            coverage_history=np.asarray(report.details["coverage_by_species_history"])
+            assert coverage_history.shape==(len(report.a_grid),6)
         bundle=write_class_psd_files(src,tmp/"class_psd",a_ini=src.a_kinetic_endpoint,
             class_background_initial_a=src.a_kinetic_endpoint)
         assert len(bundle.psd_files)==6 and bundle.common_distribution_normalization>0
@@ -101,6 +108,9 @@ def run_all():
         compatibility=evaluate_postdecoupling_source_consistency(src,hierarchy_start_a=src.a_kinetic_endpoint,samples=18)
         assert compatibility["sample_count"]>=18 and compatibility["maximum_background_back_extension_error"]<1e-10
         test_runner_uses_exact_r27_transport_paths()
+        class_source=(Path(__file__).resolve().parents[1]/"A31_MCMC/src/dqg_class_eb.py").read_text(encoding="utf-8")
+        assert '"background_compatibility":post' in class_source
+        assert '"background_compatibility":pre' not in class_source
         snapshots=[]; kh=np.asarray([.001,.01,.1,1.,10.])
         for a in np.geomspace(src.a_kinetic_endpoint,1,5):
             tr={"k (h/Mpc)":kh,"phi":np.full_like(kh,1e-5),"psi":np.full_like(kh,1e-5),"d_b":np.full_like(kh,1e-5)}
