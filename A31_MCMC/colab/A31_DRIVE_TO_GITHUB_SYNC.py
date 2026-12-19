@@ -10,11 +10,12 @@ REPO_URL = "https://github.com/thinus283-ux/LR.git"
 BRANCH = "dqg-1.3-revision-27"
 MAX_FILES = 18000
 MAX_DEPTH = 8
-MAX_FILE_BYTES = 95_000_000
-MAX_ZIP_MEMBER = 80_000_000
-MAX_ZIP_TOTAL = 600_000_000
+MAX_FILE_BYTES = 1_900_000_000
+MAX_ZIP_MEMBER = 500_000_000
+MAX_ZIP_TOTAL = 3_000_000_000
+LFS_THRESHOLD = 40 * 1024 * 1024
 TEXT = {".py",".ipynb",".yaml",".yml",".json",".toml",".ini",".cfg",".md",".txt",".csv",".dat",".sh"}
-BINARY = {".npz",".npy",".h5",".hdf5",".mat",".bin"}
+BINARY = {".npz",".npy",".h5",".hdf5",".mat",".bin",".pkl",".pickle",".pt",".pth",".parquet",".db",".sqlite",".tfrecord"}
 ALLOWED = TEXT | BINARY
 FOLDER_TERMS = ("dqg","pqct","a31","r3","r27","dark_quantum","dark quantum","colab notebooks")
 TERMS = ("dqg","pqct","a31","r3","r27","six_species","six species","glueball",
@@ -83,8 +84,12 @@ def main():
         shutil.rmtree(work)
     work.mkdir()
     repo = work / "LR"
-    print("[3/6] Clone GitHub branch", flush=True)
+    print("[3/7] Install Git LFS and clone GitHub branch", flush=True)
+    run(["apt-get","update","-qq"])
+    run(["apt-get","install","-y","-qq","git-lfs"])
+    run(["git","lfs","install"])
     run(["git","clone","--depth","1","--branch",BRANCH,REPO_URL,repo])
+    run(["git","lfs","install"],cwd=repo)
     archive = repo / "A31_MCMC" / "source_archive" / "drive_material"
     archive.mkdir(parents=True, exist_ok=True)
 
@@ -200,7 +205,7 @@ def main():
         if scanned % 250 == 0:
             print(f"  scanned {scanned:,}; copied {sum(x.get('status')=='copied' for x in records):,}",flush=True)
 
-    print("[4/6] Archive project source and numerical inputs",flush=True)
+    print("[4/7] Archive project source and numerical inputs",flush=True)
     for p in root_files:
         visit(p,None)
     for base in roots:
@@ -241,7 +246,20 @@ def main():
         "phase-space arrays and theory code are connected to the Cobaya/CAMB implementation.\n",
         encoding="utf-8")
 
-    print("[5/6] Commit archive",flush=True)
+    print("[5/7] Configure Git LFS for large physical data files",flush=True)
+    lfs_files=[]
+    for f in archive.rglob("*"):
+        if f.is_file() and f.stat().st_size >= LFS_THRESHOLD:
+            relative=f.relative_to(repo).as_posix()
+            run(["git","lfs","track",relative],cwd=repo)
+            lfs_files.append({"path":relative,"bytes":f.stat().st_size,"sha256":hashlib.sha256(f.read_bytes()).hexdigest()})
+    manifest["git_lfs_files"]=lfs_files
+    manifest["git_lfs_threshold_bytes"]=LFS_THRESHOLD
+    (repo/"A31_MCMC"/"source_archive"/"SOURCE_ARCHIVE_MANIFEST.json").write_text(
+        json.dumps(manifest,indent=2,ensure_ascii=False),encoding="utf-8")
+    if len(lfs_files):
+        print("Large data files set for Git LFS:",len(lfs_files))
+    print("[6/7] Commit archive",flush=True)
     run(["git","config","user.name","DQG A31 Source Archive"],cwd=repo)
     run(["git","config","user.email","dqg-a31-archive@users.noreply.github.com"],cwd=repo)
     run(["git","add","A31_MCMC/source_archive"],cwd=repo)
@@ -258,13 +276,14 @@ def main():
     env["GITHUB_TOKEN"]=token
     env["GIT_ASKPASS"]=str(askpass)
     env["GIT_TERMINAL_PROMPT"]="0"
-    print("[6/6] Push to GitHub",flush=True)
+    print("[7/7] Push to GitHub",flush=True)
     run(["git","push","origin",BRANCH],cwd=repo,env=env)
     try: askpass.unlink()
     except Exception: pass
     token=None
     print("\nSYNC COMPLETE")
     print("Files uploaded:",len(copied))
+    print("Large files stored through Git LFS:",len(lfs_files))
     print("Categories:",json.dumps(manifest["categories"],indent=2))
     print("Manifest: A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
     print("No MCMC launched; existing chains untouched.")
