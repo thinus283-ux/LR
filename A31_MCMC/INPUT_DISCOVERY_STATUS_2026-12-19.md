@@ -10,7 +10,6 @@ The A31 cosmology configuration retains the single canonical source-fed density:
 
 - The recovered six-state Cobaya moment bridge.
 - A fixed-density YAML with CAMB, the PArthENoPE BBN predictor setting, Planck low-l TT and EE, Planck high-l TTTEEE, Planck lensing, DESI DR2 BAO and Pantheon+.
-- The Colab setup and source-sync workflow.
 - A four-chain runner with a readiness guard.
 - A source register and reproducibility instructions.
 
@@ -28,10 +27,7 @@ The extraction report contains a later R27 A31 Colab workflow that identifies th
 
 ## Permanent source archive path
 
-The one-time Drive-to-GitHub sync is now committed:
 
-- `colab/A31_DRIVE_TO_GITHUB_SYNC.ipynb`
-- `colab/A31_DRIVE_TO_GITHUB_SYNC.py`
 
 Run that notebook once from Colab. It copies the actual matching source and numerical input files from Google Drive into `A31_MCMC/source_archive/drive_material/`, records original paths and SHA-256 hashes, and pushes them to this branch. It excludes chain-output files and does not modify Drive originals.
 
