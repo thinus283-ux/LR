@@ -303,8 +303,8 @@ def main():
             relative=f.relative_to(repo).as_posix()
             run(["git","lfs","track",relative],cwd=repo)
             lfs_files.append({"path":relative,"bytes":f.stat().st_size,"sha256":digest_file(f)})
-    manifest["git_lfs_files"]=lfs_files
-    manifest["git_lfs_threshold_bytes"]=LFS_THRESHOLD
+    manifest["drive_sync"]["git_lfs_files"]=lfs_files
+    manifest["drive_sync"]["git_lfs_threshold_bytes"]=LFS_THRESHOLD
     (repo/"A31_MCMC"/"source_archive"/"SOURCE_ARCHIVE_MANIFEST.json").write_text(
         json.dumps(manifest,indent=2,ensure_ascii=False),encoding="utf-8")
     if len(lfs_files):
@@ -334,7 +334,7 @@ def main():
     print("\nSYNC COMPLETE")
     print("Files uploaded:",len(copied))
     print("Large files stored through Git LFS:",len(lfs_files))
-    print("Categories:",json.dumps(manifest["categories"],indent=2))
+    print("Categories:",json.dumps(manifest["drive_sync"]["categories"],indent=2))
     print("Manifest: A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
     print("No MCMC launched; existing chains untouched.")
     print("Elapsed seconds:",round(time.time()-started,1))
