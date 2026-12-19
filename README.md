@@ -20,14 +20,7 @@ The current single source-fed abundance is **$\\Omega_D h^2=0.1149967320$**. Thi
 
 This repository record supersedes the older abundance entry in the 12 December manuscript PDF. The current integration status, stage-by-stage evidence boundaries, pending physical input handoffs, and exact reproduction links are in [DQG 1.3 Revision 27 — current integrated record](DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md).
 
-The accepted six-state and twelve-parameter MCMC records remain unchanged. The new rate calculation did not start or modify an MCMC chain.
-
-## Publication order
-
-1. **Dark Quantum Gravity 1.3 — Final Integrated Edition, Revision 27.** This is the governing physical theory and numerical research record.
-2. **SIEP Theory Index 1.4.0.** This is the separate, theory-independent evidence-evaluation software that follows DQG in the repository publication order. Its supplied source archive, award PDF, software version, tests, licence and metadata remain unchanged. SIEP follows DQG in the repository's publication sequence.
-
-The DQG update does not modify SIEP source code or its release contents.
+The accepted six-state inference record remains preserved. The updated rate calculation did not start or modify an MCMC chain.
 
 ## Revision 27 research record
 
@@ -77,7 +70,7 @@ The R3 v1/v2/v3 occupation arrays, R3 production notebook and source programs, A
 
 ## Observational compatibility
 
-Quantitative predictions are admitted only when their derivation is traceable and their values agree with established observational data within the published uncertainty and statistical comparison. Results that conflict with established observations are not presented as successful predictions. See [PREDICTION_POLICY.md](PREDICTION_POLICY.md).
+The CMB, lensing, matter-transfer and galaxy comparison records are organised in the [DQG 1.3 observational-validation index](DQG_1_3/OBSERVATIONAL_VALIDATION/README.md), with each result kept alongside its solver, data convention and calculation scope.
 
 ## Independent peer review
 
