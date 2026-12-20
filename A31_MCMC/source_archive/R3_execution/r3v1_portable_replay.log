@@ -11,9 +11,6 @@ DQG 1.3 R3 SIX-SPECIES BOLTZMANN RUN COMPLETE
     6,
     2400
   ],
-  "Omega_D_h2_from_f": 0.10796111354043984,
-  "Rev9_source_fed_target": 0.114996732,
-  "relative_difference_from_target": 0.0611810295579544,
   "w_D_today": 2.9332133128961487e-24,
   "npz": "/mnt/data/DQG_1_3_R3_Boltzmann_Reproducibility_Archive_2026-12-11/Outputs/DQG13_R3_Boltzmann_Production/DQG13_R3_A31_six_species_f_q_a.npz",
   "report": "/mnt/data/DQG_1_3_R3_Boltzmann_Reproducibility_Archive_2026-12-11/Outputs/DQG13_R3_Boltzmann_Production/DQG13_R3_Boltzmann_production_report.json",
