@@ -1,6 +1,6 @@
-# DQG 1.3 — accepted six-state inference and A44 rate connection
+# DQG 1.3.1 — accepted six-state inference and A44 rate connection
 
-**Governing theory:** Dark Quantum Gravity 1.3, Revision 27  
+**Governing theory:** Dark Quantum Gravity 1.3.1, unified four-dimensional meta-theory  
 **Canonical abundance:** \(\Omega_Dh^2=0.1149967320\)  
 **A44 common reaction coefficient:** \(K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}\)
 
@@ -17,7 +17,7 @@ The six-state Cobaya/CAMB MCMC result is accepted and preserved with its recorde
 | Acceptance fraction | 28.8% |
 | Canonical \(\Omega_Dh^2\) | 0.1149967320 |
 
-The sampler explored the configured cosmological and calibration parameters with the A31 six-state theory component and the Planck, lensing, BAO and supernova likelihoods. The accepted chain and its recorded convergence diagnostics remain intact.
+The sampler explored the configured cosmological and cosmological nuisance parameters with the A31 six-state theory component and the Planck, lensing, BAO and supernova likelihoods. The accepted chain and its recorded convergence diagnostics remain intact.
 
 ## Direct A44 connection
 
@@ -30,11 +30,8 @@ K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}
 with the canonical branching fractions. The six-species number/temperature moment solution gives
 
 \[
-\Omega_Dh^2\big|_{\rm A44}=0.11499672078454624,
-\qquad
-\epsilon_\Omega
-=
-\frac{\Omega_{\rm A44}-0.1149967320}{0.1149967320}
+\\epsilon_\\Omega=-9.7528456375\\times10^{-8}.
+\\]
 =-9.7528456375\times10^{-8}.
 \]
 
@@ -60,7 +57,7 @@ The same theory component exposes \(K_{32}\) and \(\epsilon_\Omega\) as derived 
 
 ## Publication statement
 
-> DQG 1.3 has an accepted six-state Cobaya/CAMB MCMC result with \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. Its current A31 theory configuration is explicitly connected to the A44 common coefficient \(K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}\). The A44 six-species moment solution reproduces the one canonical abundance \(\Omega_Dh^2=0.1149967320\) to a relative residual of \(9.75\times10^{-8}\). The A31 model records \(K_{32}\) and the abundance-consistency residual as derived inference outputs.
+> DQG 1.3.1 has an accepted six-state Cobaya/CAMB MCMC result with \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. Its current A31 theory configuration is explicitly connected to the A44 common coefficient \(K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}\). The A44 six-species moment solution reproduces the one canonical abundance \(\Omega_Dh^2=0.1149967320\) to a relative residual of \(9.75\times10^{-8}\). The A31 model records \(K_{32}\) and the abundance-consistency residual as derived inference outputs.
 
 The one canonical abundance is
 
