@@ -190,6 +190,46 @@ def test_common_metric_gravity_acts_on_every_stream_without_stream_merger():
     assert np.linalg.norm(gravity.population_momentum_source_GeV5[0]) > 0.0
     assert np.linalg.norm(gravity.population_momentum_source_GeV5[1]) > 0.0
 
+def test_test7_runner_connects_r3_source_to_both_physical_amplitude_variants(tmp_path):
+    import importlib.util
+    from types import SimpleNamespace
+
+    runner = Path(__file__).resolve().parents[1] / "A31_MCMC/colab/DQG13_A31_Test_7_Run.py"
+    spec = importlib.util.spec_from_file_location("dqg_test7_runner", runner)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    q = np.linspace(0.0, 0.08, 241)
+    masses = MASSES_R26_GEV.copy()
+    epsilon = np.sqrt(q[None, :]**2 + masses[:, None]**2)
+    occupations = np.exp(-(epsilon - masses[:, None]) / 2.0e-3)
+    source = SimpleNamespace(
+        a_chemical_endpoint=0.5,
+        canonical_Omega_D_h2=0.1149967320,
+        source_sha256="a" * 64,
+        q_grid_GeV=q,
+        a_grid=np.array([0.1, 0.5, 1.0]),
+        masses_GeV=masses,
+        degeneracy=np.array([1, 1, 5, 1, 5, 5], dtype=float),
+        canonical_normalization=lambda: 1.0,
+        distribution_at=lambda a, momentum: occupations,
+    )
+    amplitudes = _amplitude_archive(tmp_path / "amplitudes.npz")
+    report_path = tmp_path / "multistream_report.json"
+    report = module.run_multistream_background_collision_preflight(
+        source, [amplitudes, amplitudes], report_path,
+    )
+    assert report["status"] == "PASS_R3_SOURCE_MULTISTREAM_COLLISION_MOMENTS"
+    assert report["canonical_Omega_D_h2"] == 0.1149967320
+    assert report["stream_quadrature"]["population_count"] == 144
+    assert len(report["potential_variants"]) == 2
+    assert report["total_energy_conservation_residual"] < 2e-10
+    assert report["total_momentum_conservation_residual"] < 2e-10
+    assert report["metric_mode_source_connected"] is False
+    saved = json.loads(report_path.read_text(encoding="utf-8"))
+    assert saved["status"] == report["status"]
+
+
 def test_multistream_kernel_rejects_nonphysical_populations(tmp_path):
     amplitudes = _amplitude_archive(tmp_path / "amplitudes.npz")
     kernel = A31MultistreamCollisionKernel(amplitudes)
