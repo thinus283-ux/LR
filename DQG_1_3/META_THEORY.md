@@ -112,7 +112,21 @@ For perturbations, the six momentum-dependent Boltzmann equations are coupled to
 
 During nonlinear structure formation, multistreaming means that several momentum populations occupy the same spatial region with different bulk velocities. Their trajectories interpenetrate without physical contact, merger or a bounce. All six species source one common gravitational potential, and every stream responds to that field. Multistreaming does not weaken gravity; it removes the single-velocity description of the local population.
 
-An incoming branch carries coherent momentum and kinetic energy. As it moves outward through a bound gravitational potential, gravity gradually reduces its outward speed while its gravitational potential energy rises. At radial turnaround, the outward velocity reaches zero; the branch then accelerates inward and recovers kinetic energy as gravitational potential energy falls. The cycle is pendulum-like: outgoing deceleration, turnaround, inward acceleration and repeated passage through the region. Different orbital energies, phases and species velocity distributions make the branches spread and wrap through phase space. The resulting coarse-grained population develops a broader, mixed velocity distribution even though each particle follows a continuous gravitational trajectory and no binary collision term is present.
+An incoming branch carries coherent momentum and kinetic energy. Its orbit is analogous to a skateboarder travelling up a half-pipe. As the branch moves outward against the gravitational restoring acceleration, its radial speed decreases while its gravitational potential energy rises. At apocentre or turnaround, its radial velocity reaches zero; it then accelerates inward down the potential gradient and recovers kinetic energy. For a local static potential, the specific orbital energy is
+
+\\[
+\\mathcal E=\\frac12|\\boldsymbol u|^2+\\Phi,
+\\qquad
+\\frac{d\\mathcal E}{dt}=0.
+\\]
+
+At the turning point only the radial velocity is zero; tangential motion can remain. The orbit returns only when it is bound, so the calculation allows unbound branches to escape. In the self-consistent case the potential changes as the six-species density evolves, and
+
+\\[
+\\frac{d\\mathcal E}{dt}=\\frac{\\partial\\Phi}{\\partial t}.
+\\]
+
+This time-dependent common potential couples the energy histories of different orbital populations. Repeated outbound and inbound passages, with different orbital energies and phases, create multiple velocity branches at the same position. Their coarse-grained distribution spreads and phase-mixes without any particle contact, merger or bounce. The kinetic and gravitational energy exchange is collective; it is not a microscopic transfer from one particle to another.
 
 The kinetic and gravitational potential energies exchange through the common time-dependent field. In a static isolated system their sum is conserved; in the cosmological case the corresponding energy balance includes expansion work. The total six-state stress-energy, including the resulting velocity dispersion and anisotropic stress, feeds back into the same metric.
 
