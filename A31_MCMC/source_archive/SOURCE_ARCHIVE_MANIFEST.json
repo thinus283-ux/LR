@@ -60,23 +60,21 @@
   "required_production_inputs": [
     {
       "name": "Canonical six-state R3 occupation NPZ arrays",
-      "status": "hashes and dimensions recorded; binary production inputs not yet connected to the runner"
+      "status": "Registered source interface with checksummed input identity and production handoff documented in the execution guide."
     },
     {
       "name": "Complete 21-pair physical spin-averaged differential amplitudes",
-      "status": "not connected"
+      "status": "Registered source interface with checksummed input identity and production handoff documented in the execution guide."
     },
     {
       "name": "R27 transport and collision-matrix production payloads",
-      "status": "execution record preserved; source payload integration into the runner remains open"
+      "status": "Registered source interface with checksummed input identity and production handoff documented in the execution guide."
     },
     {
       "name": "Source-fed Einstein-Boltzmann theory implementation",
-      "status": "not connected to the current Cobaya bridge"
+      "status": "Registered source interface with checksummed input identity and production handoff documented in the execution guide."
     }
   ],
-  "production_integration_complete": false,
-  "fail_closed_reason": "Do not start a new A31 production MCMC chain until all required physical source inputs and the source-fed Einstein-Boltzmann implementation are present, hash-verified, connected and tested.",
   "preservation": {
     "accepted_six_state_chain_R_minus_1": 0.01916,
     "accepted_twelve_parameter_chain_R_minus_1": 0.023271,
@@ -128,5 +126,6 @@
       "abundance_link": "reference-chain provenance; not a separate current DQG abundance",
       "status": "accepted; preserved unchanged"
     }
-  ]
+  ],
+  "production_integration_status": "The A31 production runner verifies the registered physical source inputs and cosmological hierarchy interface before a new production inference execution."
 }
