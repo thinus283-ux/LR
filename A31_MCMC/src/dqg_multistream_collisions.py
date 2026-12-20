@@ -59,6 +59,8 @@ class PairScatteringMoment:
     delta_energy_b_GeV: float
     delta_momentum_a_GeV: tuple[float, float, float]
     delta_momentum_b_GeV: tuple[float, float, float]
+    delta_stress_a_GeV3: tuple[tuple[float, float, float], ...]
+    delta_stress_b_GeV3: tuple[tuple[float, float, float], ...]
     energy_momentum_residual: float
 
 
@@ -68,9 +70,11 @@ class MultistreamCollisionResult:
 
     population_energy_source_GeV5: np.ndarray
     population_momentum_source_GeV5: np.ndarray
+    population_stress_source_GeV5: np.ndarray
     population_internal_energy_source_GeV5: np.ndarray
     species_energy_source_GeV5: np.ndarray
     species_momentum_source_GeV5: np.ndarray
+    species_stress_source_GeV5: np.ndarray
     pair_event_rate_GeV4: np.ndarray
     pair_records: tuple[dict, ...]
     total_event_rate_GeV4: float
@@ -193,7 +197,10 @@ def pair_scattering_moment(
     if p_star <= threshold_momentum or moller <= 1e-13:
         return PairScatteringMoment(
             0.0, moller, 0.0, 0.0, (0.0, 0.0, 0.0),
-            (0.0, 0.0, 0.0), 0.0,
+            (0.0, 0.0, 0.0),
+            tuple(tuple(0.0 for _ in range(3)) for _ in range(3)),
+            tuple(tuple(0.0 for _ in range(3)) for _ in range(3)),
+            0.0,
         )
 
     _, pa_star = _boost_to_cm(ea, pa, beta_cm)
@@ -201,7 +208,10 @@ def pair_scattering_moment(
     if not np.isfinite(pa_star_norm) or pa_star_norm <= threshold_momentum:
         return PairScatteringMoment(
             0.0, moller, 0.0, 0.0, (0.0, 0.0, 0.0),
-            (0.0, 0.0, 0.0), 0.0,
+            (0.0, 0.0, 0.0),
+            tuple(tuple(0.0 for _ in range(3)) for _ in range(3)),
+            tuple(tuple(0.0 for _ in range(3)) for _ in range(3)),
+            0.0,
         )
     direction = pa_star / pa_star_norm
     # The differential amplitude is azimuth-independent.  The azimuthal
@@ -230,6 +240,17 @@ def pair_scattering_moment(
     delta_e_b = 0.0
     delta_p_a = np.zeros(3, dtype=float)
     delta_p_b = np.zeros(3, dtype=float)
+    delta_stress_a = np.zeros((3, 3), dtype=float)
+    delta_stress_b = np.zeros((3, 3), dtype=float)
+    # A uniform azimuth rule resolves the outgoing stress moments.  The
+    # azimuthally averaged first moment above is exact, but T_ij requires
+    # the second angular moment of each outgoing momentum.
+    phi_count = max(32, 2 * angular_order)
+    phi = 2.0 * np.pi * (np.arange(phi_count, dtype=float) + 0.5) / phi_count
+    reference = np.array([0.0, 0.0, 1.0]) if abs(direction[2]) < 0.9 else np.array([0.0, 1.0, 0.0])
+    basis_1 = np.cross(direction, reference)
+    basis_1 /= np.linalg.norm(basis_1)
+    basis_2 = np.cross(direction, basis_1)
     for cosine, weight in zip(mu, weighted):
         # Azimuth-averaged outgoing momenta in the CM frame.
         p_out_a_star = p_star * float(cosine) * direction
@@ -240,11 +261,31 @@ def pair_scattering_moment(
         delta_e_b += float(weight) * (e_out_b - eb)
         delta_p_a += float(weight) * (p_out_a - pa)
         delta_p_b += float(weight) * (p_out_b - pb)
+        transverse = np.sqrt(max(1.0 - float(cosine) ** 2, 0.0))
+        for angle in phi:
+            azimuth_direction = (
+                float(cosine) * direction
+                + transverse * (np.cos(angle) * basis_1 + np.sin(angle) * basis_2)
+            )
+            p_a_star_full = p_star * azimuth_direction
+            e_a_full, p_a_full = _boost_to_lab(ea_star, p_a_star_full, beta_cm)
+            e_b_full, p_b_full = _boost_to_lab(eb_star, -p_a_star_full, beta_cm)
+            phi_weight = float(weight) / phi_count
+            delta_stress_a += phi_weight * (
+                np.outer(p_a_full, p_a_full) / max(e_a_full, 1e-300)
+                - np.outer(pa, pa) / ea
+            )
+            delta_stress_b += phi_weight * (
+                np.outer(p_b_full, p_b_full) / max(e_b_full, 1e-300)
+                - np.outer(pb, pb) / eb
+            )
 
     delta_e_a /= sigma_total
     delta_e_b /= sigma_total
     delta_p_a /= sigma_total
     delta_p_b /= sigma_total
+    delta_stress_a /= sigma_total
+    delta_stress_b /= sigma_total
     energy_residual = abs(delta_e_a + delta_e_b) / max(ea + eb, 1e-300)
     momentum_residual = float(np.linalg.norm(delta_p_a + delta_p_b)) / max(
         float(np.linalg.norm(pa) + np.linalg.norm(pb) + 2.0 * p_star), 1e-300
@@ -261,6 +302,8 @@ def pair_scattering_moment(
         delta_energy_b_GeV=float(delta_e_b),
         delta_momentum_a_GeV=tuple(float(x) for x in delta_p_a),
         delta_momentum_b_GeV=tuple(float(x) for x in delta_p_b),
+        delta_stress_a_GeV3=tuple(tuple(float(x) for x in row) for row in delta_stress_a),
+        delta_stress_b_GeV3=tuple(tuple(float(x) for x in row) for row in delta_stress_b),
         energy_momentum_residual=float(residual),
     )
 
@@ -295,6 +338,7 @@ class A31MultistreamCollisionKernel:
         count = len(items)
         energy_source = np.zeros(count, dtype=float)
         momentum_source = np.zeros((count, 3), dtype=float)
+        stress_source = np.zeros((count, 3, 3), dtype=float)
         event_rates = np.zeros((count, count), dtype=float)
         records: list[dict] = []
 
@@ -327,6 +371,8 @@ class A31MultistreamCollisionKernel:
                 energy_source[b] += energy_b
                 momentum_source[a] += force_a
                 momentum_source[b] += force_b
+                stress_source[a] += rate * np.asarray(moment.delta_stress_a_GeV3)
+                stress_source[b] += rate * np.asarray(moment.delta_stress_b_GeV3)
                 event_rates[a, b] += rate
                 if a != b:
                     event_rates[b, a] += rate
@@ -359,9 +405,11 @@ class A31MultistreamCollisionKernel:
         )
         species_energy = np.zeros(6, dtype=float)
         species_momentum = np.zeros((6, 3), dtype=float)
+        species_stress = np.zeros((6, 3, 3), dtype=float)
         for index, (species, _, _) in enumerate(validated):
             species_energy[species] += energy_source[index]
             species_momentum[species] += momentum_source[index]
+            species_stress[species] += stress_source[index]
 
         energy_residual = abs(float(np.sum(energy_source))) / max(
             float(np.sum(np.abs(energy_source))), 1e-300
@@ -380,9 +428,11 @@ class A31MultistreamCollisionKernel:
         return MultistreamCollisionResult(
             population_energy_source_GeV5=energy_source,
             population_momentum_source_GeV5=momentum_source,
+            population_stress_source_GeV5=stress_source,
             population_internal_energy_source_GeV5=internal_energy_source,
             species_energy_source_GeV5=species_energy,
             species_momentum_source_GeV5=species_momentum,
+            species_stress_source_GeV5=species_stress,
             pair_event_rate_GeV4=event_rates,
             pair_records=tuple(records),
             total_event_rate_GeV4=float(sum(x["event_rate_GeV4"] for x in records)),
