@@ -1,6 +1,6 @@
 Running R3 v2: independently conserved visible entropy + A44  chemical network...
 
-DQG 1.3 R3 V2 COMPLETE
+DQG 1.3.1 R3 V2 COMPLETE
 {
   "decision": "R3_V2_INDEPENDENT_ENTROPY_KINETIC_CLOSURE_CONSTRUCTED",
   "checks_passed": 16,
