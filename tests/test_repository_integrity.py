@@ -487,6 +487,9 @@ def test_multistream_gravity_transport_is_part_of_revision_27_verification() -> 
     assert "def build_r3_multistream_sheet(" in source
     assert "binary_collision_terms_used=False" in source
     assert "common gravitational field is recalculated from" in source.lower()
+    assert "def _phase_space_sheet_folds(" in source
+    assert "velocity_dispersion_stress_tensor_Piij" in source
+    assert "maximum_net_force_correction" in source
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "tests/test_dqg_multistream_gravity.py" in makefile
     assert "tests/test_dqg_multistream_collisions.py" not in makefile
