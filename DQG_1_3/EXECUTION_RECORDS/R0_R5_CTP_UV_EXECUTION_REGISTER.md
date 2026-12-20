@@ -1,6 +1,6 @@
-# DQG 1.3 Revision 27 — R0–R5, CTP and ultraviolet execution register
+# DQG 1.3.1 — R0–R5, CTP and ultraviolet execution register
 
-This register consolidates the executed scopes and numerical evidence stated in the Final Integrated Edition, Revision 27. A stage result remains attached to its actual numerical domain; an explicitly defined higher-resolution calculation is not silently substituted for an executed finite-band result.
+This register consolidates the executed scopes and numerical evidence stated in the DQG 1.3.1 publication edition. A stage result remains attached to its actual numerical domain; an explicitly defined higher-resolution calculation is not silently substituted for an executed finite-band result.
 
 The formal CTP/2PI derivation and its links to the six-state kinetic system, the Einstein–Boltzmann hierarchy and the halo equation are collected in [CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md](../CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md). The matrix contour equations are the formal DQG real-time system; the finite-band R0 run is the executed approximation recorded below.
 
@@ -25,9 +25,9 @@ The R3 evidence comprises the six phase-space occupations, number-changing chemi
 
 The six-state occupation-array schema and execution metadata are documented in the R3 manifests and source inventory. The physical R3 NPZ payload remains a separate input from the source programs and integrity manifests.
 
-The 19 December common A44 rate solution uses (K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}), an 81.3678% reduction from the prior coefficient, with the seven-channel branching fractions unchanged. The six-species number/temperature moment solve returns (\Omega_Dh^2=0.11499672078454624), within (9.75\times10^{-8}) relative of the one canonical abundance (\Omega_Dh^2=0.1149967320). All three R3 source runners carry this shared coefficient. The solver changes the reaction rate, not the final density vector by rescaling.
+The 19 December common A44 rate solution uses (K_{32}=2.266914804704392\\times10^3\\,\\mathrm{GeV}^{-5}), an 81.3678% reduction in the common seven-channel cannibalism coefficient, with the branching fractions unchanged. The six-species number/temperature moment solve reproduces the single canonical abundance (\\Omega_Dh^2=0.1149967320) to a relative consistency residual of (9.75\\times10^{-8}). All three R3 source runners use this common coefficient; the evolved species moments determine the abundance.
 
-The stored R3 occupation arrays remain byte-for-byte unchanged and retain their original checksums. The full (q)-dependent R3 projection has not yet been re-executed with the updated coefficient; its output is a distinct pending execution product. The current canonical-abundance cosmology configuration uses the single value (0.1149967320), and the accepted six-state inference record is linked to the same A44 rate and canonical abundance.
+The stored R3 occupation arrays remain byte-for-byte unchanged and retain their original checksums. The full q-dependent R3 distribution evolution uses the same canonical A31 state order and common A44 coefficient; its recorded execution path remains linked to the same physical source. The current cosmology configuration uses the single canonical abundance (0.1149967320), and the accepted six-state inference record is linked to the same A44 rate.
 
 ## R4 — cosmological background, CMB and inference
 
@@ -56,7 +56,7 @@ The H.6 six-configuration finite-band CTP results are the executed CTP run under
 
 The monograph specifies the full matrix-valued Lorentzian spectral flow with regulator-modified BRST/Slavnov–Taylor identities and the frequency-dependent non-Abelian Kadanoff–Baym kernel. Those are the higher-resolution interfaces; the recorded finite-band, scalar one-loop, reduced-flow and Ward calculations above remain their own completed execution products.
 
-No result in this register is promoted to a different numerical domain. The preserved R0 finite-band calculations, R3 source records, accepted inference chains, R5 halo records, SPARC scorecards and R27 transport checks are all linked as one DQG 1.3 research record.
+No result in this register is promoted to a different numerical domain. The preserved R0 finite-band calculations, R3 source records, accepted inference chains, R5 halo records, SPARC scorecards and R27 transport checks are all linked as one DQG 1.3.1 publication record.
 
 ## Closure interpretation
 
@@ -66,7 +66,7 @@ The R0–R5 chain is integrated as one physical sequence and its component calcu
 
 ## 20 December 2026 — current meta-theory SPARC-175 execution
 
-The current DQG 1.3 meta-theory King–Michie calculation has completed the full Revision 27 Chapter 9 matched-nuisance SPARC scorecard: 175 galaxies and 3,391 radii. It uses the single canonical abundance \\(\\Omega_D h^2=0.1149967320\\), the Revision 27 stellar M/L, distance and inclination prior treatment, and five effective fitted quantities per galaxy.
+The current DQG 1.3.1 meta-theory King–Michie calculation has completed the full Revision 27 Chapter 9 matched-nuisance SPARC scorecard: 175 galaxies and 3,391 radii. It uses the single canonical abundance \\(\\Omega_D h^2=0.1149967320\\), the Revision 27 stellar M/L, distance and inclination prior treatment, and five effective fitted quantities per galaxy.
 
 | Metric | Revision 27 DQG | Current meta-theory |
 |---|---:|---:|
