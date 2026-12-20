@@ -133,7 +133,7 @@ def run_multistream_background_collision_preflight(source,amplitude_archives,out
     Fourier-mode, metric-coupled gain/loss hierarchy.
     """
     from dqg_multistream_collisions import (
-        A31MultistreamCollisionKernel,isotropic_source_streams,
+        A31MultistreamCollisionKernel,isotropic_source_streams,multistream_stress_energy,
     )
     if amplitude_archives is None or len(amplitude_archives)!=2:
         report={
@@ -148,6 +148,10 @@ def run_multistream_background_collision_preflight(source,amplitude_archives,out
     try:
         a=float(source.a_chemical_endpoint)
         populations,quadrature=isotropic_source_streams(source,a,radial_shells=4)
+        background_stress=multistream_stress_energy(populations)
+        background_stress_tensor=np.asarray(background_stress.stress_tensor_GeV4,dtype=float)
+        background_pressure=float(np.trace(background_stress_tensor)/3.0)
+        background_anisotropic=background_stress_tensor-np.eye(3)*background_pressure
         variant_results=[]
         for label,archive in zip(("R26_2021_Yukawa","R26_2024_Yukawa"),amplitude_archives):
             result=A31MultistreamCollisionKernel(archive,angular_order=24).evaluate(populations)
@@ -174,6 +178,15 @@ def run_multistream_background_collision_preflight(source,amplitude_archives,out
             "canonical_Omega_D_h2":source.canonical_Omega_D_h2,
             "R3_source_sha256":source.source_sha256,
             "stream_quadrature":quadrature,
+            "one_aggregate_dark_sector_stress_energy":{
+                "energy_density_GeV4":background_stress.energy_density_GeV4,
+                "momentum_density_GeV4":list(background_stress.momentum_density_GeV4),
+                "stress_tensor_GeV4":background_stress_tensor.tolist(),
+                "isotropic_pressure_GeV4":background_pressure,
+                "anisotropic_stress_GeV4":background_anisotropic.tolist(),
+                "species_count":6,
+                "summed_once":True,
+            },
             "potential_variants":variant_results,
             "physical_event_kernel_run":True,
             "total_energy_conservation_residual":max(x["energy_conservation_residual"] for x in variant_results),
