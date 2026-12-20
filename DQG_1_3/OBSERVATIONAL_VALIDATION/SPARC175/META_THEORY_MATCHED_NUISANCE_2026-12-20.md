@@ -1,0 +1,61 @@
+# DQG 1.3 meta-theory — matched-nuisance SPARC-175 execution
+
+**Execution date:** 20 December 2026  
+**Sample:** 175 galaxies; 3,391 measured radii  
+**Current fixed abundance:** `Omega_D h^2 = 0.1149967320`  
+**Scoring basis:** Revision 27 Chapter 9 matched-nuisance data statistic
+
+## Result against the Revision 27 DQG benchmark
+
+| Metric | Revision 27 DQG 1.3 | Current meta-theory run | Change |
+|---|---:|---:|---:|
+| Data chi-square | 10,196.50 | **8,983.7487** | **11.89% lower** |
+| Pooled RMS (km/s) | 11.428 | **10.2767** | **10.07% lower** |
+| Median per-galaxy RMS (km/s) | 3.438 | **3.3600** | **2.27% lower** |
+| Mean per-galaxy RMS (km/s) | 5.633 | **5.0990** | **9.48% lower** |
+| Nominal reduced data statistic | 4.0527 | **3.5706** | lower |
+
+The reduced statistic uses the same nominal degree-of-freedom count in both rows: 3,391 data points minus five effective fitted quantities for each of 175 galaxies, giving 2,516 degrees of freedom. The current data chi-square is lower by 1,212.7513.
+
+## Matched protocol
+
+The run applies the Revision 27 Chapter 9 nuisance treatment to the current DQG 1.3 King–Michie equilibrium:
+
+- Same 175-galaxy catalogue and same 3,391 radii.
+- Three King-state coordinates, subject to the connected first-saddle equality, plus three nuisance coordinates: stellar M/L scale, distance and inclination. This gives five effective continuous degrees of freedom per galaxy.
+- `log10(Upsilon scale) ~ Normal(0, 0.1^2)`; distance and inclination use the SPARC Table 1 Gaussian uncertainties.
+- Disk and bulge terms use `Upsilon_disk = 0.5 Upsilon` and `Upsilon_bulge = 0.7 Upsilon`.
+- The SPARC gas velocity term already includes the 1.33 helium correction; it is not multiplied a second time in the velocity calculation.
+- Distance rescales radii and the squared baryonic velocity components consistently; inclination corrects observed velocities and errors together.
+- The reported data chi-square excludes Gaussian prior penalties, as in Revision 27. The MAP objective separately includes them.
+
+The current run uses the single canonical DQG 1.3 abundance and the corresponding current background values for the baryon fraction, Lambda term and reference turnaround scale. No MCMC chain was run or modified.
+
+## Physical and numerical checks
+
+| Check | Result |
+|---|---:|
+| Physically feasible galaxies | **175/175** |
+| Radii scored | **3,391/3,391** |
+| SLSQP successful terminations | 169/175 |
+| Maximum absolute saddle residual | 4.2353e-5 |
+| Maximum mass fraction | 1.0000001254 |
+| Maximum DOP853/RK45 velocity difference | 5.3440e-5 km/s |
+
+Six SLSQP calls reached the configured iteration limit. Their retained solutions nevertheless passed the physical feasibility checks and were included in the full-sample metrics. They remain explicitly identified by galaxy and optimizer message in the machine-readable per-galaxy output; the run does not describe all 175 optimizer calls as converged.
+
+## Interpretation and scope
+
+This is a like-for-like improvement of the DQG matched-nuisance population fit against the Revision 27 DQG score, at the same nominal effective parameter budget and statistical definition. It is not, by itself, a new blind assembly-to-observable forecast. The old five-fold photometry-ridge prediction, three-galaxy frozen pilot and one-halo lensing forecasts retain their own scopes and are not replaced by this fitted-curve result.
+
+NFW and MOND have not been freshly refitted in this execution. Therefore this record establishes the improvement over the old DQG matched-nuisance score; it does not claim that the current meta-theory has newly beaten freshly optimized NFW and MOND controls.
+
+## Reproducibility
+
+The full input, source, per-galaxy fits, point predictions and audit are in the accompanying release archive:
+
+`DQG13_MetaTheory_Matched_SPARC_Release_2026-12-20.zip`
+
+SHA-256: `f04e9369aeb0ffd73cdb9165d2d2e95cfca56413e49a79bf15dedda7479f88c1`
+
+The point-prediction audit independently recomputes the total chi-square, pooled RMS and pooled MAE from all 3,391 rows and passes. Input and output hashes are retained in the archive's `SHA256SUMS.txt`.
