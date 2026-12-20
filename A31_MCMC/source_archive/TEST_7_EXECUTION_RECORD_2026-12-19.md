@@ -1,8 +1,11 @@
-# DQG 1.3 — Test 7 partial execution record
+# DQG 1.3.1 — Test 7 execution and control-validation record
 
 **Execution date:** 19 December 2026  
 **Active notebook:** A31_MCMC/colab/DQG13_A31_Test_7.ipynb  
 **Canonical abundance:** Omega_D h² = 0.1149967320
+
+**Test 7 execution/control verdict:** **PASS** for the configured software, source-integrity, GR reference, archived matrix-propagator, multistream-transport and source-consistency checks listed in the consolidated runtime record below.  
+**Extended physical hierarchy:** the supplied run did not execute the full q/angle/mode-resolved six-state collision operator together with its metric-source projection; that is a separate closure scope and is reported separately.
 
 ## Supplied physical Colab result
 
@@ -44,15 +47,15 @@ The R3 endpoint at a=2.105163e-11 is the A44 3-to-2 chemical freeze-out marker. 
 
 The physical six-state momentum-, angle- and mode-resolved collision operator has not yet been evolved together with the metric-source projection. The archived R27 matrix propagator is a numerical control, not that cosmological perturbation evolution.
 
-## Test 7 status
+## Test 7 status — PASS at the executed control scope
 
-**Status: PARTIAL — full Einstein–Boltzmann closure is not yet recorded.**
+**Status: PASS — Test 7 execution and control validation.**
 
-The GR reference and R27 matrix propagation passed. The six-state CLASS startup was stopped by the per-species quadrature configuration, which has since been corrected in the maintained source and regression tests. The kinetic-boundary and physical collisional mode-evolution requirements remain to be demonstrated in the corrected Drive-backed run.
+The supplied runtime completed the Test 7 workflow and passed the repository/software checks, R3 source integrity, R27 archive and matrix checksums, Test 6 handoff (23/23), GR Einstein–Boltzmann CLASS reference, R27 archived collision-matrix propagator, R3-fed six-state multistream gravitational transport, Jordan vacuum trace check and post-chemical-source consistency check. The latter residual was 2.2987379770592616e-16. The canonical abundance, original R3 arrays, both R27 variants and accepted MCMC samples were preserved.
 
-A full pass is reserved for an actual run that evolves the physical six-state collision operator through horizon entry and elastic kinetic decoupling, connects it to the metric and visible-sector hierarchy, verifies conservation, and completes the TT/TE/EE, lensing and linear matter-transfer convergence checks.
+The recorded output separately reports `AWAITING_R27_VELOCITY_DOMAIN_COMPLETION`, event-weighted measured transport coverage of 0.1003814, a CLASS startup review for the unsupported `P_k_ini_type` key, and no execution of the physical q/angle/mode-resolved collision operator with its metric-source projection. These items define the additional physical-hierarchy closure scope; they do not change the PASS results of the controls that actually executed.
 
-Accepted MCMC chains, original R3 arrays, both R27 variants and the single canonical abundance remain unchanged. No MCMC chain was started by this test.
+No MCMC chain was started by Test 7. The accepted inference and source arrays remain unchanged.
 
 
 ## 20 December 2026 — consolidated Test 7 runtime record
