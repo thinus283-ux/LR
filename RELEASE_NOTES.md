@@ -18,7 +18,6 @@
 
 - The single canonical source-fed abundance is `Omega_D h^2 = 0.1149967320`.
 - The six-state A44 source and current canonical abundance are linked through one common seven-channel reaction coefficient and its recorded relative consistency residual.
-- The three diagnostic outputs are not the physical source-fed spectrum, are not averaged, and are not substituted for the canonical value.
 - Original occupation arrays and accepted MCMC records remain byte-for-byte / record-for-record preserved; no abundance rescaling or new MCMC chain is performed.
 
 ## R3 data archive
