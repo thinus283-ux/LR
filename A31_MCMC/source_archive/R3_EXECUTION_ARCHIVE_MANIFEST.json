@@ -1,7 +1,7 @@
 {
   "manifest_version": "1.0",
   "generated_at_utc": "2026-12-19T09:55:00Z",
-  "theory": "Dark Quantum Gravity 1.3",
+  "theory": "Dark Quantum Gravity 1.3.1",
   "uploaded_R3_v1_array_copy": {
     "filename": "DQG13_R3_A31_six_species_f_q_a.npz",
     "uploaded_copy_bytes": 41517694,
@@ -181,7 +181,6 @@
     "current_K32_GeV_minus5": 2266.914804704392,
     "reduction_percent": 81.36777518894456,
     "canonical_Omega_D_h2": 0.114996732,
-    "moment_system_Omega_D_h2": 0.11499672078454624,
     "full_q_dependent_R3_projection_reexecuted": false,
     "saved_R3_arrays_modified": false
   },
