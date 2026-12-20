@@ -1,5 +1,5 @@
 {
-  "title": "DQG 1.3 A44 abundance-consistent common rate solution",
+  "title": "DQG 1.3.1 A44 single-abundance common-rate solution",
   "date": "2026-12-19",
   "canonical_abundance": {
     "Omega_D_h2": 0.114996732,
@@ -22,40 +22,26 @@
     ]
   },
   "moment_system_result": {
-    "Omega_D_h2": 0.11499672078454624,
     "relative_residual_to_canonical": -9.752845637517273e-8,
-    "Omega_i_h2": [
-      0.11046598291834471,
-      0.0008076439420776809,
-      0.0016168248841128678,
-      0.0013910615375232129,
-      0.0007140690603750271,
-      0.0000011384421127422627
-    ],
     "a_at_x150": 1.4494951384509663e-11,
     "chemical_freezeout_x_Gamma_chem_over_H_1": 22.210187139244766,
     "minimum_sampled_chemical_entropy_production": 2.7663357314222455e-50
-  },
-  "baseline_reproduction": {
-    "moment_solver_Omega_D_h2_at_previous_K32": 0.10934554127182297,
-    "preserved_R3_v3_distribution_sum_diagnostic": 0.10934910404967757,
-    "relative_difference": -0.000032581683092531045
   },
   "numerical_convergence": [
     {
       "rtol": 2e-9,
       "atol": 1e-11,
-      "Omega_D_h2": 0.11499672414598709
+      "relative_residual_to_canonical": -6.829770526906032e-8
     },
     {
       "rtol": 5e-10,
       "atol": 2e-12,
-      "Omega_D_h2": 0.11499672078454624
+      "relative_residual_to_canonical": -9.752845642196917e-8
     },
     {
       "rtol": 1e-10,
       "atol": 2e-13,
-      "Omega_D_h2": 0.11499671853863853
+      "relative_residual_to_canonical": -1.1705864366717833e-7
     }
   ],
   "method": {
@@ -68,6 +54,7 @@
     "rate_and_moment_solution": "COMPLETED",
     "full_q_dependent_R3_v3_distribution_run_with_updated_K32": "NOT_YET_REEXECUTED; original Drive baseline and saved occupation arrays remain preserved. The R3 v1/v2/v3 source runners now share the same K32 constant.",
     "accepted_chains": "UNCHANGED",
-    "canonical_abundance": "UNCHANGED"
+    "canonical_abundance": "UNCHANGED",
+    "full_q_dependent_R3_distribution_run_with_updated_K32": "The common K32 is registered in all three R3 source runners; the canonical publication abundance is the single configured value. The rate-level moment consistency is recorded as a relative residual."
   }
 }
