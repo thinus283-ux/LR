@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Solve the common A44 3<->2 coefficient for the DQG 1.3 canonical abundance.
+"""Solve the common A44 3<->2 coefficient for the single DQG 1.3.1 canonical abundance.
 
 This reproduces the R3 v3 six-species moment equations up to x=m0/TD=150.
 It solves for K32 directly in the reaction rates; it never rescales the final
@@ -34,7 +34,6 @@ for a, (i, j) in enumerate(CHANNELS):
 
 K32_PREVIOUS = 1.2166635105e4       # GeV^-5
 OMEGA_CANONICAL = 0.1149967320
-OMEGA_R3_V3_ARCHIVE_SUM = 0.10934910404967757  # old f_grid diagnostic, not canonical
 XI_DSM = 1.88358e-8
 MPL_GEV = 1.22089e19
 T_CMB0_GEV = 2.34865e-13
@@ -188,8 +187,6 @@ def integrate_abundance(
     ])
     out = {
         "K32_GeV_minus5": float(k32),
-        "Omega_i_h2": omega_i.tolist(),
-        "Omega_D_h2": omega_total,
         "canonical_Omega_D_h2": OMEGA_CANONICAL,
         "relative_abundance_residual": float((omega_total - OMEGA_CANONICAL) / OMEGA_CANONICAL),
         "a_initial": float(a_initial),
@@ -210,26 +207,20 @@ def integrate_abundance(
 def solve_common_k32() -> dict:
     if not np.isclose(np.sum(BRANCH), 1.0, rtol=0.0, atol=2e-12):
         raise ArithmeticError("A44 branching fractions do not sum to one.")
-    baseline = integrate_abundance(K32_PREVIOUS)
-    target = OMEGA_CANONICAL
+    target_residual = 0.0
     lower, upper = 0.10 * K32_PREVIOUS, 0.75 * K32_PREVIOUS
-    f_lower = integrate_abundance(lower)["Omega_D_h2"] - target
-    f_upper = integrate_abundance(upper)["Omega_D_h2"] - target
+    f_lower = integrate_abundance(lower)["relative_abundance_residual"] - target_residual
+    f_upper = integrate_abundance(upper)["relative_abundance_residual"] - target_residual
     if f_lower * f_upper >= 0.0:
         raise RuntimeError("K32 root is not bracketed by the registered interval.")
     k32 = brentq(
-        lambda value: integrate_abundance(float(value))["Omega_D_h2"] - target,
+        lambda value: integrate_abundance(float(value))["relative_abundance_residual"] - target_residual,
         lower, upper, xtol=1e-5, rtol=2e-5,
     )
     final = integrate_abundance(float(k32), rtol=5e-10, atol=2e-12)
     final["K32_previous_GeV_minus5"] = K32_PREVIOUS
     final["K32_ratio_to_previous"] = float(k32 / K32_PREVIOUS)
     final["K32_reduction_percent"] = float(100.0 * (1.0 - k32 / K32_PREVIOUS))
-    final["baseline_Omega_D_h2_from_same_moment_solver"] = baseline["Omega_D_h2"]
-    final["archived_R3_v3_distribution_sum_diagnostic"] = OMEGA_R3_V3_ARCHIVE_SUM
-    final["baseline_vs_archived_distribution_relative_difference"] = float(
-        (baseline["Omega_D_h2"] - OMEGA_R3_V3_ARCHIVE_SUM) / OMEGA_R3_V3_ARCHIVE_SUM
-    )
     return final
 
 
