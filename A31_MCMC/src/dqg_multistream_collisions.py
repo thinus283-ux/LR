@@ -234,8 +234,6 @@ def pair_scattering_moment(
             f"at s={invariant_s:.9g} GeV^2"
         )
 
-    beta2 = float(beta_cm @ beta_cm)
-    gamma_cm = _lorentz_gamma(beta_cm)
     delta_e_a = 0.0
     delta_e_b = 0.0
     delta_p_a = np.zeros(3, dtype=float)
