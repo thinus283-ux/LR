@@ -77,6 +77,17 @@ def test_one_common_gravity_field_acts_on_all_six_species():
     initial_stress = common_gravity_stress_energy(state)
     assert initial_stress["single_common_gravity_source"] is True
     assert initial_stress["species_count"] == 6
+    assert initial_stress["summed_once"] is True
+    assert np.isclose(
+        initial_stress["total_energy_density_T00"],
+        initial_stress["rest_mass_energy_density"] + initial_stress["kinetic_energy_density"],
+        rtol=2e-15,
+    )
+    assert np.allclose(
+        np.sum(initial_stress["species_kinetic_stress_tensor_Tij"], axis=0),
+        initial_stress["kinetic_stress_tensor_Tij"],
+        rtol=2e-15, atol=0.0,
+    )
     assert np.isclose(np.sum(initial_stress["species_mass_weight"]), 1.0)
 
     result = evolve_multistream_gravity(
