@@ -1,6 +1,7 @@
 """Collisionless six-state multistream gravitational transport tests."""
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -79,7 +80,7 @@ def test_one_common_gravity_field_acts_on_all_six_species():
 
     result = evolve_multistream_gravity(
         state, poisson_coupling=12.0, time_step=0.001,
-        steps=200, grid_size=128,
+        steps=2400, grid_size=128,
     )
     assert result.final_total_mass == result.initial_total_mass
     assert result.maximum_relative_momentum_drift < 2e-7
@@ -144,7 +145,7 @@ def test_gravitational_field_energy_accounts_for_kinetic_energy_changes():
     )
     result = evolve_multistream_gravity(
         state, poisson_coupling=10.0, time_step=0.001,
-        steps=300, grid_size=128,
+        steps=600, grid_size=128,
     )
     assert np.any(np.abs(result.species_kinetic_energy[-1] - result.species_kinetic_energy[0]) > 0)
     assert np.any(np.abs(result.gravitational_potential_energy - result.gravitational_potential_energy[0]) > 0)
