@@ -634,6 +634,7 @@ def build_r3_multistream_sheet(
         "species_mass_GeV": masses.tolist(),
         "species_number_density_GeV3": species_density.tolist(),
         "species_R3_mean_speed_squared": species_mean_v2.tolist(),
+        "species_R3_rms_speed_c": np.sqrt(species_mean_v2).tolist(),
         "species_radial_q_nodes_GeV": radial_nodes.tolist(),
         "species_stream_count": species_stream_count.tolist(),
         "radial_shells_per_species": radial_shells,
