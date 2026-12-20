@@ -1,5 +1,5 @@
 {
-  "title": "DQG 1.3 — R3 six-species NPZ source inventory",
+  "title": "DQG 1.3.1 — six-state R3 source inventory",
   "extraction_report": "DQG13_A31_Exact_Source_Extraction.txt",
   "extraction_generated": "2026-12-19 06:10:35",
   "records": [
@@ -38,19 +38,8 @@
         "P_grid_GeV4": [
           "419",
           "6"
-        ],
-        "Omega_i_h2_today": [
-          "6"
         ]
       },
-      "Omega_i_h2_today": [
-        0.10402236162511401,
-        0.0006776742523579799,
-        0.0011819860970577092,
-        0.0013733492519075628,
-        0.00070497687084531,
-        7.653986684761654e-7
-      ],
       "duplicate_drive_path": "DQG13_R3_Boltzmann_Production/DQG13_R3_A31_six_species_f_q_a.npz"
     },
     {
@@ -91,19 +80,8 @@
         ],
         "s_from_f_GeV3": [
           "459"
-        ],
-        "Omega_i_h2_today": [
-          "6"
         ]
       },
-      "Omega_i_h2_today": [
-        0.1053527921664066,
-        0.0006881656114338643,
-        0.0011986583584453782,
-        0.0013910615375232749,
-        0.0007140690603750592,
-        7.768955652247006e-7
-      ],
       "duplicate_drive_path": "DQG13_R3_IndependentEntropy_v2/DQG13_R3_v2_six_species_f_q_a.npz"
     },
     {
@@ -147,19 +125,8 @@
         ],
         "s_from_f_GeV3": [
           "2099"
-        ],
-        "Omega_i_h2_today": [
-          "6"
         ]
-      },
-      "Omega_i_h2_today": [
-        0.10524857320370586,
-        0.0007215454242542405,
-        0.0012716565066165668,
-        0.0013910615375654022,
-        0.0007140690603925123,
-        0.000002198317142991024
-      ]
+      }
     }
   ],
   "status": {
@@ -168,5 +135,5 @@
     "binary_payloads_in_current_chat_runtime": false,
     "binary_payloads_connected_to_production_solver": false
   },
-  "note": "This is a source inventory only. The recorded byte sizes, SHA-256 digests, array shapes and abundance vectors are transcribed from the extraction report. The NPZ binary payloads themselves are not included in this manifest."
+  "note": "This is a source inventory. The recorded byte sizes, SHA-256 digests and array shapes identify the preserved six-state phase-space inputs. The single cosmological abundance is defined in the canonical A31 configuration."
 }
