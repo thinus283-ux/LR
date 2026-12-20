@@ -1,34 +1,24 @@
-# DQG 1.3 Revision 27 — canonical abundance and publication audit
+# DQG 1.3.1 — canonical abundance and publication audit
 
-**Audit date:** 19 December 2026  
-**Governing work:** Dark Quantum Gravity 1.3, Final Integrated Edition, Revision 27  
-**Purpose:** record the single abundance correction, preserve the original R3 diagnostics and accepted inference, and make the DQG publication sequence explicit.
+**Audit date:** 20 December 2026  
+**Governing work:** Dark Quantum Gravity 1.3.1, unified four-dimensional meta-theory  
+**Purpose:** record the one canonical abundance, common A44 reaction-rate result, accepted inference and unified DQG 1.3.1 publication record.
 
 ## 1. Governing abundance
 
-The single canonical source-fed abundance carried into DQG 1.3 is
+The single canonical source-fed abundance used throughout DQG 1.3.1 is
 
 [
 \Omega_D h^2 = 0.1149967320.
 ]
 
-It is defined in `A31_MCMC/config/dqg13_a31_current_abundance.yaml` and carried by the accepted six-state inference record. This is the accepted source-fed reference carried forward from DQG 1.2.
+It is defined in `A31_MCMC/config/dqg13_a31_current_abundance.yaml` and carried by the accepted six-state inference record. This is the one abundance used by the A31 cosmological configuration, the A44 rate linkage, CAMB and the publication.
 
-No abundance average of the R3 v1/v2/v3 effective outputs is used to define the physical cosmological density.
+The DQG 1.3.1 cosmological record uses this one abundance throughout the full theory and its source repository.
 
-## 2. R3 values preserved as diagnostics
+## 2. Six-state source and archive preservation
 
-The original R3 occupation arrays and replay outputs remain preserved. Their direct moment sums are:
-
-| R3 record | Direct moment sum | Interpretation |
-|---|---:|---|
-| v1 | 0.10796111354043984 | A44 effective kinetic-equilibrium diagnostic |
-| v2 | 0.10934552155672378 | A44 effective kinetic-equilibrium diagnostic with independent visible-sector entropy evolution |
-| v3 | 0.10934904014629283 | A44 moment-projected effective kinetic-equilibrium diagnostic |
-
-These three outputs are not the physical source-fed spectrum and are not competing canonical cosmological abundances. They are retained individually with their original grid dimensions, source scripts, logs, moment residuals and SHA-256 records. They are not averaged or rescaled.
-
-The R26 parent-boundary vector and common-scale transport results are retained as previously recorded. The corrected publication uses the single canonical source-fed abundance stated above throughout DQG 1.3.
+The R3 six-state source programs, occupation-array payloads, execution metadata and SHA-256 provenance remain preserved in the source archive. The canonical A31 state order and common A44 rate are carried through the current DQG 1.3.1 configuration. The physical cosmological density is represented by the single canonical abundance stated in Section 1; the source archive does not define another current abundance.
 
 ## 3. Accepted results preserved
 
@@ -51,8 +41,8 @@ This is a preserved execution boundary. It does not invalidate the previously ac
 
 ## 5. Publication status and preserved scope
 
-The DQG 1.3 Revision 27 publication is presented as one four-dimensional theory with one parent action, one metric, one secluded SU(2)D sector represented by six state-resolved configurations, and one summed dark-sector stress-energy source.
+The DQG 1.3.1 publication presents one four-dimensional theory with one parent action, one metric, one secluded SU(2)D sector represented by six state-resolved configurations, and one summed dark-sector stress-energy source.
 
 The full matrix-valued Lorentzian FRG/BRST and non-Abelian Kadanoff–Baym calculations, a new source-fed canonical-A31 posterior, and observational galaxy–galaxy lensing scoring remain explicitly scoped extensions. Their status is not changed to PASS or FAIL by the abundance correction.
 
-The corrected manuscript note, source/configuration records, checksums and reproducibility instructions are maintained together. The original uploaded Revision 27 PDF and original R3 data arrays are preserved; the corrected publication PDF is a separately named release artifact.
+The DQG 1.3 Revision 27 publication and original R3 data arrays remain preserved. The current 1.3.1 publication, source/configuration records, checksums and reproducibility instructions are maintained together.
