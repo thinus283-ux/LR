@@ -263,10 +263,15 @@ def common_gravity_stress_energy(
     total_rest_mass = float(np.sum(weight))
     total_kinetic = float(np.sum(kinetic))
     return {
+        "aggregate_mass_weight": total_rest_mass,
+        "species_mass_weight": species_mass,
         "rest_mass_energy_density": total_rest_mass,
+        "aggregate_kinetic_energy": total_kinetic,
         "kinetic_energy_density": total_kinetic,
         "total_energy_density_T00": total_rest_mass + total_kinetic,
+        "aggregate_momentum_x": float(np.sum(momentum)),
         "momentum_density_T0x": float(np.sum(momentum)),
+        "aggregate_kinetic_stress_tensor": stress,
         "kinetic_stress_tensor_Tij": stress,
         "species_rest_mass_energy_density": species_mass,
         "species_kinetic_energy_density": species_kinetic,
