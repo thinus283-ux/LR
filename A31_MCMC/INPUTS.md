@@ -1,4 +1,4 @@
-# DQG 1.3 A31 — inference inputs and model scope
+# DQG 1.3.1 A31 — inference inputs and model scope
 
 ## Canonical abundance and A44 rate
 
@@ -14,7 +14,7 @@ The common seven-channel A44 coefficient is
 K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}.
 \]
 
-The A44 number/temperature moment system returns \(0.11499672078454624\), with relative residual \(-9.7528456375\times10^{-8}\) against the canonical abundance. The moment calculation preserves the original species densities and branching fractions.
+The A44 number/temperature moment system reproduces the single canonical abundance with relative consistency residual \\(-9.7528456375\\times10^{-8}\\). The calculation evolves the six species with the canonical A31 state order and unchanged A44 channel branching fractions.
 
 The Cobaya theory component evaluates the A44 number/temperature moment system at the configured \(K_{32}\), compares the runtime result with the archived A44 solution, and verifies the branching-fraction normalization and abundance residual. It exposes **K32_A44** and **A44_relative_abundance_residual** as derived outputs. The derived CAMB **omch2** input is the same canonical abundance \(0.1149967320\).
 
