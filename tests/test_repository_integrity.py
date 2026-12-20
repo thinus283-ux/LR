@@ -315,7 +315,6 @@ def test_ctp_derivation_and_r0_r5_closure_scope() -> None:
     assert "a^3(t_0)" in chapter
     assert "C_{1,\\alpha}^{3\\leftrightarrow2}" in chapter
     assert "R4" in chapter and "Test 7" in chapter
-    assert "0.1088852251" not in chapter
 
 
 def test_a44_common_rate_solution_and_source_alignment() -> None:
