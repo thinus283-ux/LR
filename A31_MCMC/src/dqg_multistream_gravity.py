@@ -61,7 +61,7 @@ class MultistreamSheetState:
         w = np.asarray(self.mass_weight, dtype=float)
         species = np.asarray(self.species_index, dtype=int)
         stream = np.asarray(self.stream_index, dtype=int)
-        if not all(np.all(np.isfinite(z)) for z in (x, v, vt2, w)):
+        if not all(np.all(np.isfinite(z)) for z in arrays):
             raise ValueError("Phase-space coordinates, velocities and weights must be finite")
         if np.any(v * v + vt2 >= 1.0):
             raise ValueError("The nonrelativistic sheet solver requires total speeds below c")
@@ -73,6 +73,10 @@ class MultistreamSheetState:
             raise ValueError("Periodic box length must be finite and positive")
         if np.any(x < 0) or np.any(x >= self.box_length):
             raise ValueError("Phase-space positions must lie inside the periodic box")
+        if self.lagrangian_position is not None:
+            q = np.asarray(self.lagrangian_position, dtype=float)
+            if np.any(q < 0) or np.any(q >= self.box_length):
+                raise ValueError("Lagrangian sheet coordinates must lie inside the periodic box")
         return self
 
 
