@@ -132,6 +132,14 @@ This time-dependent common potential couples the energy histories of different o
 
 The kinetic and gravitational potential energies exchange through the common time-dependent field. In a static isolated system their sum is conserved; in the cosmological case the corresponding energy balance includes expansion work. The total six-state stress-energy, including the resulting velocity dispersion and anisotropic stress, feeds back into the same metric.
 
+The population-level momentum transport is carried by the multistream velocity-dispersion tensor, not by a collision force. With total density \(\\rho=\\sum_i m_i\\int f_i d^3v\), bulk velocity \(\\rho\\boldsymbol u=\\sum_i m_i\\int\\boldsymbol v f_i d^3v\), and
+
+\\[
+\\Pi_{jk}=\\sum_i m_i\\int(v_j-u_j)(v_k-u_k)f_i\\,d^3v,
+\\]
+
+the coarse-grained momentum equation contains \(\\partial_j(\\rho u_i u_j+\\Pi_{ij})\), while the gravitational work term is \(-\\rho\\boldsymbol u\\cdot\\nabla\\Phi\). For several cold streams at one position, \(\\Pi_{ij}=\\sum_s\\rho_s(u_{s,i}-u_i)(u_{s,j}-u_j)\). This stress carries momentum flux between regions as the streams fold and phase-mix; it does not require particle contact or binary momentum exchange.
+
 The linear Einstein-Boltzmann description evolves the species momentum distributions and metric perturbations while perturbations remain in the linear regime. As structure becomes nonlinear and multiple velocity branches form at the same position, the description must retain the full phase-space flow rather than collapsing the population to a single bulk velocity or a local fluid closure. The collisionless CLASS handoff and the nonlinear multistream calculation must therefore be connected through their common six-state stress-energy and phase-space moments. In the plane-symmetric phase-space-sheet calculation, the Lagrangian coordinate is retained for every stream so that shell crossing is identified when the Eulerian ordering of neighbouring sheet elements reverses. The resulting fold fraction, outbound kinetic-energy history, turnaround fraction and returning-stream speed provide direct diagnostics of the half-pipe cycle.
 ### 4.5 Metric response and the Quantum Thread
 
