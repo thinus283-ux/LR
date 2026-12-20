@@ -42,18 +42,18 @@ Its Legendre moments must be evolved together with the metric and visible-sector
 
 Multistreaming is represented by a phase-space distribution with several occupied momentum directions at the same spatial position. It does not remove gravitational coupling. Every stream follows the geodesics of the same Jordan-frame metric, and the metric is sourced by the single summed dark-sector stress-energy together with the visible-sector source:
 
-\\[
-\\mathcal E_{\\mu\\nu}^{\\rm Jordan}[g,R,X]
-=T_{\\mu\\nu}^{\\rm SM}+\\sum_{i=1}^{6}T_{\\mu\\nu}^{(i)}.
-\\]
+\[
+\mathcal E_{\mu\nu}^{\rm Jordan}[g,R,X]
+=T_{\mu\nu}^{\rm SM}+\sum_{i=1}^{6}T_{\mu\nu}^{(i)}.
+\]
 
 Consequently, there is no separate gravitational force for each stream and no loss of gravitational coupling at shell crossing. In the weak-field, non-relativistic limit, each stream obeys the same gravitational acceleration,
 
-\\[
-\\dot{\\boldsymbol v}_{i,s}+H\\boldsymbol v_{i,s}
-=-\\frac{1}{a}\\nabla\\Psi
-+\\boldsymbol a_{i,s}^{\\rm coll}.
-\\]
+\[
+\dot{\boldsymbol v}_{i,s}+H\boldsymbol v_{i,s}
+=-\frac{1}{a}\nabla\Psi
++\boldsymbol a_{i,s}^{\rm coll}.
+\]
 
 Here s labels a stream within species i. Gravity acts on all streams through the common potential; the collisional term redistributes momentum among them. The stream labels are phase-space bins, not distinct gravitationally disconnected objects.
 
@@ -61,13 +61,13 @@ Collisionless particles do not physically merge when streams overlap. Their traj
 
 For DQG elastic self-scattering, the relevant additional process is pairwise momentum and energy exchange. Relative stream motion can be transferred into random kinetic motion and spread across the six populations. The event-level kernel therefore computes both outgoing four-momenta in the local frame and imposes
 
-\\[
-\\Delta p_a^\\mu+\\Delta p_b^\\mu=0
-\\]
+\[
+\Delta p_a^\mu+\Delta p_b^\mu=0
+\]
 
 for every elastic event. Summing all pairs must conserve total dark-sector energy and momentum. Elastic scattering redistributes energy; it does not remove total energy. The resulting random velocity dispersion contributes to pressure and anisotropic stress and can either aid relaxation or provide support against further contraction. Its net effect on halo binding must be determined from the coupled gravity-plus-collision evolution, not assumed from the collision rate alone.
 
-The six species are not forced to share one temperature. If the elastic network reaches kinetic equilibrium, a common temperature is a possible limiting state and the non-relativistic dispersions obey `\\langle v_i^2\\rangle=3T_D/m_i`. Before equilibration or after species-dependent kinetic decoupling, each stored `f_i(q,a)` determines its own velocity dispersion. The Test 7 stream quadrature is therefore built separately from every species occupation array and retains the original six distributions.
+The six species are not forced to share one temperature. If the elastic network reaches kinetic equilibrium, a common temperature is a possible limiting state and the non-relativistic dispersions obey `\langle v_i^2\rangle=3T_D/m_i`. Before equilibration or after species-dependent kinetic decoupling, each stored `f_i(q,a)` determines its own velocity dispersion. The Test 7 stream quadrature is therefore built separately from every species occupation array and retains the original six distributions.
 
 The event-level implementation is `A31_MCMC/src/dqg_multistream_collisions.py`. It supplies pair-resolved elastic transfer moments and a separate common-metric weak-field force source. It is a kinetic moment layer; full mode-time evolution still requires the metric-source projection and gain/loss evolution of the momentum-dependent distributions.
 
