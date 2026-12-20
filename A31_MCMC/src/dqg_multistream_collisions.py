@@ -186,14 +186,23 @@ def pair_scattering_moment(
     eb_star = (invariant_s + mb * mb - ma * ma) / (2.0 * sqrt_s)
 
     moller = _moller_speed(ea, pa, ma, eb, pb, mb)
-    if p_star <= 1e-15 or moller <= 1e-15:
-        return PairScatteringMoment(
+    # Near co-moving streams, s-(m_a+m_b)^2 can be positive at floating-point
+    # roundoff while the CM momentum vector is unresolved. Treat this as the
+    # zero-relative-speed limit rather than normalizing a numerical zero vector.
+    threshold_momentum = max(1e-13 * sqrt_s, 1e-15)
+    if p_star <= threshold_momentum or moller <= 1e-13:
             0.0, moller, 0.0, 0.0, (0.0, 0.0, 0.0),
             (0.0, 0.0, 0.0), 0.0,
         )
 
     _, pa_star = _boost_to_cm(ea, pa, beta_cm)
-    direction = pa_star / np.linalg.norm(pa_star)
+    pa_star_norm = float(np.linalg.norm(pa_star))
+    if not np.isfinite(pa_star_norm) or pa_star_norm <= threshold_momentum:
+        return PairScatteringMoment(
+            0.0, moller, 0.0, 0.0, (0.0, 0.0, 0.0),
+            (0.0, 0.0, 0.0), 0.0,
+        )
+    direction = pa_star / pa_star_norm
     # The differential amplitude is azimuth-independent.  The azimuthal
     # average of the outgoing CM momentum is p_star*cos(theta)*direction.
     mu, weights = np.polynomial.legendre.leggauss(angular_order)
