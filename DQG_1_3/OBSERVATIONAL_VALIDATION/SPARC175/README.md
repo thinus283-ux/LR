@@ -92,3 +92,19 @@ This is a matched-nuisance empirical-fit improvement over the former DQG score. 
 Full report: [META_THEORY_MATCHED_NUISANCE_2026-12-20.md](META_THEORY_MATCHED_NUISANCE_2026-12-20.md)  
 Machine-readable metrics: [META_THEORY_MATCHED_NUISANCE_2026-12-20.json](RESULTS/META_THEORY_MATCHED_NUISANCE_2026-12-20.json)  
 Complete source/input/output archive: `DQG13_MetaTheory_Matched_SPARC_Release_2026-12-20.zip` (SHA-256 recorded in the report and archive manifest).
+
+## G. Public matched-nuisance comparison: current DQG meta-theory
+
+The current 20 December DQG meta-theory fit is compared with the archived Revision 27 NFW and simple-MOND fits under the same Chapter 9 sample and stated nuisance-prior protocol.
+
+| Metric | **Current DQG meta-theory** | NFW flat-halo-prior | Simple MOND |
+|---|---:|---:|---:|
+| Data chi-square | **8,983.75** | 10,823.70 | 14,960.56 |
+| Nominal reduced data statistic | **3.571** | 4.302 | 5.220 |
+| Median galaxy RMS (km/s) | **3.360** | 4.573 | 6.291 |
+| Mean galaxy RMS (km/s) | **5.099** | 5.980 | 7.902 |
+| Pooled RMS (km/s) | 10.277 | **9.530** | 11.355 |
+
+DQG records the lowest data chi-square and lowest median and mean galaxy RMS in this matched-nuisance scorecard. Its data chi-square is 17.00% below the NFW reference and 39.95% below simple MOND. Its median galaxy RMS is 26.53% below NFW and 46.59% below MOND. DQG pooled RMS is lower than MOND; NFW retains the lower point-weighted pooled RMS. All reported statistics are retained.
+
+The NFW and MOND values are the recorded Revision 27 matched-nuisance controls; the 20 December run updates the DQG meta-theory result. The distinct five-fold prediction and blind assembly-to-observable protocol remain separate scorecards.
