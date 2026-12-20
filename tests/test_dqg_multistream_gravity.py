@@ -51,7 +51,7 @@ def test_one_common_gravity_field_acts_on_all_six_species():
     perturbation = 0.12
     k = 2.0 * np.pi
     positions = np.mod(x - perturbation / k * np.sin(k * x), 1.0)
-    velocity = -0.10 * np.sin(k * x)
+    velocity = 0.10 * np.sin(k * x)
     position = np.tile(positions, 6)
     velocity_x = np.tile(velocity, 6)
     species = np.repeat(np.arange(6), x.size)
@@ -90,6 +90,8 @@ def test_one_common_gravity_field_acts_on_all_six_species():
     assert np.all(np.isfinite(result.species_kinetic_energy))
     assert np.all(np.isfinite(result.species_momentum))
     assert np.max(result.turnaround_fraction) > 0.0
+    assert np.max(result.returning_kinetic_energy) > 0.0
+    assert np.max(result.returning_rms_speed) > 0.0
 
 
 def test_r3_stream_builder_preserves_species_distributions_and_mass_weights():
@@ -184,6 +186,9 @@ def test_test7_runner_emits_r3_gravitational_multistream_report(tmp_path):
     assert report["phase_space_weights_conserved"] is True
     assert report["common_temperature_imposed"] is False
     assert report["evolution"]["stream_count"] == 192
+    assert report["evolution"]["maximum_turnaround_fraction"] > 0.0
+    assert report["evolution"]["final_returning_stream_kinetic_energy"] > 0.0
+    assert report["evolution"]["final_returning_stream_rms_speed"] > 0.0
     assert report["evolution"]["final_total_mass"] == report["evolution"]["initial_total_mass"]
     saved = json.loads(output.read_text(encoding="utf-8"))
     assert saved["status"] == report["status"]
