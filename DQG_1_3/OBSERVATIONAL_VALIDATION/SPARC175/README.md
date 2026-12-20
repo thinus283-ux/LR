@@ -71,3 +71,24 @@ The source and input bundle is available as a separate verified artifact, `SPARC
 - `population_physical_diagnostics.csv`, `state_correlations.csv`, `summary.json`
 
 The scripts generate the density integral lookup table if it is absent. The source bundle README records model assumptions, constraints, run sequence and statistical scope. The numerical summary above follows the Revision 27 monograph; the source package's own `summary.json` is retained as its separate constrained-assembly execution record. These two exercise summaries must not be substituted for one another.
+
+
+## F. Current DQG 1.3 meta-theory matched-nuisance rerun (20 December 2026)
+
+A new full-population King–Michie fit was executed using the current canonical DQG 1.3 abundance and the Revision 27 Chapter 9 matched-nuisance scoring protocol. It covers the same 175 galaxies and 3,391 radii, with the same five effective fitted quantities per galaxy and the same stellar M/L, distance and inclination prior treatment.
+
+| Metric | Revision 27 DQG | Current meta-theory |
+|---|---:|---:|
+| Data chi-square | 10,196.50 | **8,983.7487** |
+| Pooled RMS (km/s) | 11.428 | **10.2767** |
+| Median galaxy RMS (km/s) | 3.438 | **3.3600** |
+| Mean galaxy RMS (km/s) | 5.633 | **5.0990** |
+| Nominal reduced data statistic | 4.0527 | **3.5706** |
+
+The current meta-theory reduces data chi-square by 11.89% and pooled RMS by 10.07% relative to the Revision 27 DQG matched-nuisance result. All 175 galaxies pass the physical King–Michie checks. SLSQP terminated successfully for 169; six reached the configured iteration limit but retained feasible accepted states and remain identified in the per-galaxy record.
+
+This is a matched-nuisance empirical-fit improvement over the former DQG score. It is not relabelled as a new blind assembly-to-observable prediction, and the NFW/MOND controls have not been freshly refitted in this execution. The original five-fold photometry-ridge and lensing-forecast scorecards remain separate.
+
+Full report: [META_THEORY_MATCHED_NUISANCE_2026-12-20.md](META_THEORY_MATCHED_NUISANCE_2026-12-20.md)  
+Machine-readable metrics: [META_THEORY_MATCHED_NUISANCE_2026-12-20.json](RESULTS/META_THEORY_MATCHED_NUISANCE_2026-12-20.json)  
+Complete source/input/output archive: `DQG13_MetaTheory_Matched_SPARC_Release_2026-12-20.zip` (SHA-256 recorded in the report and archive manifest).
