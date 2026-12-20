@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "theory": "Dark Quantum Gravity 1.3 - Revision 27",
+  "theory": "Dark Quantum Gravity 1.3.1",
   "last_reviewed": "2026-12-19",
   "canonical_source_fed_abundance": {
     "Omega_D_h2": 0.114996732,
@@ -48,7 +48,6 @@
     "A44_rate_link": {
       "K32_GeV_minus5": 2266.914804704392,
       "canonical_Omega_D_h2": 0.114996732,
-      "moment_system_Omega_D_h2": 0.11499672078454624,
       "relative_abundance_residual": -9.752845637517273e-8,
       "model_outputs": [
         "K32_A44",
@@ -93,7 +92,6 @@
     "previous_K32_GeV_minus5": 12166.635105,
     "reduction_percent": 81.36777518894456,
     "branch_fraction_sum": 0.9999999999999999,
-    "moment_system_Omega_D_h2": 0.11499672078454624,
     "canonical_Omega_D_h2": 0.114996732,
     "relative_residual_to_canonical": -9.752845637517273e-8,
     "full_q_dependent_R3_projection_reexecuted": false,
@@ -127,8 +125,7 @@
       "R_minus_1": 0.023271,
       "stored_samples": 33691,
       "weighted_draws": 93002,
-      "Omega_D_h2": 0.1088852251,
-      "abundance_link": "earlier_abundance",
+      "abundance_link": "reference-chain provenance; not a separate current DQG abundance",
       "status": "accepted; preserved unchanged"
     }
   ]
