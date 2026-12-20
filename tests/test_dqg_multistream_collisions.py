@@ -17,7 +17,9 @@ from dqg_multistream_collisions import (
     A31MultistreamCollisionKernel,
     MultistreamPopulation,
     common_temperature_rms_speed_c,
+    common_metric_gravity_sources,
     isotropic_source_streams,
+    multistream_stress_energy,
     pair_scattering_moment,
 )
 
@@ -134,6 +136,7 @@ def test_r3_occupation_is_discretized_into_number_preserving_velocity_streams():
             assert np.array_equal(momentum, q)
             return occupations
 
+    Source.canonical_normalization = staticmethod(lambda: 2.5)
     populations, diagnostics = isotropic_source_streams(
         Source(), scale_factor, radial_shells=24,
     )
@@ -157,6 +160,27 @@ def test_r3_occupation_is_discretized_into_number_preserving_velocity_streams():
         < diagnostics["species_stream_mean_speed_squared"][0]
     )
 
+
+def test_common_metric_gravity_acts_on_every_stream_without_stream_merger():
+    populations = [
+        MultistreamPopulation(0, 2.0e-5, (0.015, 0.0, 0.0), "light +"),
+        MultistreamPopulation(5, 1.0e-5, (-0.015, 0.0, 0.0), "heavy -"),
+    ]
+    acceleration = np.array([2.0e-9, -1.0e-9, 0.5e-9])
+    gravity = common_metric_gravity_sources(populations, acceleration)
+    stress = multistream_stress_energy(populations)
+    assert stress.energy_density_GeV4 > 0.0
+    assert np.all(np.isfinite(stress.stress_tensor_GeV4))
+    for index, population in enumerate(populations):
+        species = population.species_index
+        energy = float(MASSES_R26_GEV[species]) / np.sqrt(
+            1.0 - np.dot(population.velocity_c, population.velocity_c)
+        )
+        density = population.number_density_GeV3
+        recovered_acceleration = gravity.population_momentum_source_GeV5[index] / (density * energy)
+        assert np.allclose(recovered_acceleration, acceleration, rtol=2e-14, atol=0.0)
+    assert np.linalg.norm(gravity.population_momentum_source_GeV5[0]) > 0.0
+    assert np.linalg.norm(gravity.population_momentum_source_GeV5[1]) > 0.0
 
 def test_multistream_kernel_rejects_nonphysical_populations(tmp_path):
     amplitudes = _amplitude_archive(tmp_path / "amplitudes.npz")
