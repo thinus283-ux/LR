@@ -1,4 +1,4 @@
-# DQG 1.3 — A31 cosmology and solver
+# DQG 1.3.1 — A31 cosmology and solver
 
 The A31 cosmology uses one canonical dark-sector abundance:
 
@@ -16,14 +16,13 @@ The seven-channel A44 reaction network uses the common coefficient
 K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}.
 \]
 
-The branching fractions and channel endpoints remain those of the canonical A44 registry. The six-species number/temperature moment solution gives
+The branching fractions and channel endpoints remain those of the canonical A44 registry. The six-species number/temperature moment solution reproduces the one canonical abundance with relative consistency residual
 
 \[
-\Omega_Dh^2\big|_{\rm A44}=0.11499672078454624,
-\qquad
-\frac{\Omega_{\rm A44}-\Omega_{\rm DQG}}{\Omega_{\rm DQG}}
-=-9.7528456375\times10^{-8}.
+\epsilon_\Omega=-9.7528456375\times10^{-8}.
 \]
+
+The only cosmological abundance published by DQG 1.3.1 is \(\Omega_D h^2=0.1149967320\).
 
 The A31 Cobaya/CAMB bridge evaluates the six-species A44 moment equations at the configured common \(K_{32}\), checks the result against the archived A44 record, and verifies the branching-fraction normalization and canonical-abundance residual. It exposes **K32_A44** and **A44_relative_abundance_residual** as derived inference outputs. CAMB receives the single canonical abundance \(0.1149967320\).
 
