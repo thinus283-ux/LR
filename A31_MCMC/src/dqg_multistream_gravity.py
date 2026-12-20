@@ -37,6 +37,7 @@ class MultistreamSheetState:
     initial_velocity_x: np.ndarray
     box_length: float
     initial_coherent_velocity_x: np.ndarray | None = None
+    lagrangian_position: np.ndarray | None = None
 
     def validated(self) -> "MultistreamSheetState":
         n = np.asarray(self.position).size
@@ -50,6 +51,8 @@ class MultistreamSheetState:
         )
         if self.initial_coherent_velocity_x is not None:
             arrays = arrays + (np.asarray(self.initial_coherent_velocity_x),)
+        if self.lagrangian_position is not None:
+            arrays = arrays + (np.asarray(self.lagrangian_position),)
         if n < 2 or any(x.shape != (n,) for x in arrays):
             raise ValueError("All phase-space stream arrays must be one-dimensional and equally sized")
         x = np.asarray(self.position, dtype=float)
@@ -95,6 +98,8 @@ class MultistreamGravityResult:
     total_energy: np.ndarray
     total_momentum: np.ndarray
     turnaround_fraction: np.ndarray
+    phase_space_sheet_fold_fraction: np.ndarray
+    species_sheet_fold_fraction: np.ndarray
     outbound_kinetic_energy: np.ndarray
     outbound_rms_speed: np.ndarray
     returning_kinetic_energy: np.ndarray
@@ -233,6 +238,54 @@ def common_gravity_stress_energy(
     }
 
 
+
+def _phase_space_sheet_folds(
+    position: np.ndarray,
+    lagrangian_position: np.ndarray,
+    stream_index: np.ndarray,
+    species_index: np.ndarray,
+    box_length: float,
+) -> tuple[float, np.ndarray]:
+    """Measure Lagrangian-sheet folds after unwrapping periodic Eulerian positions.
+
+    Each stream_index identifies one initially ordered phase-space sheet.  A
+    fold is a neighboring Lagrangian segment whose Eulerian ordering reverses
+    (dx/dq <= 0).  This is a direct one-dimensional shell-crossing diagnostic,
+    rather than a count of the thermal quadrature streams present initially.
+    """
+    x = np.asarray(position, dtype=float)
+    q = np.asarray(lagrangian_position, dtype=float)
+    stream = np.asarray(stream_index, dtype=int)
+    species = np.asarray(species_index, dtype=int)
+    total_segments = 0
+    folded_segments = 0
+    species_total = np.zeros(6, dtype=int)
+    species_folded = np.zeros(6, dtype=int)
+    for sid in np.unique(stream):
+        indices = np.flatnonzero(stream == sid)
+        if indices.size < 3:
+            continue
+        order = indices[np.argsort(q[indices], kind="stable")]
+        x_ordered = np.mod(x[order], box_length)
+        x_unwrapped = np.unwrap(2.0 * np.pi * x_ordered / box_length) * box_length / (2.0 * np.pi)
+        dx = np.diff(x_unwrapped)
+        fold = dx <= 0.0
+        nfold = int(np.count_nonzero(fold))
+        nseg = int(dx.size)
+        total_segments += nseg
+        folded_segments += nfold
+        sid_species = int(species[order[0]])
+        species_total[sid_species] += nseg
+        species_folded[sid_species] += nfold
+    fraction = float(folded_segments / total_segments) if total_segments else 0.0
+    species_fraction = np.divide(
+        species_folded,
+        species_total,
+        out=np.zeros(6, dtype=float),
+        where=species_total > 0,
+    )
+    return fraction, species_fraction
+
 def evolve_multistream_gravity(
     initial_state: MultistreamSheetState,
     *,
@@ -265,6 +318,10 @@ def evolve_multistream_gravity(
         v_initial.copy() if state.initial_coherent_velocity_x is None
         else np.asarray(state.initial_coherent_velocity_x, dtype=float).copy()
     )
+    lagrangian_position = (
+        x.copy() if state.lagrangian_position is None
+        else np.asarray(state.lagrangian_position, dtype=float).copy()
+    )
     box = float(state.box_length)
     mass_initial = float(np.sum(mass))
     momentum_initial = float(np.sum(mass * v))
@@ -276,6 +333,8 @@ def evolve_multistream_gravity(
     history_total = np.empty(steps + 1, dtype=float)
     history_momentum = np.empty(steps + 1, dtype=float)
     history_turnaround = np.empty(steps + 1, dtype=float)
+    history_sheet_fold = np.empty(steps + 1, dtype=float)
+    history_species_sheet_fold = np.empty((steps + 1, 6), dtype=float)
     history_outbound_kinetic = np.empty(steps + 1, dtype=float)
     history_outbound_rms_speed = np.empty(steps + 1, dtype=float)
     history_returning_kinetic = np.empty(steps + 1, dtype=float)
@@ -314,6 +373,11 @@ def evolve_multistream_gravity(
             float(np.sqrt(np.sum(mass[returning] * (v[returning] ** 2 + vt2[returning])) / np.sum(mass[returning])))
             if np.any(returning) else 0.0
         )
+        fold_fraction, species_fold_fraction = _phase_space_sheet_folds(
+            x, lagrangian_position, stream, species, box
+        )
+        history_sheet_fold[index] = fold_fraction
+        history_species_sheet_fold[index] = species_fold_fraction
         history_species_kinetic[index] = kinetic_by_species
         history_species_momentum[index] = momentum_by_species
 
@@ -356,6 +420,7 @@ def evolve_multistream_gravity(
         initial_velocity_x=v_initial,
         box_length=box,
         initial_coherent_velocity_x=v_coherent_initial,
+        lagrangian_position=lagrangian_position,
     )
     return MultistreamGravityResult(
         final_state=final_state,
@@ -365,6 +430,8 @@ def evolve_multistream_gravity(
         total_energy=history_total,
         total_momentum=history_momentum,
         turnaround_fraction=history_turnaround,
+        phase_space_sheet_fold_fraction=history_sheet_fold,
+        species_sheet_fold_fraction=history_species_sheet_fold,
         outbound_kinetic_energy=history_outbound_kinetic,
         outbound_rms_speed=history_outbound_rms_speed,
         returning_kinetic_energy=history_returning_kinetic,
@@ -434,6 +501,7 @@ def build_r3_multistream_sheet(
     coherent_velocity = initial_bulk_velocity * np.sin(wave_number * lagrangian_x)
 
     out_position = []
+    out_lagrangian_position = []
     out_velocity = []
     out_transverse = []
     out_mass = []
@@ -482,6 +550,7 @@ def build_r3_multistream_sheet(
                 )
                 n = grid_points
                 out_position.append(positions.copy())
+                out_lagrangian_position.append(lagrangian_x.copy())
                 out_velocity.append(vx.copy())
                 out_transverse.append(np.full(n, vt2, dtype=float))
                 out_mass.append(np.full(n, particle_mass_weight, dtype=float))
@@ -502,6 +571,7 @@ def build_r3_multistream_sheet(
         initial_coherent_velocity_x=np.concatenate([
             coherent_velocity.copy() for _ in range(6 * radial_shells * angular_order)
         ]),
+        lagrangian_position=np.concatenate(out_lagrangian_position),
     ).validated()
     total_mass = float(np.sum(state.mass_weight))
     diagnostics = {
@@ -529,5 +599,6 @@ def build_r3_multistream_sheet(
         "binary_collision_terms_used": False,
         "gravity_source": "one summed six-species density field",
         "initial_coherent_bulk_velocity_recorded": True,
+        "lagrangian_sheet_coordinate_recorded": True,
     }
     return state, diagnostics
