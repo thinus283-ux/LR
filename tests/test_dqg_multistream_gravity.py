@@ -92,6 +92,8 @@ def test_one_common_gravity_field_acts_on_all_six_species():
     assert np.max(result.turnaround_fraction) > 0.0
     assert np.max(result.returning_kinetic_energy) > 0.0
     assert np.max(result.returning_rms_speed) > 0.0
+    assert np.min(result.outbound_rms_speed) < result.outbound_rms_speed[0]
+    assert np.min(result.outbound_kinetic_energy) < result.outbound_kinetic_energy[0]
 
 
 def test_r3_stream_builder_preserves_species_distributions_and_mass_weights():
@@ -187,6 +189,9 @@ def test_test7_runner_emits_r3_gravitational_multistream_report(tmp_path):
     assert report["common_temperature_imposed"] is False
     assert report["evolution"]["stream_count"] == 192
     assert report["evolution"]["maximum_turnaround_fraction"] > 0.0
+    assert report["evolution"]["minimum_outbound_rms_speed"] < report["evolution"]["initial_outbound_rms_speed"]
+    assert report["evolution"]["minimum_outbound_kinetic_energy"] < report["evolution"]["initial_outbound_kinetic_energy"]
+    assert report["evolution"]["final_returning_stream_kinetic_energy"] > 0.0
     assert report["evolution"]["final_returning_stream_kinetic_energy"] > 0.0
     assert report["evolution"]["final_returning_stream_rms_speed"] > 0.0
     assert report["evolution"]["final_total_mass"] == report["evolution"]["initial_total_mass"]
