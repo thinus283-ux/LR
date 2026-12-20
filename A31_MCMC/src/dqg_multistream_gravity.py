@@ -229,13 +229,18 @@ def solve_periodic_self_gravity(
 def common_gravity_stress_energy(
     state: MultistreamSheetState,
 ) -> dict:
-    """Return one aggregate kinetic stress tensor sourced by all six species."""
+    """Return one summed six-species nonrelativistic stress-energy tensor.
+
+    The source is assembled once from every stream.  In units where c=1,
+    T00 includes rest-mass plus kinetic energy, T0x is momentum density, and
+    Tij is the kinetic stress tensor.  The result is the common metric source,
+    with state-resolved components included for diagnostics.
+    """
     state = state.validated()
     species = np.asarray(state.species_index, dtype=int)
     weight = np.asarray(state.mass_weight, dtype=float)
     vx = np.asarray(state.velocity_x, dtype=float)
     vt2 = np.asarray(state.transverse_speed_squared, dtype=float)
-    total_mass_weight = float(np.sum(weight))
     kinetic = 0.5 * weight * (vx * vx + vt2)
     momentum = weight * vx
     stress_xx = weight * vx * vx
@@ -246,17 +251,32 @@ def common_gravity_stress_energy(
         float(np.sum(stress_transverse)),
     ])
     species_mass = np.bincount(species, weights=weight, minlength=6)
+    species_kinetic = np.bincount(species, weights=kinetic, minlength=6)
+    species_momentum = np.bincount(species, weights=momentum, minlength=6)
+    species_stress = np.zeros((6, 3, 3), dtype=float)
+    for index in range(6):
+        selected = species == index
+        species_stress[index, 0, 0] = float(np.sum(stress_xx[selected]))
+        transverse = float(np.sum(stress_transverse[selected]))
+        species_stress[index, 1, 1] = transverse
+        species_stress[index, 2, 2] = transverse
+    total_rest_mass = float(np.sum(weight))
+    total_kinetic = float(np.sum(kinetic))
     return {
-        "aggregate_mass_weight": total_mass_weight,
-        "aggregate_kinetic_energy": float(np.sum(kinetic)),
-        "aggregate_momentum_x": float(np.sum(momentum)),
-        "aggregate_kinetic_stress_tensor": stress,
-        "species_mass_weight": species_mass,
+        "rest_mass_energy_density": total_rest_mass,
+        "kinetic_energy_density": total_kinetic,
+        "total_energy_density_T00": total_rest_mass + total_kinetic,
+        "momentum_density_T0x": float(np.sum(momentum)),
+        "kinetic_stress_tensor_Tij": stress,
+        "species_rest_mass_energy_density": species_mass,
+        "species_kinetic_energy_density": species_kinetic,
+        "species_momentum_density_T0x": species_momentum,
+        "species_kinetic_stress_tensor_Tij": species_stress,
         "single_common_gravity_source": True,
         "species_count": 6,
+        "summed_once": True,
+        "approximation": "nonrelativistic kinetic stress-energy through O(v^2/c^2)",
     }
-
-
 
 def _phase_space_sheet_folds(
     position: np.ndarray,
