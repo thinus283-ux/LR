@@ -268,3 +268,20 @@ Test 7 does not start MCMC. Accepted chains are maintained separately. The sourc
 - Read A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json for exact six-state identities.
 - Read DQG_1_3/audits/2026-12-19_Test_7_Kinetic_Hierarchy_Closure.md for the linearised kinetic equation and handoff conditions.
 - Read the Version 9.0 Quantum Thread manuscript for the detailed pure-gauge derivations and conditional spectral-gap proof programme.
+
+
+## 8. Current meta-theory SPARC result
+
+The 20 December 2026 full-population King–Michie matched-nuisance run evaluates the current DQG 1.3 meta-theory on 175 galaxies and 3,391 radii using the Revision 27 Chapter 9 data statistic, nuisance priors and five-effective-parameter budget per galaxy. It uses the single canonical abundance \\(\\Omega_D h^2=0.1149967320\\).
+
+| Metric | Revision 27 DQG | Current meta-theory |
+|---|---:|---:|
+| Data chi-square | 10,196.50 | **8,983.75** |
+| Pooled RMS (km/s) | 11.428 | **10.277** |
+| Median galaxy RMS (km/s) | 3.438 | **3.360** |
+| Mean galaxy RMS (km/s) | 5.633 | **5.099** |
+| Nominal reduced data statistic | 4.053 | **3.571** |
+
+Against the recorded Revision 27 matched-nuisance controls, current DQG has lower data chi-square and lower mean and median galaxy RMS than the NFW flat-halo-prior and simple-MOND fits. Its pooled RMS is lower than simple MOND; NFW has the lower point-weighted pooled RMS. The comparison and its precise scope are documented in [the SPARC execution report](OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) and machine-readable results.
+
+All 175 galaxy states pass the declared physical checks. SLSQP terminated successfully for 169; six retained physically feasible solutions after reaching the configured iteration limit. The maximum saddle residual is \\(4.2353\\times10^{-5}\\), maximum mass-fraction overshoot is \\(1.2534\\times10^{-7}\\), and maximum independent ODE velocity difference is \\(5.3440\\times10^{-5}\\;\\mathrm{km/s}\\). The canonical abundance and accepted MCMC chains were not changed. The matched-nuisance fitted-population result remains distinct from the five-fold whole-galaxy prediction and the blind cosmological assembly-to-observable calculation.
