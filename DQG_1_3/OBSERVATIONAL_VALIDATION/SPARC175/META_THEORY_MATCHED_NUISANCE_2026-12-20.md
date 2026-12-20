@@ -56,7 +56,7 @@ The full input, source, per-galaxy fits, point predictions and audit are in the 
 
 `DQG13_MetaTheory_Matched_SPARC_Release_2026-12-20.zip`
 
-SHA-256: `f04e9369aeb0ffd73cdb9165d2d2e95cfca56413e49a79bf15dedda7479f88c1`
+SHA-256: `66ae5bf4471e07a505171d5c577493b754b2296d9fde87c6477aa0d284e2747a`
 
 The point-prediction audit independently recomputes the total chi-square, pooled RMS and pooled MAE from all 3,391 rows and passes. Input and output hashes are retained in the archive's `SHA256SUMS.txt`.
 
@@ -75,3 +75,7 @@ The updated DQG meta-theory is now evaluated on the complete 175-galaxy, 3,391-r
 On this scorecard, DQG has 17.00% lower data chi-square than the NFW reference and 39.95% lower than simple MOND. Its median galaxy RMS is 26.53% lower than NFW and 46.59% lower than MOND; its mean galaxy RMS is 14.73% and 35.47% lower, respectively. DQG also has 9.50% lower pooled RMS than MOND. NFW retains the lower point-weighted pooled RMS, by 7.84%, and this statistic is reported without omission.
 
 The NFW and MOND columns are the Revision 27 matched-nuisance comparator records on the same sample and stated prior protocol; the 20 December execution updated the DQG meta-theory column. This distinction is recorded for full provenance. These fitted-population results are not substituted for the separate five-fold whole-galaxy prediction or the blind cosmological assembly-to-observable protocol.
+
+### Pooled-RMS comparison clarification
+
+The current DQG pooled RMS of **10.2767 km/s** is 10.07% lower than the original Revision 27 DQG value (11.428 km/s) and 9.50% lower than the recorded simple-MOND value (11.355 km/s). The recorded NFW pooled RMS is 9.530 km/s, which is 7.83% below the current DQG value. DQG nevertheless leads both recorded controls in data chi-square and in galaxy-equal median and mean RMS. All these statistics are shown together; none is omitted.
