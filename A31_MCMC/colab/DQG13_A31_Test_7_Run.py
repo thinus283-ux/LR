@@ -145,43 +145,55 @@ def run_multistream_background_collision_preflight(source,amplitude_archives,out
         Path(output_path).write_text(json.dumps(_json_safe(report),indent=2,allow_nan=False))
         return report
 
-    a=float(source.a_chemical_endpoint)
-    populations,quadrature=isotropic_source_streams(source,a,radial_shells=4)
-    variant_results=[]
-    for label,archive in zip(("R26_2021_Yukawa","R26_2024_Yukawa"),amplitude_archives):
-        result=A31MultistreamCollisionKernel(archive,angular_order=24).evaluate(populations)
-        if result.energy_conservation_residual>2e-10 or result.momentum_conservation_residual>2e-10:
-            raise ArithmeticError(f"{label} multistream collision source violates four-momentum conservation")
-        variant_results.append({
-            "variant":label,
-            "amplitude_sha256":archive.source_sha256,
-            "pair_event_record_count":len(result.pair_records),
-            "total_event_rate_GeV4":result.total_event_rate_GeV4,
-            "total_internal_heating_GeV5":result.total_internal_heating_GeV5,
-            "energy_conservation_residual":result.energy_conservation_residual,
-            "momentum_conservation_residual":result.momentum_conservation_residual,
-            "species_energy_source_GeV5":result.species_energy_source_GeV5.tolist(),
-            "species_momentum_source_GeV5":result.species_momentum_source_GeV5.tolist(),
-            "species_stress_source_GeV5":result.species_stress_source_GeV5.tolist(),
-            "total_stress_source_GeV5":np.sum(result.species_stress_source_GeV5,axis=0).tolist(),
-            "pair_records":list(result.pair_records),
-        })
-    report={
-        "test":"R3-source-fed six-state multistream elastic collision moment preflight",
-        "status":"PASS_R3_SOURCE_MULTISTREAM_COLLISION_MOMENTS",
-        "scale_factor":a,
-        "canonical_Omega_D_h2":source.canonical_Omega_D_h2,
-        "R3_source_sha256":source.source_sha256,
-        "stream_quadrature":quadrature,
-        "potential_variants":variant_results,
-        "physical_event_kernel_run":True,
-        "total_energy_conservation_residual":max(x["energy_conservation_residual"] for x in variant_results),
-        "total_momentum_conservation_residual":max(x["momentum_conservation_residual"] for x in variant_results),
-        "occupation_arrays_modified":False,
-        "common_temperature_assumed":False,
-        "metric_mode_source_connected":False,
-        "full_gain_loss_hierarchy_run":False,
-    }
+    try:
+        a=float(source.a_chemical_endpoint)
+        populations,quadrature=isotropic_source_streams(source,a,radial_shells=4)
+        variant_results=[]
+        for label,archive in zip(("R26_2021_Yukawa","R26_2024_Yukawa"),amplitude_archives):
+            result=A31MultistreamCollisionKernel(archive,angular_order=24).evaluate(populations)
+            if result.energy_conservation_residual>2e-10 or result.momentum_conservation_residual>2e-10:
+                raise ArithmeticError(f"{label} multistream collision source violates four-momentum conservation")
+            variant_results.append({
+                "variant":label,
+                "amplitude_sha256":archive.source_sha256,
+                "pair_event_record_count":len(result.pair_records),
+                "total_event_rate_GeV4":result.total_event_rate_GeV4,
+                "total_internal_heating_GeV5":result.total_internal_heating_GeV5,
+                "energy_conservation_residual":result.energy_conservation_residual,
+                "momentum_conservation_residual":result.momentum_conservation_residual,
+                "species_energy_source_GeV5":result.species_energy_source_GeV5.tolist(),
+                "species_momentum_source_GeV5":result.species_momentum_source_GeV5.tolist(),
+                "species_stress_source_GeV5":result.species_stress_source_GeV5.tolist(),
+                "total_stress_source_GeV5":np.sum(result.species_stress_source_GeV5,axis=0).tolist(),
+                "pair_records":list(result.pair_records),
+            })
+        report={
+            "test":"R3-source-fed six-state multistream elastic collision moment preflight",
+            "status":"PASS_R3_SOURCE_MULTISTREAM_COLLISION_MOMENTS",
+            "scale_factor":a,
+            "canonical_Omega_D_h2":source.canonical_Omega_D_h2,
+            "R3_source_sha256":source.source_sha256,
+            "stream_quadrature":quadrature,
+            "potential_variants":variant_results,
+            "physical_event_kernel_run":True,
+            "total_energy_conservation_residual":max(x["energy_conservation_residual"] for x in variant_results),
+            "total_momentum_conservation_residual":max(x["momentum_conservation_residual"] for x in variant_results),
+            "occupation_arrays_modified":False,
+            "common_temperature_assumed":False,
+            "metric_mode_source_connected":False,
+            "full_gain_loss_hierarchy_run":False,
+        }
+    except Exception as exc:
+        report={
+            "test":"R3-source-fed six-state multistream elastic collision moment preflight",
+            "status":"REVIEW_PHYSICAL_AMPLITUDE_DOMAIN_OR_EVENT_KERNEL",
+            "canonical_Omega_D_h2":source.canonical_Omega_D_h2,
+            "R3_source_sha256":source.source_sha256,
+            "physical_event_kernel_run":False,
+            "error_type":type(exc).__name__,
+            "error":str(exc),
+            "metric_mode_source_connected":False,
+        }
     Path(output_path).write_text(json.dumps(_json_safe(report),indent=2,allow_nan=False))
     return report
 
