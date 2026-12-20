@@ -399,7 +399,7 @@ def build_r3_multistream_sheet(
     positions = lagrangian_x - (
         density_wave_amplitude / wave_number
     ) * np.sin(wave_number * lagrangian_x)
-    coherent_velocity = -initial_bulk_velocity * np.sin(wave_number * lagrangian_x)
+    coherent_velocity = initial_bulk_velocity * np.sin(wave_number * lagrangian_x)
 
     out_position = []
     out_velocity = []
