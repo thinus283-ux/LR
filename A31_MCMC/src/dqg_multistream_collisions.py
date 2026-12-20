@@ -12,6 +12,7 @@ The implementation assumes dilute classical elastic 2-to-2 scattering.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Sequence
 
 import numpy as np
@@ -82,6 +83,19 @@ class MultistreamCollisionResult:
     energy_conservation_residual: float
     momentum_conservation_residual: float
 
+
+
+@lru_cache(maxsize=16)
+def _angular_quadrature(order: int):
+    """Cached Gauss-Legendre polar and uniform azimuth quadrature."""
+    mu, weights = np.polynomial.legendre.leggauss(int(order))
+    phi_count = max(32, 2 * int(order))
+    phi = 2.0 * np.pi * (np.arange(phi_count, dtype=float) + 0.5) / phi_count
+    cos_phi = np.cos(phi)
+    sin_phi = np.sin(phi)
+    for array in (mu, weights, phi, cos_phi, sin_phi):
+        array.setflags(write=False)
+    return mu, weights, phi, cos_phi, sin_phi
 
 def _lorentz_gamma(velocity: np.ndarray) -> float:
     speed2 = float(velocity @ velocity)
@@ -216,7 +230,7 @@ def pair_scattering_moment(
     direction = pa_star / pa_star_norm
     # The differential amplitude is azimuth-independent.  The azimuthal
     # average of the outgoing CM momentum is p_star*cos(theta)*direction.
-    mu, weights = np.polynomial.legendre.leggauss(angular_order)
+    mu, weights, phi, cos_phi, sin_phi = _angular_quadrature(angular_order)
     dsigma_domega = amplitudes.differential_cross_section(
         amplitudes.pair_index(ia, ib),
         np.full_like(mu, invariant_s),
@@ -240,15 +254,14 @@ def pair_scattering_moment(
     delta_p_b = np.zeros(3, dtype=float)
     # T_ij requires the full azimuthal second moment.  Vectorize the uniform
     # azimuth rule so source-derived stream quadratures remain practical.
-    phi_count = max(32, 2 * angular_order)
-    phi = 2.0 * np.pi * (np.arange(phi_count, dtype=float) + 0.5) / phi_count
+    phi_count = len(phi)
     reference = np.array([0.0, 0.0, 1.0]) if abs(direction[2]) < 0.9 else np.array([0.0, 1.0, 0.0])
     basis_1 = np.cross(direction, reference)
     basis_1 /= np.linalg.norm(basis_1)
     basis_2 = np.cross(direction, basis_1)
     cosine_grid = mu[:, None]
     transverse_grid = np.sqrt(np.maximum(1.0 - cosine_grid * cosine_grid, 0.0))
-    azimuth = np.cos(phi)[None, :, None] * basis_1 + np.sin(phi)[None, :, None] * basis_2
+    azimuth = cos_phi[None, :, None] * basis_1 + sin_phi[None, :, None] * basis_2
     outgoing_direction = cosine_grid[:, :, None] * direction + transverse_grid[:, :, None] * azimuth
     outgoing_p_a_star = p_star * outgoing_direction
     outgoing_p_b_star = -outgoing_p_a_star
