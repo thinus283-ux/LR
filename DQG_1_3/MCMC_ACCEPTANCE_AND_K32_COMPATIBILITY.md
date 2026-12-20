@@ -30,9 +30,7 @@ K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}
 with the canonical branching fractions. The six-species number/temperature moment solution gives
 
 \[
-\\epsilon_\\Omega=-9.7528456375\\times10^{-8}.
-\\]
-=-9.7528456375\times10^{-8}.
+\epsilon_\Omega=-9.7528456375\times10^{-8}.
 \]
 
 The moment solution retains the species densities and reproduces the canonical DQG abundance to the recorded numerical residual.
