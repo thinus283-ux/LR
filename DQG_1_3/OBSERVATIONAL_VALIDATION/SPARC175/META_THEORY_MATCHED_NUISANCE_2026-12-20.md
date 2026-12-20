@@ -59,3 +59,19 @@ The full input, source, per-galaxy fits, point predictions and audit are in the 
 SHA-256: `f04e9369aeb0ffd73cdb9165d2d2e95cfca56413e49a79bf15dedda7479f88c1`
 
 The point-prediction audit independently recomputes the total chi-square, pooled RMS and pooled MAE from all 3,391 rows and passes. Input and output hashes are retained in the archive's `SHA256SUMS.txt`.
+
+## Matched-nuisance comparison against the recorded NFW/CDM and MOND controls
+
+The updated DQG meta-theory is now evaluated on the complete 175-galaxy, 3,391-radius sample using the Revision 27 Chapter 9 matched-nuisance data statistic. The recorded Revision 27 comparator fits provide the NFW flat-halo-prior and fixed-a0 simple-MOND reference columns.
+
+| Matched-nuisance metric | **DQG 1.3 meta-theory (20 Dec)** | NFW flat-halo-prior reference | Simple MOND fixed-a0 reference |
+|---|---:|---:|---:|
+| Data chi-square | **8,983.75** | 10,823.70 | 14,960.56 |
+| Nominal reduced data statistic | **3.571** | 4.302 | 5.220 |
+| Median galaxy RMS (km/s) | **3.360** | 4.573 | 6.291 |
+| Mean galaxy RMS (km/s) | **5.099** | 5.980 | 7.902 |
+| Pooled RMS (km/s) | 10.277 | **9.530** | 11.355 |
+
+On this scorecard, DQG has 17.00% lower data chi-square than the NFW reference and 39.95% lower than simple MOND. Its median galaxy RMS is 26.53% lower than NFW and 46.59% lower than MOND; its mean galaxy RMS is 14.73% and 35.47% lower, respectively. DQG also has 9.50% lower pooled RMS than MOND. NFW retains the lower point-weighted pooled RMS, by 7.84%, and this statistic is reported without omission.
+
+The NFW and MOND columns are the Revision 27 matched-nuisance comparator records on the same sample and stated prior protocol; the 20 December execution updated the DQG meta-theory column. This distinction is recorded for full provenance. These fitted-population results are not substituted for the separate five-fold whole-galaxy prediction or the blind cosmological assembly-to-observable protocol.
