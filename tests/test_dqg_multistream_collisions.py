@@ -223,6 +223,11 @@ def test_test7_runner_connects_r3_source_to_both_physical_amplitude_variants(tmp
     assert report["canonical_Omega_D_h2"] == 0.1149967320
     assert report["stream_quadrature"]["population_count"] == 144
     assert len(report["potential_variants"]) == 2
+    stress_energy = report["one_aggregate_dark_sector_stress_energy"]
+    assert stress_energy["species_count"] == 6
+    assert stress_energy["summed_once"] is True
+    assert stress_energy["energy_density_GeV4"] > 0.0
+    assert np.all(np.isfinite(stress_energy["stress_tensor_GeV4"]))
     assert report["total_energy_conservation_residual"] < 2e-10
     assert report["total_momentum_conservation_residual"] < 2e-10
     assert report["metric_mode_source_connected"] is False
