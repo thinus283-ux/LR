@@ -150,3 +150,40 @@ def test_gravitational_field_energy_accounts_for_kinetic_energy_changes():
     assert np.any(np.abs(result.gravitational_potential_energy - result.gravitational_potential_energy[0]) > 0)
     assert result.maximum_relative_total_energy_drift < 3e-2
     assert result.maximum_relative_momentum_drift < 2e-7
+
+def test_test7_runner_emits_r3_gravitational_multistream_report(tmp_path):
+    import importlib.util
+
+    runner = Path(__file__).resolve().parents[1] / "A31_MCMC/colab/DQG13_A31_Test_7_Run.py"
+    spec = importlib.util.spec_from_file_location("dqg_test7_gravity_runner", runner)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    q = np.linspace(0.0, 0.16, 1201)
+    masses = MASSES_R26_GEV.copy()
+    epsilon = np.sqrt(q[None, :] ** 2 + masses[:, None] ** 2)
+    occupations = np.exp(-(epsilon - masses[:, None]) / 1.0e-3)
+    source = SimpleNamespace(
+        a_chemical_endpoint=0.5,
+        canonical_Omega_D_h2=0.1149967320,
+        source_sha256="b" * 64,
+        q_grid_GeV=q,
+        a_grid=np.array([0.1, 0.5, 1.0]),
+        masses_GeV=masses,
+        degeneracy=np.array([1, 1, 5, 1, 5, 5], dtype=float),
+        canonical_normalization=lambda: 1.0,
+        distribution_at=lambda a, momentum: occupations,
+    )
+    output = tmp_path / "multistream_gravity.json"
+    report = module.run_multistream_gravity_preflight(source, output)
+    assert report["status"] == "PASS_R3_MULTISTREAM_GRAVITY_TRANSPORT"
+    assert report["canonical_Omega_D_h2"] == 0.1149967320
+    assert report["binary_collision_terms_used"] is False
+    assert report["streams_interpenetrate_without_merger"] is True
+    assert report["phase_space_weights_conserved"] is True
+    assert report["common_temperature_imposed"] is False
+    assert report["evolution"]["stream_count"] == 192
+    assert report["evolution"]["final_total_mass"] == report["evolution"]["initial_total_mass"]
+    saved = json.loads(output.read_text(encoding="utf-8"))
+    assert saved["status"] == report["status"]
+
