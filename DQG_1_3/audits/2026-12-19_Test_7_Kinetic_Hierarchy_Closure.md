@@ -77,9 +77,42 @@ Multistreaming does not switch gravity off. It removes the assumption of a singl
 The six species retain their own phase-space occupation functions. Their velocity dispersions are calculated from the corresponding R3 distributions; a common temperature is not imposed. If a kinetic-equilibrium limit is reached, the familiar non-relativistic relation \(\langle v_i^2\rangle=3T_D/m_i\) gives the mass dependence, but the six-species evolution is not constrained to remain in that limit.
 
 The implementation is `A31_MCMC/src/dqg_multistream_gravity.py`. It constructs number-preserving stream quadratures from the six R3 occupation arrays and evolves them in a periodic plane-symmetric self-gravitating field. The controlled preflight records species-resolved kinetic energy and momentum, the common gravitational potential energy, stream turnaround, total mass conservation and total momentum conservation. It is a nonlinear gravitational phase-space transport component; the full Fourier-mode Jordan-frame metric-source projection and cosmological Einstein-Boltzmann hierarchy remain the next integration layer.
+### 2.1.1 Half-pipe orbit and the population-level energy cycle
+
+The gravitational motion is usefully visualised as a skateboarder travelling up a half-pipe. The gravitational potential per unit mass, \(\\Phi\\), plays the role of the height profile. An outward-moving branch climbs the potential gradient and loses radial kinetic energy; at its apocentre or turnaround radius its radial velocity vanishes; it then descends the potential and regains kinetic energy. The return is continuous gravitational acceleration, not a collision or bounce.
+
+For a local, non-expanding, time-independent potential, a particle obeys
+
+\\[
+\\dot{\\boldsymbol u}=-\\nabla\\Phi,
+\\qquad
+\\mathcal E=\\frac12|\\boldsymbol u|^2+\\Phi=\\text{constant}.
+\\]
+
+Along the orbit,
+
+\\[
+\\frac{d}{dt}\\left(\\frac12|\\boldsymbol u|^2\\right)
+=-\\boldsymbol u\\cdot\\nabla\\Phi,
+\\qquad
+\\frac{d\\Phi}{dt}=\\boldsymbol u\\cdot\\nabla\\Phi.
+\\]
+
+Thus the outward climb converts coherent kinetic energy into gravitational potential energy, and the inward descent converts it back. At the turning point the radial component \(u_r\) changes sign; tangential motion need not vanish. Only bound orbits return. An unbound stream can escape, so the solver must classify the orbit rather than force every stream to return.
+
+In the self-consistent problem the potential is time-dependent because all six species source it together. A particle's instantaneous orbital energy then satisfies
+
+\\[
+\\frac{d\\mathcal E}{dt}=\\frac{\\partial\\Phi}{\\partial t}.
+\\]
+
+The evolving collective potential can therefore exchange energy between different orbital populations. In a static isolated limit, particle kinetic energy plus gravitational field energy is conserved; in the expanding cosmological problem the corresponding balance also contains Hubble-expansion work. Phase mixing produces a broader coarse-grained velocity distribution through the different orbital phases and energies. It is not a microscopic particle-to-particle energy cascade: the fine-grained Vlasov distribution is transported Hamiltonianly, while the common gravitational field couples the streams.
+
 ## 3. Required operator identities
 
-The collision operator must be constructed so that pairwise detailed balance and the conserved quantities are retained. In a consistent normalization, the monopole energy-transfer sum and dipole momentum-transfer sum obey
+The pairwise collision-operator identities below apply to the early microscopic interaction era, before elastic kinetic decoupling, if the A31 amplitude network keeps the six species kinetically coupled. They are not used as a halo-scale multistream drag law. Once the elastic rate is negligible, the late-time stream equations use the collisionless Vlasov evolution in Section 2.1: no pairwise bounce, hard-sphere impact or collisional momentum-transfer term is added to the half-pipe orbit cycle. In that regime, energy and momentum redistribution across the population is supplied by the common time-dependent gravitational field and phase mixing.
+
+In the early collisional regime, the collision operator must retain pairwise detailed balance and the conserved quantities. In a consistent normalization, the monopole energy-transfer sum and dipole momentum-transfer sum obey
 \[
 \sum_i g_i\int_0^\infty dq\,q^2\epsilon_i\,
 \mathcal I^{(1)}_{i,0}(q)=0,
