@@ -131,6 +131,23 @@ def _cic_interpolate(position: np.ndarray, values: np.ndarray, box_length: float
     return values[left] * (1.0 - fraction) + values[right] * fraction
 
 
+
+def _cic_interpolate_acceleration(position: np.ndarray, potential: np.ndarray, box_length: float) -> np.ndarray:
+    """Return the force consistent with the CIC-interpolated potential energy.
+
+    For a particle at fractional cell coordinate eta, the assigned potential
+    is linear between the two mesh nodes.  Its exact derivative is
+    (Phi_right-Phi_left)/dx, so the acceleration is the negative slope.
+    Using this same assignment/interpolation pair makes the leapfrog force
+    the derivative of the discrete gravitational energy functional.
+    """
+    grid_size = potential.size
+    dx = box_length / grid_size
+    coordinate = np.mod(position, box_length) / dx
+    left = np.floor(coordinate).astype(int) % grid_size
+    right = (left + 1) % grid_size
+    return -(potential[right] - potential[left]) / dx
+
 def solve_periodic_self_gravity(
     position: np.ndarray,
     mass_weight: np.ndarray,
@@ -293,14 +310,14 @@ def evolve_multistream_gravity(
     )
     record(0, 0.0, field)
     for step in range(1, steps + 1):
-        acceleration = _cic_interpolate(x, field.acceleration, box)
+        acceleration = _cic_interpolate_acceleration(x, field.potential, box)
         v_half = v + 0.5 * time_step * acceleration
         x = np.mod(x + time_step * v_half, box)
         next_field = solve_periodic_self_gravity(
             x, mass, box_length=box, grid_size=grid_size,
             poisson_coupling=poisson_coupling,
         )
-        next_acceleration = _cic_interpolate(x, next_field.acceleration, box)
+        next_acceleration = _cic_interpolate_acceleration(x, next_field.potential, box)
         v = v_half + 0.5 * time_step * next_acceleration
         field = next_field
         record(step, step * time_step, field)
