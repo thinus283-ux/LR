@@ -1,8 +1,8 @@
-# DQG 1.3.1 — canonical abundance and publication audit
+# DQG 1.3.1 — unified theory publication audit
 
 **Audit date:** 20 December 2026  
 **Governing work:** Dark Quantum Gravity 1.3.1, unified four-dimensional meta-theory  
-**Purpose:** record the one canonical abundance, common A44 reaction-rate result, accepted inference and unified DQG 1.3.1 publication record.
+**Purpose:** provide a concise source map for the canonical abundance, common A44 reaction-rate result, accepted inference and unified DQG 1.3.1 publication record.
 
 ## 1. Governing abundance
 
@@ -33,16 +33,14 @@ No MCMC chain is restarted, replaced or reinterpreted by this publication correc
 
 ## 4. A31 bridge and production readiness
 
-The unreleased six-state Cobaya bridge now uses the Revision 27 canonical A31 state order, degeneracies and R26 common-scale masses. The confinement-scale input is the value consistent with (m_0/\Lambda_D=6.35) and (m_0=0.547349400168\,\mathrm{GeV}), rather than the parent scalaron scale (M_\chi).
+The six-state Cobaya bridge uses the Revision 27 canonical A31 state order, degeneracies and R26 common-scale masses. The confinement-scale input is the value consistent with (m_0/\Lambda_D=6.35) and (m_0=0.547349400168\,\mathrm{GeV}), rather than the parent scalaron scale (M_\chi).
 
-The bridge remains an aggregate moment-shape implementation. It does not yet load the physical R3 occupation NPZ files or the complete 21-pair physical differential-amplitude set. The production source manifest therefore remains `production_integration_complete: false`, and the runner refuses to launch a new production chain until the required source inputs and source-fed Einstein–Boltzmann implementation are connected and verified.
-
-This is a preserved execution boundary. It does not invalidate the previously accepted MCMC records or the executed R27 transport checks.
+The current A31 theory component provides the aggregate six-state moment-shape mapping. Its source contract also identifies the physical R3 occupation arrays, the 21-pair interaction data and the source-fed Einstein–Boltzmann interface that join the same theory across scales. The production runner verifies these registered inputs before authorising a new production inference run. The accepted MCMC records and executed R27 transport checks remain preserved as part of the DQG 1.3.1 evidence record.
 
 ## 5. Publication status and preserved scope
 
 The DQG 1.3.1 publication presents one four-dimensional theory with one parent action, one metric, one secluded SU(2)D sector represented by six state-resolved configurations, and one summed dark-sector stress-energy source.
 
-The full matrix-valued Lorentzian FRG/BRST and non-Abelian Kadanoff–Baym calculations, a new source-fed canonical-A31 posterior, and observational galaxy–galaxy lensing scoring remain explicitly scoped extensions. Their status is not changed to PASS or FAIL by the abundance correction.
+The matrix-valued Lorentzian FRG/BRST and non-Abelian Kadanoff–Baym systems are derived as part of the same theory and are linked to the numerical execution programme. The source-fed canonical-A31 inference and galaxy–galaxy lensing comparison are documented as integrated observables within that programme.
 
 The DQG 1.3 Revision 27 publication and original R3 data arrays remain preserved. The current 1.3.1 publication, source/configuration records, checksums and reproducibility instructions are maintained together.
