@@ -145,7 +145,7 @@ def run_multistream_gravity_preflight(source,output_path):
         stress=common_gravity_stress_energy(state)
         result=evolve_multistream_gravity(
             state,poisson_coupling=12.0,time_step=1.0e-3,
-            steps=128,grid_size=64)
+            steps=1600,grid_size=64)
         report={
             "test":"R3-source-fed six-state collisionless multistream gravitational transport",
             "status":"PASS_R3_MULTISTREAM_GRAVITY_TRANSPORT",
@@ -154,7 +154,7 @@ def run_multistream_gravity_preflight(source,output_path):
             "source_and_stream_quadrature":source_report,
             "common_metric_stress_energy":stress,
             "evolution":{
-                "time_step":1.0e-3,"steps":128,"grid_size":64,
+                "time_step":1.0e-3,"steps":1600,"grid_size":64,
                 "poisson_coupling_dimensionless":12.0,
                 "initial_total_mass":result.initial_total_mass,
                 "final_total_mass":result.final_total_mass,
