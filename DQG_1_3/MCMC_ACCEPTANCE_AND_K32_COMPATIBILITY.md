@@ -17,7 +17,7 @@ The six-state Cobaya/CAMB MCMC result is accepted and preserved with its recorde
 | Acceptance fraction | 28.8% |
 | Canonical \(\Omega_Dh^2\) | 0.1149967320 |
 
-The sampler explored the configured cosmological and cosmological nuisance parameters with the A31 six-state theory component and the Planck, lensing, BAO and supernova likelihoods. The accepted chain and its recorded convergence diagnostics remain intact.
+The sampler explored the configured cosmological parameters and registered likelihood nuisance terms with the A31 six-state theory component and the Planck, lensing, BAO and supernova likelihoods. The accepted chain and its recorded convergence diagnostics remain intact.
 
 ## Direct A44 connection
 
