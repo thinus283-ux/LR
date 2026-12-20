@@ -123,6 +123,68 @@ def locate_physical_amplitude_archives(PhysicalAmplitudeArchive):
     print("Amplitude SHA-256:",report["R26_2021_sha256"],report["R26_2024_sha256"])
     return [next(iter(labelled[2021].values())),next(iter(labelled[2024].values()))],report
 
+
+def run_multistream_background_collision_preflight(source,amplitude_archives,output_path):
+    """Evaluate pair-resolved A31 elastic exchange on the R3 six-state source.
+
+    The stream quadrature is constructed independently for every species from
+    its saved occupation array and the single canonical source normalization.
+    This is a background collision/stress moment calculation, not the full
+    Fourier-mode, metric-coupled gain/loss hierarchy.
+    """
+    from dqg_multistream_collisions import (
+        A31MultistreamCollisionKernel,isotropic_source_streams,
+    )
+    if amplitude_archives is None or len(amplitude_archives)!=2:
+        report={
+            "status":"WAITING_FOR_BOTH_PHYSICAL_DIFFERENTIAL_AMPLITUDE_ARCHIVES",
+            "canonical_Omega_D_h2":source.canonical_Omega_D_h2,
+            "physical_event_kernel_run":False,
+            "metric_mode_source_connected":False,
+        }
+        Path(output_path).write_text(json.dumps(_json_safe(report),indent=2,allow_nan=False))
+        return report
+
+    a=float(source.a_chemical_endpoint)
+    populations,quadrature=isotropic_source_streams(source,a,radial_shells=4)
+    variant_results=[]
+    for label,archive in zip(("R26_2021_Yukawa","R26_2024_Yukawa"),amplitude_archives):
+        result=A31MultistreamCollisionKernel(archive,angular_order=24).evaluate(populations)
+        if result.energy_conservation_residual>2e-10 or result.momentum_conservation_residual>2e-10:
+            raise ArithmeticError(f"{label} multistream collision source violates four-momentum conservation")
+        variant_results.append({
+            "variant":label,
+            "amplitude_sha256":archive.source_sha256,
+            "pair_event_record_count":len(result.pair_records),
+            "total_event_rate_GeV4":result.total_event_rate_GeV4,
+            "total_internal_heating_GeV5":result.total_internal_heating_GeV5,
+            "energy_conservation_residual":result.energy_conservation_residual,
+            "momentum_conservation_residual":result.momentum_conservation_residual,
+            "species_energy_source_GeV5":result.species_energy_source_GeV5.tolist(),
+            "species_momentum_source_GeV5":result.species_momentum_source_GeV5.tolist(),
+            "species_stress_source_GeV5":result.species_stress_source_GeV5.tolist(),
+            "total_stress_source_GeV5":np.sum(result.species_stress_source_GeV5,axis=0).tolist(),
+            "pair_records":list(result.pair_records),
+        })
+    report={
+        "test":"R3-source-fed six-state multistream elastic collision moment preflight",
+        "status":"PASS_R3_SOURCE_MULTISTREAM_COLLISION_MOMENTS",
+        "scale_factor":a,
+        "canonical_Omega_D_h2":source.canonical_Omega_D_h2,
+        "R3_source_sha256":source.source_sha256,
+        "stream_quadrature":quadrature,
+        "potential_variants":variant_results,
+        "physical_event_kernel_run":True,
+        "total_energy_conservation_residual":max(x["energy_conservation_residual"] for x in variant_results),
+        "total_momentum_conservation_residual":max(x["momentum_conservation_residual"] for x in variant_results),
+        "occupation_arrays_modified":False,
+        "common_temperature_assumed":False,
+        "metric_mode_source_connected":False,
+        "full_gain_loss_hierarchy_run":False,
+    }
+    Path(output_path).write_text(json.dumps(_json_safe(report),indent=2,allow_nan=False))
+    return report
+
 def compare_outputs(reference,other):
     with np.load(reference,allow_pickle=False) as hi,np.load(other,allow_pickle=False) as lo:
         ell=np.asarray(hi["ell"]); assert np.array_equal(ell,np.asarray(lo["ell"]))
@@ -160,6 +222,8 @@ def main():
     if sha256(R3)!=EXPECTED_R3: raise ValueError("R3 v2 source SHA-256 mismatch")
     source=A31OccupationSource.load(R3,expected_sha256=EXPECTED_R3)
     amplitude_archives,amplitude_discovery=locate_physical_amplitude_archives(PhysicalAmplitudeArchive)
+    multistream_preflight=run_multistream_background_collision_preflight(
+        source,amplitude_archives,OUT/"DQG13_A31_MULTISTREAM_COLLISION_MOMENTS.json")
     if amplitude_archives is not None:
         transport=derive_transport_from_physical_amplitudes(
             amplitude_archives,
@@ -420,6 +484,7 @@ def main():
             "transport_velocity_nodes":len(transport.velocity_km_s),
             "transport_velocity_domain_km_s":[float(transport.velocity_km_s[0]),float(transport.velocity_km_s[-1])],
             "physical_amplitude_discovery":amplitude_discovery,
+            "multistream_collision_preflight":multistream_preflight,
             "transport_source_metadata":dict(transport.metadata),
             "decoupling_report":fine.as_dict(),
             "kinetic_convergence":conv,
@@ -449,6 +514,7 @@ def main():
                 "GR_Einstein_Boltzmann_control":independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"),
                 "R27_matrix_propagator_control":independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"),
                 "six_state_CLASS_startup":independent_controls.get("six_state_class_startup",{}).get("status","NOT_RUN"),
+                "six_state_multistream_collision_moments":multistream_preflight.get("status","NOT_RUN"),
                 "DQG_full_metric_collision_hierarchy":"PENDING_PHYSICAL_METRIC_SOURCE_PROJECTION",
             },
             "physical_metric_source_projection_connected":False,
@@ -536,6 +602,7 @@ def main():
         "R27_transport_velocity_nodes":len(transport.velocity_km_s),
         "R27_transport_velocity_domain_km_s":[float(transport.velocity_km_s[0]),float(transport.velocity_km_s[-1])],
         "physical_amplitude_discovery":amplitude_discovery,
+        "multistream_collision_preflight":multistream_preflight,
         "R27_transport_source_metadata":dict(transport.metadata),
         "independent_controls":independent_controls,
         "component_status":{
