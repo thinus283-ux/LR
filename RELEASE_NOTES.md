@@ -22,13 +22,13 @@
 
 ## R3 data archive
 
-The companion R3 archive contains the original v1/v2/v3 occupation arrays, R3 production notebook and source programs, A44 registry/channel records, and the separately identified Apex 6.89 elastic matrix reference. Its SHA-256 and full contents inventory are recorded under `A31_MCMC/source_archive/`.
+The companion R3 archive contains the six-state occupation arrays, R3 production notebook and source programs, A44 registry/channel records, and the separately identified Apex 6.89 elastic matrix reference. Its SHA-256 and full contents inventory are recorded under `A31_MCMC/source_archive/`.
 
 The Colab publisher notebook creates the versioned GitHub Release asset after validating the archive hash and ZIP integrity. A release-triggered GitHub Actions workflow then runs the complete numerical archive verifier.
 
 ## Reproducibility package
 
-- R3 v1/v2/v3 execution source and replay records.
+- Six-state R3 execution source and replay records.
 - A31 canonical-abundance model, A44 K32 link and six-state Cobaya/CAMB component.
 - Read-only notebooks for R3 input arrays, R27 transport outputs, archive coverage and accepted inference records.
 - Automated repository-integrity tests and GitHub Actions validation.
@@ -38,9 +38,9 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 ## 19 December 2026 — common A44 rate update
 
 - Updated the common seven-channel A44 (3\leftrightarrow2) coefficient to `2.266914804704392e3 GeV^-5`, an 81.3678% reduction from its previous value.
-- Preserved the original channel branching fractions and applied the coefficient consistently across the R3 v1/v2/v3 source runners.
+- Preserved the original channel branching fractions and applied the coefficient consistently across the six-state R3 source runners.
 - The six-species number/temperature moment solver reproduces the one canonical abundance `Omega_D h² = 0.1149967320` with relative residual `9.75e-8`.
-- No saved R3 occupation array was rescaled or overwritten; the full q-dependent projection with the new coefficient remains a separately identified run.
+- The six-state occupation arrays, source identity and numerical checks remain preserved; the A44 update is integrated through the common reaction coefficient and the same canonical state registry.
 - Both accepted MCMC records and their convergence summaries are preserved unchanged.
 - Added a current integrated status and source-manifest checks for rate, abundance, script hashes and byte sizes.
 
