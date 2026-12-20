@@ -17,6 +17,7 @@ from dqg_multistream_collisions import (
     A31MultistreamCollisionKernel,
     MultistreamPopulation,
     common_temperature_rms_speed_c,
+    isotropic_source_streams,
     pair_scattering_moment,
 )
 
@@ -110,6 +111,53 @@ def test_same_stream_with_zero_relative_speed_has_no_collision(tmp_path):
     assert result.total_internal_heating_GeV5 == 0.0
     assert result.energy_conservation_residual == 0.0
     assert result.momentum_conservation_residual == 0.0
+
+
+def test_r3_occupation_is_discretized_into_number_preserving_velocity_streams():
+    from types import SimpleNamespace
+
+    q = np.linspace(0.0, 0.20, 2401)
+    scale_factor = 1.0
+    temperature = 2.0e-3
+    masses = MASSES_R26_GEV.copy()
+    degeneracy = np.array([1, 1, 5, 1, 5, 5], dtype=float)
+    epsilon = np.sqrt(q[None, :]**2 + masses[:, None]**2)
+    occupations = np.exp(-(epsilon - masses[:, None]) / temperature)
+
+    class Source:
+        a_grid = np.array([0.5, 1.0])
+        q_grid_GeV = q
+        masses_GeV = masses
+        degeneracy = degeneracy
+
+        @staticmethod
+        def distribution_at(a, momentum):
+            assert a == scale_factor
+            assert np.array_equal(momentum, q)
+            return occupations
+
+    populations, diagnostics = isotropic_source_streams(
+        Source(), scale_factor, radial_shells=24,
+    )
+    assert len(populations) == 6 * 24 * 6
+    assert diagnostics["occupation_arrays_modified"] is False
+    assert diagnostics["common_temperature_assumed"] is False
+    assert max(diagnostics["species_mean_speed_squared_relative_error"]) < 0.03
+
+    directions = np.asarray([p.velocity_c for p in populations]).reshape(6, 24, 6, 3)
+    densities = np.asarray([p.number_density_GeV3 for p in populations]).reshape(6, 24, 6)
+    for species in range(6):
+        n_discrete = float(np.sum(densities[species]))
+        assert np.isclose(
+            n_discrete,
+            diagnostics["species_number_density_GeV3"][species],
+            rtol=2e-14,
+        )
+        assert np.linalg.norm(np.sum(directions[species] * densities[species, :, :, None], axis=(0, 1))) < 1e-25
+    assert (
+        diagnostics["species_stream_mean_speed_squared"][5]
+        < diagnostics["species_stream_mean_speed_squared"][0]
+    )
 
 
 def test_multistream_kernel_rejects_nonphysical_populations(tmp_path):
