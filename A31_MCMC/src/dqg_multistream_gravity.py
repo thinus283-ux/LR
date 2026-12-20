@@ -95,6 +95,8 @@ class MultistreamGravityResult:
     total_energy: np.ndarray
     total_momentum: np.ndarray
     turnaround_fraction: np.ndarray
+    outbound_kinetic_energy: np.ndarray
+    outbound_rms_speed: np.ndarray
     returning_kinetic_energy: np.ndarray
     returning_rms_speed: np.ndarray
     species_kinetic_energy: np.ndarray
@@ -274,6 +276,8 @@ def evolve_multistream_gravity(
     history_total = np.empty(steps + 1, dtype=float)
     history_momentum = np.empty(steps + 1, dtype=float)
     history_turnaround = np.empty(steps + 1, dtype=float)
+    history_outbound_kinetic = np.empty(steps + 1, dtype=float)
+    history_outbound_rms_speed = np.empty(steps + 1, dtype=float)
     history_returning_kinetic = np.empty(steps + 1, dtype=float)
     history_returning_rms_speed = np.empty(steps + 1, dtype=float)
     history_species_kinetic = np.empty((steps + 1, 6), dtype=float)
@@ -294,10 +298,16 @@ def evolve_multistream_gravity(
         history_total[index] = kinetic + field.potential_energy
         history_momentum[index] = momentum
         launched_outward = (np.abs(v_coherent_initial) > 1e-14) & (v_initial * v_coherent_initial > 0.0)
+        still_outbound = launched_outward & (v * v_coherent_initial > 0.0)
         returning = launched_outward & (v * v_coherent_initial <= 0.0)
         history_turnaround[index] = (
             float(np.sum(mass[returning]) / np.sum(mass[launched_outward]))
             if np.any(launched_outward) else 0.0
+        )
+        history_outbound_kinetic[index] = 0.5 * float(np.sum(mass[still_outbound] * (v[still_outbound] ** 2 + vt2[still_outbound])))
+        history_outbound_rms_speed[index] = (
+            float(np.sqrt(np.sum(mass[still_outbound] * (v[still_outbound] ** 2 + vt2[still_outbound])) / np.sum(mass[still_outbound])))
+            if np.any(still_outbound) else 0.0
         )
         history_returning_kinetic[index] = 0.5 * float(np.sum(mass[returning] * (v[returning] ** 2 + vt2[returning])))
         history_returning_rms_speed[index] = (
@@ -355,6 +365,8 @@ def evolve_multistream_gravity(
         total_energy=history_total,
         total_momentum=history_momentum,
         turnaround_fraction=history_turnaround,
+        outbound_kinetic_energy=history_outbound_kinetic,
+        outbound_rms_speed=history_outbound_rms_speed,
         returning_kinetic_energy=history_returning_kinetic,
         returning_rms_speed=history_returning_rms_speed,
         species_kinetic_energy=history_species_kinetic,
