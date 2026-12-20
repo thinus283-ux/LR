@@ -114,8 +114,6 @@ def test_same_stream_with_zero_relative_speed_has_no_collision(tmp_path):
 
 
 def test_r3_occupation_is_discretized_into_number_preserving_velocity_streams():
-    from types import SimpleNamespace
-
     q = np.linspace(0.0, 0.20, 2401)
     scale_factor = 1.0
     temperature = 2.0e-3
@@ -128,7 +126,7 @@ def test_r3_occupation_is_discretized_into_number_preserving_velocity_streams():
         a_grid = np.array([0.5, 1.0])
         q_grid_GeV = q
         masses_GeV = masses
-        degeneracy = degeneracy
+        degeneracy = np.array([1, 1, 5, 1, 5, 5], dtype=float)
 
         @staticmethod
         def distribution_at(a, momentum):
