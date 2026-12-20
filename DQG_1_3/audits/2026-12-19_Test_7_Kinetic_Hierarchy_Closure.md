@@ -62,6 +62,16 @@ No pairwise stream-collision term appears in this equation. The same gravitation
 
 The physical sequence is: an incoming branch carries coherent momentum and kinetic energy; the shared gravitational field bends and decelerates its trajectories; the branch spreads into outgoing phase-space directions; bound trajectories can turn around and pass back through the region; and repeated wrapping and phase mixing distribute the original coherent motion across the population's velocity distribution. This is a collective gravitational redistribution, not a sequence of hard-sphere impacts or binary elastic bounces.
 
+For a particle moving in a static potential, the pendulum-like exchange is expressed by its specific orbital energy,
+
+\\[
+\\mathcal E=\\frac{1}{2}v^2+\\Phi(\\mathbf x)=\\mathrm{constant}.
+\\]
+
+Along the outward leg, the potential energy rises and the outward velocity falls. At radial turnaround the radial component of velocity vanishes; the particle then accelerates inward and its kinetic energy rises as the potential energy falls. In a time-dependent self-consistent potential, an individual particle's orbital energy need not remain constant, but the combined particle-plus-field energy is conserved in the static isolated limit. In the cosmological setting the balance also includes the work associated with expansion.
+
+The Test 7 phase-space solver records the fraction of initially outward-moving sheet elements that have reversed their initial coherent direction, together with the kinetic energy and RMS speed of that returning subset. These are direct turnaround and return diagnostics; they do not assume that every trajectory is bound.
+
 Multistreaming does not switch gravity off. It removes the assumption of a single bulk velocity at each position. The total density still sources the potential, and the potential acts on every stream. Gravitational capture and return depend on the orbit and the common potential: bound streams can turn around, while unbound streams can escape. The model must determine this from the evolved trajectories rather than assuming every incoming stream returns.
 
 The six species retain their own phase-space occupation functions. Their velocity dispersions are calculated from the corresponding R3 distributions; a common temperature is not imposed. If a kinetic-equilibrium limit is reached, the familiar non-relativistic relation \(\langle v_i^2\rangle=3T_D/m_i\) gives the mass dependence, but the six-species evolution is not constrained to remain in that limit.
