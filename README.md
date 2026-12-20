@@ -88,3 +88,19 @@ The audit notebooks inspect saved numerical outputs. The accepted six-state infe
 ## Citation
 
 Pieterse, Thinus (2026). *Dark Quantum Gravity 1.3: Final Integrated Edition, Revision 27*. 12 December 2026.
+
+
+## Current DQG 1.3 meta-theory — SPARC-175 matched comparison
+
+The 20 December 2026 DQG meta-theory run scores the full 175-galaxy, 3,391-radius SPARC sample with the Revision 27 Chapter 9 matched-nuisance protocol and five effective fitted quantities per galaxy.
+
+| Metric | **Current DQG meta-theory** | Revision 27 NFW | Revision 27 simple MOND |
+|---|---:|---:|---:|
+| Data chi-square | **8,983.75** | 10,823.70 | 14,960.56 |
+| Median galaxy RMS (km/s) | **3.360** | 4.573 | 6.291 |
+| Mean galaxy RMS (km/s) | **5.099** | 5.980 | 7.902 |
+| Pooled RMS (km/s) | 10.277 | **9.530** | 11.355 |
+
+DQG leads this matched-nuisance scorecard in data chi-square and galaxy-equal median and mean RMS against both recorded controls. Its pooled RMS is lower than MOND; NFW retains the lower point-weighted pooled RMS. The control results are the Revision 27 matched-nuisance records and the current DQG column is the 20 December update.
+
+Full details and reproducibility records are in [the SPARC-175 execution report](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) and [machine-readable metrics](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/RESULTS/META_THEORY_MATCHED_NUISANCE_2026-12-20.json). The source/input/output release archive has SHA-256 `f04e9369aeb0ffd73cdb9165d2d2e95cfca56413e49a79bf15dedda7479f88c1`.
