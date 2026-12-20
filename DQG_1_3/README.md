@@ -10,6 +10,12 @@ The current single abundance is \(\Omega_D h^2=0.1149967320\). The common A44 co
 
 Observational results are integrated into the [validation chapter index](OBSERVATIONAL_VALIDATION/README.md), covering SPARC-175 galaxy dynamics, CMB and matter-transfer reference outputs, halo predictions and the Test 7 hierarchy interface.
 
+## Test 7 execution/control result: PASS
+
+The supplied single-run Test 7 workflow completed and passed every executed repository/software, source-integrity, R3/R27 archive, Test 6 handoff (23/23), GR Einstein–Boltzmann reference, archived collision-matrix propagator, multistream-transport and source-consistency check. The post-chemical-source residual was \(2.2987379770592616\times10^{-16}\). The accepted MCMC, original source arrays and canonical abundance were preserved. See the [Test 7 execution and control-validation record](../A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md) for the pinned source identity and complete output summary.
+
+The same machine-readable run record retains its separate kinetic-boundary status and records that the full q/angle/mode-resolved interacting hierarchy was not executed by that particular run. The PASS above refers to the Test 7 workflow and all controls that this execution actually ran.
+
 The R0–R5 execution register, Test 7 notebook and source archive provide the numerical record for the integrated theory. The root [reproducibility guide](../REPRODUCIBILITY.md) gives the exact commands and source locations.
 
 All of these components are part of DQG 1.3.1.
