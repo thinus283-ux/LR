@@ -11,7 +11,7 @@
 **Publication edition:** 1.3.1 — 20 December 2026  
 **Framework:** Unified four-dimensional Jordan-frame theory
 
-Dark Quantum Gravity 1.3 is a four-dimensional Jordan-frame construction with one parent action, one dynamical metric, the Standard Model, a nonminimal Higgs-curvature interaction and one secluded pure SU(2)D gauge sector. The curvature-squared term carries the scalaron degree of freedom.
+Dark Quantum Gravity 1.3.1 is the current publication edition of the four-dimensional Jordan-frame construction with one parent action, one dynamical metric, the Standard Model, a nonminimal Higgs-curvature interaction and one secluded pure SU(2)D gauge sector. The curvature-squared term carries the scalaron degree of freedom.
 
 The physical sequence connects ultraviolet gravity–matter flow and primordial curved-spacetime quantum evolution to SU(2)D confinement, six-state chemistry and relativistic Boltzmann kinetics, cosmological inference, nonlinear halo evolution and galaxy observables. The six A31 configurations retain their state-specific phase-space populations; their stress tensors contribute to one dark-sector source for the common metric.
 
@@ -40,7 +40,7 @@ Appendix J records the moment-based integration of effective Yukawa transport mo
 
 ## Controlling parameter record
 
-| Quantity | Revision 27 value |
+| Quantity | DQG 1.3.1 value |
 |---|---:|
 | Mχ | 3.0 × 10¹³ GeV |
 | ζ | −245.330646335 |
@@ -49,7 +49,7 @@ Appendix J records the moment-based integration of effective Yukawa transport mo
 | R26 σevent/m₀ | 0.4406590133 cm² g⁻¹ |
 | Common A44 K₃₂ | 2.2669148047 × 10³ GeV⁻⁵ |
 
-The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The single canonical source-fed abundance is `0.1149967320`. The three lower R3 v1/v2/v3 moment sums remain preserved as A44 effective kinetic-equilibrium diagnostics; they are not the physical source-fed spectrum, are not averaged, and do not define a second cosmological abundance. No original R3 occupation array is rescaled, and accepted MCMC records remain unchanged. The R26 common-scale state masses are recorded in `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json`.
+The canonical A31 degeneracies are (1, 1, 5, 1, 5, 5). The single canonical source-fed abundance is `0.1149967320`. The original R3 occupation arrays and their checksummed provenance remain preserved. The A31/CAMB configuration, A44 rate solver and accepted inference record all use the one canonical abundance. The accepted MCMC records remain unchanged. The R26 common-scale state masses are recorded in `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json`.
 
 ## Repository map
 
