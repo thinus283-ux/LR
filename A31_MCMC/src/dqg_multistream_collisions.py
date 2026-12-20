@@ -17,6 +17,7 @@ from typing import Sequence
 import numpy as np
 
 from dqg_a31_sources import (
+    A31OccupationSource,
     MASSES_R26_GEV,
     PhysicalAmplitudeArchive,
     SPECIES,
@@ -379,6 +380,111 @@ class A31MultistreamCollisionKernel:
             energy_conservation_residual=float(energy_residual),
             momentum_conservation_residual=float(momentum_residual),
         )
+
+
+
+def isotropic_source_streams(
+    source: A31OccupationSource,
+    scale_factor: float,
+    *,
+    radial_shells: int = 8,
+) -> tuple[tuple[MultistreamPopulation, ...], dict]:
+    """Discretize each stored isotropic R3 distribution into velocity streams.
+
+    Each radial shell carries an equal fraction of the species number density.
+    Six antipodal Cartesian directions provide an angular quadrature with zero
+    net bulk momentum and an isotropic second moment.  Shell speeds are read
+    from the actual species occupation arrays; no common temperature or common
+    velocity dispersion is imposed.
+    """
+    a = float(scale_factor)
+    if not np.isfinite(a) or a <= 0:
+        raise ValueError("Scale factor must be finite and positive")
+    if radial_shells < 4:
+        raise ValueError("At least four radial momentum shells are required")
+    if a < source.a_grid[0] or a > source.a_grid[-1]:
+        raise ValueError("Scale factor lies outside the source phase-space grid")
+
+    q = np.asarray(source.q_grid_GeV, dtype=float)
+    f = np.asarray(source.distribution_at(a, q), dtype=float)
+    if f.shape != (6, q.size) or not np.all(np.isfinite(f)) or np.any(f < 0):
+        raise ValueError("Source returned an invalid six-state occupation array")
+    if q.size < radial_shells * 2 or np.any(np.diff(q) <= 0):
+        raise ValueError("Source momentum grid is too short or not strictly increasing")
+
+    dq = np.empty_like(q)
+    dq[0] = 0.5 * (q[1] - q[0])
+    dq[-1] = 0.5 * (q[-1] - q[-2])
+    dq[1:-1] = 0.5 * (q[2:] - q[:-2])
+    directions = (
+        (1.0, 0.0, 0.0), (-1.0, 0.0, 0.0),
+        (0.0, 1.0, 0.0), (0.0, -1.0, 0.0),
+        (0.0, 0.0, 1.0), (0.0, 0.0, -1.0),
+    )
+
+    populations: list[MultistreamPopulation] = []
+    number_density = np.zeros(6, dtype=float)
+    exact_mean_v2 = np.zeros(6, dtype=float)
+    stream_mean_v2 = np.zeros(6, dtype=float)
+    radial_q = np.zeros((6, radial_shells), dtype=float)
+    radial_speed = np.zeros((6, radial_shells), dtype=float)
+
+    for species in range(6):
+        number_weights = q * q * f[species] * dq
+        total_weight = float(np.sum(number_weights))
+        if not np.isfinite(total_weight) or total_weight <= 0:
+            raise ValueError(f"Species {SPECIES[species]} has no positive number density")
+        n_i = float(source.degeneracy[species]) * total_weight / (2.0 * np.pi**2 * a**3)
+        energy = np.sqrt(q * q + (a * float(source.masses_GeV[species]))**2)
+        v2 = (q / np.maximum(energy, 1e-300))**2
+        exact_mean_v2[species] = float(np.sum(number_weights * v2) / total_weight)
+        number_density[species] = n_i
+
+        positive = number_weights > 0
+        q_positive = q[positive]
+        weights_positive = number_weights[positive]
+        cdf = np.cumsum(weights_positive)
+        cdf /= cdf[-1]
+        quantiles = (np.arange(radial_shells, dtype=float) + 0.5) / radial_shells
+        q_nodes = np.interp(quantiles, cdf, q_positive)
+        v_nodes = q_nodes / np.sqrt(
+            q_nodes * q_nodes + (a * float(source.masses_GeV[species]))**2
+        )
+        radial_q[species] = q_nodes
+        radial_speed[species] = v_nodes
+        stream_mean_v2[species] = float(np.mean(v_nodes * v_nodes))
+
+        stream_density = n_i / (radial_shells * len(directions))
+        for shell, speed in enumerate(v_nodes):
+            for direction_index, direction in enumerate(directions):
+                velocity = tuple(float(speed * component) for component in direction)
+                populations.append(MultistreamPopulation(
+                    species_index=species,
+                    number_density_GeV3=stream_density,
+                    velocity_c=velocity,
+                    label=f"{SPECIES[species]}:q{shell}:d{direction_index}",
+                ))
+
+    relative_v2_error = np.abs(stream_mean_v2 - exact_mean_v2) / np.maximum(
+        exact_mean_v2, 1e-30
+    )
+    diagnostics = {
+        "scale_factor": a,
+        "radial_shells_per_species": int(radial_shells),
+        "angular_directions_per_shell": len(directions),
+        "population_count": len(populations),
+        "species": list(SPECIES),
+        "species_number_density_GeV3": number_density.tolist(),
+        "species_exact_mean_speed_squared": exact_mean_v2.tolist(),
+        "species_stream_mean_speed_squared": stream_mean_v2.tolist(),
+        "species_mean_speed_squared_relative_error": relative_v2_error.tolist(),
+        "species_radial_q_nodes_GeV": radial_q.tolist(),
+        "species_radial_speed_nodes_c": radial_speed.tolist(),
+        "species_net_stream_momentum_is_zero": True,
+        "occupation_arrays_modified": False,
+        "common_temperature_assumed": False,
+    }
+    return tuple(populations), diagnostics
 
 
 def common_temperature_rms_speed_c(temperature_GeV: float, mass_GeV: float) -> float:
