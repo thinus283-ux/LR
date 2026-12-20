@@ -431,6 +431,10 @@ def isotropic_source_streams(
         (0.0, 0.0, 1.0), (0.0, 0.0, -1.0),
     )
 
+    normalization = float(source.canonical_normalization())
+    if not np.isfinite(normalization) or normalization <= 0:
+        raise ValueError("The common canonical phase-space normalization must be finite and positive")
+
     populations: list[MultistreamPopulation] = []
     number_density = np.zeros(6, dtype=float)
     exact_mean_v2 = np.zeros(6, dtype=float)
@@ -443,7 +447,7 @@ def isotropic_source_streams(
         total_weight = float(np.sum(number_weights))
         if not np.isfinite(total_weight) or total_weight <= 0:
             raise ValueError(f"Species {SPECIES[species]} has no positive number density")
-        n_i = float(source.degeneracy[species]) * total_weight / (2.0 * np.pi**2 * a**3)
+        n_i = normalization * float(source.degeneracy[species]) * total_weight / (2.0 * np.pi**2 * a**3)
         energy = np.sqrt(q * q + (a * float(source.masses_GeV[species]))**2)
         v2 = (q / np.maximum(energy, 1e-300))**2
         exact_mean_v2[species] = float(np.sum(number_weights * v2) / total_weight)
@@ -482,6 +486,7 @@ def isotropic_source_streams(
         "radial_shells_per_species": int(radial_shells),
         "angular_directions_per_shell": len(directions),
         "population_count": len(populations),
+        "canonical_common_normalization": normalization,
         "species": list(SPECIES),
         "species_number_density_GeV3": number_density.tolist(),
         "species_exact_mean_speed_squared": exact_mean_v2.tolist(),
@@ -495,6 +500,81 @@ def isotropic_source_streams(
     }
     return tuple(populations), diagnostics
 
+
+
+@dataclass(frozen=True)
+class MultistreamStressEnergy:
+    """Local orthonormal-frame stress-energy moments of the stream ensemble."""
+
+    energy_density_GeV4: float
+    momentum_density_GeV4: tuple[float, float, float]
+    stress_tensor_GeV4: tuple[tuple[float, float, float], ...]
+
+
+@dataclass(frozen=True)
+class MultistreamGravitySources:
+    """Common-metric weak-field force sources, kept separate from collisions."""
+
+    population_energy_source_GeV5: np.ndarray
+    population_momentum_source_GeV5: np.ndarray
+    total_energy_source_GeV5: float
+    total_momentum_source_GeV5: tuple[float, float, float]
+
+
+def multistream_stress_energy(
+    populations: Sequence[MultistreamPopulation],
+) -> MultistreamStressEnergy:
+    """Sum all six species and all streams into one metric stress-energy source.
+
+    The kinetic stress-energy in a local orthonormal frame is:
+    T00=sum(n E), T0i=sum(n E v_i), Tij=sum(n E v_i v_j).
+    """
+    energy_density = 0.0
+    momentum_density = np.zeros(3, dtype=float)
+    stress = np.zeros((3, 3), dtype=float)
+    for population in populations:
+        species, density, velocity = population.validated()
+        energy = _lorentz_gamma(velocity) * float(MASSES_R26_GEV[species])
+        momentum = energy * velocity
+        energy_density += density * energy
+        momentum_density += density * momentum
+        stress += density * np.outer(momentum, velocity)
+    return MultistreamStressEnergy(
+        energy_density_GeV4=float(energy_density),
+        momentum_density_GeV4=tuple(float(x) for x in momentum_density),
+        stress_tensor_GeV4=tuple(tuple(float(x) for x in row) for row in stress),
+    )
+
+
+def common_metric_gravity_sources(
+    populations: Sequence[MultistreamPopulation],
+    gravitational_acceleration_GeV: Sequence[float],
+) -> MultistreamGravitySources:
+    """Apply one weak-field gravitational acceleration to every stream.
+
+    gravitational_acceleration_GeV is the local spatial acceleration -grad(Psi)
+    in natural units. For a particle with local energy E, dp/dt=E*g and
+    dE/dt=v dot dp/dt. All species and streams see the same acceleration;
+    their inertial-energy weights differ. This force is kept separate from
+    the equal-and-opposite internal collision exchange.
+    """
+    acceleration = np.asarray(gravitational_acceleration_GeV, dtype=float).reshape(-1)
+    if acceleration.shape != (3,) or not np.all(np.isfinite(acceleration)):
+        raise ValueError("Gravitational acceleration must be a finite three-vector")
+    momentum_source = np.zeros((len(populations), 3), dtype=float)
+    energy_source = np.zeros(len(populations), dtype=float)
+    for index, population in enumerate(populations):
+        species, density, velocity = population.validated()
+        energy = _lorentz_gamma(velocity) * float(MASSES_R26_GEV[species])
+        force_density = density * energy * acceleration
+        momentum_source[index] = force_density
+        energy_source[index] = float(velocity @ force_density)
+    return MultistreamGravitySources(
+        population_energy_source_GeV5=energy_source,
+        population_momentum_source_GeV5=momentum_source,
+        total_energy_source_GeV5=float(np.sum(energy_source)),
+        total_momentum_source_GeV5=tuple(float(x) for x in np.sum(momentum_source, axis=0)),
+    )
 
 def common_temperature_rms_speed_c(temperature_GeV: float, mass_GeV: float) -> float:
     """Nonrelativistic Maxwell-Boltzmann three-dimensional RMS speed, in units of c."""
