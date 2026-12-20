@@ -1,4 +1,4 @@
-# DQG 1.3 — Final Integrated Edition, Revision 27
+# DQG 1.3.1 — Unified Four-Dimensional Meta-Theory
 
 ## Integrated research record
 
@@ -14,10 +14,10 @@
 - The value is stored in `A31_MCMC/config/dqg13_a31_current_abundance.yaml`.
 - Original R3 occupation arrays and accepted inference records are preserved without modification.
 
-## Canonical abundance and R3 diagnostic interpretation
+## Canonical abundance and six-state source
 
 - The single canonical source-fed abundance is `Omega_D h^2 = 0.1149967320`.
-- R3 v1, v2 and v3 outputs (`0.1079611135404`, `0.1093455215567`, `0.1093490401463`) remain A44 effective kinetic-equilibrium diagnostics.
+- The six-state A44 source and current canonical abundance are linked through one common seven-channel reaction coefficient and its recorded relative consistency residual.
 - The three diagnostic outputs are not the physical source-fed spectrum, are not averaged, and are not substituted for the canonical value.
 - Original occupation arrays and accepted MCMC records remain byte-for-byte / record-for-record preserved; no abundance rescaling or new MCMC chain is performed.
 
