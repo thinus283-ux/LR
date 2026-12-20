@@ -144,6 +144,8 @@ def test_r3_stream_builder_preserves_species_distributions_and_mass_weights():
     # The R3 distributions set their own dispersions; the code imposes no
     # common-temperature relationship across the six species.
     assert len(report["species_R3_mean_speed_squared"]) == 6
+    assert len(report["species_R3_rms_speed_c"]) == 6
+    assert report["species_R3_rms_speed_c"][5] < report["species_R3_rms_speed_c"][0]
 
 
 def test_gravitational_field_energy_accounts_for_kinetic_energy_changes():
