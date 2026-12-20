@@ -67,5 +67,45 @@
     "table1_nuisance": "33ff1ea29fc234c6484fb43e19ec4ac4979e836ca039226b511c34d86d8e214d",
     "photometry": "420b151185bfaedb41b8423e83bfe1cad9ce20d96b473be28ca5813159e83fb3",
     "density_integral_table": "5df531d87f099d217c0c8bb8d9dff7cdf57381d0a7c41245bda00305d66c4866"
+  },
+  "comparators_against_recorded_revision_27_controls": {
+    "source": "DQG 1.3 Final Integrated Edition Revision 27, Chapter 9 matched-nuisance comparison; same 175-galaxy, 3,391-radius scorecard and stated nuisance protocol",
+    "current_dqg_meta_theory": {
+      "data_chi2": 8983.748747672114,
+      "nominal_reduced_data_statistic": 3.5706473559905065,
+      "median_galaxy_rms_kms": 3.359967313792024,
+      "mean_galaxy_rms_kms": 5.09898385490587,
+      "pooled_rms_kms": 10.276688071462267
+    },
+    "nfw_flat_halo_prior_record": {
+      "data_chi2": 10823.7,
+      "nominal_reduced_data_statistic": 4.302,
+      "median_galaxy_rms_kms": 4.573,
+      "mean_galaxy_rms_kms": 5.98,
+      "pooled_rms_kms": 9.53
+    },
+    "simple_mond_fixed_a0_record": {
+      "data_chi2": 14960.56,
+      "nominal_reduced_data_statistic": 5.22,
+      "median_galaxy_rms_kms": 6.291,
+      "mean_galaxy_rms_kms": 7.902,
+      "pooled_rms_kms": 11.355
+    },
+    "current_dqg_relative_reduction_percent": {
+      "data_chi2_vs_nfw": 16.999281690437517,
+      "data_chi2_vs_mond": 39.95045140240663,
+      "median_galaxy_rms_vs_nfw": 26.52597170802484,
+      "median_galaxy_rms_vs_mond": 46.59088676216779,
+      "mean_galaxy_rms_vs_nfw": 14.732711456423587,
+      "mean_galaxy_rms_vs_mond": 35.472236713415974,
+      "pooled_rms_vs_mond": 9.496362206408925
+    },
+    "comparison_scope": {
+      "nfw_and_mond_values": "recorded Revision 27 matched-nuisance comparator fits",
+      "current_execution_updated": "DQG meta-theory fit",
+      "nfw_pooled_rms_remains_lower_than_current_dqg": true,
+      "out_of_fold_scorecard_is_separate": true,
+      "blind_assembly_to_observable_scorecard_is_separate": true
+    }
   }
 }
