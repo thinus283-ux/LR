@@ -479,6 +479,17 @@ def test_ci_dependency_lock_is_complete_and_exact() -> None:
     assert "-r requirements-ci.txt" in makefile
 
 
+def test_multistream_collision_kernel_is_part_of_revision_27_verification() -> None:
+    module = ROOT / "A31_MCMC/src/dqg_multistream_collisions.py"
+    source = module.read_text(encoding="utf-8")
+    assert "class A31MultistreamCollisionKernel" in source
+    assert "def pair_scattering_moment(" in source
+    assert "energy_momentum_residual" in source
+    assert "total_internal_heating_GeV5" in source
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "tests/test_dqg_multistream_collisions.py" in makefile
+
+
 def main() -> None:
     checks = [
         ("canonical abundance", test_canonical_abundance),
@@ -503,6 +514,7 @@ def main() -> None:
         ("one active Test 7 and integrated meta-theory", test_one_active_test7_and_meta_theory),
         ("Test 7 pins the Revision 27 source commit", test_test7_notebook_pins_revision_27_source_commit),
         ("CI dependencies are fully version-pinned", test_ci_dependency_lock_is_complete_and_exact),
+        ("physical multistream collision kernel is tested", test_multistream_collision_kernel_is_part_of_revision_27_verification),
         ("unified gauge stress-energy and Quantum Thread chapter", test_unified_gauge_stress_energy_and_quantum_thread_chapter),
         ("CTP derivation and R0-R5 closure scope", test_ctp_derivation_and_r0_r5_closure_scope),
     ]
