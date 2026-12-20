@@ -104,6 +104,8 @@ The R27 A31 transport record contains 21 unordered pairs, two effective Yukawa p
 
 Chemical freeze-out and elastic kinetic decoupling are distinct physical events. The R3 \(x=M_0/T_D=150\) marker is the A44 chemical-network endpoint. It is not automatically the elastic kinetic-decoupling time. The R27 elastic rate determines that boundary.
 
+The R27 21-pair amplitudes describe the microscopic interaction history in the early kinetic era and determine when the elastic collision term becomes negligible. They are not applied as hard-sphere impacts in the late nonlinear halo stream cycle. After kinetic decoupling, the six phase-space distributions evolve collisionlessly under the common gravitational field. Halo-scale multistreaming then arises from gravitational sheet folding, turnaround and phase mixing: streams cross in position space while retaining their distinct velocities, and no binary momentum-transfer or bounce term is introduced into that late-time transport.
+
 ### 4.4 Background and perturbation evolution
 
 The six stored distributions \(f_i(q,a)\) determine the state-resolved background moments. One common normalisation connects their summed density to the fixed cosmological abundance. The occupation arrays themselves are not rescaled or reordered.
