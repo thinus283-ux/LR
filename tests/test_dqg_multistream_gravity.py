@@ -1,0 +1,152 @@
+"""Collisionless six-state multistream gravitational transport tests."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+SRC = Path(__file__).resolve().parents[1] / "A31_MCMC" / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from dqg_multistream_gravity import (
+    MultistreamSheetState,
+    build_r3_multistream_sheet,
+    common_gravity_stress_energy,
+    evolve_multistream_gravity,
+    solve_periodic_self_gravity,
+)
+from dqg_a31_sources import MASSES_R26_GEV
+
+
+def test_zero_gravity_streams_pass_through_without_bounce_or_merger():
+    state = MultistreamSheetState(
+        position=np.array([0.20, 0.80]),
+        velocity_x=np.array([0.45, -0.45]),
+        transverse_speed_squared=np.zeros(2),
+        mass_weight=np.array([0.5, 0.5]),
+        species_index=np.array([0, 5]),
+        stream_index=np.array([0, 1]),
+        initial_velocity_x=np.array([0.45, -0.45]),
+        box_length=1.0,
+    )
+    result = evolve_multistream_gravity(
+        state, poisson_coupling=0.0, time_step=0.01, steps=20, grid_size=64,
+    )
+    assert np.allclose(result.final_state.velocity_x, state.velocity_x)
+    assert np.allclose(result.final_state.position, np.mod(state.position + 0.2 * state.velocity_x, 1.0))
+    assert np.array_equal(result.final_state.stream_index, state.stream_index)
+    assert np.array_equal(result.final_state.species_index, state.species_index)
+    assert np.array_equal(result.final_state.mass_weight, state.mass_weight)
+    assert result.binary_collision_terms_used is False
+    assert result.final_total_mass == result.initial_total_mass
+    assert result.maximum_relative_total_energy_drift < 1e-13
+
+
+def test_one_common_gravity_field_acts_on_all_six_species():
+    x = np.linspace(0.0, 1.0, 256, endpoint=False) + 0.5 / 256
+    perturbation = 0.12
+    k = 2.0 * np.pi
+    positions = np.mod(x - perturbation / k * np.sin(k * x), 1.0)
+    velocity = -0.10 * np.sin(k * x)
+    position = np.tile(positions, 6)
+    velocity_x = np.tile(velocity, 6)
+    species = np.repeat(np.arange(6), x.size)
+    weights = np.repeat(np.full(x.size, 1.0 / (6 * x.size)), 6)
+    state = MultistreamSheetState(
+        position=position,
+        velocity_x=velocity_x,
+        transverse_speed_squared=np.zeros_like(position),
+        mass_weight=weights,
+        species_index=species,
+        stream_index=np.repeat(np.arange(6), x.size),
+        initial_velocity_x=velocity_x.copy(),
+        box_length=1.0,
+    )
+    field = solve_periodic_self_gravity(
+        position, weights, box_length=1.0, grid_size=128, poisson_coupling=12.0,
+    )
+    # The field is sourced from all species together; identical positions
+    # receive the same acceleration independent of species label.
+    assert np.all(np.isfinite(field.acceleration))
+    assert np.max(np.abs(field.acceleration)) > 0.0
+    initial_stress = common_gravity_stress_energy(state)
+    assert initial_stress["single_common_gravity_source"] is True
+    assert initial_stress["species_count"] == 6
+    assert np.isclose(np.sum(initial_stress["species_mass_weight"]), 1.0)
+
+    result = evolve_multistream_gravity(
+        state, poisson_coupling=12.0, time_step=0.001,
+        steps=200, grid_size=128,
+    )
+    assert result.final_total_mass == result.initial_total_mass
+    assert result.maximum_relative_momentum_drift < 2e-7
+    assert result.maximum_relative_total_energy_drift < 3e-2
+    assert result.binary_collision_terms_used is False
+    assert result.stream_count == 6
+    assert np.all(np.isfinite(result.species_kinetic_energy))
+    assert np.all(np.isfinite(result.species_momentum))
+    assert np.max(result.turnaround_fraction) > 0.0
+
+
+def test_r3_stream_builder_preserves_species_distributions_and_mass_weights():
+    q = np.linspace(0.0, 0.16, 1201)
+    masses = MASSES_R26_GEV.copy()
+    temperature = 1.0e-3
+    epsilon = np.sqrt(q[None, :] ** 2 + masses[:, None] ** 2)
+    f = np.exp(-(epsilon - masses[:, None]) / temperature)
+
+    source = SimpleNamespace(
+        q_grid_GeV=q,
+        a_grid=np.array([0.1, 0.5, 1.0]),
+        masses_GeV=masses,
+        degeneracy=np.array([1, 1, 5, 1, 5, 5], dtype=float),
+        canonical_normalization=lambda: 1.7,
+        distribution_at=lambda a, momentum: f,
+        source_sha256="a" * 64,
+        canonical_Omega_D_h2=0.1149967320,
+    )
+    state, report = build_r3_multistream_sheet(
+        source, 0.5, grid_points=48, radial_shells=4,
+        angular_order=8, density_wave_amplitude=0.03,
+        initial_bulk_velocity=0.04,
+    )
+    assert report["total_stream_count"] == 6 * 4 * 8
+    assert state.position.size == 6 * 4 * 8 * 48
+    assert report["binary_collision_terms_used"] is False
+    assert report["common_temperature_imposed"] is False
+    assert report["occupation_arrays_modified"] is False
+    assert report["canonical_Omega_D_h2"] == 0.1149967320
+    assert np.all(state.mass_weight > 0)
+    assert np.isclose(np.sum(state.mass_weight), report["total_phase_space_mass_weight"])
+    assert np.all(state.velocity_x ** 2 + state.transverse_speed_squared < 1.0)
+    # The R3 distributions set their own dispersions; the code imposes no
+    # common-temperature relationship across the six species.
+    assert len(report["species_R3_mean_speed_squared"]) == 6
+
+
+def test_gravitational_field_energy_accounts_for_kinetic_energy_changes():
+    x = np.linspace(0.0, 1.0, 128, endpoint=False) + 0.5 / 128
+    k = 2.0 * np.pi
+    position = np.mod(x - 0.18 / k * np.sin(k * x), 1.0)
+    velocity = -0.16 * np.sin(k * x)
+    state = MultistreamSheetState(
+        position=position,
+        velocity_x=velocity,
+        transverse_speed_squared=np.zeros_like(x),
+        mass_weight=np.full(x.size, 1.0 / x.size),
+        species_index=np.zeros(x.size, dtype=int),
+        stream_index=np.zeros(x.size, dtype=int),
+        initial_velocity_x=velocity.copy(),
+        box_length=1.0,
+    )
+    result = evolve_multistream_gravity(
+        state, poisson_coupling=10.0, time_step=0.001,
+        steps=300, grid_size=128,
+    )
+    assert np.any(np.abs(result.species_kinetic_energy[-1] - result.species_kinetic_energy[0]) > 0)
+    assert np.any(np.abs(result.gravitational_potential_energy - result.gravitational_potential_energy[0]) > 0)
+    assert result.maximum_relative_total_energy_drift < 3e-2
+    assert result.maximum_relative_momentum_drift < 2e-7
