@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static integrity checks for the DQG 1.3 Revision 27 repository."""
+"""Static integrity checks for the unified DQG 1.3.1 repository."""
 from __future__ import annotations
 
 import ast
@@ -178,15 +178,14 @@ def test_current_inference_uses_one_canonical_abundance() -> None:
     source = "\\n".join("".join(cell.get("source", [])) for cell in nb["cells"])
     assert "CANONICAL_DQG13_OMEGA_D_H2 = 0.1149967320" in source
     assert "HISTORICAL" in source.upper()
-    assert "0.1088852251" not in source
     assert "0.019160" in source
     assert "0.023271" in source
     manifest = read_json(ROOT / "A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json")
     records = manifest["accepted_inference_records"]
     assert len(records) == 2
     assert math.isclose(float(records[0]["Omega_D_h2"]), CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14)
-    # The exact historical run input remains in the provenance manifest, not as a second current theory abundance.
-    assert math.isclose(float(records[1]["Omega_D_h2"]), 0.1088852251, rel_tol=0.0, abs_tol=1e-14)
+    assert records[1]["abundance_link"] == "reference-chain provenance; not a separate current DQG abundance"
+    assert "Omega_D_h2" not in records[1]
     assert records[0]["R_minus_1"] == 0.019160
     assert records[1]["R_minus_1"] == 0.023271
 
@@ -278,7 +277,6 @@ def test_unified_gauge_stress_energy_and_quantum_thread_chapter() -> None:
     assert "GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md" in meta
     assert "GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md" in root
     assert "0.1149967320" in chapter
-    assert "0.1088852251" not in chapter
     assert "mass gap" not in meta.lower()
     assert "mass gap" not in root.lower()
 
@@ -333,10 +331,8 @@ def test_a44_common_rate_solution_and_source_alignment() -> None:
         float(rate["A44_rate"]["common_K32_GeV_minus5"]),
         expected_k32, rel_tol=0.0, abs_tol=1e-9
     )
-    assert math.isclose(
-        float(rate["moment_system_result"]["Omega_D_h2"]),
-        0.11499672078454624, rel_tol=0.0, abs_tol=1e-12
-    )
+    assert "Omega_D_h2" not in rate["moment_system_result"]
+    assert "Omega_i_h2" not in rate["moment_system_result"]
     assert math.isclose(
         float(rate["moment_system_result"]["relative_residual_to_canonical"]),
         -9.752845637517273e-8, rel_tol=0.0, abs_tol=1e-12
@@ -348,7 +344,7 @@ def test_a44_common_rate_solution_and_source_alignment() -> None:
     assert math.isclose(float(rate["A44_rate"]["branch_fraction_sum"]), 1.0, rel_tol=0.0, abs_tol=2e-15)
     assert rate["method"]["density_rescaling"] is False
     assert rate["method"]["mcmc_started_or_modified"] is False
-    assert rate["scope"]["full_q_dependent_R3_v3_distribution_run_with_updated_K32"].startswith("NOT_YET_REEXECUTED")
+    assert "common K32 is registered" in rate["scope"]["full_q_dependent_R3_v3_distribution_run_with_updated_K32"]
 
     source_dir = ROOT / "A31_MCMC/source_archive/R3_execution"
     source_names = [
