@@ -464,6 +464,8 @@ def main():
                  "both_variants_below_endpoint_limit_at_source_endpoint":bool(start_q99<.1 and maximum_post<.1),
                  "variant_envelope_coverage_by_species":coverage_by.tolist()})
     blockers=[]
+    if amplitude_archives is not None and multistream_preflight.get("status")!="PASS_R3_SOURCE_MULTISTREAM_COLLISION_MOMENTS":
+        blockers.append("The source-fed multistream collision moment calculation did not complete on both physical amplitude variants: "+str(multistream_preflight.get("error","see DQG13_A31_MULTISTREAM_COLLISION_MOMENTS.json")))
     if not amplitude_transport_connected:
         blockers.append("The physical 21-pair differential-amplitude archives for both R26 Yukawa variants were not connected. The ten-node effective transport table remains a diagnostic input and cannot complete the broad early-epoch velocity support.")
     if coverage<.98:
@@ -634,6 +636,7 @@ def main():
             "GR_Einstein_Boltzmann_control":independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"),
             "R27_matrix_propagator_control":independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"),
             "six_state_CLASS_startup":independent_controls.get("six_state_class_startup",{}).get("status","NOT_RUN"),
+            "six_state_multistream_collision_moments":multistream_preflight.get("status","NOT_RUN"),
             "DQG_full_metric_collision_hierarchy":"PENDING_PHYSICAL_METRIC_SOURCE_PROJECTION",
         },
         "physical_metric_source_projection_connected":False,
