@@ -78,6 +78,12 @@ def test_pair_event_conserves_four_momentum_and_reduces_streaming(tmp_path):
     # For equal-mass counter-streams, the mean impulse opposes each stream.
     assert pa[0] < 0.0
     assert pb[0] > 0.0
+    stress_change = (np.asarray(event.delta_stress_a_GeV3)
+                     + np.asarray(event.delta_stress_b_GeV3))
+    assert np.allclose(stress_change, stress_change.T, rtol=1e-12, atol=1e-14)
+    assert stress_change[1, 1] > 0.0 and stress_change[2, 2] > 0.0
+    assert stress_change[0, 0] < 0.0
+    assert abs(np.trace(stress_change)) < 2e-10 * max(np.linalg.norm(stress_change), 1e-30)
 
 
 def test_multistream_population_exchange_conserves_energy_and_momentum(tmp_path):
@@ -95,7 +101,9 @@ def test_multistream_population_exchange_conserves_energy_and_momentum(tmp_path)
     assert result.momentum_conservation_residual < 2e-10
     assert np.linalg.norm(np.sum(result.species_momentum_source_GeV5, axis=0)) < 1e-18
     assert abs(np.sum(result.species_energy_source_GeV5)) < 1e-18
-    assert result.total_internal_heating_GeV5 >= 0.0
+    assert result.total_internal_heating_GeV5 > 0.0
+    assert np.all(np.isfinite(result.population_stress_source_GeV5))
+    assert np.all(np.isfinite(result.species_stress_source_GeV5))
     assert np.all(np.isfinite(result.population_energy_source_GeV5))
     assert np.all(np.isfinite(result.population_momentum_source_GeV5))
     assert len(result.pair_records) > 0
