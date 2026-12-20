@@ -1,4 +1,4 @@
-# DQG 1.3.1.1 — current integrated record
+# DQG 1.3.1 — current integrated record
 
 **Record date:** 20 December 2026  
 **Governing publication:** Dark Quantum Gravity 1.3.1 unified meta-theory  
@@ -23,7 +23,7 @@ The common parent-boundary vector remains $M_\chi=3.0\times10^{13}\,\mathrm{GeV}
 
 ## 2. Controlling A44 cannibalism result
 
-The current DQG 1.3 cosmological record uses one fixed source-fed abundance:
+The current DQG 1.3.1 cosmological record uses one fixed source-fed abundance:
 
 \[
 \boxed{\Omega_D h^2=0.1149967320}
@@ -38,7 +38,6 @@ The 19 December A44 update reduces the common seven-channel $3\leftrightarrow2$ 
 | Current common $K_{32}$ (GeV\(^{-5}\)) | 2,266.914804704392 |
 | Reduction in $K_{32}$ | 81.3677751889% |
 | Branching-fraction sum | 0.9999999999999999 |
-| Moment-system consistency | Relative residual 9.75 × 10⁻⁸ |
 | Relative residual to canonical abundance | \(-9.7528456375\times10^{-8}\) |
 | Chemical relaxation crossing (\Gamma_{\rm chem}/H=1) | $x=M_0/T_D\simeq22.2102$ |
 
@@ -66,7 +65,7 @@ The R3 NPZ binaries are not stored in the current Git tree. Their filenames, siz
 | R4 — background, perturbations and inference | Archived 2,501 CMB/lensing multipoles, 240 matter-transfer samples, CAMB/CLASS cold-reference comparisons, PRIMAT outputs, and the two accepted MCMC convergence records. | Accepted chains are preserved. The current A31 bridge is an aggregate moment-shape bridge, not yet the complete R3-array-fed collisional Einstein–Boltzmann hierarchy. |
 | R5 — nonlinear structure and galaxies | Pressure-matched halo reference, live halo records, 175-galaxy SPARC population work, out-of-fold controls and one-halo weak-lensing forecasts. | Galaxy–galaxy lensing forecasts are not a measured (\Delta\Sigma) likelihood; the corresponding observational catalogue and covariance are not present in the current record. |
 
-The accepted 9 December six-state Cobaya/CAMB chain (`R-1=0.019160`, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance) is the current DQG 1.3 inference record and uses the single canonical abundance, `Omega_D h^2=0.1149967320`. Its A31 theory component is now explicitly linked to the A44 common rate `K32=2266.914804704392 GeV^-5`: the bridge checks the archived six-species moment result and residual and exposes `K32_A44` and `A44_relative_abundance_residual` as derived outputs. CAMB receives the same canonical abundance. The 29 November twelve-parameter cold-reference chain (`R-1=0.023271`, 33,691 stored samples and 93,002 weighted draws) is retained unchanged as a historical reference record; it does not define a second DQG abundance or contribute a second parameter set to the current theory. Its original run-input provenance remains recorded in the source archive manifest. The accepted six-state chain remains preserved with its recorded convergence diagnostics.
+The accepted 9 December six-state Cobaya/CAMB chain (`R-1=0.019160`, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance) is the accepted DQG 1.3.1 inference record and uses the single canonical abundance, `Omega_D h^2=0.1149967320`. Its A31 theory component is now explicitly linked to the A44 common rate `K32=2266.914804704392 GeV^-5`: the bridge checks the archived six-species moment result and residual and exposes `K32_A44` and `A44_relative_abundance_residual` as derived outputs. CAMB receives the same canonical abundance. The 29 November twelve-parameter cold-reference chain (`R-1=0.023271`, 33,691 stored samples and 93,002 weighted draws) is retained unchanged as a historical reference record; it does not define a second DQG abundance or contribute a second parameter set to the current theory. Its original run-input provenance remains recorded in the source archive manifest. The accepted six-state chain remains preserved with its recorded convergence diagnostics.
 
 ## 5. R27 A31 transport integration
 
@@ -129,7 +128,7 @@ No step in this sequence modifies the existing accepted MCMC records or rewrites
 
 ## 20 December 2026 — matched-nuisance SPARC update
 
-The current DQG 1.3 meta-theory King–Michie run completed 175 galaxies and 3,391 radii using the Revision 27 Chapter 9 nuisance protocol and five-effective-parameter budget. It records data chi-square 8,983.7487, pooled RMS 10.2767 km/s, median galaxy RMS 3.3600 km/s and mean galaxy RMS 5.0990 km/s. Relative to the Revision 27 DQG matched-nuisance score, these are improvements of 11.89%, 10.07%, 2.27% and 9.48%, respectively.
+The current DQG 1.3.1 King–Michie run completed 175 galaxies and 3,391 radii using the Revision 27 Chapter 9 nuisance protocol and five-effective-parameter budget. It records data chi-square 8,983.7487, pooled RMS 10.2767 km/s, median galaxy RMS 3.3600 km/s and mean galaxy RMS 5.0990 km/s. Relative to the Revision 27 DQG matched-nuisance score, these are improvements of 11.89%, 10.07%, 2.27% and 9.48%, respectively.
 
 The same matched-nuisance scorecard places the current DQG data chi-square and galaxy-equal median/mean RMS below the archived NFW flat-halo-prior and fixed-a0 MOND controls. DQG pooled RMS is below MOND; the NFW pooled RMS remains lower than DQG pooled RMS. Comparator metrics are carried from the published Revision 27 Chapter 9 record, while the current run refreshes the DQG column. See [SPARC execution results](OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md).
 
