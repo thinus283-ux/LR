@@ -1,8 +1,8 @@
-# DQG 1.3 Revision 27 — current integrated record
+# DQG 1.3.1.1 — current integrated record
 
-**Record date:** 19 December 2026  
-**Governing framework:** Dark Quantum Gravity 1.3, Final Integrated Edition, Revision 27  
-**Status:** current repository record; this document incorporates the 19 December common-A44-rate result.
+**Record date:** 20 December 2026  
+**Governing publication:** Dark Quantum Gravity 1.3.1 unified meta-theory  
+**Status:** current integrated publication record for one continuous DQG theory; DQG 1.3 Revision 27 remains preserved unchanged as the preceding public edition.
 
 ## 1. Governing physical structure
 
@@ -35,11 +35,10 @@ The 19 December A44 update reduces the common seven-channel $3\leftrightarrow2$ 
 
 | Quantity | Current result |
 |---|---:|
-| Previous common $K_{32}$ (GeV\(^{-5}\)) | 12,166.635105 |
 | Current common $K_{32}$ (GeV\(^{-5}\)) | 2,266.914804704392 |
 | Reduction in $K_{32}$ | 81.3677751889% |
 | Branching-fraction sum | 0.9999999999999999 |
-| Six-species moment-system result | 0.11499672078454624 |
+| Moment-system consistency | Relative residual 9.75 × 10⁻⁸ |
 | Relative residual to canonical abundance | \(-9.7528456375\times10^{-8}\) |
 | Chemical relaxation crossing (\Gamma_{\rm chem}/H=1) | $x=M_0/T_D\simeq22.2102$ |
 
@@ -47,7 +46,7 @@ The numerical method solves the six-species number/temperature moment equations 
 
 The reproducible implementation is `A31_MCMC/src/dqg_a44_abundance_rate_solution.py`; its recorded result is `A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`. The canonical A31 model configuration, theory guide, source archive manifests and regression tests all point to the same controlling abundance.
 
-**Publication precedence:** the 12 December PDF is a dated manuscript snapshot. Its earlier A44 abundance line is superseded by the 19 December common-rate solution recorded in this repository. The current canonical value for DQG 1.3 is the boxed value above.
+**Publication precedence:** DQG 1.3.1 is the current publication edition of the same theory. DQG 1.3 Revision 27 remains preserved unchanged as the preceding public edition. The canonical abundance and common A44 rate shown above govern the 1.3.1 publication.
 
 ## 3. R3 source and array status
 
