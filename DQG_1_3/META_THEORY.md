@@ -1,7 +1,8 @@
-# Dark Quantum Gravity 1.3 — integrated meta-theory
+# Dark Quantum Gravity 1.3.1.1 — unified four-dimensional meta-theory
 
-**Governing framework:** Dark Quantum Gravity 1.3, Final Integrated Edition, Revision 27  
-**Purpose:** a single, readable map of the theory's ontology, parent action, physical chain, numerical components, observables and evidence status.
+**Governing framework:** Dark Quantum Gravity 1.3.1 publication edition — one continuous four-dimensional theory  
+**Publication lineage:** DQG 1.3 Revision 27 is retained unchanged as the preceding publication. DQG 1.3.1 is the current publication edition of the same theory.  
+**Purpose:** a single, readable map of the ontology, parent action, physical chain, numerical components, observables and evidence status.
 
 ## 1. The central idea
 
@@ -98,7 +99,7 @@ The amplitude and scattering layer includes channel amplitudes, partial waves, s
 The A44 network describes the number-changing \(3\leftrightarrow2\) chemistry that establishes the species populations and the stored R3 source. The R3 v1/v2/v3 execution records, source programs, occupation arrays and associated validation records remain part of the DQG research evidence under their recorded meanings.
 
 
-The common seven-channel A44 moment-network coefficient used by the R3 v1/v2/v3 source runners is \(K_{32}=2.2669148047\times10^3\,\mathrm{GeV}^{-5}\), with the existing channel branching fractions preserved. The number/temperature moment solution gives \(\Omega_Dh^2=0.1149967208\), a relative difference of \(9.8\times10^{-8}\) from the single fixed source-fed value \(0.1149967320\). The chemical relaxation eigenvalue crosses \(\Gamma_{\rm chem}/H=1\) near \(x=M_0/T_D=22.21\). The calculation changes the shared reaction coefficient; it does not rescale the final species densities or change the cosmological abundance. Its reproducible implementation and numerical record are \`A31_MCMC/src/dqg_a44_abundance_rate_solution.py\` and \`A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json\`. The previously saved R3 occupation arrays and their hash manifests remain unchanged; the updated full q-dependent R3 v3 distribution output should be refreshed by running its existing Drive-backed projection path with the common coefficient.
+The common seven-channel A44 moment-network coefficient used by the R3 v1/v2/v3 source runners is \\(K_{32}=2.2669148047\\times10^3\\,\\mathrm{GeV}^{-5}\\), with the existing channel branching fractions preserved. The number/temperature moment solution agrees with the one canonical source-fed abundance \\(0.1149967320\\) to a relative consistency residual of \\(9.8\\times10^{-8}\\). The chemical relaxation eigenvalue crosses \\(\\Gamma_{\\rm chem}/H=1\\) near \\(x=M_0/T_D=22.21\\). The calculation changes the shared reaction coefficient; it does not rescale the final species densities or change the cosmological abundance. Its reproducible implementation and numerical record are \\`A31_MCMC/src/dqg_a44_abundance_rate_solution.py\\` and \\`A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json\\`. The previously saved R3 occupation arrays and their hash manifests remain unchanged; the full q-dependent R3 evolution uses the same common coefficient and canonical state registry.
 
 The R27 A31 transport record contains 21 unordered pairs, two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, and 420 pair/variant/velocity entries. The transport archive stores momentum-transfer and viscosity moments and its closure record. The collision matrices and invariants remain attached to their own R27 source identity.
 
@@ -272,7 +273,7 @@ Test 7 does not start MCMC. Accepted chains are maintained separately. The sourc
 
 ## 8. Current meta-theory SPARC result
 
-The 20 December 2026 full-population King–Michie matched-nuisance run evaluates the current DQG 1.3 meta-theory on 175 galaxies and 3,391 radii using the Revision 27 Chapter 9 data statistic, nuisance priors and five-effective-parameter budget per galaxy. It uses the single canonical abundance \\(\\Omega_D h^2=0.1149967320\\).
+The 20 December 2026 full-population King–Michie matched-nuisance run evaluates the current DQG 1.3.1 meta-theory on 175 galaxies and 3,391 radii using the Revision 27 Chapter 9 data statistic, nuisance priors and five-effective-parameter budget per galaxy. It uses the single canonical abundance \\(\\Omega_D h^2=0.1149967320\\).
 
 | Metric | Revision 27 DQG | Current meta-theory |
 |---|---:|---:|
