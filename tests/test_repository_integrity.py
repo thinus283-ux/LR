@@ -343,7 +343,7 @@ def test_a44_common_rate_solution_and_source_alignment() -> None:
     assert math.isclose(float(rate["A44_rate"]["branch_fraction_sum"]), 1.0, rel_tol=0.0, abs_tol=2e-15)
     assert rate["method"]["density_rescaling"] is False
     assert rate["method"]["mcmc_started_or_modified"] is False
-    assert "common K32 is registered" in rate["scope"]["full_q_dependent_R3_v3_distribution_run_with_updated_K32"]
+    assert "common K32 is registered" in rate["scope"]["full_q_dependent_R3_distribution_run_with_updated_K32"]
 
     source_dir = ROOT / "A31_MCMC/source_archive/R3_execution"
     source_names = [
