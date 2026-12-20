@@ -126,3 +126,12 @@ The repository distinguishes source code, recorded numerical results, preserved 
 6. Run the complete observable convergence suite before authorizing any new production inference chain.
 
 No step in this sequence modifies the existing accepted MCMC records or rewrites the original R3 arrays.
+
+
+## 20 December 2026 — matched-nuisance SPARC update
+
+The current DQG 1.3 meta-theory King–Michie run completed 175 galaxies and 3,391 radii using the Revision 27 Chapter 9 nuisance protocol and five-effective-parameter budget. It records data chi-square 8,983.7487, pooled RMS 10.2767 km/s, median galaxy RMS 3.3600 km/s and mean galaxy RMS 5.0990 km/s. Relative to the Revision 27 DQG matched-nuisance score, these are improvements of 11.89%, 10.07%, 2.27% and 9.48%, respectively.
+
+The same matched-nuisance scorecard places the current DQG data chi-square and galaxy-equal median/mean RMS below the archived NFW flat-halo-prior and fixed-a0 MOND controls. DQG pooled RMS is below MOND; the NFW pooled RMS remains lower than DQG pooled RMS. Comparator metrics are carried from the published Revision 27 Chapter 9 record, while the current run refreshes the DQG column. See [SPARC execution results](OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md).
+
+All 175 physical checks pass; 169 optimizer calls report successful termination, with six feasible retained states at the iteration limit. The full 3,391-row point prediction audit and every archive SHA-256 check pass. The fixed abundance and accepted inference chains are unchanged.
