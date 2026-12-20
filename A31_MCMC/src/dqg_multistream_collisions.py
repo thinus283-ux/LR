@@ -238,45 +238,55 @@ def pair_scattering_moment(
     delta_e_b = 0.0
     delta_p_a = np.zeros(3, dtype=float)
     delta_p_b = np.zeros(3, dtype=float)
-    delta_stress_a = np.zeros((3, 3), dtype=float)
-    delta_stress_b = np.zeros((3, 3), dtype=float)
-    # A uniform azimuth rule resolves the outgoing stress moments.  The
-    # azimuthally averaged first moment above is exact, but T_ij requires
-    # the second angular moment of each outgoing momentum.
+    # T_ij requires the full azimuthal second moment.  Vectorize the uniform
+    # azimuth rule so source-derived stream quadratures remain practical.
     phi_count = max(32, 2 * angular_order)
     phi = 2.0 * np.pi * (np.arange(phi_count, dtype=float) + 0.5) / phi_count
     reference = np.array([0.0, 0.0, 1.0]) if abs(direction[2]) < 0.9 else np.array([0.0, 1.0, 0.0])
     basis_1 = np.cross(direction, reference)
     basis_1 /= np.linalg.norm(basis_1)
     basis_2 = np.cross(direction, basis_1)
-    for cosine, weight in zip(mu, weighted):
-        # Azimuth-averaged outgoing momenta in the CM frame.
-        p_out_a_star = p_star * float(cosine) * direction
-        p_out_b_star = -p_out_a_star
-        e_out_a, p_out_a = _boost_to_lab(ea_star, p_out_a_star, beta_cm)
-        e_out_b, p_out_b = _boost_to_lab(eb_star, p_out_b_star, beta_cm)
-        delta_e_a += float(weight) * (e_out_a - ea)
-        delta_e_b += float(weight) * (e_out_b - eb)
-        delta_p_a += float(weight) * (p_out_a - pa)
-        delta_p_b += float(weight) * (p_out_b - pb)
-        transverse = np.sqrt(max(1.0 - float(cosine) ** 2, 0.0))
-        for angle in phi:
-            azimuth_direction = (
-                float(cosine) * direction
-                + transverse * (np.cos(angle) * basis_1 + np.sin(angle) * basis_2)
-            )
-            p_a_star_full = p_star * azimuth_direction
-            e_a_full, p_a_full = _boost_to_lab(ea_star, p_a_star_full, beta_cm)
-            e_b_full, p_b_full = _boost_to_lab(eb_star, -p_a_star_full, beta_cm)
-            phi_weight = float(weight) / phi_count
-            delta_stress_a += phi_weight * (
-                np.outer(p_a_full, p_a_full) / max(e_a_full, 1e-300)
-                - np.outer(pa, pa) / ea
-            )
-            delta_stress_b += phi_weight * (
-                np.outer(p_b_full, p_b_full) / max(e_b_full, 1e-300)
-                - np.outer(pb, pb) / eb
-            )
+    cosine_grid = mu[:, None]
+    transverse_grid = np.sqrt(np.maximum(1.0 - cosine_grid * cosine_grid, 0.0))
+    azimuth = np.cos(phi)[None, :, None] * basis_1 + np.sin(phi)[None, :, None] * basis_2
+    outgoing_direction = cosine_grid[:, :, None] * direction + transverse_grid[:, :, None] * azimuth
+    outgoing_p_a_star = p_star * outgoing_direction
+    outgoing_p_b_star = -outgoing_p_a_star
+    beta2 = float(beta_cm @ beta_cm)
+    gamma_cm = _lorentz_gamma(beta_cm)
+    if beta2 <= 1e-30:
+        outgoing_e_a = np.full((len(mu), phi_count), ea_star, dtype=float)
+        outgoing_e_b = np.full((len(mu), phi_count), eb_star, dtype=float)
+        outgoing_p_a = outgoing_p_a_star
+        outgoing_p_b = outgoing_p_b_star
+    else:
+        beta_dot_a = np.einsum("ijk,k->ij", outgoing_p_a_star, beta_cm)
+        beta_dot_b = -beta_dot_a
+        outgoing_e_a = gamma_cm * (ea_star + beta_dot_a)
+        outgoing_e_b = gamma_cm * (eb_star + beta_dot_b)
+        factor_a = ((gamma_cm - 1.0) * beta_dot_a / beta2) + gamma_cm * ea_star
+        factor_b = ((gamma_cm - 1.0) * beta_dot_b / beta2) + gamma_cm * eb_star
+        outgoing_p_a = outgoing_p_a_star + factor_a[:, :, None] * beta_cm
+        outgoing_p_b = outgoing_p_b_star + factor_b[:, :, None] * beta_cm
+    angular_weight = weighted[:, None] / phi_count
+    incoming_stress_a = np.outer(pa, pa) / ea
+    incoming_stress_b = np.outer(pb, pb) / eb
+    outgoing_stress_a = (
+        outgoing_p_a[:, :, :, None] * outgoing_p_a[:, :, None, :]
+        / np.maximum(outgoing_e_a[:, :, None, None], 1e-300)
+    )
+    outgoing_stress_b = (
+        outgoing_p_b[:, :, :, None] * outgoing_p_b[:, :, None, :]
+        / np.maximum(outgoing_e_b[:, :, None, None], 1e-300)
+    )
+    delta_stress_a = np.sum(
+        angular_weight[:, :, None, None] * (outgoing_stress_a - incoming_stress_a),
+        axis=(0, 1),
+    ) / sigma_total
+    delta_stress_b = np.sum(
+        angular_weight[:, :, None, None] * (outgoing_stress_b - incoming_stress_b),
+        axis=(0, 1),
+    ) / sigma_total
 
     delta_e_a /= sigma_total
     delta_e_b /= sigma_total
