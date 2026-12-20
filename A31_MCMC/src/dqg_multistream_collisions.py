@@ -191,6 +191,7 @@ def pair_scattering_moment(
     # zero-relative-speed limit rather than normalizing a numerical zero vector.
     threshold_momentum = max(1e-13 * sqrt_s, 1e-15)
     if p_star <= threshold_momentum or moller <= 1e-13:
+        return PairScatteringMoment(
             0.0, moller, 0.0, 0.0, (0.0, 0.0, 0.0),
             (0.0, 0.0, 0.0), 0.0,
         )
