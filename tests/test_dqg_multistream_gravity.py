@@ -48,10 +48,10 @@ def test_zero_gravity_streams_pass_through_without_bounce_or_merger():
 
 def test_one_common_gravity_field_acts_on_all_six_species():
     x = np.linspace(0.0, 1.0, 256, endpoint=False) + 0.5 / 256
-    perturbation = 0.12
+    perturbation = 0.25
     k = 2.0 * np.pi
     positions = np.mod(x - perturbation / k * np.sin(k * x), 1.0)
-    velocity = 0.10 * np.sin(k * x)
+    velocity = 0.20 * np.sin(k * x)
     position = np.tile(positions, 6)
     velocity_x = np.tile(velocity, 6)
     species = np.repeat(np.arange(6), x.size)
@@ -65,6 +65,7 @@ def test_one_common_gravity_field_acts_on_all_six_species():
         stream_index=np.repeat(np.arange(6), x.size),
         initial_velocity_x=velocity_x.copy(),
         box_length=1.0,
+        lagrangian_position=np.tile(x, 6),
     )
     field = solve_periodic_self_gravity(
         position, weights, box_length=1.0, grid_size=128, poisson_coupling=12.0,
@@ -80,7 +81,7 @@ def test_one_common_gravity_field_acts_on_all_six_species():
 
     result = evolve_multistream_gravity(
         state, poisson_coupling=12.0, time_step=0.001,
-        steps=2400, grid_size=128,
+        steps=3000, grid_size=128,
     )
     assert result.final_total_mass == result.initial_total_mass
     assert result.maximum_relative_momentum_drift < 2e-7
@@ -90,6 +91,8 @@ def test_one_common_gravity_field_acts_on_all_six_species():
     assert np.all(np.isfinite(result.species_kinetic_energy))
     assert np.all(np.isfinite(result.species_momentum))
     assert np.max(result.turnaround_fraction) > 0.0
+    assert np.max(result.phase_space_sheet_fold_fraction) > 0.0
+    assert np.all(np.isfinite(result.species_sheet_fold_fraction))
     assert np.max(result.returning_kinetic_energy) > 0.0
     assert np.max(result.returning_rms_speed) > 0.0
     assert np.min(result.outbound_rms_speed) < result.outbound_rms_speed[0]
