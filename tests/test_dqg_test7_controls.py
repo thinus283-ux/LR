@@ -42,6 +42,7 @@ def test_six_state_class_startup_runs_and_writes_outputs(tmp_path, monkeypatch):
 
         def compute(self):
             assert self.parameters["N_ncdm"] == 6
+            assert "P_k_ini_type" not in self.parameters
             assert len(self.parameters["ncdm_psd_filenames"].split(",")) == 6
             assert self.parameters["ncdm_quadrature_strategy"].split(",") == ["3"] * 6
             q_maximum = self.parameters["ncdm_maximum_q"].split(",")

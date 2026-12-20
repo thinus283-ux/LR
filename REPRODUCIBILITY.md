@@ -23,7 +23,7 @@ make verify
 
 `make install-check-deps` installs the complete version-pinned CI environment from `requirements-ci.txt`. `make verify` is the same verification entry point used by GitHub Actions. It runs repository-integrity assertions, compiles the A31 Python source, executes the Einstein–Boltzmann numerical regressions, and runs the A31 transport, collisional-kinetics, Test 7 control and A44 rate-solution tests.
 
-The active Test 7 notebook checks out the exact Revision 27 source commit in detached mode and verifies the resulting Git identity before importing solver modules. This ensures the Colab entry point uses the same source snapshot as the repository record.
+The active Test 7 notebook checks out an exact Revision 27 source commit in detached mode and verifies the resulting Git identity before importing solver modules. This ensures the Colab entry point uses the same source snapshot as the repository record. The shared CLASS parameter builder omits `P_k_ini_type`; CLASS uses its built-in primordial-spectrum default. A regression assertion protects this supported parameter set.
 
 ## Read-only research notebooks
 

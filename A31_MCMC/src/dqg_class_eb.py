@@ -105,7 +105,7 @@ def write_class_psd_files(source:A31OccupationSource,output_directory,
         "tol_initial_Omega_r":1e-4,"tol_ncdm_newtonian":1e-5,
         "tol_perturbations_integration":1e-5,
         "gauge":"newtonian","ic":"ad","hierarchy":"optimal",
-        "P_k_ini_type":"analytic_Pk","non linear":"none","headers":"yes","format":"class",
+        "non linear":"none","headers":"yes","format":"class",
         "a_ini_over_a_today_default":class_background_initial_a,
     }
     return ClassInputBundle(params,psd,qscale,aref,class_background_initial_a,

@@ -53,3 +53,33 @@ The GR reference and R27 matrix propagation passed. The six-state CLASS startup 
 A full pass is reserved for an actual run that evolves the physical six-state collision operator through horizon entry and elastic kinetic decoupling, connects it to the metric and visible-sector hierarchy, verifies conservation, and completes the TT/TE/EE, lensing and linear matter-transfer convergence checks.
 
 Accepted MCMC chains, original R3 arrays, both R27 variants and the single canonical abundance remain unchanged. No MCMC chain was started by this test.
+
+
+## 20 December 2026 — consolidated Test 7 runtime record
+
+The supplied Revision 27 Colab execution completed the pinned software-verification sequence and confirmed these results:
+
+| Component | Recorded result |
+|---|---|
+| Revision 27 repository verification | PASS |
+| CLASS 3.4.5.0 installation | PASS |
+| R3 v2 checksum and six-state schema | PASS |
+| Fixed \\(\\Omega_D h^2=0.1149967320\\) | PASS |
+| R27 21-pair, two-variant transport archive | PASS |
+| R27 canonical collision-matrix archive checksum | PASS |
+| Test 6 handoff | PASS — 23/23, zero review items |
+| GR Einstein–Boltzmann CLASS control | PASS |
+| R27 archived collision-matrix propagator | PASS |
+| R3-fed six-state multistream gravitational transport | PASS |
+| Jordan vacuum trace residual | 0 |
+| Post-chemical-source consistency residual | 2.2987379770592616e-16 |
+
+The GR Einstein–Boltzmann reference and R27 matrix propagator executed successfully. The six-state CLASS startup did not complete: CLASS 3.4.5.0 rejected the unsupported input key `P_k_ini_type`. The physical six-state q/angle/mode collision operator and its Jordan-frame metric-source projection were not executed in this run.
+
+The run recorded `AWAITING_R27_VELOCITY_DOMAIN_COMPLETION`. Its post-endpoint optical-depth-weighted measured coverage was 0.1003814 (10.03814%). The configured Drive search found no validated physical differential-amplitude archives for both R26 potential variants. These numerical facts are retained as execution evidence and are not replaced by a full interacting-hierarchy pass claim.
+
+### CLASS input correction
+
+The shared CLASS parameter builder contained the unsupported key `P_k_ini_type`. The key has been removed so CLASS uses its built-in primordial-spectrum default. The six-state startup regression test now asserts that the unsupported key is absent.
+
+The fixed abundance, original R3 occupation array, both R27 potential variants and accepted MCMC records remain unchanged. No MCMC run was started.
