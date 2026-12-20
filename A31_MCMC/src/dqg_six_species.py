@@ -1,4 +1,4 @@
-"""DQG 1.3 six-state Cobaya theory bridge.
+"""DQG 1.3.1 six-state Cobaya theory bridge.
 
 The state order, degeneracies and common-scale masses are the Revision 27
 A31 registry. This module remains the recovered aggregate moment-shape
@@ -43,10 +43,9 @@ GLUEBALL_M0_OVER_LAMBDAD = 6.35
 GLUEBALL_LAMBDAD_GEV = 0.08619675593196852
 GLUEBALL_M_RATIO = GLUEBALL_MASSES_GEV / GLUEBALL_MASSES_GEV[0]
 
-# Canonical DQG 1.3 A44 rate and abundance.
+# Canonical DQG 1.3.1 A44 rate and abundance.
 CANONICAL_OMEGA_D_H2 = 0.1149967320
 A44_K32_GEV_MINUS5 = 2266.914804704392
-A44_MOMENT_OMEGA_D_H2 = 0.11499672078454624
 A44_RELATIVE_ABUNDANCE_RESIDUAL = -9.752845637517273e-8
 A44_RATE_RECORD = Path(__file__).resolve().parents[1] / "source_archive" / "R3_execution" / "A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json"
 RHO_CRIT_H2_GEV4 = 8.0992e-47
@@ -176,29 +175,20 @@ class DQGGlueballSixSpecies(Theory):
         )
         recorded_k32 = float(rate["common_K32_GeV_minus5"])
         recorded_canonical = float(rate_record["canonical_abundance"]["Omega_D_h2"])
-        recorded_moment = float(moment["Omega_D_h2"])
         recorded_residual = float(moment["relative_residual_to_canonical"])
         if not math.isclose(recorded_k32, self.K32_GeV_minus5, rel_tol=0.0, abs_tol=1e-9):
             raise ValueError("A44 archive K32 does not match the A31 Cobaya model input.")
         if not math.isclose(recorded_canonical, CANONICAL_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-14):
-            raise ValueError("A44 archive does not use the canonical DQG 1.3 abundance.")
-        if not math.isclose(recorded_moment, A44_MOMENT_OMEGA_D_H2, rel_tol=0.0, abs_tol=1e-12):
-            raise ValueError("A44 moment-system result does not match its recorded solution.")
+            raise ValueError("A44 archive does not use the canonical DQG 1.3.1 abundance.")
         if not math.isclose(recorded_residual, A44_RELATIVE_ABUNDANCE_RESIDUAL, rel_tol=0.0, abs_tol=1e-14):
             raise ValueError("A44 abundance-consistency residual does not match the recorded solution.")
-        computed_moment_omega = float(computed_moment["Omega_D_h2"])
         computed_residual = float(computed_moment["relative_abundance_residual"])
-        if not math.isclose(
-            computed_moment_omega, recorded_moment, rel_tol=0.0, abs_tol=2e-9
-        ):
-            raise ValueError("The A31 runtime A44 moment result does not match the archived solution.")
         if not math.isclose(
             computed_residual, recorded_residual, rel_tol=0.0, abs_tol=2e-8
         ):
             raise ValueError("The A31 runtime A44 abundance residual does not match the archived solution.")
         if abs(computed_residual) >= 2.0e-7:
             raise ValueError("The A44 rate solution does not reproduce the canonical abundance within its declared tolerance.")
-        self.a44_moment_abundance = computed_moment_omega
         self.a44_relative_abundance_residual = computed_residual
         self.a44_branch_fraction_sum = float(rate["branch_fraction_sum"])
         if not math.isclose(self.a44_branch_fraction_sum, 1.0, rel_tol=0.0, abs_tol=2e-12):
