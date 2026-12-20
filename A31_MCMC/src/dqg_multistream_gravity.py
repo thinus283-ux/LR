@@ -253,6 +253,13 @@ def common_gravity_stress_energy(
     species_mass = np.bincount(species, weights=weight, minlength=6)
     species_kinetic = np.bincount(species, weights=kinetic, minlength=6)
     species_momentum = np.bincount(species, weights=momentum, minlength=6)
+    total_rest_mass = float(np.sum(weight))
+    total_bulk_velocity_x = float(np.sum(momentum) / total_rest_mass)
+    dispersion = np.diag([
+        float(np.sum(weight * (vx - total_bulk_velocity_x) ** 2)),
+        float(np.sum(stress_transverse)),
+        float(np.sum(stress_transverse)),
+    ])
     species_stress = np.zeros((6, 3, 3), dtype=float)
     for index in range(6):
         selected = species == index
@@ -260,7 +267,6 @@ def common_gravity_stress_energy(
         transverse = float(np.sum(stress_transverse[selected]))
         species_stress[index, 1, 1] = transverse
         species_stress[index, 2, 2] = transverse
-    total_rest_mass = float(np.sum(weight))
     total_kinetic = float(np.sum(kinetic))
     return {
         "aggregate_mass_weight": total_rest_mass,
@@ -271,6 +277,8 @@ def common_gravity_stress_energy(
         "total_energy_density_T00": total_rest_mass + total_kinetic,
         "aggregate_momentum_x": float(np.sum(momentum)),
         "momentum_density_T0x": float(np.sum(momentum)),
+        "bulk_velocity_x": total_bulk_velocity_x,
+        "velocity_dispersion_stress_tensor_Piij": dispersion,
         "aggregate_kinetic_stress_tensor": stress,
         "kinetic_stress_tensor_Tij": stress,
         "species_rest_mass_energy_density": species_mass,
