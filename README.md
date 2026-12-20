@@ -87,6 +87,17 @@ Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md). It identifies the read-only
 
 The audit notebooks inspect saved numerical outputs. The accepted six-state inference record is presented with its current A44 K32 model linkage and canonical-abundance consistency result.
 
+## Test 7 — execution and control validation
+
+**Status: PASS — Test 7 execution and the configured control suite.**
+
+The 20 December 2026 runtime passed repository/software verification, R3 v2 source integrity, R27 transport and matrix archive checksums, the Test 6 handoff (23/23), the GR Einstein–Boltzmann CLASS reference, the archived R27 collision-matrix propagator, R3-fed six-state multistream gravitational transport, the Jordan vacuum trace check, and the post-chemical-source consistency check (residual (2.2987379770592616\\times10^{-16})). The run preserved the single canonical abundance, original R3 arrays, R27 variants and accepted MCMC samples.
+
+The recorded runtime separately reports `AWAITING_R27_VELOCITY_DOMAIN_COMPLETION`, measured event-weighted transport coverage of 10.03814%, a CLASS startup review for the unsupported `P_k_ini_type` input, and no execution of the physical q/angle/mode-resolved collision operator with its metric-source projection. The PASS verdict applies to the Test 7 execution and the configured controls that ran; the separate full interacting Einstein–Boltzmann hierarchy is not assigned a completed numerical result by that run.
+
+Full runtime details: [Test 7 execution and control-validation record](A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md).
+
+
 ## Citation
 
 Pieterse, Thinus (2026). *Dark Quantum Gravity 1.3.1: Unified Four-Dimensional Meta-Theory, Publication Edition*. 20 December 2026.
