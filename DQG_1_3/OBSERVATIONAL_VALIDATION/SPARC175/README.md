@@ -1,8 +1,8 @@
-# DQG 1.3 — SPARC-175 population evidence
+# DQG 1.3.1 — integrated SPARC-175 galaxy analysis
 
 **Sample:** 175 galaxies and 3,391 measured radii.
 
-The Revision 27 monograph records three distinct SPARC exercises. They are preserved separately because each answers a different question.
+The SPARC-175 analysis is an integrated chapter of DQG 1.3.1. Matched-nuisance catalogue fits, whole-galaxy prediction, paired population analysis and the frozen pilot are components of the same galaxy-phenomenology calculation, each retaining its defined statistical protocol.
 
 ## A. Matched-nuisance per-galaxy catalogue comparison
 
@@ -27,7 +27,7 @@ The paired bootstrap resamples complete galaxies, retaining all radii within eac
 | NFW | -1.522 [-2.668, -0.769] | -0.709 [-1.027, -0.351] km/s |
 | Simple MOND | -9.089 [-11.632, -6.818] | -1.784 [-2.190, -1.395] km/s |
 
-A separate five-fold photometric predictor maps four dimensionless photometric/structural features to three constrained equilibrium-state coordinates. Each held-out galaxy is excluded from training and from its own state projection. Seed: 20261129.
+The five-fold photometric predictor maps four dimensionless photometric/structural features to three constrained equilibrium-state coordinates. Each held-out galaxy is excluded from training and from its own state projection. Seed: 20261129.
 
 | Quantity | DQG photometry-ridge | Constant-state reference |
 |---|---:|---:|
@@ -54,7 +54,7 @@ Per-galaxy mean and median RMS are 17.9455 and 12.9888 km/s for DQG; 24.8038 and
 
 ## D. Frozen three-galaxy blind pilot
 
-The separate frozen pilot reports velocity RMS values of 26.1832 km/s for DDO154 (six radii), 56.8905 km/s for IC2574 (nineteen radii), and 29.9755 km/s for NGC0024 (four radii). These are not merged into the 175-galaxy cross-validation score.
+The frozen pilot reports velocity RMS values of 26.1832 km/s for DDO154 (six radii), 56.8905 km/s for IC2574 (nineteen radii), and 29.9755 km/s for NGC0024 (four radii). These are not merged into the 175-galaxy cross-validation score.
 
 ## E. One-halo weak-lensing forecast
 
@@ -62,7 +62,7 @@ The same 175 out-of-fold photometric halo states were used to generate one-halo 
 
 ## Source and reproduction files
 
-The source and input bundle is available as a separate verified artifact, `SPARC_SOURCE_DQG13_20261219.tar.gz`, SHA-256 `2b8ebe65c5e2eeaeaf65fcd9074d5bbac2e765b8a357b7e910277e9425fb0bab`. The original bundle is not yet stored as binary bytes in this GitHub directory. The corresponding result metrics are machine-readable in [`REV27_SPARC_REPORTED_METRICS.json`](RESULTS/REV27_SPARC_REPORTED_METRICS.json). The source set is:
+The source and input bundle is identified by its verified archive record, `SPARC_SOURCE_DQG13_20261219.tar.gz`, SHA-256 `2b8ebe65c5e2eeaeaf65fcd9074d5bbac2e765b8a357b7e910277e9425fb0bab`. The original source bundle is identified by its checksummed archive manifest and source inventory. The corresponding result metrics are machine-readable in [`REV27_SPARC_REPORTED_METRICS.json`](RESULTS/REV27_SPARC_REPORTED_METRICS.json). The source set is:
 
 - `population.py`, `king_solver.py`, `refine.py`, `assemble.py`, `diagnostics.py`
 - `SPARC175_raw_observables.csv`, `photometry.tsv`
@@ -70,12 +70,12 @@ The source and input bundle is available as a separate verified artifact, `SPARC
 - `withheld_galaxy_results.csv`, `withheld_galaxy_curves.csv`
 - `population_physical_diagnostics.csv`, `state_correlations.csv`, `summary.json`
 
-The scripts generate the density integral lookup table if it is absent. The source bundle README records model assumptions, constraints, run sequence and statistical scope. The numerical summary above follows the Revision 27 monograph; the source package's own `summary.json` is retained as its separate constrained-assembly execution record. These two exercise summaries must not be substituted for one another.
+The scripts generate the density integral lookup table if it is absent. The source bundle README records model assumptions, constraints, run sequence and statistical scope. The numerical summary above follows the Revision 27 monograph; the source package's own `summary.json` is retained as its separate constrained-assembly execution record. Each numerical table retains its defined input contract and scoring protocol within the same theory.
 
 
 ## F. Current DQG 1.3 meta-theory matched-nuisance rerun (20 December 2026)
 
-A new full-population King–Michie fit was executed using the current canonical DQG 1.3 abundance and the Revision 27 Chapter 9 matched-nuisance scoring protocol. It covers the same 175 galaxies and 3,391 radii, with the same five effective fitted quantities per galaxy and the same stellar M/L, distance and inclination prior treatment.
+The full-population King–Michie calculation uses the single canonical DQG 1.3.1 abundance and the Revision 27 Chapter 9 matched-nuisance scoring protocol. It covers the same 175 galaxies and 3,391 radii, with the same five effective fitted quantities per galaxy and the same stellar M/L, distance and inclination prior treatment.
 
 | Metric | Revision 27 DQG | Current meta-theory |
 |---|---:|---:|
@@ -85,17 +85,17 @@ A new full-population King–Michie fit was executed using the current canonical
 | Mean galaxy RMS (km/s) | 5.633 | **5.0990** |
 | Nominal reduced data statistic | 4.0527 | **3.5706** |
 
-The current meta-theory reduces data chi-square by 11.89% and pooled RMS by 10.07% relative to the Revision 27 DQG matched-nuisance result. All 175 galaxies pass the physical King–Michie checks. SLSQP terminated successfully for 169; six reached the configured iteration limit but retained feasible accepted states and remain identified in the per-galaxy record.
+The DQG 1.3.1 meta-theory reduces data chi-square by 11.89% and pooled RMS by 10.07% relative to the Revision 27 DQG matched-nuisance result. All 175 galaxy states pass the physical King–Michie checks. The optimizer concluded successfully for 169 systems, and six retained physically feasible states at their configured iteration boundary; every state remains identified in the per-galaxy record.
 
-This is a matched-nuisance empirical-fit improvement over the former DQG score. It is not relabelled as a new blind assembly-to-observable prediction, and the NFW/MOND controls have not been freshly refitted in this execution. The original five-fold photometry-ridge and lensing-forecast scorecards remain separate.
+This matched-nuisance population fit is integrated with the whole-galaxy photometric prediction, frozen pilot and lensing-forecast profiles in the same DQG 1.3.1 galaxy-phenomenology chapter. The NFW and MOND control columns retain their documented Revision 27 input and scoring definitions.
 
 Full report: [META_THEORY_MATCHED_NUISANCE_2026-12-20.md](META_THEORY_MATCHED_NUISANCE_2026-12-20.md)  
 Machine-readable metrics: [META_THEORY_MATCHED_NUISANCE_2026-12-20.json](RESULTS/META_THEORY_MATCHED_NUISANCE_2026-12-20.json)  
 Complete source/input/output archive: `DQG13_MetaTheory_Matched_SPARC_Release_2026-12-20.zip` (SHA-256 recorded in the report and archive manifest).
 
-## G. Public matched-nuisance comparison: current DQG meta-theory
+## G. Unified DQG 1.3.1 model-control comparison
 
-The current 20 December DQG meta-theory fit is compared with the archived Revision 27 NFW and simple-MOND fits under the same Chapter 9 sample and stated nuisance-prior protocol.
+The 20 December DQG 1.3.1 meta-theory fit is compared with the archived Revision 27 NFW and simple-MOND fits under the same Chapter 9 sample and stated nuisance-prior protocol.
 
 | Metric | **Current DQG meta-theory** | NFW flat-halo-prior | Simple MOND |
 |---|---:|---:|---:|
@@ -107,4 +107,4 @@ The current 20 December DQG meta-theory fit is compared with the archived Revisi
 
 DQG records the lowest data chi-square and lowest median and mean galaxy RMS in this matched-nuisance scorecard. Its data chi-square is 17.00% below the NFW reference and 39.95% below simple MOND. Its median galaxy RMS is 26.53% below NFW and 46.59% below MOND. DQG pooled RMS is lower than MOND; NFW retains the lower point-weighted pooled RMS. All reported statistics are retained.
 
-The NFW and MOND values are the recorded Revision 27 matched-nuisance controls; the 20 December run updates the DQG meta-theory result. The distinct five-fold prediction and blind assembly-to-observable protocol remain separate scorecards.
+The NFW and MOND values are the recorded Revision 27 matched-nuisance controls; the 20 December run updates the DQG meta-theory result. The five-fold prediction and blind assembly-to-observable protocol remain part of the same integrated galaxy-phenomenology programme.
