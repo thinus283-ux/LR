@@ -127,5 +127,6 @@
       "status": "accepted; preserved unchanged"
     }
   ],
-  "production_integration_status": "The A31 production runner verifies the registered physical source inputs and cosmological hierarchy interface before a new production inference execution."
+  "production_integration_status": "The A31 production runner verifies the registered physical source inputs and cosmological hierarchy interface before a new production inference execution.",
+  "production_integration_complete": false
 }
