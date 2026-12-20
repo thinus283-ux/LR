@@ -254,6 +254,17 @@ def pair_scattering_moment(
     outgoing_p_b_star = -outgoing_p_a_star
     beta2 = float(beta_cm @ beta_cm)
     gamma_cm = _lorentz_gamma(beta_cm)
+    # First angular moments: azimuth averaging is analytic because the
+    # differential amplitude depends only on s and cos(theta).
+    for cosine, weight in zip(mu, weighted):
+        outgoing_a_star_mean = p_star * float(cosine) * direction
+        outgoing_b_star_mean = -outgoing_a_star_mean
+        e_a_mean, p_a_mean = _boost_to_lab(ea_star, outgoing_a_star_mean, beta_cm)
+        e_b_mean, p_b_mean = _boost_to_lab(eb_star, outgoing_b_star_mean, beta_cm)
+        delta_e_a += float(weight) * (e_a_mean - ea)
+        delta_e_b += float(weight) * (e_b_mean - eb)
+        delta_p_a += float(weight) * (p_a_mean - pa)
+        delta_p_b += float(weight) * (p_b_mean - pb)
     if beta2 <= 1e-30:
         outgoing_e_a = np.full((len(mu), phi_count), ea_star, dtype=float)
         outgoing_e_b = np.full((len(mu), phi_count), eb_star, dtype=float)
@@ -282,11 +293,11 @@ def pair_scattering_moment(
     delta_stress_a = np.sum(
         angular_weight[:, :, None, None] * (outgoing_stress_a - incoming_stress_a),
         axis=(0, 1),
-    ) / sigma_total
+    )
     delta_stress_b = np.sum(
         angular_weight[:, :, None, None] * (outgoing_stress_b - incoming_stress_b),
         axis=(0, 1),
-    ) / sigma_total
+    )
 
     delta_e_a /= sigma_total
     delta_e_b /= sigma_total
