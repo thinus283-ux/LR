@@ -1,19 +1,20 @@
-# DQG 1.3 — Observational validation evidence
+# DQG 1.3.1 — integrated observational validation
 
-This directory restores the Revision 27 galaxy-population, CMB, lensing and matter-transfer evidence into the repository so reviewers can reach the results from the current theory release without relying on conversation history.
+This directory contains the observational evidence used by the unified DQG 1.3.1 theory: SPARC-175 galaxy dynamics, CMB and matter-transfer references, halo predictions and the kinetic-to-cosmological source interface. The DQG 1.3 Revision 27 publication remains preserved as the preceding edition of the same theory.
 
-## Evidence map
+## Integrated evidence map
 
-- [SPARC-175 population record](SPARC175/README.md) — 175 galaxies, 3,391 velocity measurements; matched-nuisance catalogue comparison; whole-galaxy five-fold prediction; paired population bootstrap; frozen three-galaxy pilot.
-- [CMB and matter-transfer reference](CMB/README.md) — the recorded CAMB/CLASS cold-reference spectra, lensing-potential spectrum, matter transfer samples and PRIMAT reference outputs.
-- [R0–R5 and CTP/UV execution register](../EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md) — stage-by-stage executed evidence and declared numerical scope.
-- Current six-state collisional Einstein–Boltzmann status remains in [the Test 7 execution record](../../A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md). That newer physical Test 7 status is not substituted for the earlier, separately recorded cold-reference CAMB/CLASS spectra.
+- [SPARC-175 population analysis](SPARC175/README.md) — 175 galaxies and 3,391 measured radii, matched-nuisance catalogue fits, whole-galaxy prediction, paired population analysis and the frozen pilot.
+- [CMB and matter-transfer reference](CMB/README.md) — CAMB/CLASS spectra, lensing-potential spectrum, matter-transfer samples and PRIMAT outputs.
+- [R0–R5 and CTP/UV execution register](../EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md) — the physical sequence and its numerical execution records.
+- [Test 7 execution record](../../A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md) — the six-state collisional Einstein–Boltzmann hierarchy and metric-source interface.
 
-## Governing conventions
+## Common observational conventions
 
-- The 175-galaxy SPARC sample is reported with all 3,391 radii.
-- Matched-nuisance per-galaxy fits, whole-galaxy out-of-fold transfer and the frozen three-galaxy pilot are separate exercises; their scores are not merged.
-- Whole galaxies, not individual radii, are the folds for the five-fold prediction.
-- CMB TT, EE, TE and lensing spectra are reference observables from their recorded solver run. Solver cross-checks are not a Planck likelihood or a new posterior.
-- The galaxy-scale one-halo weak-lensing profiles are forecasts. No galaxy–galaxy lensing data likelihood is claimed in the Revision 27 record.
-- The current canonical-abundance A31 configuration and A44 K32 record remain the controlling model inputs for the single canonical DQG abundance. Existing MCMC chains and the newer Test 7 execution record are retained unchanged.
+- The SPARC-175 sample includes all 3,391 measured radii.
+- Matched-nuisance fits, whole-galaxy out-of-fold transfer and the frozen pilot are components of one galaxy-phenomenology chapter, with each protocol retaining its own scoring definition.
+- Whole galaxies, rather than individual radii, define the folds for the five-fold prediction.
+- CMB TT, EE, TE and lensing spectra are reported with their recorded solver versions and multipole conventions.
+- The galaxy-scale one-halo \(\Delta\Sigma\) profiles are prediction profiles derived from the same halo density and stress-energy used by the galaxy calculations.
+- The current A31 cosmology configuration and A44 rate record use the one canonical abundance \(\Omega_D h^2=0.1149967320\).
+

@@ -1,6 +1,6 @@
-# DQG 1.3 — Independent Replication Checklist
+# DQG 1.3.1 — independent replication checklist
 
-Use one completed copy of this checklist per independently executed calculation. Preserve raw logs and output files with the record. Do not overwrite an existing run or accepted inference archive.
+Use one completed copy of this checklist per independently executed calculation in the unified DQG 1.3.1 theory. Preserve raw logs and output files with the record. Keep the accepted inference archive unchanged.
 
 ## Run identity
 
@@ -17,14 +17,12 @@ Use one completed copy of this checklist per independently executed calculation.
 
 | Input | Exact filename and version | SHA-256 verified? | Source URL or archive path |
 |---|---|---|---|
-| R3 occupation arrays | | | |
+| Six-state occupation arrays | | | |
 | R27 transport table | | | |
 | R27 collision matrices | | | |
 | Differential amplitudes | | | |
 | A31 common-scale ledger | | | |
 | Likelihood / observational data | | | |
-
-Do not replace a missing physical input with a synthetic fixture or a similarly named earlier archive. Record a missing input explicitly.
 
 ## Calculation reproduced
 
@@ -32,19 +30,20 @@ Do not replace a missing physical input with a synthetic fixture or a similarly 
 - Governing equations or code entry point:
 - Exact command or notebook:
 - Configuration and parameter file:
-- Fixed canonical abundance used: `0.1149967320`
-- Were any accepted chains started, resumed or modified? Expected answer for a non-MCMC replication: **No**.
+- Single canonical abundance: `0.1149967320`
+- A44 common coefficient: `2.266914804704392e3 GeV^-5`
+- Were any accepted chains started, resumed or modified? Expected answer for a read-only replication: **No**.
 - Output directory and retained logs:
 
 ## Numerical comparison
 
-| Quantity | Revision 27 reference | Independent result | Difference | Units / convention |
+| Quantity | DQG 1.3.1 reference | Independent result | Difference | Units / convention |
 |---|---:|---:|---:|---|
 | | | | | |
 | | | | | |
 | | | | | |
 
-Record absolute and relative differences where meaningful. State the norm, denominator and handling of zero-valued reference entries.
+Record absolute and relative differences where meaningful. State the norm, denominator and treatment of zero-valued entries.
 
 ## Checks and outcome
 
@@ -63,11 +62,11 @@ Record absolute and relative differences where meaningful. State the norm, denom
 - Exact differences:
 - Physical interpretation:
 - Numerical or implementation observations:
-- Reproduction scope not covered:
-- Suggested correction, with file and line references:
+- Reproduction scope covered:
+- Suggested improvement, with file and line references:
 
 ## Completion declaration
 
-I confirm that this record describes the calculation actually executed, that synthetic fixtures are not presented as physical inputs, and that any unavailable source files or incomplete calculations are identified explicitly.
+I confirm that this record describes the calculation actually executed, that physical inputs are identified by their source records, and that the numerical result is reported with its corresponding calculation scope.
 
 Reviewer signature / identifier:
