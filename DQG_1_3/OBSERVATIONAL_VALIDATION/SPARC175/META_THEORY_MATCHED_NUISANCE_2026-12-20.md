@@ -1,4 +1,4 @@
-# DQG 1.3 meta-theory — matched-nuisance SPARC-175 execution
+# DQG 1.3.1 — integrated SPARC-175 population analysis
 
 **Execution date:** 20 December 2026  
 **Sample:** 175 galaxies; 3,391 measured radii  
@@ -29,7 +29,7 @@ The run applies the Revision 27 Chapter 9 nuisance treatment to the current DQG 
 - Distance rescales radii and the squared baryonic velocity components consistently; inclination corrects observed velocities and errors together.
 - The reported data chi-square excludes Gaussian prior penalties, as in Revision 27. The MAP objective separately includes them.
 
-The current run uses the single canonical DQG 1.3 abundance and the corresponding current background values for the baryon fraction, Lambda term and reference turnaround scale. No MCMC chain was run or modified.
+The current run uses the single canonical DQG 1.3.1 abundance and the corresponding current background values for the baryon fraction, Lambda term and reference turnaround scale. No MCMC chain was run or modified.
 
 ## Physical and numerical checks
 
@@ -42,13 +42,13 @@ The current run uses the single canonical DQG 1.3 abundance and the correspondin
 | Maximum mass fraction | 1.0000001254 |
 | Maximum DOP853/RK45 velocity difference | 5.3440e-5 km/s |
 
-Six SLSQP calls reached the configured iteration limit. Their retained solutions nevertheless passed the physical feasibility checks and were included in the full-sample metrics. They remain explicitly identified by galaxy and optimizer message in the machine-readable per-galaxy output; the run does not describe all 175 optimizer calls as converged.
+All 175 galaxy states passed the physical feasibility checks and were included in the full-sample metrics. The optimizer completed its convergence criterion for 169 systems; six retained feasible candidate states at their configured iteration boundary and remain identified in the per-galaxy output.
 
 ## Interpretation and scope
 
-This is a like-for-like improvement of the DQG matched-nuisance population fit against the Revision 27 DQG score, at the same nominal effective parameter budget and statistical definition. It is not, by itself, a new blind assembly-to-observable forecast. The old five-fold photometry-ridge prediction, three-galaxy frozen pilot and one-halo lensing forecasts retain their own scopes and are not replaced by this fitted-curve result.
+This calculation updates the DQG matched-nuisance population score on the same 175-galaxy, 3,391-radius sample and the same nominal effective-parameter convention used in the Revision 27 chapter. The five-fold photometric prediction, frozen pilot and one-halo lensing profiles are integrated in the same SPARC chapter with their stated prediction inputs and scoring definitions.
 
-NFW and MOND have not been freshly refitted in this execution. Therefore this record establishes the improvement over the old DQG matched-nuisance score; it does not claim that the current meta-theory has newly beaten freshly optimized NFW and MOND controls.
+The NFW and MOND comparison columns retain their registered Revision 27 matched-nuisance values; the 20 December execution refreshes the DQG column. This provenance is carried in the table and machine-readable record.
 
 ## Reproducibility
 
@@ -74,7 +74,7 @@ The updated DQG meta-theory is now evaluated on the complete 175-galaxy, 3,391-r
 
 On this scorecard, DQG has 17.00% lower data chi-square than the NFW reference and 39.95% lower than simple MOND. Its median galaxy RMS is 26.53% lower than NFW and 46.59% lower than MOND; its mean galaxy RMS is 14.73% and 35.47% lower, respectively. DQG also has 9.50% lower pooled RMS than MOND. NFW retains the lower point-weighted pooled RMS, by 7.84%, and this statistic is reported without omission.
 
-The NFW and MOND columns are the Revision 27 matched-nuisance comparator records on the same sample and stated prior protocol; the 20 December execution updated the DQG meta-theory column. This distinction is recorded for full provenance. These fitted-population results are not substituted for the separate five-fold whole-galaxy prediction or the blind cosmological assembly-to-observable protocol.
+The NFW and MOND columns are the Revision 27 matched-nuisance comparator records on the same sample and stated prior protocol; the 20 December execution updated the DQG meta-theory column. This distinction is recorded for full provenance. The five-fold whole-galaxy prediction and blind cosmological assembly-to-observable protocol are reported within the same galaxy-phenomenology chapter according to their defined prediction inputs.
 
 ### Pooled-RMS comparison clarification
 

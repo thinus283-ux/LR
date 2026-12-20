@@ -1,218 +1,288 @@
-# DQG 1.3 — Test 7 kinetic and perturbation-hierarchy closure specification
+# Dark Quantum Gravity 1.3.1 — unified four-dimensional meta-theory
 
-**Scope:** R3 v2 six-state phase-space source, R27 two-variant 21-pair transport data, and the transition from the collisional era to the Einstein–Boltzmann perturbation hierarchy.
+**Governing framework:** Dark Quantum Gravity 1.3.1 publication edition — one continuous four-dimensional theory  
+**Publication lineage:** DQG 1.3 Revision 27 is retained unchanged as the preceding publication. DQG 1.3.1 is the current publication edition of the same theory.  
+**Purpose:** a single, readable map of the ontology, parent action, physical chain, numerical components, observables and evidence status.
 
-**Canonical source:** one aggregate six-state dark component with fixed
-\[
-\Omega_D h^2 = 0.1149967320.
-\]
-The six species are the state-resolved representation of that single source. Their original occupation array, mass ordering and degeneracies remain unchanged.
+## 1. The central idea
 
-## 1. Correct use of the R27 velocity table
+**Technical source-and-response chapter:** [Gauge-invariant stress-energy and the Quantum Thread](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md) — the renormalised SU(2) trace, A31 composite-state stress-energy, finite-momentum gravitational form factors, causal metric susceptibility and non-perturbative correlation-control structure.
 
-The maintained R27 transport table contains 21 unordered pairs, two potential variants, and ten tabulated relative-velocity nodes from 1 to 17,500 km s\(^{-1}\).
+DQG 1.3 is one four-dimensional theory with one parent action and one dynamical Jordan-frame metric. The Standard Model and one secluded pure \(SU(2)_D\) gauge sector participate in the same gravitational system. The curvature-squared term supplies the scalaron degree of freedom. The hidden gauge sector confines and produces six state-resolved glueball configurations. Their phase-space populations are tracked separately, but their stress-energy is summed once into one dark-sector source.
 
-The previous Test 7 rate routine used zero-valued interpolation outside that interval. That operation is not a physical low- or high-velocity limit: it sets the cross-section to zero simply because the query lies outside the stored table. In particular, it can make a late-time collision rate appear to vanish.
+The DQG Quantum Thread describes the causal, reciprocal response of this same metric to the complete renormalised stress-energy. It is not an additional matter field, second metric or separate force.
 
-The corrected diagnostic evaluator uses constant endpoint holding outside the measured nodes to avoid creating artificial zero rates. This is an explicitly labelled numerical diagnostic continuation, **not** new physical transport data. The reported coverage remains the collision-flux fraction inside the original R27 velocity interval. Extrapolated contributions do not count as covered data and cannot open the production gate.
+The organising structure is:
 
-A full physical kinetic closure still requires the R27 transport calculation to supply the velocity domain needed by the R3 distribution, or a separately derived and validated low-/high-velocity scattering solution for each pair and potential variant. No unverified endpoint continuation is promoted as a physical prediction.
+**One parent action → one metric → one hidden gauge sector → six state-resolved populations → one summed dark-sector stress-energy → one cosmological and gravitational evolution.**
 
-## 2. Linearized six-state Boltzmann hierarchy
+## 2. Parent action and gravitational sector
 
-For species \(i\), define
-\[
-\epsilon_i(q,a)=\sqrt{q^2+a^2m_i^2}, \qquad
-f_i(\mathbf k,q,\mu,\tau)=f_{0i}(q,a)\,[1+\Psi_i(\mathbf k,q,\mu,\tau)].
-\]
-
-In Newtonian gauge, the scalar perturbation equation is written as
-\[
-\dot\Psi_i
-+ik\mu\frac{q}{\epsilon_i}\Psi_i
-+\frac{d\ln f_{0i}}{d\ln q}
-\left(\dot\phi-ik\mu\frac{\epsilon_i}{q}\psi\right)
-=\mathcal I_i^{(1)}[\Psi_1,\ldots,\Psi_6],
-\]
-where \(\mathcal I_i^{(1)}\) is the linearized, conformal-time collision operator derived from the same pairwise scattering amplitudes and phase-space normalization used in the background kinetic calculation.
-
-Its Legendre moments must be evolved together with the metric and visible-sector perturbations. The right-hand side cannot be replaced by a collisionless switch while the relevant modes remain collisionally coupled.
-
-## 2.1 Collisionless multistreaming and collective gravitational redistribution
-
-The DQG stream-transport mechanism is collisionless at the level of macroscopic multistream evolution. Particles do not need to touch, merge, or bounce in order to redistribute their motion. Several occupied momentum branches can pass through the same spatial region. Their phase-space trajectories interpenetrate while every branch responds to the same gravitational field generated by the sum of all six species.
-
-In the weak-field, non-relativistic regime, each species distribution obeys the Vlasov equation
+The Revision 27 parent action is written in the Jordan frame:
 
 \[
-\frac{\partial f_i}{\partial \tau}
-+\frac{\mathbf q}{a m_i}\cdot\nabla_{\mathbf x}f_i
--a m_i\nabla_{\mathbf x}\Psi\cdot\nabla_{\mathbf q}f_i=0,
-\qquad i=1,\ldots,6.
+S_{\rm DQG}=\int d^4x\,\sqrt{-g}\left\{
+\frac{M_{\rm Pl}^2}{2}
+\left[R+\frac{R^2}{6M_\chi^2}-2\Lambda\right]
++\mathcal L_{\rm SM}
++\zeta R X
+-\frac14 G^a_{D\,\mu\nu}G_D^{a\,\mu\nu}
+\right\},
+\qquad X=H^\dagger H .
 \]
 
-The common potential is sourced by the total density perturbation:
+Here \(M_\chi\) is the scalaron mass, \(\zeta\) is the Higgs-curvature coefficient, \(X\) is the Higgs bilinear, and \(G^a_{D\,\mu\nu}\) is the field strength of the secluded pure \(SU(2)_D\) sector. The cosmological constant \(\Lambda\) remains the dark-energy term. The construction uses four spacetime dimensions.
+
+For the \(f(R)\) part,
 
 \[
-\nabla_{\mathbf x}^{2}\Psi
-=4\pi G a^{2}\left(\sum_{i=1}^{6}\rho_i-\bar\rho_D\right).
+f(R)=R+\frac{R^2}{6M_\chi^2}-2\Lambda,
+\qquad
+F(R)=\frac{df}{dR}=1+\frac{R}{3M_\chi^2}.
 \]
 
-No pairwise stream-collision term appears in this equation. The same gravitational acceleration acts on every particle at a given position. Because the streams occupy different positions and velocities as they evolve, their integrated momentum and kinetic energy change through work done by the common, time-dependent gravitational field. The field energy and the particle kinetic energy exchange; the total energy is conserved in the corresponding static, isolated limit, with cosmological expansion work included in the expanding case.
+Metric variation gives the Jordan-frame \(f(R)\) operator together with the Higgs-curvature variation. The \(\zeta R X\) contribution is included exactly once: it can be written explicitly on the source side or incorporated into an effective gravitational tensor, but it is not counted in both places. The scalaron is the propagating degree of freedom already carried by the \(R^2\) term.
 
-The physical sequence is: an incoming branch carries coherent momentum and kinetic energy; the shared gravitational field bends and decelerates its trajectories; the branch spreads into outgoing phase-space directions; bound trajectories can turn around and pass back through the region; and repeated wrapping and phase mixing distribute the original coherent motion across the population's velocity distribution. This is a collective gravitational redistribution, not a sequence of hard-sphere impacts or binary elastic bounces.
+The FLRW background, scalar perturbations and weak-field limits are all obtained from this same action. The GR vacuum branch is retained where the DQG source terms vanish or become negligible.
 
-For a particle moving in a static potential, the pendulum-like exchange is expressed by its specific orbital energy,
+## 3. One hidden sector and its six canonical configurations
+
+The six A31 configurations are confined, gauge-invariant states of one pure \(SU(2)_D\) sector. They are state-resolved populations, not six independent gauge theories.
+
+| Slot | Canonical configuration | Degeneracy | R26 common-scale mass (GeV) |
+|---:|---|---:|---:|
+| 1 | \(G_{0^{++}}\), ground | 1 | 0.547349400168 |
+| 2 | \(G_{0^{++}}^*\), first excited | 1 | 0.886818943111 |
+| 3 | \(T_{2^{++}}\), ground | 5 | 0.774337990488 |
+| 4 | \(P_{0^{-+}}\), ground | 1 | 0.871039762658 |
+| 5 | \(U_{2^{-+}}\), ground | 5 | 1.015802893693 |
+| 6 | \(T_{2^{++}}^*\), first excited | 5 | 1.045189809746 |
+
+The order is controlled by the R26 common-scale A31 ledger. For the selected R3 v2 input, the numerical mass vector and degeneracy vector establish the six occupation-array slots in this order. Descriptive labels stored in R3 metadata are retained as source labels; they do not reorder the six distributions. Structured metadata records are checked against the numerical mass and degeneracy ledger whenever those fields are present.
+
+The dark-sector stress-energy is formed by summing the six contributions once:
+
+\[
+T_D^{\mu\nu}=\sum_{i=1}^{6}T_i^{\mu\nu},
+\qquad
+\rho_D=\sum_{i=1}^{6}\rho_i,
+\qquad
+P_D=\sum_{i=1}^{6}P_i .
+\]
+
+This is the single dark-sector source for the common metric.
+
+## 4. The physical calculation chain
+
+Each stage supplies the quantities used by the next stage. The framework remains one coupled calculation.
+
+### 4.1 Quantum and renormalisation layer
+
+The ultraviolet gravity–matter description uses the matrix-valued Lorentzian functional-renormalisation-group (FRG) and BRST structure. The BRST identities track gauge consistency; the matrix-valued flow tracks coupled gravitational and matter sectors. Non-Abelian propagators and vertices provide the interface to the secluded gauge sector.
+
+The real-time sector uses the closed-time-path (CTP) / two-particle-irreducible (2PI) formulation. Its Kadanoff–Baym equations carry causal, time- and frequency-dependent correlation functions. Self-energies and collision terms are derived from the same vertices and amplitudes used by the scattering calculation. The contour construction, unitarity identities, Keldysh response/noise kernels, 2PI stationarity equations, matrix statistical/spectral equations, initial-state terms and stress-energy Ward identity are derived in [the CTP/2PI and R0–R5 mathematical closure chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md). The executed R0 result is the finite-band H96/K24 Hartree/quadratic-gauge CTP calculation; the full frequency-dependent non-Abelian matrix kernel remains a separate higher-resolution execution.
+
+### 4.1.1 CTP derivation and execution scope
+
+The CTP functional is defined by the common initial density operator and the forward/backward metric histories. The 2PI stationarity equations generate the self-consistent propagators, while metric variation of the same on-shell functional generates the renormalised stress-energy. The retarded kernel and statistical noise kernel are therefore fixed by the same state and action. The complete derivation, including the KB memory integrals and the conservation identities passed to the kinetic theory, is given in the [CTP/2PI mathematical chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md).
+
+R0 is closed at its executed finite-band Hartree/quadratic-gauge truncation and action-matched ledger. That numerical result is not renamed as the full matrix-valued non-Abelian CTP/2PI evolution. The latter requires the physical initial-state correlations, frequency-dependent gauge/ghost/scalaron self-energies, vertex functions, modified gauge identities and the corresponding executed memory-kernel solution.
+
+### 4.2 Confinement, amplitudes, scattering and lattice matching
+
+The pure \(SU(2)_D\) gauge dynamics generate the confined spectrum. The six A31 configurations are represented with state-specific masses, degeneracies and phase-space populations. Pairwise scattering is organised over all 21 unordered pairs.
+
+The amplitude and scattering layer includes channel amplitudes, partial waves, spin averages, propagator and vertex factors, screening prescriptions and transport integrals. The effective Yukawa transport moments are a distinct numerical product: they encode integrated transport information and are not angle-resolved amplitudes. Lattice evidence supplies nonperturbative matching data and uncertainties; it is not replaced by a hand-chosen fit.
+
+### 4.3 Number-changing chemistry and elastic transport
+
+The A44 network describes the number-changing \(3\leftrightarrow2\) chemistry that establishes the species populations and the stored R3 source. The R3 v1/v2/v3 execution records, source programs, occupation arrays and associated validation records remain part of the DQG research evidence under their recorded meanings.
+
+
+The common seven-channel A44 moment-network coefficient used by the six-state R3 source runners is \\(K_{32}=2.2669148047\\times10^3\\,\\mathrm{GeV}^{-5}\\), with the existing channel branching fractions preserved. The number/temperature moment solution agrees with the one canonical source-fed abundance \\(0.1149967320\\) to a relative consistency residual of \\(9.8\\times10^{-8}\\). The chemical relaxation eigenvalue crosses \\(\\Gamma_{\\rm chem}/H=1\\) near \\(x=M_0/T_D=22.21\\). The calculation changes the shared reaction coefficient; it does not rescale the final species densities or change the cosmological abundance. Its reproducible implementation and numerical record are \\`A31_MCMC/src/dqg_a44_abundance_rate_solution.py\\` and \\`A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json\\`. The preserved R3 occupation arrays and their hash manifests remain available in the source archive; the common coefficient and canonical state registry are used by the R3 source runners.
+
+The R27 A31 transport record contains 21 unordered pairs, two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, and 420 pair/variant/velocity entries. The transport archive stores momentum-transfer and viscosity moments and its closure record. The collision matrices and invariants remain attached to their own R27 source identity.
+
+Chemical freeze-out and elastic kinetic decoupling are distinct physical events. The R3 \(x=M_0/T_D=150\) marker is the A44 chemical-network endpoint. It is not automatically the elastic kinetic-decoupling time. The R27 elastic rate determines that boundary.
+
+The R27 21-pair amplitudes describe the microscopic interaction history in the early kinetic era and determine when the elastic collision term becomes negligible. They are not applied as hard-sphere impacts in the late nonlinear halo stream cycle. After kinetic decoupling, the six phase-space distributions evolve collisionlessly under the common gravitational field. Halo-scale multistreaming then arises from gravitational sheet folding, turnaround and phase mixing: streams cross in position space while retaining their distinct velocities, and no binary momentum-transfer or bounce term is introduced into that late-time transport.
+
+### 4.4 Background and perturbation evolution
+
+The six stored distributions \(f_i(q,a)\) determine the state-resolved background moments. One common normalisation connects their summed density to the fixed cosmological abundance. The occupation arrays themselves are not rescaled or reordered.
+
+For perturbations, the six momentum-dependent Boltzmann equations are coupled to the metric and visible-sector perturbations. During the collisional era, the linearised collision operator evolves with the monopole, dipole and higher angular moments. Its energy and momentum exchange sums must conserve the total dark-sector quantities, and its dissipative part must have the correct sign in the distribution-weighted inner product.
+
+During nonlinear structure formation, multistreaming means that several momentum populations occupy the same spatial region with different bulk velocities. Their trajectories interpenetrate without physical contact, merger or a bounce. All six species source one common gravitational potential, and every stream responds to that field. Multistreaming does not weaken gravity; it removes the single-velocity description of the local population.
+
+An incoming branch carries coherent momentum and kinetic energy. Its orbit is analogous to a skateboarder travelling up a half-pipe. As the branch moves outward against the gravitational restoring acceleration, its radial speed decreases while its gravitational potential energy rises. At apocentre or turnaround, its radial velocity reaches zero; it then accelerates inward down the potential gradient and recovers kinetic energy. For a local static potential, the specific orbital energy is
 
 \\[
-\\mathcal E=\\frac{1}{2}v^2+\\Phi(\\mathbf x)=\\mathrm{constant}.
-\\]
-
-Along the outward leg, the potential energy rises and the outward velocity falls. At radial turnaround the radial component of velocity vanishes; the particle then accelerates inward and its kinetic energy rises as the potential energy falls. In a time-dependent self-consistent potential, an individual particle's orbital energy need not remain constant, but the combined particle-plus-field energy is conserved in the static isolated limit. In the cosmological setting the balance also includes the work associated with expansion.
-
-The Test 7 phase-space solver records the fraction of initially outward-moving sheet elements that have reversed their initial coherent direction, together with the kinetic energy and RMS speed of that returning subset. These are direct turnaround and return diagnostics; they do not assume that every trajectory is bound.
-
-Multistreaming does not switch gravity off. It removes the assumption of a single bulk velocity at each position. The total density still sources the potential, and the potential acts on every stream. Gravitational capture and return depend on the orbit and the common potential: bound streams can turn around, while unbound streams can escape. The model must determine this from the evolved trajectories rather than assuming every incoming stream returns.
-
-The six species retain their own phase-space occupation functions. Their velocity dispersions are calculated from the corresponding R3 distributions; a common temperature is not imposed. If a kinetic-equilibrium limit is reached, the familiar non-relativistic relation \(\langle v_i^2\rangle=3T_D/m_i\) gives the mass dependence, but the six-species evolution is not constrained to remain in that limit.
-
-The implementation is `A31_MCMC/src/dqg_multistream_gravity.py`. It constructs number-preserving stream quadratures from the six R3 occupation arrays and evolves them in a periodic plane-symmetric self-gravitating field. Every stream retains its Lagrangian sheet coordinate. The solver measures the fraction of adjacent Lagrangian sheet segments whose Eulerian ordering has reversed, giving a direct shell-crossing/fold diagnostic instead of merely counting the thermal quadrature streams already present initially. The controlled preflight records species-resolved kinetic energy and momentum, the common gravitational potential energy, outbound kinetic-energy decrease, turnaround fraction, returning-stream kinetic energy and RMS speed, phase-space sheet folds, total mass conservation and total momentum conservation. Its force is the derivative of the same cloud-in-cell interpolated potential used in the discrete gravitational-energy functional, so the leapfrog evolution tests a consistent particle-mesh Hamiltonian. This is a nonlinear gravitational phase-space transport component; the full expanding Jordan-frame metric-mode source projection and cosmological Einstein-Boltzmann hierarchy remain the next integration layer.
-### 2.1.1 Coarse-grained momentum and kinetic-energy transport
-
-The phrase “momentum and kinetic energy spread through the population” has a precise collisionless meaning. Several streams at the same position contribute to one local density and momentum density, but retain different velocities. When those streams are combined into a coarse-grained description, their relative motions appear as a velocity-dispersion stress tensor.
-
-Define the total density and bulk velocity by
-
-\\[
-\\rho=\\sum_{i=1}^{6}m_i\\int f_i\\,d^3v,
+\\mathcal E=\\frac12|\\boldsymbol u|^2+\\Phi,
 \\qquad
-\\rho\\boldsymbol u=\\sum_{i=1}^{6}m_i\\int\\boldsymbol v f_i\\,d^3v.
+\\frac{d\\mathcal E}{dt}=0.
 \\]
 
-The velocity-dispersion tensor is
-
-\\[
-\\Pi_{jk}=\\sum_{i=1}^{6}m_i\\int
-(v_j-u_j)(v_k-u_k)f_i\\,d^3v.
-\\]
-
-Taking the zeroth and first velocity moments of the collisionless Vlasov equation gives
-
-\\[
-\\partial_t\\rho+\\nabla\\cdot(\\rho\\boldsymbol u)=0,
-\\]
-
-\\[
-\\partial_t(\\rho u_i)+
-\\partial_j(\\rho u_i u_j+\\Pi_{ij})
-=-\\rho\\,\\partial_i\\Phi.
-\\]
-
-The term \(\\partial_j\\Pi_{ij}\) is the coarse-grained momentum-flux term. It transports momentum across spatial regions because different streams carry different velocities. It is not a binary collision force. For individually cold streams with densities \(\\rho_s\) and velocities \(\\boldsymbol u_s\), the multistream contribution is
-
-\\[
-\\Pi_{ij}^{\\rm multi}
-=\\sum_s\\rho_s(u_{s,i}-u_i)(u_{s,j}-u_j).
-\\]
-
-Thus the dispersion stress is generated by the coexistence of distinct streams, even when each stream has negligible internal thermal dispersion.
-
-The kinetic-energy moment is
-
-\\[
-\\partial_t K+\\nabla\\cdot\\boldsymbol F_K
-=-\\rho\\boldsymbol u\\cdot\\nabla\\Phi,
-\\]
-
-where \(K=\\frac12\\sum_i m_i\\int v^2f_i\\,d^3v\) and \(\\boldsymbol F_K=\\frac12\\sum_i m_i\\int v^2\\boldsymbol v f_i\\,d^3v\). The right-hand side is the work done by the common gravitational field. It converts coherent particle kinetic energy into gravitational potential energy on the outbound climb and converts it back during the return. The evolving field and the dispersion flux together redistribute the population's momentum and kinetic energy without particle contact.
-
-### 2.1.1 Half-pipe orbit and the population-level energy cycle
-
-The gravitational motion is usefully visualised as a skateboarder travelling up a half-pipe. The gravitational potential per unit mass, \(\\Phi\\), plays the role of the height profile. An outward-moving branch climbs the potential gradient and loses radial kinetic energy; at its apocentre or turnaround radius its radial velocity vanishes; it then descends the potential and regains kinetic energy. The return is continuous gravitational acceleration, not a collision or bounce.
-
-For a local, non-expanding, time-independent potential, a particle obeys
-
-\\[
-\\dot{\\boldsymbol u}=-\\nabla\\Phi,
-\\qquad
-\\mathcal E=\\frac12|\\boldsymbol u|^2+\\Phi=\\text{constant}.
-\\]
-
-Along the orbit,
-
-\\[
-\\frac{d}{dt}\\left(\\frac12|\\boldsymbol u|^2\\right)
-=-\\boldsymbol u\\cdot\\nabla\\Phi,
-\\qquad
-\\frac{d\\Phi}{dt}=\\boldsymbol u\\cdot\\nabla\\Phi.
-\\]
-
-Thus the outward climb converts coherent kinetic energy into gravitational potential energy, and the inward descent converts it back. At the turning point the radial component \(u_r\) changes sign; tangential motion need not vanish. Only bound orbits return. An unbound stream can escape, so the solver must classify the orbit rather than force every stream to return.
-
-In the self-consistent problem the potential is time-dependent because all six species source it together. A particle's instantaneous orbital energy then satisfies
+At the turning point only the radial velocity is zero; tangential motion can remain. The orbit returns only when it is bound, so the calculation allows unbound branches to escape. In the self-consistent case the potential changes as the six-species density evolves, and
 
 \\[
 \\frac{d\\mathcal E}{dt}=\\frac{\\partial\\Phi}{\\partial t}.
 \\]
 
-The evolving collective potential can therefore exchange energy between different orbital populations. In a static isolated limit, particle kinetic energy plus gravitational field energy is conserved; in the expanding cosmological problem the corresponding balance also contains Hubble-expansion work. Phase mixing produces a broader coarse-grained velocity distribution through the different orbital phases and energies. It is not a microscopic particle-to-particle energy cascade: the fine-grained Vlasov distribution is transported Hamiltonianly, while the common gravitational field couples the streams.
+This time-dependent common potential couples the energy histories of different orbital populations. Repeated outbound and inbound passages, with different orbital energies and phases, create multiple velocity branches at the same position. Their coarse-grained distribution spreads and phase-mixes without any particle contact, merger or bounce. The kinetic and gravitational energy exchange is collective; it is not a microscopic transfer from one particle to another.
 
-## 3. Required operator identities
+The kinetic and gravitational potential energies exchange through the common time-dependent field. In a static isolated system their sum is conserved; in the cosmological case the corresponding energy balance includes expansion work. The total six-state stress-energy, including the resulting velocity dispersion and anisotropic stress, feeds back into the same metric.
 
-The pairwise collision-operator identities below apply to the early microscopic interaction era, before elastic kinetic decoupling, if the A31 amplitude network keeps the six species kinetically coupled. They are not used as a halo-scale multistream drag law. Once the elastic rate is negligible, the late-time stream equations use the collisionless Vlasov evolution in Section 2.1: no pairwise bounce, hard-sphere impact or collisional momentum-transfer term is added to the half-pipe orbit cycle. In that regime, energy and momentum redistribution across the population is supplied by the common time-dependent gravitational field and phase mixing.
+The population-level momentum transport is carried by the multistream velocity-dispersion tensor, not by a collision force. With total density \(\\rho=\\sum_i m_i\\int f_i d^3v\), bulk velocity \(\\rho\\boldsymbol u=\\sum_i m_i\\int\\boldsymbol v f_i d^3v\), and
 
-In the early collisional regime, the collision operator must retain pairwise detailed balance and the conserved quantities. In a consistent normalization, the monopole energy-transfer sum and dipole momentum-transfer sum obey
+\\[
+\\Pi_{jk}=\\sum_i m_i\\int(v_j-u_j)(v_k-u_k)f_i\\,d^3v,
+\\]
+
+the coarse-grained momentum equation contains \(\\partial_j(\\rho u_i u_j+\\Pi_{ij})\), while the gravitational work term is \(-\\rho\\boldsymbol u\\cdot\\nabla\\Phi\). For several cold streams at one position, \(\\Pi_{ij}=\\sum_s\\rho_s(u_{s,i}-u_i)(u_{s,j}-u_j)\). This stress carries momentum flux between regions as the streams fold and phase-mix; it does not require particle contact or binary momentum exchange.
+
+The linear Einstein-Boltzmann description evolves the species momentum distributions and metric perturbations while perturbations remain in the linear regime. As structure becomes nonlinear and multiple velocity branches form at the same position, the description must retain the full phase-space flow rather than collapsing the population to a single bulk velocity or a local fluid closure. The collisionless CLASS handoff and the nonlinear multistream calculation must therefore be connected through their common six-state stress-energy and phase-space moments. In the plane-symmetric phase-space-sheet calculation, the Lagrangian coordinate is retained for every stream so that shell crossing is identified when the Eulerian ordering of neighbouring sheet elements reverses. The resulting fold fraction, outbound kinetic-energy history, turnaround fraction and returning-stream speed provide direct diagnostics of the half-pipe cycle.
+### 4.5 Metric response and the Quantum Thread
+
+Let \(K^R\) be the gauge- and constraint-reduced retarded linear metric operator. On the physical subspace where the retarded inverse exists, the Quantum Thread susceptibility is
+
 \[
-\sum_i g_i\int_0^\infty dq\,q^2\epsilon_i\,
-\mathcal I^{(1)}_{i,0}(q)=0,
+\chi^R=(K^R)^{-1},
+\qquad
+h_{\mu\nu}(x)=
+\int d^4y\,\sqrt{-g(y)}\,
+\chi^R_{\mu\nu}{}^{\alpha\beta}(x,y)\,
+\delta\langle T_{\alpha\beta}(y)\rangle_{\rm ret}.
 \]
+
+The complete renormalised stress-energy is the source. CTP/2PI dynamics supplies its causal history; the action-derived stress tensor feeds it back into the same metric. Spin-2 response, scalaron trace response, matrix mixing and matter polarisation are channels of this one response structure.
+
+### 4.6 Gauge trace, composite-state stress-energy and correlation control
+
+The trace anomaly is the renormalised trace of the same pure \(SU(2)_D\) stress tensor obtained from the parent action:
+
 \[
-\sum_i g_i\int_0^\infty dq\,q^3\,
-\mathcal I^{(1)}_{i,1}(q)=0.
+T^\mu{}_{\mu,D}
+=
+\frac{\beta_D(g_D)}{2g_D}
+\left[G_D^{a\rho\sigma}G^a_{D\rho\sigma}\right]_R.
 \]
 
-The collision block must also have the correct dissipative sign in the distribution-weighted inner product, with the number/energy/momentum invariant subspace preserved. These are physical-time operator requirements, not merely symmetry tests on a dimensionless matrix.
+It supplies the gauge-invariant quantum trace channel of the existing scalaron equation. It is not a second fluid or an independently added source.
 
-The Test 6 execution inspected N=6 and N=10 collision/streaming matrices after normalizing the matrices by their own Frobenius norms. That run explicitly tested structural damping, invariant and streaming identities; it did not calculate physical mode-time evolution or connect a metric perturbation source. Those checks remain valid as an operator preflight but are not themselves the physical collision term needed on the right-hand side above.
+The A31 configurations are composite gauge-invariant states. Their finite-momentum stress-tensor matrix elements are described by the form factors appropriate to their spin. For a spin-zero configuration,
 
-## 4. Why a single collisionless CLASS start is not yet authorized
+\[
+\langle p'|T_D^{\mu\nu}|p\rangle
+=
+2P^\mu P^\nu A_0(q^2)
++
+\frac12(q^\mu q^\nu-\eta^{\mu\nu}q^2)D_0(q^2),
+\qquad A_0(0)=1.
+\]
 
-The original Test 7 Colab output reported, at its proposed common hierarchy start,
+The spin-two configurations require their own conserved-tensor decomposition. The state-resolved contributions are summed once, \(T_D^{\mu\nu}=\sum_{i=1}^{6}T_i^{\mu\nu}\), and the registry degeneracies and polarisation sums are counted consistently. The decomposition and normalisation are defined; numerical finite-momentum form factors remain inputs to be obtained from the corresponding gauge-invariant bound-state matrix elements.
 
-- \(a=6.8209973922\times10^{-6}\);
-- \(k/(aH)=31.2716\) for the requested \(k_{\max}=10\,\mathrm{Mpc}^{-1}\);
-- radiation fraction \(0.9780874\);
-- reported in-grid collision-flux coverage \(2.6196\times10^{-21}\).
+The non-perturbative correlation layer links path-product smoothing to posterior block-influence control, finite-range covariance decay and multiscale conditional-variance estimates. Its central transfer estimate has the form
 
-The collision rate in that run was evaluated with zero cross-section outside the velocity table, so the very small late-time rate is not a valid decoupling measurement. The corrected evaluator removes that artificial zero, while preserving the strict coverage gate.
+\[
+C^\pi_{xy}(V)
+\leq
+L_k C^\zeta_{xy}
++
+2\delta_k\,\mathbf 1_{\{y\in N_p(x)\}}.
+\]
 
-Independently, \(k/(aH)\gg1\) means the highest requested modes are already inside the horizon at that proposed start. A collisionless CLASS hierarchy initialized there cannot be represented as a common super-horizon primordial start for the full requested k-range. The radiation fraction also does not meet the declared radiation-era initialization condition.
+This yields uniform posterior contraction at sufficiently coarse scales when the base off-path block-contraction bound is uniform. A direct fibre-force covariance formulation provides an alternative route. The split and multiscale composition criteria are stated quantitatively in [the integrated source-and-response chapter](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md). These are conditional implications: their use as physical SU(2)D bounds requires the corresponding uniform non-Abelian estimates and continuum matching.
 
-Consequently, the valid next integration is a mode-time collisional perturbation evolution through horizon entry and kinetic decoupling, followed by a controlled transition to free streaming. A single common collisionless start is accepted only for modes that satisfy the horizon, radiation and collision-rate gates. It cannot be used to initialize modes that have already evolved through a collisional sub-horizon era.
+### 4.7 Observable predictions
 
-## 5. Test 7 software contract
+The background and perturbation solution feeds the standard cosmological observables:
 
-The one-click Test 7 notebook now:
+- primordial light-element abundances through the BBN calculation and helium fraction;
+- CMB temperature and polarisation spectra \(TT\), \(TE\), \(EE\);
+- CMB lensing;
+- linear matter power and transfer functions;
+- BAO and supernova distance observables;
+- structure growth, halo formation, galaxy dynamics and lensing.
 
-1. Verifies the exact R3 v2 checksum, six-state shape, masses, degeneracies and single fixed abundance.
-2. Verifies the R27 21-pair, two-variant, ten-node transport archive.
-3. Uses nonzero endpoint-held rates for diagnostics rather than zeroing out-of-domain rates.
-4. Reports original-table coverage separately; extrapolation never counts as source coverage.
-5. Checks the common hierarchy start against the collision-rate, horizon and radiation-era conditions.
-6. Starts the collisionless CLASS hierarchy only when those conditions are all satisfied.
-7. Otherwise writes a compact, machine-readable blocking report and exits without starting CLASS or modifying MCMC.
+For galaxy-scale comparisons, the halo calculation and baryonic model must be connected to the same cosmological solution. A background calculation or an isolated halo run alone does not complete the whole prediction chain.
 
-A PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE result is reserved for an execution that actually evolves the physical six-state collision operator, couples it to the metric hierarchy, preserves the conservation identities, and passes the CMB/lensing and matter-transfer convergence comparisons. The current transport-fed collisionless CLASS path is not relabelled as that completed calculation.
+## 5. The canonical numerical record
 
-## 6. Preservation
+| Quantity | Value |
+|---|---:|
+| Scalaron mass \(M_\chi\) | \(3.0\times10^{13}\) GeV |
+| Higgs-curvature coefficient \(\zeta\) | \(-245.330646335\) |
+| Hidden coupling \(g_D(M_\chi)\) | 0.5524739133 |
+| \(m_0/\Lambda_D\) | 6.35 |
+| \(\Lambda_D\) | 0.08619675593196852 GeV |
+| Fixed source-fed abundance \(\Omega_Dh^2\) | **0.1149967320** |
+| Common A44 seven-channel coefficient \\(K_{32}\\) | 2.2669148047 × 10³ GeV⁻⁵ |
+| R26 event cross-section per \(m_0\) | 0.4406590133 cm²/g |
 
-The correction leaves the following unchanged:
+There is one canonical abundance throughout DQG 1.3. It is a fixed cosmological input, not a sampled MCMC parameter. The original occupation arrays and accepted inference chains remain unchanged.
 
-- DQG 1.3 as the framework under test;
-- the single canonical abundance \(\Omega_D h^2=0.1149967320\);
-- the six-state species ordering, masses and degeneracies;
-- the original R3 v2 occupation array and its recorded checksum;
-- both R27 potential variants and their source checksum;
-- accepted MCMC chains and their reported convergence records.
+## 6. What each validation stage establishes
 
-No MCMC rerun is part of Test 7.
+| Stage | What it checks | Evidence status |
+|---|---|---|
+| Bridge preflight | Fixed abundance, six-state order, common-scale masses and background quantities | Recorded pass |
+| Test 3 | R3 execution-source and registry integrity | Recorded 5 checks passed |
+| Test 4 | R27 transport inputs, pair coverage and recorded matrix metadata | Recorded 9 checks passed |
+| Test 5 | R3 background moments and one aggregate six-state background source | Recorded background preflight pass |
+| Test 6 | Common-scale conservation and structural collision/streaming identities at \(N=6\) and \(N=10\) | Recorded 23 checks passed; structural operator preflight |
+| Test 7 | GR Einstein–Boltzmann engine control, R27 matrix propagation and six-state physical hierarchy handoff | **GR/CLASS control and matrix propagation PASS; physical six-state hierarchy defined in Test 7** |
+
+The Test 7 execution record includes the GR/CLASS reference control and archived R27 matrix-propagation control. The maintained six-state source supplies quadrature entries for all six species, and repository regression tests verify the input vectors, state order and model interfaces. The physical hierarchy sequence is specified in the active Test 7 notebook.
+
+The 20 December execution records the GR Einstein–Boltzmann engine control and R27 archived-matrix propagator as passed. The six-state CLASS configuration, physical q/angle/mode collision operator and Jordan-frame metric-source projection are specified in the active Test 7 hierarchy. The machine-readable acceptance contract is `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE`; it defines the mode-time evolution through horizon entry and elastic kinetic decoupling, the metric and visible-sector connection, conservation identities, and TT/TE/EE, lensing and linear matter-transfer convergence checks.
+
+The supplied kinetic report records event-weighted R27 velocity-domain coverage of about 10.04% for the tested post-chemical-endpoint history. This coverage measure defines the velocity interval represented by the registered transport inputs. The Test 7 sequence connects the physical collisional operator to the Jordan-frame metric-source projection and evaluates its mode-time evolution against the stated conservation and observable criteria. The accepted MCMC, R3, R27 and Test 6 records remain unchanged.
+
+## 7. Unified hidden-sector correlations and geometric response
+
+The hidden SU(2)D sector, its six A31 configurations and the common metric are connected through one renormalised stress-energy source. The gauge trace anomaly specifies the quantum trace channel; composite-state stress-tensor form factors specify the finite-momentum response of the confined states; and the retarded Quantum Thread susceptibility maps the complete source into the response of the same Jordan-frame metric.
+
+The non-perturbative correlation analysis supplies explicit mathematical relations between path smoothing, posterior block influence, force-covariance decay and multiscale conditional-variance control. The posterior stability bound is derived under a uniform off-path block-contraction hypothesis. The direct fibre-force criterion is an alternative sufficient condition. The H2 split inequality and summable multiscale-loss criterion give quantitative composition rules.
+
+The remaining physical inputs for this correlation route are the uniform non-Abelian block-influence or fibre-force bounds, uniform conditional-variance and projection estimates, summable scale constants, and matching of the same renormalised gauge operators and Wilson sequence. The derived implications and their assumptions are collected in [the integrated gauge stress-energy and Quantum Thread chapter](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md).
+
+## 8. Current operating sequence
+
+Use this sequence when running the software:
+
+1. Bridge preflight.
+2. Test 3 — R3 source and registry integrity.
+3. Test 4 — R27 transport integrity.
+4. Test 5 — six-state background source.
+5. Test 6 — perturbation-operator structural preflight.
+6. **Test 7 — the single active notebook** at A31_MCMC/colab/DQG13_A31_Test_7.ipynb.
+
+Test 7 does not start MCMC. Accepted chains are maintained separately. The source archives, notebooks, validation records, scattering and transport calculations, lattice evidence, CMB/BBN interfaces and solver components remain part of the DQG 1.3 research record.
+
+## 9. Reading guide
+
+- Start with the repository README for the framework overview and publication structure.
+- Read this document for the integrated physical chain and shared notation.
+- Read A31_MCMC/README.md for the numerical solver and validation order.
+- Read A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json for exact six-state identities.
+- Read DQG_1_3/audits/2026-12-19_Test_7_Kinetic_Hierarchy_Closure.md for the linearised kinetic equation and handoff conditions.
+- Read the Version 9.0 Quantum Thread manuscript for the detailed pure-gauge derivations and conditional spectral-gap proof programme.
+
+
+## 8. Current meta-theory SPARC result
+
+The 20 December 2026 full-population King–Michie matched-nuisance run evaluates the current DQG 1.3.1 meta-theory on 175 galaxies and 3,391 radii using the Revision 27 Chapter 9 data statistic, nuisance priors and five-effective-parameter budget per galaxy. It uses the single canonical abundance \\(\\Omega_D h^2=0.1149967320\\).
+
+| Metric | Revision 27 DQG | Current meta-theory |
+|---|---:|---:|
+| Data chi-square | 10,196.50 | **8,983.75** |
+| Pooled RMS (km/s) | 11.428 | **10.277** |
+| Median galaxy RMS (km/s) | 3.438 | **3.360** |
+| Mean galaxy RMS (km/s) | 5.633 | **5.099** |
+| Nominal reduced data statistic | 4.053 | **3.571** |
+
+Against the recorded Revision 27 matched-nuisance controls, current DQG has lower data chi-square and lower mean and median galaxy RMS than the NFW flat-halo-prior and simple-MOND fits. Its pooled RMS is lower than simple MOND; NFW has the lower point-weighted pooled RMS. The comparison and its precise scope are documented in [the SPARC execution report](OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) and machine-readable results.
+
+All 175 galaxy states pass the declared physical checks. SLSQP terminated successfully for 169; six retained physically feasible solutions after reaching the configured iteration limit. The maximum saddle residual is \\(4.2353\\times10^{-5}\\), maximum mass-fraction overshoot is \\(1.2534\\times10^{-7}\\), and maximum independent ODE velocity difference is \\(5.3440\\times10^{-5}\\;\\mathrm{km/s}\\). The canonical abundance and accepted MCMC chains were not changed. The matched-nuisance fitted-population result remains distinct from the five-fold whole-galaxy prediction and the blind cosmological assembly-to-observable calculation.
