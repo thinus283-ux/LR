@@ -209,7 +209,7 @@ def common_gravity_stress_energy(
     weight = np.asarray(state.mass_weight, dtype=float)
     vx = np.asarray(state.velocity_x, dtype=float)
     vt2 = np.asarray(state.transverse_speed_squared, dtype=float)
-    density_proxy = float(np.sum(weight))
+    total_mass_weight = float(np.sum(weight))
     kinetic = 0.5 * weight * (vx * vx + vt2)
     momentum = weight * vx
     stress_xx = weight * vx * vx
@@ -221,7 +221,7 @@ def common_gravity_stress_energy(
     ])
     species_mass = np.bincount(species, weights=weight, minlength=6)
     return {
-        "aggregate_mass_weight": density_proxy,
+        "aggregate_mass_weight": total_mass_weight,
         "aggregate_kinetic_energy": float(np.sum(kinetic)),
         "aggregate_momentum_x": float(np.sum(momentum)),
         "aggregate_kinetic_stress_tensor": stress,
