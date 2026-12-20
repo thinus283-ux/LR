@@ -1,12 +1,14 @@
-# Dark Quantum Gravity 1.3 — Final Integrated Edition, Revision 27
+# Dark Quantum Gravity 1.3.1 — Unified Four-Dimensional Meta-Theory
 
-**Integrated theory guide:** [DQG 1.3 Meta-Theory](DQG_1_3/META_THEORY.md) — one parent action, one Jordan-frame metric, one SU(2)D sector, six state-resolved configurations, one summed dark-sector source and the causal Quantum Thread response.
+**Current publication:** DQG 1.3.1, unified meta-theory publication edition (20 December 2026). **Previous edition retained unchanged:** DQG 1.3 Revision 27. Both editions present the same continuous theory; the earlier publication remains available for direct comparison.
+
+**Integrated theory guide:** [DQG 1.3.1 Meta-Theory](DQG_1_3/META_THEORY.md) — one parent action, one Jordan-frame metric, one SU(2)D sector, six state-resolved configurations, one summed dark-sector source and the causal Quantum Thread response.
 
 **Technical source-and-response chapter:** [Gauge-invariant stress-energy and the Quantum Thread](DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md) — the trace anomaly, composite A31 stress-energy, finite-momentum form factors, causal metric susceptibility and non-perturbative correlation structure in one derivation chain.
 **Real-time and cross-scale derivation:** [CTP/2PI derivation and R0–R5 closure](DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md) — closed-time-path construction, Kadanoff–Baym memory equations, conservation, kinetic reduction and the exact execution scope of each stage.
 
 **Author:** Thinus Pieterse  
-**Edition:** 12 December 2026  
+**Publication edition:** 1.3.1 — 20 December 2026  
 **Framework:** Unified four-dimensional Jordan-frame theory
 
 Dark Quantum Gravity 1.3 is a four-dimensional Jordan-frame construction with one parent action, one dynamical metric, the Standard Model, a nonminimal Higgs-curvature interaction and one secluded pure SU(2)D gauge sector. The curvature-squared term carries the scalaron degree of freedom.
@@ -15,11 +17,11 @@ The physical sequence connects ultraviolet gravity–matter flow and primordial 
 
 The gauge-to-geometry connection is action-derived: the renormalised SU(2)D trace is part of the same hidden-sector stress tensor; each A31 composite state contributes its correctly normalised stress-energy; the six contributions are summed once; and the retarded Quantum Thread susceptibility maps the complete source into the response of the same metric. CTP/2PI evolution supplies the causal source history. No additional matter field, metric or independent force is introduced.
 
-## Current controlling DQG 1.3 record — 19 December 2026
+## Current controlling DQG 1.3.1 physical record
 
 The current single source-fed abundance is **$\\Omega_D h^2=0.1149967320$**. This is the result of the 19 December common A44 cannibalism-rate solution: the seven-channel coefficient is now `K32 = 2.266914804704392e3 GeV^-5`, an 81.3678% reduction from the prior coefficient, with the branching fractions unchanged. The six-species moment solver reproduces the canonical abundance to a relative residual of approximately `9.75e-8`. The A31 Cobaya bridge reads this same A44 rate record and exposes K32 and the abundance residual as derived inference outputs. The updated coefficient is shared by all three R3 source runners; the preserved R3 occupation arrays were not rescaled or overwritten.
 
-This repository record supersedes the older abundance entry in the 12 December manuscript PDF. The current integration status, stage-by-stage evidence boundaries, pending physical input handoffs, and exact reproduction links are in [DQG 1.3 Revision 27 — current integrated record](DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md).
+The 1.3.1 publication edition brings the common A44 chemistry, the single canonical abundance and the current observational evidence into one integrated theory narrative. DQG 1.3 Revision 27 remains preserved unchanged as the preceding publication. The current stage-by-stage evidence boundaries, physical input handoffs and reproduction links are in the [DQG 1.3.1 current integrated record](DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md).
 
 The accepted six-state inference record is linked to the current A44 common K32 through the canonical abundance and the recorded moment residual. See [accepted MCMC and A44 rate connection](DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPATIBILITY.md) for the model input and convergence record.
 
@@ -87,10 +89,10 @@ The audit notebooks inspect saved numerical outputs. The accepted six-state infe
 
 ## Citation
 
-Pieterse, Thinus (2026). *Dark Quantum Gravity 1.3: Final Integrated Edition, Revision 27*. 12 December 2026.
+Pieterse, Thinus (2026). *Dark Quantum Gravity 1.3.1: Unified Four-Dimensional Meta-Theory, Publication Edition*. 20 December 2026.
 
 
-## Current DQG 1.3 meta-theory — SPARC-175 matched comparison
+## DQG 1.3.1 — integrated SPARC-175 comparison
 
 The 20 December 2026 DQG meta-theory run scores the full 175-galaxy, 3,391-radius SPARC sample with the Revision 27 Chapter 9 matched-nuisance protocol and five effective fitted quantities per galaxy.
 
@@ -104,3 +106,7 @@ The 20 December 2026 DQG meta-theory run scores the full 175-galaxy, 3,391-radiu
 DQG leads this matched-nuisance scorecard in data chi-square and galaxy-equal median and mean RMS against both recorded controls. Its pooled RMS is lower than MOND; NFW retains the lower point-weighted pooled RMS. The control results are the Revision 27 matched-nuisance records and the current DQG column is the 20 December update.
 
 Full details and reproducibility records are in [the SPARC-175 execution report](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) and [machine-readable metrics](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/RESULTS/META_THEORY_MATCHED_NUISANCE_2026-12-20.json). The source/input/output release archive has SHA-256 `66ae5bf4471e07a505171d5c577493b754b2296d9fde87c6477aa0d284e2747a`.
+
+
+**Publication PDF:** `Dark_Quantum_Gravity_DQG_1_3_1_Publication_Edition_2026-12-20.pdf`  
+**PDF SHA-256:** `47dfd355bf4cfcb75dd9cc027f107d6ed2a0c2b2c63d427a8aad2f076b82e394`
