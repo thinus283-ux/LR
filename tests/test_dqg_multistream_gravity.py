@@ -78,6 +78,12 @@ def test_one_common_gravity_field_acts_on_all_six_species():
     assert initial_stress["single_common_gravity_source"] is True
     assert initial_stress["species_count"] == 6
     assert initial_stress["summed_once"] is True
+    dispersion = np.asarray(initial_stress["velocity_dispersion_stress_tensor_Piij"])
+    kinetic_stress = np.asarray(initial_stress["kinetic_stress_tensor_Tij"])
+    bulk_stress = np.zeros((3, 3), dtype=float)
+    bulk_stress[0, 0] = initial_stress["aggregate_mass_weight"] * initial_stress["bulk_velocity_x"] ** 2
+    assert np.all(np.linalg.eigvalsh(dispersion) >= -1e-14)
+    assert np.allclose(kinetic_stress, bulk_stress + dispersion, rtol=2e-14, atol=1e-14)
     assert np.isclose(
         initial_stress["total_energy_density_T00"],
         initial_stress["rest_mass_energy_density"] + initial_stress["kinetic_energy_density"],
