@@ -62,3 +62,21 @@ No result in this register is promoted to a different numerical domain. The pres
 
 The R0–R5 chain is integrated as one physical sequence and its component calculations are closed at the scopes in the execution matrix. The phrase “closed at the stated scopes” does not assert that every highest-resolution solver has completed one end-to-end source-fed run. The full physical R3 distribution update, Test 7 collisional metric-source evolution, full matrix-valued FRG/BRST and non-Abelian Kadanoff–Baym solution, and observed galaxy–galaxy lensing score remain separate continuation products. The accepted finite-band, source, inference, halo, SPARC and R27 outputs remain valid under their own execution records.
 
+
+
+## 20 December 2026 — current meta-theory SPARC-175 execution
+
+The current DQG 1.3 meta-theory King–Michie calculation has completed the full Revision 27 Chapter 9 matched-nuisance SPARC scorecard: 175 galaxies and 3,391 radii. It uses the single canonical abundance \\(\\Omega_D h^2=0.1149967320\\), the Revision 27 stellar M/L, distance and inclination prior treatment, and five effective fitted quantities per galaxy.
+
+| Metric | Revision 27 DQG | Current meta-theory |
+|---|---:|---:|
+| Data chi-square | 10,196.50 | **8,983.7487** |
+| Pooled RMS (km/s) | 11.428 | **10.2767** |
+| Median galaxy RMS (km/s) | 3.438 | **3.3600** |
+| Mean galaxy RMS (km/s) | 5.633 | **5.0990** |
+
+The new DQG score is lower in data chi-square by 11.89%, pooled RMS by 10.07%, median galaxy RMS by 2.27%, and mean galaxy RMS by 9.48%. Compared with the recorded Revision 27 NFW and simple-MOND matched-nuisance controls, current DQG has lower data chi-square and lower galaxy-equal median and mean RMS than both; it also has lower pooled RMS than MOND. The NFW pooled RMS remains lower than DQG's and is preserved in the public scorecard.
+
+All 175 galaxies passed physical feasibility checks. 169 SLSQP calls terminated successfully; six reached the iteration limit but retained feasible accepted states and remain listed by name in the pointwise release. The maximum independent ODE solver difference is \\(5.3440\\times10^{-5}\\) km/s. The 3,391 point predictions independently reproduce the reported data chi-square, pooled RMS and pooled MAE. The complete source/input/output archive SHA-256 is `f04e9369aeb0ffd73cdb9165d2d2e95cfca56413e49a79bf15dedda7479f88c1`.
+
+This is the matched-nuisance fitted-population result. The established five-fold prediction, one-halo lensing forecast and blind assembly-to-observable protocol retain their separate meanings and are not merged into this table. No accepted MCMC or canonical abundance was changed.
