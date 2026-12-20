@@ -448,7 +448,7 @@ def test_test7_notebook_pins_revision_27_source_commit() -> None:
         source = cell.get("source", [])
         cells.append(source if isinstance(source, str) else "".join(source))
     source_text = "\\n".join(cells)
-    expected_commit = "3e518fbb67c83b9f6b0c88fc706ba168b2058a15"
+    expected_commit = "2f5b7a4b0a843f197ec79f022bf65887994e6b2c"
     assert f"SOURCE_COMMIT = '{expected_commit}'" in source_text
     assert "checkout', '--detach', SOURCE_COMMIT" in source_text
     assert "rev-parse', 'HEAD'" in source_text
