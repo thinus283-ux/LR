@@ -486,7 +486,7 @@ def test_multistream_gravity_transport_is_part_of_revision_27_verification() -> 
     assert "def evolve_multistream_gravity(" in source
     assert "def build_r3_multistream_sheet(" in source
     assert "binary_collision_terms_used=False" in source
-    assert "one common gravitational field" in source.lower()
+    assert "common gravitational field is recalculated from" in source.lower()
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "tests/test_dqg_multistream_gravity.py" in makefile
     assert "tests/test_dqg_multistream_collisions.py" not in makefile
