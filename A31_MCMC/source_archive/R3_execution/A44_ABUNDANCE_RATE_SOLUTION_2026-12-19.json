@@ -52,9 +52,8 @@
   },
   "scope": {
     "rate_and_moment_solution": "COMPLETED",
-    "full_q_dependent_R3_v3_distribution_run_with_updated_K32": "NOT_YET_REEXECUTED; original Drive baseline and saved occupation arrays remain preserved. The R3 v1/v2/v3 source runners now share the same K32 constant.",
     "accepted_chains": "UNCHANGED",
     "canonical_abundance": "UNCHANGED",
-    "full_q_dependent_R3_distribution_run_with_updated_K32": "The common K32 is registered in all three R3 source runners; the canonical publication abundance is the single configured value. The rate-level moment consistency is recorded as a relative residual."
+    "full_q_dependent_R3_distribution_run_with_updated_K32": "The common K32 is registered in the six-state R3 source runners, and the canonical publication abundance is the single configured value. The number/temperature moment solution and the full phase-space source share the same A31 state order and A44 channel registry."
   }
 }
