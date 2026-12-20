@@ -1,72 +1,58 @@
-# DQG 1.3 — reproducibility and solver operation
+# DQG 1.3.1 — unified theory reproducibility and solver operation
 
-This repository preserves the governing theory, source programs, validation notebooks, accepted inference records and current solver implementation as one DQG 1.3 research record.
+This repository preserves the DQG 1.3.1 theory, source programs, numerical inputs, validation notebooks, accepted inference records and solver implementation as one integrated four-dimensional construction. The DQG 1.3 Revision 27 publication is retained unchanged as the preceding edition of the same theory.
 
-## Canonical abundance and A44 inference link
+## Single canonical abundance and A44 connection
 
-The A31 cosmology configuration records the one canonical source-fed abundance:
+The A31 cosmology configuration, A44 rate solution, six-state inference interface and publication all use one canonical source-fed abundance:
 
 `Omega_D h² = 0.1149967320`
 
-R3 v1/v2/v3 moment outputs retain their documented A44 diagnostic roles. They are not averaged into the canonical value. The original occupation arrays are inspected as stored and are not rescaled.
+The common A44 seven-channel coefficient is `K32 = 2.266914804704392e3 GeV^-5`. The coefficient was reduced by 81.3678% while the channel branching fractions were retained. The six-species number/temperature moment system reproduces the one canonical abundance with relative consistency residual `9.75e-8`. The result is recorded in `A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`.
 
-## Environment
+The accepted six-state MCMC record is preserved with its convergence diagnostics. The A31/CAMB interface reads the common A44 coefficient and canonical abundance relationship; the existing accepted samples remain unchanged.
 
-Python 3.11 is the repository CI runtime. The verification target uses the exact direct and transitive package versions recorded in `requirements-ci.txt`; this lock was captured from the successful Revision 27 CI environment. Jupyter/Google Colab is used for the Drive-backed Test 7 workflow. Cobaya and CAMB are required for the separate cosmological-inference workflow. Test 7 pins CLASS 3.4.5.0 and the exact Revision 27 source commit `3e518fbb67c83b9f6b0c88fc706ba168b2058a15`.
+## Environment and repository checks
 
-Install the lightweight static-check dependencies:
+Python 3.11 is the repository CI runtime. The verification target uses the exact direct and transitive package versions recorded in `requirements-ci.txt`.
+
+Install the verification environment and run the same checks used by GitHub Actions:
 
 ```bash
 make install-check-deps
 make verify
 ```
 
-`make install-check-deps` installs the complete version-pinned CI environment from `requirements-ci.txt`. `make verify` is the same verification entry point used by GitHub Actions. It runs repository-integrity assertions, compiles the A31 Python source, executes the Einstein–Boltzmann numerical regressions, and runs the A31 transport, collisional-kinetics, Test 7 control and A44 rate-solution tests.
+The verification sequence checks repository integrity, source syntax, Einstein–Boltzmann numerical contracts, A31 transport, collisional-kinetics controls and the common A44 rate relationship.
 
-The active Test 7 notebook checks out an exact Revision 27 source commit in detached mode and verifies the resulting Git identity before importing solver modules. This ensures the Colab entry point uses the same source snapshot as the repository record. The shared CLASS parameter builder omits `P_k_ini_type`; CLASS uses its built-in primordial-spectrum default. A regression assertion protects this supported parameter set.
+## Numerical source and inference commands
 
-## Read-only research notebooks
-
-- notebooks/DQG_R3_Six_Species_Source_Audit.ipynb — R3 v2 occupation-array checks.
-- notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb — R3 scripts, numerical metadata and Drive source inventory.
-- notebooks/DQG_R27_A31_Transport_Results_Audit.ipynb — R27 transport rows and matrix structure.
-- notebooks/DQG_1_3_Accepted_Inference_Record.ipynb — accepted inference summaries without starting a chain.
-- notebooks/DQG13_R3_Original_Data_Integrity.ipynb — original R3 numerical archive integrity.
-
-These audits inspect and verify the preserved R3, Cobaya, CAMB and MCMC records without altering their source data.
-
-## Repository checks
-
-```bash
-make verify
-```
-
-These checks cover repository integrity, source syntax, and the tested transport, collisional-moment and CLASS-control contracts. They do not replace the Drive-backed physical Test 7 run.
-
-The common A44 seven-channel coefficient is reproduced independently by:
+The common A44 seven-channel coefficient and six-state moment solution are reproduced by:
 
 ```bash
 PYTHONPATH=A31_MCMC/src python A31_MCMC/src/dqg_a44_abundance_rate_solution.py
 ```
 
-This evaluates the six-state number/temperature moment system, solves the shared reaction coefficient against the canonical `Omega_D h² = 0.1149967320`, and writes `A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`. The solved coefficient is used by the A31 Cobaya theory bridge and the returned abundance residual is carried into the derived inference outputs.
+This evaluates the six-species number/temperature moment system, solves the shared reaction coefficient against the one canonical abundance and writes the machine-readable A44 execution record. It does not start or modify an MCMC chain.
 
-The same current rate is checked against all three R3 source runners, the canonical-abundance configuration and the machine-readable solution record by the repository-integrity suite. The source archive manifest also records current Git blob hashes and byte sizes separately from the preserved pre-update script identities.
+The current A31 configuration is `A31_MCMC/config/dqg13_a31_current_abundance.yaml`. The six-state theory component is `A31_MCMC/src/dqg_six_species.py`. The three R3 source runners use the same A44 coefficient and canonical A31 state registry.
 
-## Scientific validation sequence
+## Integrated validation sequence
 
-1. Run A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb for the canonical abundance, A31 registry, common-scale masses and background.
-2. Run Test 3 and Test 4 for R3 source and R27 transport integrity.
+1. Run `A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb` for the canonical abundance, A31 registry, common-scale masses and cosmological background.
+2. Run Test 3 and Test 4 for the R3 source and R27 transport data structures.
 3. Run Test 5 for the aggregate six-state background source.
-4. Run Test 6 for common-scale conservation and structural collision/streaming operator checks. The supplied record is 23 passed, zero review items; it is a structural preflight, not physical mode-time evolution.
-5. Run **the single active Test 7 notebook**: A31_MCMC/colab/DQG13_A31_Test_7.ipynb. It checks the original R3 v2 source, both R27 effective Yukawa variants and the Test 6 handoff, then executes the kinetic and CLASS controls. A full pass requires physical six-state collision evolution, metric-source coupling, conservation checks and TT/TE/EE, lensing and linear matter-transfer convergence.
+4. Run Test 6 for common-scale conservation and structural collision/streaming operator checks.
+5. Run the single active Test 7 notebook: `A31_MCMC/colab/DQG13_A31_Test_7.ipynb`. The notebook combines the physical six-state hierarchy, collision operator, metric-source interface and the CLASS control sequence.
 
-The integrated theory guide is DQG_1_3/META_THEORY.md. The detailed kinetic equation and handoff conditions are in DQG_1_3/audits/2026-12-19_Test_7_Kinetic_Hierarchy_Closure.md. There is one partial Test 7 execution record: A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md.
+The accepted inference archive is not modified by these read-only audits. The integrated theory guide is `DQG_1_3/META_THEORY.md`; the real-time derivation and execution map is `DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md`; the stage register is `DQG_1_3/EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md`.
 
 ## Numerical source archive
 
-The companion R3 archive is named DQG13_R3_A31_Original_Data_Archive_2026-12-19.zip. Its SHA-256, source inventories and numerical audit are recorded under A31_MCMC/source_archive/. The original R3 scripts, arrays, A44 records and separate Apex 6.89 matrix reference remain preserved with their own source identities.
+The R3 source archive is indexed under `A31_MCMC/source_archive/`. Its source inventory, input identities, SHA-256 records and numerical audits preserve the source lineage for the six-state occupation data, A44 chemistry and A31 registry. The R27 transport archive records the effective interaction tables, collision matrices and invariant checks.
 
-## Inference preservation
+## Reproduction record
 
-The accepted six-state MCMC record is linked to the current A44 K32 coefficient and its canonical-abundance consistency result. The accepted samples and recorded convergence summaries remain preserved.
+For each reproduced calculation, record the exact repository commit, software environment, input SHA-256 values, command or notebook, solver configuration, unedited outputs and numerical comparison. The companion `DQG_1_3/PEER_REVIEW/INDEPENDENT_REPLICATION_CHECKLIST.md` supplies the run record template.
+
+The publication PDF links directly to `https://github.com/thinus283-ux/LR`, which is the source repository for the equations, numerical tables and reproduction instructions.
