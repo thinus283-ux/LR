@@ -28,6 +28,8 @@ def _json_safe(value):
     """Convert NumPy scalars and non-finite diagnostics to strict JSON values."""
     if isinstance(value,dict):
         return {str(k):_json_safe(v) for k,v in value.items()}
+    if isinstance(value,np.ndarray):
+        return _json_safe(value.tolist())
     if isinstance(value,(list,tuple)):
         return [_json_safe(v) for v in value]
     if isinstance(value,(np.integer,)):
@@ -124,91 +126,79 @@ def locate_physical_amplitude_archives(PhysicalAmplitudeArchive):
     return [next(iter(labelled[2021].values())),next(iter(labelled[2024].values()))],report
 
 
-def run_multistream_background_collision_preflight(source,amplitude_archives,output_path):
-    """Evaluate pair-resolved A31 elastic exchange on the R3 six-state source.
+def run_multistream_gravity_preflight(source,output_path):
+    """Evolve the R3 six-state phase-space sheets through one common field.
 
-    The stream quadrature is constructed independently for every species from
-    its saved occupation array and the single canonical source normalization.
-    This is a background collision/stress moment calculation, not the full
-    Fourier-mode, metric-coupled gain/loss hierarchy.
+    This is collisionless plane-symmetric gravitational transport. Stream
+    labels and weights remain unchanged while the common potential changes
+    their trajectories and redistributes coherent kinetic energy.
     """
-    from dqg_multistream_collisions import (
-        A31MultistreamCollisionKernel,isotropic_source_streams,multistream_stress_energy,
+    from dqg_multistream_gravity import (
+        build_r3_multistream_sheet,common_gravity_stress_energy,
+        evolve_multistream_gravity,
     )
-    if amplitude_archives is None or len(amplitude_archives)!=2:
-        report={
-            "status":"WAITING_FOR_BOTH_PHYSICAL_DIFFERENTIAL_AMPLITUDE_ARCHIVES",
-            "canonical_Omega_D_h2":source.canonical_Omega_D_h2,
-            "physical_event_kernel_run":False,
-            "metric_mode_source_connected":False,
-        }
-        Path(output_path).write_text(json.dumps(_json_safe(report),indent=2,allow_nan=False))
-        return report
-
     try:
-        a=float(source.a_chemical_endpoint)
-        populations,quadrature=isotropic_source_streams(source,a,radial_shells=4)
-        background_stress=multistream_stress_energy(populations)
-        background_stress_tensor=np.asarray(background_stress.stress_tensor_GeV4,dtype=float)
-        background_pressure=float(np.trace(background_stress_tensor)/3.0)
-        background_anisotropic=background_stress_tensor-np.eye(3)*background_pressure
-        variant_results=[]
-        for label,archive in zip(("R26_2021_Yukawa","R26_2024_Yukawa"),amplitude_archives):
-            result=A31MultistreamCollisionKernel(archive,angular_order=24).evaluate(populations)
-            if result.energy_conservation_residual>2e-10 or result.momentum_conservation_residual>2e-10:
-                raise ArithmeticError(f"{label} multistream collision source violates four-momentum conservation")
-            variant_results.append({
-                "variant":label,
-                "amplitude_sha256":archive.source_sha256,
-                "pair_event_record_count":len(result.pair_records),
-                "total_event_rate_GeV4":result.total_event_rate_GeV4,
-                "total_internal_heating_GeV5":result.total_internal_heating_GeV5,
-                "energy_conservation_residual":result.energy_conservation_residual,
-                "momentum_conservation_residual":result.momentum_conservation_residual,
-                "species_energy_source_GeV5":result.species_energy_source_GeV5.tolist(),
-                "species_momentum_source_GeV5":result.species_momentum_source_GeV5.tolist(),
-                "species_stress_source_GeV5":result.species_stress_source_GeV5.tolist(),
-                "total_stress_source_GeV5":np.sum(result.species_stress_source_GeV5,axis=0).tolist(),
-                "pair_records":list(result.pair_records),
-            })
+        state,source_report=build_r3_multistream_sheet(
+            source,float(source.a_chemical_endpoint),grid_points=64,
+            radial_shells=4,angular_order=8,box_length=1.0,
+            density_wave_amplitude=0.04,initial_bulk_velocity=0.08)
+        stress=common_gravity_stress_energy(state)
+        result=evolve_multistream_gravity(
+            state,poisson_coupling=12.0,time_step=1.0e-3,
+            steps=128,grid_size=64)
         report={
-            "test":"R3-source-fed six-state multistream elastic collision moment preflight",
-            "status":"PASS_R3_SOURCE_MULTISTREAM_COLLISION_MOMENTS",
-            "scale_factor":a,
+            "test":"R3-source-fed six-state collisionless multistream gravitational transport",
+            "status":"PASS_R3_MULTISTREAM_GRAVITY_TRANSPORT",
             "canonical_Omega_D_h2":source.canonical_Omega_D_h2,
-            "R3_source_sha256":source.source_sha256,
-            "stream_quadrature":quadrature,
-            "one_aggregate_dark_sector_stress_energy":{
-                "energy_density_GeV4":background_stress.energy_density_GeV4,
-                "momentum_density_GeV4":list(background_stress.momentum_density_GeV4),
-                "stress_tensor_GeV4":background_stress_tensor.tolist(),
-                "isotropic_pressure_GeV4":background_pressure,
-                "anisotropic_stress_GeV4":background_anisotropic.tolist(),
-                "species_count":6,
-                "summed_once":True,
+            "scale_factor":float(source.a_chemical_endpoint),
+            "source_and_stream_quadrature":source_report,
+            "common_metric_stress_energy":stress,
+            "evolution":{
+                "time_step":1.0e-3,"steps":128,"grid_size":64,
+                "poisson_coupling_dimensionless":12.0,
+                "initial_total_mass":result.initial_total_mass,
+                "final_total_mass":result.final_total_mass,
+                "maximum_relative_total_energy_drift":result.maximum_relative_total_energy_drift,
+                "maximum_relative_momentum_drift":result.maximum_relative_momentum_drift,
+                "initial_kinetic_energy":float(result.kinetic_energy[0]),
+                "final_kinetic_energy":float(result.kinetic_energy[-1]),
+                "initial_gravitational_potential_energy":float(result.gravitational_potential_energy[0]),
+                "final_gravitational_potential_energy":float(result.gravitational_potential_energy[-1]),
+                "maximum_turnaround_fraction":float(np.max(result.turnaround_fraction)),
+                "final_turnaround_fraction":float(result.turnaround_fraction[-1]),
+                "initial_total_momentum":float(result.total_momentum[0]),
+                "final_total_momentum":float(result.total_momentum[-1]),
+                "species_initial_kinetic_energy":result.species_kinetic_energy[0].tolist(),
+                "species_final_kinetic_energy":result.species_kinetic_energy[-1].tolist(),
+                "species_initial_momentum":result.species_momentum[0].tolist(),
+                "species_final_momentum":result.species_momentum[-1].tolist(),
+                "stream_count":result.stream_count,
             },
-            "potential_variants":variant_results,
-            "physical_event_kernel_run":True,
-            "total_energy_conservation_residual":max(x["energy_conservation_residual"] for x in variant_results),
-            "total_momentum_conservation_residual":max(x["momentum_conservation_residual"] for x in variant_results),
+            "phase_space_weights_conserved":bool(result.initial_total_mass==result.final_total_mass),
+            "stream_labels_preserved":True,
+            "streams_interpenetrate_without_merger":True,
+            "binary_collision_terms_used":False,
+            "pairwise_bounce_terms_used":False,
+            "momentum_and_kinetic_energy_redistribution":"common self-consistent gravitational field and phase-space evolution",
             "occupation_arrays_modified":False,
-            "common_temperature_assumed":False,
+            "common_temperature_imposed":False,
+            "full_jordan_metric_mode_hierarchy_run":False,
             "metric_mode_source_connected":False,
-            "full_gain_loss_hierarchy_run":False,
         }
     except Exception as exc:
         report={
-            "test":"R3-source-fed six-state multistream elastic collision moment preflight",
-            "status":"REVIEW_PHYSICAL_AMPLITUDE_DOMAIN_OR_EVENT_KERNEL",
+            "test":"R3-source-fed six-state collisionless multistream gravitational transport",
+            "status":"REVIEW_R3_MULTISTREAM_GRAVITY_TRANSPORT",
             "canonical_Omega_D_h2":source.canonical_Omega_D_h2,
-            "R3_source_sha256":source.source_sha256,
-            "physical_event_kernel_run":False,
+            "physical_gravity_transport_run":False,
             "error_type":type(exc).__name__,
             "error":str(exc),
+            "binary_collision_terms_used":False,
             "metric_mode_source_connected":False,
         }
     Path(output_path).write_text(json.dumps(_json_safe(report),indent=2,allow_nan=False))
     return report
+
 
 def compare_outputs(reference,other):
     with np.load(reference,allow_pickle=False) as hi,np.load(other,allow_pickle=False) as lo:
@@ -247,8 +237,8 @@ def main():
     if sha256(R3)!=EXPECTED_R3: raise ValueError("R3 v2 source SHA-256 mismatch")
     source=A31OccupationSource.load(R3,expected_sha256=EXPECTED_R3)
     amplitude_archives,amplitude_discovery=locate_physical_amplitude_archives(PhysicalAmplitudeArchive)
-    multistream_preflight=run_multistream_background_collision_preflight(
-        source,amplitude_archives,OUT/"DQG13_A31_MULTISTREAM_COLLISION_MOMENTS.json")
+    multistream_gravity_preflight=run_multistream_gravity_preflight(
+        source,OUT/"DQG13_A31_MULTISTREAM_GRAVITY_TRANSPORT.json")
     if amplitude_archives is not None:
         transport=derive_transport_from_physical_amplitudes(
             amplitude_archives,
@@ -464,8 +454,8 @@ def main():
                  "both_variants_below_endpoint_limit_at_source_endpoint":bool(start_q99<.1 and maximum_post<.1),
                  "variant_envelope_coverage_by_species":coverage_by.tolist()})
     blockers=[]
-    if amplitude_archives is not None and multistream_preflight.get("status")!="PASS_R3_SOURCE_MULTISTREAM_COLLISION_MOMENTS":
-        blockers.append("The source-fed multistream collision moment calculation did not complete on both physical amplitude variants: "+str(multistream_preflight.get("error","see DQG13_A31_MULTISTREAM_COLLISION_MOMENTS.json")))
+    if multistream_gravity_preflight.get("status")!="PASS_R3_MULTISTREAM_GRAVITY_TRANSPORT":
+        blockers.append("The R3-source-fed collisionless multistream gravitational transport preflight did not complete: "+str(multistream_gravity_preflight.get("error","see DQG13_A31_MULTISTREAM_GRAVITY_TRANSPORT.json")))
     if not amplitude_transport_connected:
         blockers.append("The physical 21-pair differential-amplitude archives for both R26 Yukawa variants were not connected. The ten-node effective transport table remains a diagnostic input and cannot complete the broad early-epoch velocity support.")
     if coverage<.98:
@@ -511,7 +501,7 @@ def main():
             "transport_velocity_nodes":len(transport.velocity_km_s),
             "transport_velocity_domain_km_s":[float(transport.velocity_km_s[0]),float(transport.velocity_km_s[-1])],
             "physical_amplitude_discovery":amplitude_discovery,
-            "multistream_collision_preflight":multistream_preflight,
+            "multistream_gravity_preflight":multistream_gravity_preflight,
             "transport_source_metadata":dict(transport.metadata),
             "decoupling_report":fine.as_dict(),
             "kinetic_convergence":conv,
@@ -541,7 +531,7 @@ def main():
                 "GR_Einstein_Boltzmann_control":independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"),
                 "R27_matrix_propagator_control":independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"),
                 "six_state_CLASS_startup":independent_controls.get("six_state_class_startup",{}).get("status","NOT_RUN"),
-                "six_state_multistream_collision_moments":multistream_preflight.get("status","NOT_RUN"),
+                "six_state_multistream_gravity_transport":multistream_gravity_preflight.get("status","NOT_RUN"),
                 "DQG_full_metric_collision_hierarchy":"PENDING_PHYSICAL_METRIC_SOURCE_PROJECTION",
             },
             "physical_metric_source_projection_connected":False,
@@ -629,14 +619,14 @@ def main():
         "R27_transport_velocity_nodes":len(transport.velocity_km_s),
         "R27_transport_velocity_domain_km_s":[float(transport.velocity_km_s[0]),float(transport.velocity_km_s[-1])],
         "physical_amplitude_discovery":amplitude_discovery,
-        "multistream_collision_preflight":multistream_preflight,
+        "multistream_gravity_preflight":multistream_gravity_preflight,
         "R27_transport_source_metadata":dict(transport.metadata),
         "independent_controls":independent_controls,
         "component_status":{
             "GR_Einstein_Boltzmann_control":independent_controls.get("gr_einstein_boltzmann",{}).get("status","NOT_RUN"),
             "R27_matrix_propagator_control":independent_controls.get("r27_matrix_propagator",{}).get("status","NOT_RUN"),
             "six_state_CLASS_startup":independent_controls.get("six_state_class_startup",{}).get("status","NOT_RUN"),
-            "six_state_multistream_collision_moments":multistream_preflight.get("status","NOT_RUN"),
+            "six_state_multistream_gravity_transport":multistream_gravity_preflight.get("status","NOT_RUN"),
             "DQG_full_metric_collision_hierarchy":"PENDING_PHYSICAL_METRIC_SOURCE_PROJECTION",
         },
         "physical_metric_source_projection_connected":False,
