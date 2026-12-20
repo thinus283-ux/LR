@@ -1,4 +1,4 @@
-# Dark Quantum Gravity 1.3.1.1 — unified four-dimensional meta-theory
+# Dark Quantum Gravity 1.3.1 — unified four-dimensional meta-theory
 
 **Governing framework:** Dark Quantum Gravity 1.3.1 publication edition — one continuous four-dimensional theory  
 **Publication lineage:** DQG 1.3 Revision 27 is retained unchanged as the preceding publication. DQG 1.3.1 is the current publication edition of the same theory.  
