@@ -36,6 +36,7 @@ class MultistreamSheetState:
     stream_index: np.ndarray
     initial_velocity_x: np.ndarray
     box_length: float
+    initial_coherent_velocity_x: np.ndarray | None = None
 
     def validated(self) -> "MultistreamSheetState":
         n = np.asarray(self.position).size
@@ -47,6 +48,8 @@ class MultistreamSheetState:
             np.asarray(self.stream_index),
             np.asarray(self.initial_velocity_x),
         )
+        if self.initial_coherent_velocity_x is not None:
+            arrays = arrays + (np.asarray(self.initial_coherent_velocity_x),)
         if n < 2 or any(x.shape != (n,) for x in arrays):
             raise ValueError("All phase-space stream arrays must be one-dimensional and equally sized")
         x = np.asarray(self.position, dtype=float)
@@ -92,6 +95,8 @@ class MultistreamGravityResult:
     total_energy: np.ndarray
     total_momentum: np.ndarray
     turnaround_fraction: np.ndarray
+    returning_kinetic_energy: np.ndarray
+    returning_rms_speed: np.ndarray
     species_kinetic_energy: np.ndarray
     species_momentum: np.ndarray
     initial_total_mass: float
@@ -237,6 +242,10 @@ def evolve_multistream_gravity(
     species = np.asarray(state.species_index, dtype=int).copy()
     stream = np.asarray(state.stream_index, dtype=int).copy()
     v_initial = np.asarray(state.initial_velocity_x, dtype=float).copy()
+    v_coherent_initial = (
+        v_initial.copy() if state.initial_coherent_velocity_x is None
+        else np.asarray(state.initial_coherent_velocity_x, dtype=float).copy()
+    )
     box = float(state.box_length)
     mass_initial = float(np.sum(mass))
     momentum_initial = float(np.sum(mass * v))
@@ -248,6 +257,8 @@ def evolve_multistream_gravity(
     history_total = np.empty(steps + 1, dtype=float)
     history_momentum = np.empty(steps + 1, dtype=float)
     history_turnaround = np.empty(steps + 1, dtype=float)
+    history_returning_kinetic = np.empty(steps + 1, dtype=float)
+    history_returning_rms_speed = np.empty(steps + 1, dtype=float)
     history_species_kinetic = np.empty((steps + 1, 6), dtype=float)
     history_species_momentum = np.empty((steps + 1, 6), dtype=float)
 
@@ -265,10 +276,13 @@ def evolve_multistream_gravity(
         history_potential[index] = field.potential_energy
         history_total[index] = kinetic + field.potential_energy
         history_momentum[index] = momentum
-        moving = np.abs(v_initial) > 1e-14
-        history_turnaround[index] = (
-            float(np.mean(np.sign(v[moving]) != np.sign(v_initial[moving])))
-            if np.any(moving) else 0.0
+        moving = np.abs(v_coherent_initial) > 1e-14
+        returning = moving & (v * v_coherent_initial <= 0.0)
+        history_turnaround[index] = float(np.mean(returning[moving])) if np.any(moving) else 0.0
+        history_returning_kinetic[index] = 0.5 * float(np.sum(mass[returning] * (v[returning] ** 2 + vt2[returning])))
+        history_returning_rms_speed[index] = (
+            float(np.sqrt(np.sum(mass[returning] * (v[returning] ** 2 + vt2[returning])) / np.sum(mass[returning])))
+            if np.any(returning) else 0.0
         )
         history_species_kinetic[index] = kinetic_by_species
         history_species_momentum[index] = momentum_by_species
@@ -311,6 +325,7 @@ def evolve_multistream_gravity(
         stream_index=stream,
         initial_velocity_x=v_initial,
         box_length=box,
+        initial_coherent_velocity_x=v_coherent_initial,
     )
     return MultistreamGravityResult(
         final_state=final_state,
@@ -320,6 +335,8 @@ def evolve_multistream_gravity(
         total_energy=history_total,
         total_momentum=history_momentum,
         turnaround_fraction=history_turnaround,
+        returning_kinetic_energy=history_returning_kinetic,
+        returning_rms_speed=history_returning_rms_speed,
         species_kinetic_energy=history_species_kinetic,
         species_momentum=history_species_momentum,
         initial_total_mass=mass_initial,
@@ -450,6 +467,9 @@ def build_r3_multistream_sheet(
         stream_index=np.concatenate(out_stream),
         initial_velocity_x=np.concatenate(out_velocity),
         box_length=float(box_length),
+        initial_coherent_velocity_x=np.concatenate([
+            coherent_velocity.copy() for _ in range(6 * radial_shells * angular_order)
+        ]),
     ).validated()
     total_mass = float(np.sum(state.mass_weight))
     diagnostics = {
@@ -476,5 +496,6 @@ def build_r3_multistream_sheet(
         "common_temperature_imposed": False,
         "binary_collision_terms_used": False,
         "gravity_source": "one summed six-species density field",
+        "initial_coherent_bulk_velocity_recorded": True,
     }
     return state, diagnostics
