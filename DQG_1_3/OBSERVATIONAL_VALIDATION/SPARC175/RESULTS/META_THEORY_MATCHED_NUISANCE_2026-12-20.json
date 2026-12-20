@@ -48,7 +48,9 @@
     "data_chi2": -11.89379936574203,
     "pooled_rms": -10.074483098860112,
     "median_galaxy_rms": -2.2697116407206543,
-    "mean_galaxy_rms": -9.480137495013844
+    "mean_galaxy_rms": -9.480137495013844,
+    "pooled_rms_vs_nfw": 7.834,
+    "pooled_rms_vs_mond": -9.496362206408925
   },
   "audit": {
     "pointwise_metrics_recomputed_from_3391_predictions": true,
@@ -60,7 +62,7 @@
   },
   "release_archive": {
     "filename": "DQG13_MetaTheory_Matched_SPARC_Release_2026-12-20.zip",
-    "sha256": "f04e9369aeb0ffd73cdb9165d2d2e95cfca56413e49a79bf15dedda7479f88c1"
+    "sha256": "66ae5bf4471e07a505171d5c577493b754b2296d9fde87c6477aa0d284e2747a"
   },
   "input_sha256": {
     "raw_sparc_observables": "ec041e94e2f1d6e05ac91192b536427f2caefaa028c8455c91f7f4e4f1153e41",
@@ -98,7 +100,9 @@
       "median_galaxy_rms_vs_mond": 46.59088676216779,
       "mean_galaxy_rms_vs_nfw": 14.732711456423587,
       "mean_galaxy_rms_vs_mond": 35.472236713415974,
-      "pooled_rms_vs_mond": 9.496362206408925
+      "pooled_rms_vs_mond": 9.496362206408925,
+      "pooled_rms_vs_nfw": -7.834,
+      "pooled_rms_vs_revision_27_dqg": 10.074483098860112
     },
     "comparison_scope": {
       "nfw_and_mond_values": "recorded Revision 27 matched-nuisance comparator fits",
