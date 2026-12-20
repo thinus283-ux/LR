@@ -104,14 +104,43 @@ The R27 A31 transport record contains 21 unordered pairs, two effective Yukawa p
 
 Chemical freeze-out and elastic kinetic decoupling are distinct physical events. The R3 \(x=M_0/T_D=150\) marker is the A44 chemical-network endpoint. It is not automatically the elastic kinetic-decoupling time. The R27 elastic rate determines that boundary.
 
+The R27 21-pair amplitudes describe the microscopic interaction history in the early kinetic era and determine when the elastic collision term becomes negligible. They are not applied as hard-sphere impacts in the late nonlinear halo stream cycle. After kinetic decoupling, the six phase-space distributions evolve collisionlessly under the common gravitational field. Halo-scale multistreaming then arises from gravitational sheet folding, turnaround and phase mixing: streams cross in position space while retaining their distinct velocities, and no binary momentum-transfer or bounce term is introduced into that late-time transport.
+
 ### 4.4 Background and perturbation evolution
 
 The six stored distributions \(f_i(q,a)\) determine the state-resolved background moments. One common normalisation connects their summed density to the fixed cosmological abundance. The occupation arrays themselves are not rescaled or reordered.
 
 For perturbations, the six momentum-dependent Boltzmann equations are coupled to the metric and visible-sector perturbations. During the collisional era, the linearised collision operator evolves with the monopole, dipole and higher angular moments. Its energy and momentum exchange sums must conserve the total dark-sector quantities, and its dissipative part must have the correct sign in the distribution-weighted inner product.
 
-A collisionless CLASS hierarchy is appropriate only after the physical elastic collision rate has become negligible for the modes being evolved. Modes that enter the horizon while the species remain collisional must be evolved through that interval before the collisionless handoff.
+During nonlinear structure formation, multistreaming means that several momentum populations occupy the same spatial region with different bulk velocities. Their trajectories interpenetrate without physical contact, merger or a bounce. All six species source one common gravitational potential, and every stream responds to that field. Multistreaming does not weaken gravity; it removes the single-velocity description of the local population.
 
+An incoming branch carries coherent momentum and kinetic energy. Its orbit is analogous to a skateboarder travelling up a half-pipe. As the branch moves outward against the gravitational restoring acceleration, its radial speed decreases while its gravitational potential energy rises. At apocentre or turnaround, its radial velocity reaches zero; it then accelerates inward down the potential gradient and recovers kinetic energy. For a local static potential, the specific orbital energy is
+
+\\[
+\\mathcal E=\\frac12|\\boldsymbol u|^2+\\Phi,
+\\qquad
+\\frac{d\\mathcal E}{dt}=0.
+\\]
+
+At the turning point only the radial velocity is zero; tangential motion can remain. The orbit returns only when it is bound, so the calculation allows unbound branches to escape. In the self-consistent case the potential changes as the six-species density evolves, and
+
+\\[
+\\frac{d\\mathcal E}{dt}=\\frac{\\partial\\Phi}{\\partial t}.
+\\]
+
+This time-dependent common potential couples the energy histories of different orbital populations. Repeated outbound and inbound passages, with different orbital energies and phases, create multiple velocity branches at the same position. Their coarse-grained distribution spreads and phase-mixes without any particle contact, merger or bounce. The kinetic and gravitational energy exchange is collective; it is not a microscopic transfer from one particle to another.
+
+The kinetic and gravitational potential energies exchange through the common time-dependent field. In a static isolated system their sum is conserved; in the cosmological case the corresponding energy balance includes expansion work. The total six-state stress-energy, including the resulting velocity dispersion and anisotropic stress, feeds back into the same metric.
+
+The population-level momentum transport is carried by the multistream velocity-dispersion tensor, not by a collision force. With total density \(\\rho=\\sum_i m_i\\int f_i d^3v\), bulk velocity \(\\rho\\boldsymbol u=\\sum_i m_i\\int\\boldsymbol v f_i d^3v\), and
+
+\\[
+\\Pi_{jk}=\\sum_i m_i\\int(v_j-u_j)(v_k-u_k)f_i\\,d^3v,
+\\]
+
+the coarse-grained momentum equation contains \(\\partial_j(\\rho u_i u_j+\\Pi_{ij})\), while the gravitational work term is \(-\\rho\\boldsymbol u\\cdot\\nabla\\Phi\). For several cold streams at one position, \(\\Pi_{ij}=\\sum_s\\rho_s(u_{s,i}-u_i)(u_{s,j}-u_j)\). This stress carries momentum flux between regions as the streams fold and phase-mix; it does not require particle contact or binary momentum exchange.
+
+The linear Einstein-Boltzmann description evolves the species momentum distributions and metric perturbations while perturbations remain in the linear regime. As structure becomes nonlinear and multiple velocity branches form at the same position, the description must retain the full phase-space flow rather than collapsing the population to a single bulk velocity or a local fluid closure. The collisionless CLASS handoff and the nonlinear multistream calculation must therefore be connected through their common six-state stress-energy and phase-space moments. In the plane-symmetric phase-space-sheet calculation, the Lagrangian coordinate is retained for every stream so that shell crossing is identified when the Eulerian ordering of neighbouring sheet elements reverses. The resulting fold fraction, outbound kinetic-energy history, turnaround fraction and returning-stream speed provide direct diagnostics of the half-pipe cycle.
 ### 4.5 Metric response and the Quantum Thread
 
 Let \(K^R\) be the gauge- and constraint-reduced retarded linear metric operator. On the physical subspace where the retarded inverse exists, the Quantum Thread susceptibility is

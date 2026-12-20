@@ -479,6 +479,21 @@ def test_ci_dependency_lock_is_complete_and_exact() -> None:
     assert "-r requirements-ci.txt" in makefile
 
 
+def test_multistream_gravity_transport_is_part_of_revision_27_verification() -> None:
+    module = ROOT / "A31_MCMC/src/dqg_multistream_gravity.py"
+    source = module.read_text(encoding="utf-8")
+    assert "def solve_periodic_self_gravity(" in source
+    assert "def evolve_multistream_gravity(" in source
+    assert "def build_r3_multistream_sheet(" in source
+    assert "binary_collision_terms_used=False" in source
+    assert "common gravitational field is recalculated from" in source.lower()
+    assert "def _phase_space_sheet_folds(" in source
+    assert "velocity_dispersion_stress_tensor_Piij" in source
+    assert "maximum_net_force_correction" in source
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "tests/test_dqg_multistream_gravity.py" in makefile
+    assert "tests/test_dqg_multistream_collisions.py" not in makefile
+
 def main() -> None:
     checks = [
         ("canonical abundance", test_canonical_abundance),
@@ -503,6 +518,7 @@ def main() -> None:
         ("one active Test 7 and integrated meta-theory", test_one_active_test7_and_meta_theory),
         ("Test 7 pins the Revision 27 source commit", test_test7_notebook_pins_revision_27_source_commit),
         ("CI dependencies are fully version-pinned", test_ci_dependency_lock_is_complete_and_exact),
+        ("collisionless multistream gravity transport is tested", test_multistream_gravity_transport_is_part_of_revision_27_verification),
         ("unified gauge stress-energy and Quantum Thread chapter", test_unified_gauge_stress_energy_and_quantum_thread_chapter),
         ("CTP derivation and R0-R5 closure scope", test_ctp_derivation_and_r0_r5_closure_scope),
     ]
