@@ -293,9 +293,12 @@ def evolve_multistream_gravity(
         history_potential[index] = field.potential_energy
         history_total[index] = kinetic + field.potential_energy
         history_momentum[index] = momentum
-        moving = np.abs(v_coherent_initial) > 1e-14
-        returning = moving & (v * v_coherent_initial <= 0.0)
-        history_turnaround[index] = float(np.mean(returning[moving])) if np.any(moving) else 0.0
+        launched_outward = (np.abs(v_coherent_initial) > 1e-14) & (v_initial * v_coherent_initial > 0.0)
+        returning = launched_outward & (v * v_coherent_initial <= 0.0)
+        history_turnaround[index] = (
+            float(np.sum(mass[returning]) / np.sum(mass[launched_outward]))
+            if np.any(launched_outward) else 0.0
+        )
         history_returning_kinetic[index] = 0.5 * float(np.sum(mass[returning] * (v[returning] ** 2 + vt2[returning])))
         history_returning_rms_speed[index] = (
             float(np.sqrt(np.sum(mass[returning] * (v[returning] ** 2 + vt2[returning])) / np.sum(mass[returning])))
