@@ -3,12 +3,12 @@ message: "If you use this work, please cite the manuscript."
 authors:
   - family-names: Pieterse
     given-names: Thinus
-title: "Dark Quantum Gravity 1.3: Final Integrated Edition, Revision 27"
-version: "1.3"
-date-released: 2026-12-12
+title: "Dark Quantum Gravity 1.3.1: Unified Four-Dimensional Meta-Theory, Publication Edition"
+version: "1.3.1"
+date-released: 2026-12-20
 type: software
 repository-code: "https://github.com/thinus283-ux/LR"
-abstract: "A four-dimensional Jordan-frame construction connecting a curvature-squared gravity sector, a secluded pure SU(2)D gauge sector, six-state glueball dynamics, cosmological inference and nonlinear structure calculations. Revision 27 includes A31 effective transport integration and a reproducibility archive."
+abstract: "A unified four-dimensional Jordan-frame theory connecting curvature-squared gravity, a secluded pure SU(2)D gauge sector, six-state glueball dynamics, the common A44 reaction network, cosmological inference, nonlinear halo evolution and galaxy observables. The 1.3.1 publication integrates the theory narrative, source record and reproducibility guide."
 keywords:
   - quantum gravity
   - cosmology
