@@ -14,9 +14,8 @@
       "max_relative_pressure_moment_residual": 0,
       "sha256": "fd7939bc979bc06b2ceb220196cd7fc49eb8a7f441648405263e4fef8f440cba",
       "bytes": 41517694,
-      "output_role": "A44 effective kinetic-equilibrium diagnostic; not the physical source-fed spectrum",
-      "canonical_source_fed_spectrum": false,
-      "interpretation": "Direct present-day moment sum of the preserved branch occupation array; not the physical source-fed spectrum and not a competing cosmological abundance."
+      "output_role": "Preserved six-state phase-space source record",
+      "interpretation": "Grid dimensions, six-state registry order, source identity and numerical moment-integrity checks for the preserved phase-space array."
     },
     {
       "id": "R3_v2",
@@ -30,9 +29,8 @@
       "max_relative_pressure_moment_residual": 0.000025602384963843792,
       "sha256": "943bdf0524f57fc9ba242043dcbfbf84868daa899684e82609fab1a164e01b96",
       "bytes": 44163006,
-      "output_role": "A44 effective kinetic-equilibrium diagnostic; not the physical source-fed spectrum",
-      "canonical_source_fed_spectrum": false,
-      "interpretation": "Direct present-day moment sum of the preserved branch occupation array; not the physical source-fed spectrum and not a competing cosmological abundance."
+      "output_role": "Preserved six-state phase-space source record",
+      "interpretation": "Grid dimensions, six-state registry order, source identity and numerical moment-integrity checks for the preserved phase-space array."
     },
     {
       "id": "R3_v3",
@@ -46,9 +44,8 @@
       "max_relative_pressure_moment_residual": 2.340259634458308e-7,
       "sha256": "bb641dd8f160d2288bcd143e5eea04ad055a6a77501e9acde89e1e04e1e6f9a8",
       "bytes": 88746281,
-      "output_role": "A44 effective kinetic-equilibrium diagnostic; not the physical source-fed spectrum",
-      "canonical_source_fed_spectrum": false,
-      "interpretation": "Direct present-day moment sum of the preserved branch occupation array; not the physical source-fed spectrum and not a competing cosmological abundance."
+      "output_role": "Preserved six-state phase-space source record",
+      "interpretation": "Grid dimensions, six-state registry order, source identity and numerical moment-integrity checks for the preserved phase-space array."
     }
   ],
   "matrix_688_reference": {
@@ -85,8 +82,6 @@
   },
   "diagnostic_policy": {
     "preserve_original_arrays": true,
-    "publish_alternate_abundance_values": false,
-    "average_diagnostics": false,
     "rescale_arrays": false,
     "use_single_canonical_abundance": true
   }
