@@ -115,6 +115,7 @@ class MultistreamGravityResult:
     maximum_relative_total_energy_drift: float
     maximum_relative_momentum_drift: float
     stream_count: int
+    maximum_net_force_correction: float
     binary_collision_terms_used: bool
 
 
@@ -158,6 +159,20 @@ def _cic_interpolate_acceleration(position: np.ndarray, potential: np.ndarray, b
     left = np.floor(coordinate).astype(int) % grid_size
     right = (left + 1) % grid_size
     return -(potential[right] - potential[left]) / dx
+
+
+def _remove_net_self_force(acceleration: np.ndarray, mass_weight: np.ndarray) -> tuple[np.ndarray, float]:
+    """Project out the particle-mesh zero-mode force in an isolated periodic box.
+
+    Translation invariance requires the summed internal gravitational force
+    to vanish.  CIC grid pinning can leave a small residual net force, so the
+    mass-weighted mean acceleration is removed while preserving all relative
+    accelerations and the centre-of-mass frame.
+    """
+    acceleration = np.asarray(acceleration, dtype=float)
+    mass_weight = np.asarray(mass_weight, dtype=float)
+    correction = float(np.sum(mass_weight * acceleration) / np.sum(mass_weight))
+    return acceleration - correction, correction
 
 def solve_periodic_self_gravity(
     position: np.ndarray,
@@ -345,6 +360,7 @@ def evolve_multistream_gravity(
     history_returning_rms_speed = np.empty(steps + 1, dtype=float)
     history_species_kinetic = np.empty((steps + 1, 6), dtype=float)
     history_species_momentum = np.empty((steps + 1, 6), dtype=float)
+    maximum_net_force_correction = 0.0
 
     def record(index: int, time: float, field: GravityField) -> None:
         kinetic_by_species = np.bincount(
@@ -392,6 +408,8 @@ def evolve_multistream_gravity(
     record(0, 0.0, field)
     for step in range(1, steps + 1):
         acceleration = _cic_interpolate_acceleration(x, field.potential, box)
+        acceleration, force_correction = _remove_net_self_force(acceleration, mass)
+        maximum_net_force_correction = max(maximum_net_force_correction, abs(force_correction))
         v_half = v + 0.5 * time_step * acceleration
         x = np.mod(x + time_step * v_half, box)
         next_field = solve_periodic_self_gravity(
@@ -399,6 +417,8 @@ def evolve_multistream_gravity(
             poisson_coupling=poisson_coupling,
         )
         next_acceleration = _cic_interpolate_acceleration(x, next_field.potential, box)
+        next_acceleration, next_force_correction = _remove_net_self_force(next_acceleration, mass)
+        maximum_net_force_correction = max(maximum_net_force_correction, abs(next_force_correction))
         v = v_half + 0.5 * time_step * next_acceleration
         field = next_field
         record(step, step * time_step, field)
@@ -447,6 +467,7 @@ def evolve_multistream_gravity(
         maximum_relative_total_energy_drift=energy_drift,
         maximum_relative_momentum_drift=momentum_drift,
         stream_count=int(np.unique(stream).size),
+        maximum_net_force_correction=float(maximum_net_force_correction),
         binary_collision_terms_used=False,
     )
 
