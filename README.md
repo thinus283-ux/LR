@@ -150,3 +150,8 @@ The supplied R3, R26 differential-amplitude and collision-matrix files have been
 - [Causal gravitational response and the Quantum Thread](DQG_1_3/QUANTUM_THREAD_CAUSAL_RESPONSE.md)
 
 The 21-pair transport table derived from the supplied R26 differential grids is separately identified as a Born-level scalar-Yukawa calculation. It is not the physical lattice-matched SU(2) coupled-channel collision operator. The DQG 1.2-derived abundance remains `0.1149967320`; accepted MCMC records and original R3 source arrays are preserved.
+
+
+The consolidated 21 December execution ledger and public lattice-source review are available here:
+- [DQG 1.3.1 execution status](DQG_1_3/DQG_1_3_1_EXECUTION_STATUS_2026-12-21.md)
+- [Public SU(2) lattice/NBS source coverage](DQG_1_3/PUBLIC_LATTICE_SOURCE_COVERAGE_2026-12-21.md)
