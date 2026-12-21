@@ -170,6 +170,61 @@ def two_body_threshold_audit() -> dict:
     }
 
 
+def blockwise_two_body_window_audit(
+    channels: Iterable[TwoBodyChannel] | None = None,
+) -> dict:
+    """Resolve which JPC blocks have an on-shell two-body window below W3.
+
+    This is a kinematic classification only. Allowed three-body states still
+    require a separate JPC and partial-wave selection-rule analysis.
+    """
+    channel_list = tuple(build_s_wave_channels() if channels is None else channels)
+    blocks = group_channels_by_jpc(channel_list)
+    records = []
+    for key, block in blocks.items():
+        thresholds = np.asarray([c.threshold_GeV for c in block], dtype=float)
+        lowest = float(np.min(thresholds))
+        highest = float(np.max(thresholds))
+        open_below_w3 = int(np.count_nonzero(
+            thresholds < LIGHTEST_THREE_BODY_THRESHOLD_GEV
+        ))
+        has_window = open_below_w3 > 0
+        records.append({
+            "J": int(key[0]),
+            "parity": int(key[1]),
+            "charge_conjugation": int(key[2]),
+            "channel_count": int(len(block)),
+            "minimum_two_body_threshold_GeV": lowest,
+            "maximum_two_body_threshold_GeV": highest,
+            "channel_count_below_first_omitted_inelastic_threshold": open_below_w3,
+            "has_two_body_only_open_window_below_three_body_threshold": bool(has_window),
+            "two_body_only_energy_window_GeV": (
+                [lowest, LIGHTEST_THREE_BODY_THRESHOLD_GEV] if has_window else None
+            ),
+            "three_body_selection_rules_resolved": False,
+            "status": (
+                "TWO_BODY_ON_SHELL_WINDOW_EXISTS"
+                if has_window
+                else "NO_TWO_BODY_ON_SHELL_WINDOW_BEFORE_FIRST_OMITTED_INELASTIC_THRESHOLD"
+            ),
+        })
+    eligible = [item for item in records
+                if item["has_two_body_only_open_window_below_three_body_threshold"]]
+    multiparticle_first = [item for item in records
+                           if not item["has_two_body_only_open_window_below_three_body_threshold"]]
+    return {
+        "first_omitted_three_body_threshold_GeV": LIGHTEST_THREE_BODY_THRESHOLD_GEV,
+        "block_count": len(records),
+        "blocks_with_two_body_only_open_window": len(eligible),
+        "blocks_without_two_body_only_open_window": len(multiparticle_first),
+        "blocks": records,
+        "interpretation": (
+            "Kinematic accessibility only. The actual allowed 2<->3 channels "
+            "must be determined from conserved JPC and three-body partial waves."
+        ),
+    }
+
+
 def unitary_s_matrix_from_reactance(K: np.ndarray) -> np.ndarray:
     """Cayley-transform a real symmetric reactance matrix to a unitary S."""
     matrix = np.asarray(K, dtype=float)
@@ -221,11 +276,18 @@ def _validate_nbs_input(
         )
     if not np.all(np.isfinite(psi)):
         raise ValueError("NBS wavefunctions must be finite")
+    thresholds = np.asarray([c.threshold_GeV for c in channels], dtype=float)
+    lowest_two_body_threshold = float(np.min(thresholds))
+    if energies[0] <= lowest_two_body_threshold:
+        raise ValueError(
+            "Two-body NBS energy levels must lie above the lowest two-body "
+            "threshold in the block to define an on-shell scattering window"
+        )
     if energies[-1] >= LIGHTEST_THREE_BODY_THRESHOLD_GEV:
         raise ValueError(
             "Two-body HAL-QCD extraction window must remain below the "
-            "lightest omitted three-body threshold; include the 2<->3 sector "
-            "before extending above it"
+            "lightest omitted three-body threshold; include the multiparticle "
+            "sector before extending above it"
         )
     return r, energies, psi
 

@@ -16,6 +16,9 @@ from dqg_coupled_channels import (
     group_channels_by_jpc,
     s_matrix_unitarity_residual,
     two_body_threshold_audit,
+    blockwise_two_body_window_audit,
+    _validate_nbs_input,
+    LIGHTEST_THREE_BODY_THRESHOLD_GEV,
     solve_coupled_s_wave_block,
     unitary_s_matrix_from_reactance,
 )
@@ -102,3 +105,50 @@ def test_coupled_radial_matching_uses_symmetric_unit_flux_k_matrix():
     S = result["S_matrix_open"]
     for matrix in S:
         assert np.allclose(matrix, matrix.T, rtol=0.0, atol=2e-6)
+
+
+def test_blockwise_audit_separates_elastic_windows_from_multiparticle_first_blocks():
+    audit = blockwise_two_body_window_audit()
+    assert audit["block_count"] == 10
+    assert audit["blocks_with_two_body_only_open_window"] == 5
+    assert audit["blocks_without_two_body_only_open_window"] == 5
+    no_window = {
+        (item["J"], item["parity"], item["charge_conjugation"])
+        for item in audit["blocks"]
+        if not item["has_two_body_only_open_window_below_three_body_threshold"]
+    }
+    assert no_window == {
+        (1, -1, 1), (1, 1, 1), (3, -1, 1), (3, 1, 1), (4, -1, 1)
+    }
+    assert all(not item["three_body_selection_rules_resolved"] for item in audit["blocks"])
+
+
+def test_nbs_energy_window_allows_closed_channels_as_evanescent_components():
+    block = group_channels_by_jpc()[(0, 1, 1)]
+    r_fm = np.linspace(0.0, 4.0, 32)
+    thresholds = np.asarray([c.threshold_GeV for c in block])
+    energies = np.linspace(
+        float(np.min(thresholds)) + 0.005,
+        LIGHTEST_THREE_BODY_THRESHOLD_GEV - 0.005,
+        len(block) + 1,
+    )
+    assert np.max(thresholds) > np.max(energies)
+    rng = np.random.default_rng(8122026)
+    wavefunctions = rng.normal(size=(energies.size, len(block), r_fm.size))
+    wavefunctions[:, :, 0] = 0.0
+    validated = _validate_nbs_input(r_fm, energies, wavefunctions, block)
+    assert validated[2].shape == wavefunctions.shape
+
+
+def test_nbs_energy_window_rejects_levels_at_or_below_the_lowest_pair_threshold():
+    block = group_channels_by_jpc()[(0, 1, 1)]
+    r_fm = np.linspace(0.0, 4.0, 32)
+    lowest = min(c.threshold_GeV for c in block)
+    energies = np.linspace(lowest - 0.01, lowest + 0.01, len(block) + 1)
+    wavefunctions = np.ones((energies.size, len(block), r_fm.size))
+    try:
+        _validate_nbs_input(r_fm, energies, wavefunctions, block)
+    except ValueError as exc:
+        assert "above the lowest two-body threshold" in str(exc)
+    else:
+        raise AssertionError("NBS input at/below the lowest two-body threshold was accepted")
