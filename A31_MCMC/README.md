@@ -119,3 +119,14 @@ The source and numerical evidence are indexed by:
 - **source_archive/DQG13_A31_SUPPLIED_INPUT_INTEGRATION_AUDIT_2026-12-21.json**
 
 Use [the unified theory](../DQG_1_3/META_THEORY.md) for the physical equations and [the current execution register](../DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md) for the consolidated R0–R5 evidence. The accepted chains and original R3/R27 inputs remain preserved.
+
+
+## 7. Restored accepted results and validation record
+
+The [completed research and numerical evidence ledger](../DQG_1_3/COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md) is the detailed evidence index for the A31 solver within the one DQG 1.3.1 theory.
+
+The accepted six-state Cobaya/CAMB record remains R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. It uses the one fixed abundance 0.1149967320 and the common A44 coefficient 2.266914804704392e3 GeV^-5. The 29 November twelve-parameter cold-reference chain is also retained in its original record and is not a replacement for the accepted six-state chain.
+
+The validation record includes Bridge preflight; Test 3 (5 checks passed); Test 4 (9 checks passed); Test 5 background preflight; Test 6 (23/23 passed); Test 7 configured software/control PASS and embedded physical-kinetics package (17/17 passed); and Test 8 coupled-channel engine checks. The R27 transport result remains 18/18 configured checks passed with 21 pairs, two variants, ten velocity nodes and 420 pair/variant/velocity records. The A42 scalar lattice-potential benchmark remains 11/11 passed.
+
+The Test 7, Test 8 and input-integration result files are linked from the evidence ledger. Original R3/R27 source identities, accepted samples, solver modules and notebooks remain preserved.
