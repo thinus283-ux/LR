@@ -214,6 +214,9 @@ Thus dissipation and fluctuations are two parts of the same quantum state. The n
 
 For the metric source, the operator is the renormalised stress tensor. The metric response kernel therefore contains both the retarded stress-tensor commutator and the local metric-variation contact terms. The scalaron trace channel, the spin-2 response and matter polarisation are components of the response of the same Jordan-frame metric.
 
+For the metric-source choice \(\mathcal O_{\mu\nu}=T_{\mu\nu}\), this retarded kernel is the \(\Pi^R_{\rm CTP}\) used in the Quantum Thread equation, with the same single-counting convention: direct local \(\zeta RX\) metric variation is already assigned to \(\mathcal K^R_{\rm parent}\), so the corresponding contact contribution is not repeated in \(\Pi^R_{\rm CTP}\). The remaining stress-tensor contact terms required by the Ward identity are retained. The complete response operator is the mixed metric/field second variation of the same renormalised CTP functional.
+
+
 ## 3. The 2PI effective action and self-consistent propagators
 
 The CTP/2PI formulation promotes the mean field \(\bar\Phi^A\) and connected two-point function \(G^{AB}\) to independent arguments of the effective action. For real bosonic fields, one convenient convention is
