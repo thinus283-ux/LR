@@ -95,7 +95,7 @@ For the leading-order local derivative expansion, the reduced-radial NBS functio
 H_{0,a}=-\frac{1}{2\mu_a}\frac{d^2}{dr^2}.
 \]
 
-At each radius the code obtains the common, energy-independent matrix \(V^{(0)}(r)\) from an overdetermined least-squares solution across the supplied energy levels. It records reconstruction residuals, pre-symmetrisation matrix asymmetry and basis conditioning, then enforces the Hermitian potential convention by symmetric projection.
+At each radius the code obtains the common, energy-independent matrix \(V^{(0)}(r)\) from an overdetermined least-squares fit across the supplied energy levels. It records fit residuals, pre-symmetrisation matrix asymmetry and basis conditioning, then enforces the Hermitian potential convention by symmetric projection.
 
 The extracted matrix is the leading term of the HAL-QCD derivative expansion. It is not identified with the exact nonlocal interaction. Its physical use requires stability under changes in energy window, operator basis, lattice spacing and volume, plus estimates of higher derivative terms.
 
