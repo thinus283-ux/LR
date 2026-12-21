@@ -100,7 +100,7 @@ def test_completed_research_evidence_register_is_preserved():
         "0.019160",
         "0.802656",
         "8,983.7487",
-        "3,5026",
+        "3.5026",
     ]:
         assert required in evidence, required
     assert "reconstruction" not in evidence.lower()
