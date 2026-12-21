@@ -53,28 +53,35 @@ The common A44 moment solution reproduces the canonical abundance with relative 
 
 The current matched-nuisance King–Michie calculation covers **175 SPARC galaxies and 3,391 radii**.
 
-| Metric | Current DQG |
+| Metric | Current DQG 1.3.1 |
 |---|---:|
-| Data \(\chi^2\) | **8,983.7487** |
+| Data χ² | **8,983.7487** |
+| Nominal reduced data statistic | **3.5706474** |
 | Pooled RMS | 10.2767 km/s |
+| Pooled MAE | 4.8303 km/s |
 | Median galaxy RMS | 3.3600 km/s |
 | Mean galaxy RMS | 5.0990 km/s |
 
-This is a matched-nuisance fitted-population result. The NFW control retains the lower point-weighted pooled RMS; the DQG result has lower data \(\chi^2\) and lower galaxy-equal median and mean RMS than the recorded NFW and simple-MOND comparisons. See the [SPARC execution report](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) for the full comparison and solver details.
+This is the 20 December 2026 matched-nuisance fitted-population result across 175 galaxies and 3,391 radii. All 175 galaxy states passed the declared physical-feasibility checks; the 3,391-row audit reproduces the data χ², pooled RMS and pooled MAE. The NFW control retains the lower point-weighted pooled RMS; DQG has lower data χ² and lower galaxy-equal median and mean RMS than the recorded NFW and simple-MOND comparisons. The accepted MCMC and canonical abundance were not changed. See the [SPARC execution report](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) and [full SPARC scorecard](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/README.md).
 
 ### Numerical and physical scope
 
 - **R0:** the H96/K24 finite-band scalaron–Higgs Hartree/quadratic-gauge CTP calculation passed its recorded conservation and convergence checks. It is closed at that stated truncation.
 - **A44:** seven reversible number-changing channels use the common \(K_{32}\); the six-species moment solution matches the canonical abundance to the recorded residual.
-- **R27 transport:** 21 unordered pairs, two effective Yukawa variants, 420 pair/variant/velocity records and 18/18 configured integration checks.
-- **Test 6:** 23/23 linear-operator structural preflight checks passed.
-- **Test 7 software:** the embedded physical-kinetics package passed 17/17 regression tests. The configured GR/CLASS and archived matrix-propagation controls are recorded separately.
-- **Test 8 engine:** the \(L=0\) basis contains 39 spin-coupled channels in ten \(J^{PC}\) blocks; its ten numerical unitarity controls passed.
-- **A42 scalar lattice benchmark:** 11/11 checks passed for reproduction of the published \(0^{++}\) Yukawa and two-Gaussian fitted potentials.
+- **R1–R2 spectrum:** 27/27 spectrum and threshold checks passed.
+- **R3 replays:** R3 v2 and R3 v3 portable numerical replays each passed 16/16 checks.
+- **R27 transport:** 21 unordered pairs, two effective Yukawa variants, 420 pair/variant/velocity records and 18/18 configured integration checks passed.
+- **Bridge / Tests 3–5:** bridge preflight passed; Test 3 passed 5 checks, Test 4 passed 9 checks and Test 5 background-source preflight passed.
+- **Test 6:** 23/23 linear-operator structural preflight checks passed, with zero review items.
+- **Test 7:** physical-kinetics software regression passed 17/17; configured GR/CLASS, source-integrity, archived matrix-propagation, R3-fed multistream, Jordan-trace and source-consistency controls passed.
+- **Test 8:** 39 coupled channels in ten JPC blocks; ten numerical unitarity controls and the free radial propagator passed.
+- **A42 scalar lattice benchmark:** 11/11 checks passed for the published 0++ Yukawa and two-Gaussian fitted potentials.
+
+
 
 The software and control results do **not** mean that the full physical 21-pair Einstein–Boltzmann hierarchy has run. Its validated physical NBS/multiparticle inputs, full q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector evolution and resulting interacting DQG spectra remain separate physical execution stages. The scalar lattice benchmark and candidate Yukawa grids are not used to claim those stages have completed. The controlling detail is in the [Test 7 physical execution ledger](A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md).
 
-The latest merged main-branch GitHub Actions workflow passed **25 repository-integrity checks and 48 tests, with one skipped**. This validates repository code and recorded artifacts; it does not replace a physical run whose required input data have not been supplied.
+The latest merged main-branch GitHub Actions workflow passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This validates repository code and recorded artifacts; it does not replace a physical run whose required input data have not been supplied.
 
 ## Repository map
 
