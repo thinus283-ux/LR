@@ -499,6 +499,21 @@ def load_nbs_block_archive(path: str | Path, expected_channels: tuple[TwoBodyCha
         raise ValueError("NBS archive input_kind must be A31_HALQCD_REDUCED_RADIAL_NBS")
     if meta.get("normalisation_status") != "SINGLE_PARTICLE_RESIDUES_REMOVED":
         raise ValueError("NBS archive must document single-particle residue normalisation")
+    required_meta = (
+        "lattice_spacing_fm", "spatial_extent_fm", "temporal_extent",
+        "operator_basis", "energy_extraction", "source_correlator_sha256",
+        "source_reference",
+    )
+    missing_meta = [key for key in required_meta if key not in meta or meta[key] in (None, "", [], {})]
+    if missing_meta:
+        raise ValueError(f"NBS archive metadata missing provenance fields: {missing_meta}")
+    if float(meta["lattice_spacing_fm"]) <= 0 or float(meta["spatial_extent_fm"]) <= 0:
+        raise ValueError("NBS lattice spacing and spatial extent must be positive")
+    if int(meta["temporal_extent"]) <= 0:
+        raise ValueError("NBS temporal extent must be positive")
+    correlator_hash = str(meta["source_correlator_sha256"]).lower()
+    if len(correlator_hash) != 64 or any(ch not in "0123456789abcdef" for ch in correlator_hash):
+        raise ValueError("source_correlator_sha256 must be a 64-character hexadecimal SHA-256")
     labels = [c.label for c in expected_channels]
     if meta.get("channel_labels") != labels:
         raise ValueError("NBS archive channel_labels do not match the canonical JPC block order")
