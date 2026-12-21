@@ -521,7 +521,7 @@ def main() -> None:
         ("notebook structure and code syntax", test_notebook_json_and_code_syntax),
         ("DQG Einstein-Boltzmann numerical contracts", test_dqg_einstein_boltzmann_numerical_contracts),
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
-        ("one active Test 7 and integrated meta-theory", test_one_active_test7_and_meta_theory),
+        ("maintained Test 7 notebooks and integrated meta-theory", test_maintained_test7_notebooks_and_meta_theory),
         ("Test 7 pins the Revision 27 source commit", test_test7_notebook_pins_revision_27_source_commit),
         ("CI dependencies are fully version-pinned", test_ci_dependency_lock_is_complete_and_exact),
         ("collisionless multistream gravity transport is tested", test_multistream_gravity_transport_is_part_of_revision_27_verification),
