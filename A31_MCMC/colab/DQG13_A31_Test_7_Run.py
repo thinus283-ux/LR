@@ -26,6 +26,10 @@ def sha256(p):
 
 def _json_safe(value):
     """Convert NumPy scalars and non-finite diagnostics to strict JSON values."""
+    if isinstance(value,Path):
+        return str(value)
+    if isinstance(value,np.generic):
+        return _json_safe(value.item())
     if isinstance(value,dict):
         return {str(k):_json_safe(v) for k,v in value.items()}
     if isinstance(value,np.ndarray):
