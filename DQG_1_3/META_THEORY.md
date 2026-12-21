@@ -373,18 +373,45 @@ There is one canonical abundance in the current cosmological configuration. It i
 
 ### 7.1 SPARC-175 matched-nuisance population result
 
-The 20 December 2026 King–Michie matched-nuisance run covers 175 galaxies and 3,391 radii.
+The 20 December 2026 DQG 1.3.1 King–Michie matched-nuisance execution evaluates the full **175-galaxy, 3,391-radius SPARC population** with the current canonical cosmology and the Revision 27 Chapter 9 scoring protocol. These are the fitted-population results from the recorded execution and its independently audited point predictions.
 
-| Metric | Current DQG result |
+| Metric | Current DQG 1.3.1 result |
 |---|---:|
-| Data \(\chi^2\) | **8,983.7487** |
-| Pooled RMS (km/s) | 10.2767 |
-| Median galaxy RMS (km/s) | 3.3600 |
-| Mean galaxy RMS (km/s) | 5.0990 |
+| Data χ² | **8,983.7487** |
+| Nominal reduced data statistic | **3.5706474** |
+| Pooled RMS (km/s) | **10.2766881** |
+| Pooled MAE (km/s) | **4.8302565** |
+| Median galaxy RMS (km/s) | **3.3599673** |
+| Mean galaxy RMS (km/s) | **5.0989839** |
 
-Against the recorded matched-nuisance NFW and simple-MOND controls, the current DQG result has lower data \(\chi^2\) and lower galaxy-equal median and mean RMS than both. DQG's pooled RMS is lower than simple MOND; NFW retains the lower point-weighted pooled RMS. This is a matched-nuisance fitted-population result, not a five-fold whole-galaxy prediction or a blind cosmological assembly-to-observable test. The full source, input, point predictions and comparator details are in the [SPARC-175 report](OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md).
+The same nominal effective-parameter convention is used as in Revision 27: five effective continuous fitted quantities per galaxy, giving 2,516 nominal degrees of freedom over the 3,391 measured radii. The nuisance treatment uses a Gaussian 0.10-dex prior on the logarithmic stellar M/L scale and the SPARC Table 1 Gaussian distance and inclination uncertainties. Disk and bulge terms use Upsilon_disk = 0.5 Upsilon and Upsilon_bulge = 0.7 Upsilon; the SPARC gas term already includes its helium correction. The reported data χ² excludes prior penalties; the separately recorded MAP objective includes them. The canonical abundance Ω_D h² = 0.1149967320 was held fixed, and no MCMC chain was started or modified.
 
-All 175 states passed the declared physical-feasibility checks. The numerical report records 169 successful optimiser terminations and six feasible retained states that reached the configured iteration limit. The maximum independent ODE velocity difference is \(5.3440\times10^{-5}\) km/s.
+| Matched-nuisance metric | Current DQG 1.3.1 | Revision 27 DQG | NFW flat-halo-prior | Simple MOND fixed-a0 |
+|---|---:|---:|---:|---:|
+| Data χ² | **8,983.75** | 10,196.50 | 10,823.70 | 14,960.56 |
+| Nominal reduced data statistic | **3.571** | 4.053 | 4.302 | 5.220 |
+| Median galaxy RMS (km/s) | **3.360** | 3.438 | 4.573 | 6.291 |
+| Mean galaxy RMS (km/s) | **5.099** | 5.633 | 5.980 | 7.902 |
+| Pooled RMS (km/s) | 10.277 | 11.428 | **9.530** | 11.355 |
+
+The current DQG result reduces data χ² by 11.89%, pooled RMS by 10.07%, median galaxy RMS by 2.27% and mean galaxy RMS by 9.48% relative to the Revision 27 DQG result. Against the recorded NFW and MOND controls, DQG has the lowest data χ² and the lowest galaxy-equal median and mean RMS. DQG pooled RMS is lower than MOND; NFW retains the lower point-weighted pooled RMS. All these scorecard quantities are retained together.
+
+| Physical and numerical check | Recorded result |
+|---|---:|
+| Physically feasible galaxy states | **175/175** |
+| Measured radii scored | **3,391/3,391** |
+| SLSQP successful terminations | 169/175 |
+| Feasible states at configured iteration limit | 6/175 |
+| Maximum absolute first-saddle residual | 4.2353e-5 |
+| Maximum mass fraction | 1.0000001254 |
+| Maximum DOP853/RK45 velocity difference | 5.3440e-5 km/s |
+| Independently audited point-prediction result | **PASS** |
+
+The 3,391-row audit independently reproduces the reported data χ², pooled RMS and pooled MAE. All 175 galaxy states pass the physical-feasibility checks and are included in the population metrics. The optimiser reached its successful termination criterion for 169 systems; the other six retained physically feasible candidate states at their configured iteration boundary and remain identified in the per-galaxy output.
+
+The separate five-fold whole-galaxy photometric prediction, paired bootstrap, frozen three-galaxy pilot and one-halo projected-density forecast retain their own scorecards and prediction definitions; they are not merged into this fitted-population result. The one-halo profiles are predicted profiles, not an observed galaxy–galaxy lensing likelihood.
+
+The full input/source/output release is DQG13_MetaTheory_Matched_SPARC_Release_2026-12-20.zip, SHA-256 **66ae5bf4471e07a505171d5c577493b754b2296d9fde87c6477aa0d284e2747a**. All 18 files listed in the release's internal SHA-256 manifest match. See the [full SPARC execution report](OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md), [machine-readable result](OBSERVATIONAL_VALIDATION/SPARC175/RESULTS/META_THEORY_MATCHED_NUISANCE_2026-12-20.json) and [SPARC scorecard index](OBSERVATIONAL_VALIDATION/SPARC175/README.md).
 
 ### 7.2 CMB, lensing, matter transfer and BBN
 
@@ -394,24 +421,25 @@ The repository retains accepted six-state inference records and cold-reference C
 
 Mathematical definition, software validation and physical execution are different levels of evidence. The table below is the controlling summary; detailed source identities and test logs remain in the linked records.
 
-| Component | Established result | Scope boundary |
+| Component | Recorded successful result | Scope |
 |---|---|---|
-| Parent action and Jordan-frame variation | One action, metric equation, scalaron trace equation and nonminimal Higgs-curvature term defined | Higher-resolution quantum response remains a separate numerical calculation |
-| R0 primordial CTP | H96/K24 finite-band Hartree/quadratic-gauge evolution and action-matched ledger passed its recorded checks | Not the full frequency-dependent non-Abelian matrix kernel |
-| R1–R2 confinement and spectrum | Six-state registry, common-scale masses and 27/27 spectrum/threshold checks | Physical amplitudes still require the corresponding state-resolved lattice inputs |
-| A44 chemistry | Seven reversible channels; common \(K_{32}\); abundance residual \(9.75\times10^{-8}\) | This moment-level rate does not replace microscopic differential amplitudes |
-| R3 six-state source | Original v1/v2/v3 arrays and checksums preserved; current source runners use common \(K_{32}\) | The stored q-dependent arrays retain their own recorded run coefficients |
-| R27 effective transport | 21 pairs, two effective Yukawa variants, 420 records and 18/18 configured checks | Effective transport moments are not the physical spin-resolved collision operator |
-| Test 6 | 23/23 linear-operator structural preflight checks passed | Structural preflight, not full cosmological mode evolution |
-| Test 7 software package | 17/17 physical-kinetics software regression tests passed | Does not establish full physical hierarchy execution |
-| Test 7 configured controls | GR CLASS reference, archived matrix-propagator and source-integrity controls passed at their recorded scopes | The full physical 21-pair q/angle/time collision hierarchy and bidirectional Jordan-metric/visible-sector evolution were not executed |
-| Test 8 coupled-channel engine | 39 \(L=0\) channels in ten \(J^{PC}\) blocks; ten numerical unitarity controls passed | Scalar lattice anchor does not supply all physical block-resolved NBS and multiparticle data |
-| A42 scalar lattice benchmark | 11/11 reproduction checks passed for published \(0^{++}\) Yukawa and two-Gaussian fit potentials | Single-channel elastic benchmark |
-| R5 and SPARC | Halo and 175-galaxy results passed their declared numerical checks | Matched-nuisance population metrics remain distinct from blinded prediction and full transfer-seeded halo outputs |
+| Parent action and Jordan-frame variation | One parent action, metric equation, scalaron trace equation and nonminimal Higgs-curvature term are defined consistently | Mathematical definition of the common four-dimensional system |
+| R0 primordial CTP | H96/K24 finite-band Hartree/quadratic-gauge calculation; 95th-percentile normalised continuity residual 3.5026e-5; action-energy ledger error 2.59e-12; gauge-exchange residual 2.05e-6; resolution/cutoff variation below 2% | Closed at the recorded finite-band truncation; not the full frequency-dependent non-Abelian matrix kernel |
+| R1–R2 confinement and spectrum | **27/27** spectrum and threshold checks passed | Six-state registry and common-scale spectrum |
+| A44 chemistry | Seven reversible channels; common K32 = 2.266914804704392e3 GeV^-5; abundance consistency residual -9.7528456375e-8 | Six-state moment solution with fixed Ω_D h² = 0.1149967320 |
+| R3 portable numerical replays | R3 v2: **16/16** checks passed; R3 v3: **16/16** checks passed; v2 late comoving number/entropy residuals 6.66e-16 and 5.55e-16; v3 projected number/energy residuals 4.88e-15 and 7.67e-16 | Original R3 v1/v2/v3 arrays and checksums remain preserved; replay checks do not relabel the stored arrays |
+| R27 effective transport | **18/18** configured integration checks passed; 21 unordered pairs, two potential variants, ten velocity nodes and 420 pair/variant/velocity records | Effective transport moments; not the physical spin-resolved collision operator |
+| Bridge and Tests 3–5 | Bridge preflight passed; Test 3 **5 checks passed**; Test 4 **9 checks passed**; Test 5 six-state background-source preflight passed | Abundance, registry, transport-input and background-source checks |
+| Test 6 | **23/23** linear-operator structural preflight checks passed, zero review items | Structural collision/streaming and conservation identities at N=6 and N=10; not full cosmological mode evolution |
+| Test 7 software and configured controls | Physical-kinetics software regression **17/17 passed**; GR/CLASS reference, source integrity, archived R27 matrix propagation, R3-fed multistream transport, Jordan vacuum-trace and post-chemical-source consistency controls passed | Configured software/control suite; not the full physical 21-pair hierarchy |
+| Test 8 coupled-channel engine | 21 unordered pairs represented by 39 L=0 channels in ten JPC blocks; ten numerical unitarity controls passed with maximum residual 6.6761e-16; free radial propagator max|S-I| = 1.1335e-11 | Engine and numerical unitarity control; all physical block-resolved NBS/multiparticle inputs are not yet connected |
+| A42 scalar lattice benchmark | **11/11** reproduction checks passed for the published 0++ Yukawa and two-Gaussian fitted potentials | Single-channel elastic-potential reproduction |
+| SPARC-175 current matched-nuisance fit | **175/175** physical-feasibility checks passed; 3,391 radii audited; χ² = 8,983.7487, pooled RMS 10.2767 km/s and pooled MAE 4.8303 km/s | Full fitted-population result; separate from five-fold prediction and blind assembly scorecards |
+| Main-branch repository CI | **25/25** repository-integrity checks and **54 tests passed, 1 skipped** | GitHub Actions workflow run [#497](https://github.com/thinus283-ux/LR/actions/runs/50873757727); code and archived-artifact verification |
 
 The current Test 7 physical status is recorded in [the Test 7 execution-status ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). The full physical hierarchy requires validated physical channel inputs, complete momentum/angle/time collision evolution, metric and visible-sector coupling, and its own observable convergence run. The candidate Yukawa grids and scalar lattice anchor are not used to claim that physical calculation has been completed. The machine-readable gate label `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE` is reserved for the day that complete physical run and its observable checks have actually passed; it is not the current Test 7 software result.
 
-The latest merged GitHub Actions run for this repository passed **25/25 repository-integrity checks and 48 tests, with one skipped**. The workflow validates the code and records in the repository; it is not a substitute for a physical calculation that has not been executed.
+The latest merged GitHub Actions run for this repository passed **25/25 repository-integrity checks and 54 tests, with one skipped**. The workflow validates the code and records in the repository; it is not a substitute for a physical calculation that has not been executed.
 
 ## 9. Conditional non-perturbative correlation estimates
 
