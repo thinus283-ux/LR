@@ -92,3 +92,13 @@ The accepted DQG 1.3.1 inference records are preserved. The previously recorded 
 The original R3 arrays, accepted MCMC records, DQG 1.2-derived abundance and R27 effective transport data remain preserved. The 2021/2024 Born-level amplitude tables, the generated transport table and the Apex 6.89 matrix set are each labelled by their own source identity. No file is promoted to a physical lattice input by filename or array shape alone.
 
 Machine-readable input hashes, array dimensions, provenance classes and integration outputs are in [the supplied-input audit JSON](../A31_MCMC/source_archive/DQG13_A31_SUPPLIED_INPUT_INTEGRATION_AUDIT_2026-12-21.json). The deterministic builder and regression tests are linked from the A31 guide.
+
+
+## 8. Published lattice-source coverage checked on 21 December
+
+The public SU(2) glueball lattice papers located for this audit provide an independent scalar-channel anchor, not the complete A31 coupled-channel input set.
+
+- Chu et al., *A comparative lattice analysis of SU(2) dark glueballs*, Chinese Physics C 48, 083108 (2024), [DOI: 10.1088/1674-1137/ad4e24](https://doi.org/10.1088/1674-1137/ad4e24), explicitly calculates the scalar \(J^{PC}=0^{++}\) glueball NBS wavefunction and the corresponding two-glueball interaction. Its method defines a scalar NBS wavefunction from two glueball operators and a correlator \(C_g(t,\mathbf r)\); the reported radial plots and fitted potential are scalar-channel results. The publication does not supply the ten A31 block-resolved residue-normalised multi-energy NBS archives required by Test 8.
+- Yamanaka et al., *Glueball scattering cross section in lattice SU(2) Yang-Mills theory*, Physical Review D 102, 054507 (2020), [DOI: 10.1103/PhysRevD.102.054507](https://doi.org/10.1103/PhysRevD.102.054507), also studies scattering of two \(0^{++}\) glueballs.
+
+These two publications substantiate the ground-state scalar lattice anchor. They do not provide the mixed-species/excited-state NBS correlators or JPC-resolved multiparticle transition amplitudes needed for the remaining A31 blocks. No such additional public raw dataset was identified in this source check. Accordingly, no numerical values are inferred for those channels from the scalar papers or from the supplied Born-level differential tables.
