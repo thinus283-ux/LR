@@ -109,7 +109,7 @@ The R27 21-pair amplitudes describe the microscopic interaction history in the e
 
 ### 4.4 Background and perturbation evolution
 
-The six stored distributions \(f_i(q,a)\) determine the state-resolved background moments. One common normalisation connects their summed density to the fixed cosmological abundance. The occupation arrays themselves are not rescaled or reordered.
+The six stored distributions \(f_i(q,a)\) determine the state-resolved background moments. One common normalisation connects their summed density to the DQG 1.2-derived abundance. The occupation arrays themselves are not rescaled or reordered.
 
 For perturbations, the six momentum-dependent Boltzmann equations are coupled to the metric and visible-sector perturbations. During the collisional era, the linearised collision operator evolves with the monopole, dipole and higher angular moments. Its energy and momentum exchange sums must conserve the total dark-sector quantities, and its dissipative part must have the correct sign in the distribution-weighted inner product.
 
@@ -217,7 +217,7 @@ For galaxy-scale comparisons, the halo calculation and baryonic model must be co
 | Hidden coupling \(g_D(M_\chi)\) | 0.5524739133 |
 | \(m_0/\Lambda_D\) | 6.35 |
 | \(\Lambda_D\) | 0.08619675593196852 GeV |
-| Fixed source-fed abundance \(\Omega_Dh^2\) | **0.1149967320** |
+| DQG 1.2-derived abundance \(\Omega_Dh^2\) | **0.1149967320** |
 | Common A44 seven-channel coefficient \\(K_{32}\\) | 2.2669148047 × 10³ GeV⁻⁵ |
 | R26 event cross-section per \(m_0\) | 0.4406590133 cm²/g |
 
@@ -227,7 +227,7 @@ There is one canonical abundance throughout DQG 1.3. It is a fixed cosmological 
 
 | Stage | What it checks | Evidence status |
 |---|---|---|
-| Bridge preflight | Fixed abundance, six-state order, common-scale masses and background quantities | Recorded pass |
+| Bridge preflight | DQG 1.2-derived abundance, six-state order, common-scale masses and background quantities | Recorded pass |
 | Test 3 | R3 execution-source and registry integrity | Recorded 5 checks passed |
 | Test 4 | R27 transport inputs, pair coverage and recorded matrix metadata | Recorded 9 checks passed |
 | Test 5 | R3 background moments and one aggregate six-state background source | Recorded background preflight pass |
@@ -286,3 +286,16 @@ The 20 December 2026 full-population King–Michie matched-nuisance run evaluate
 Against the recorded Revision 27 matched-nuisance controls, current DQG has lower data chi-square and lower mean and median galaxy RMS than the NFW flat-halo-prior and simple-MOND fits. Its pooled RMS is lower than simple MOND; NFW has the lower point-weighted pooled RMS. The comparison and its precise scope are documented in [the SPARC execution report](OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) and machine-readable results.
 
 All 175 galaxy states pass the declared physical checks. SLSQP terminated successfully for 169; six retained physically feasible solutions after reaching the configured iteration limit. The maximum saddle residual is \\(4.2353\\times10^{-5}\\), maximum mass-fraction overshoot is \\(1.2534\\times10^{-7}\\), and maximum independent ODE velocity difference is \\(5.3440\\times10^{-5}\\;\\mathrm{km/s}\\). The canonical abundance and accepted MCMC chains were not changed. The matched-nuisance fitted-population result remains distinct from the five-fold whole-galaxy prediction and the blind cosmological assembly-to-observable calculation.
+
+
+## 21 December 2026 — integrated A31 and gravitational-response update
+
+The causal gravitational-field and Quantum Thread formulation is now presented in the dedicated [Causal gravitational response chapter](QUANTUM_THREAD_CAUSAL_RESPONSE.md). It distinguishes the shared GR foundation from the DQG proposal: the dressed retarded susceptibility is formed from the gauge- and constraint-reduced parent operator and the renormalised CTP matter-response kernel. The metric-response susceptibility and the stress-energy response kernel are kept as distinct objects. Gauge fixing, the linearised Ward identity, retarded support, curvature tails, and the linear-response domain are stated explicitly.
+
+The uploaded numerical inputs and their executable integration are recorded in the [21 December A31 input integration report](DQG_1_3_1_A31_INPUT_INTEGRATION_2026-12-21.md). The common R3-to-R26 mass-scale mapping and six-state degeneracies have been checked. The three supplied R3 occupation arrays are preserved as their own historical run outputs. Their recorded generation coefficient predates the current A44 common-rate solution; the current q-dependent production has not been re-executed with the current \(K_{32}\), and the old arrays are not silently presented as that new output.
+
+The two supplied 21-pair differential amplitude files have been integrated into a 192-node transport table over their common measured domain. This result is identified as a spin-averaged Born-level scalar-Yukawa transport calculation, not physical lattice-matched SU(2) scattering. Both viscosity conventions are retained explicitly: the R27 Test 2 \(1-\cos^2\theta\) convention and the \(1-P_2(\cos\theta)\) convention used by the amplitude-reader implementation. The factor between them is recorded as \(3/2\).
+
+The supplied collision matrix archive is identified as the Apex 6.89 elastic-mixture reference and is not substituted for the R27 canonical collision archive. Test 7's configured software/control PASS and Test 8's 39-channel/10-block scattering-engine PASS are carried forward at their actual scopes. The physical NBS and multiparticle amplitudes, full q/angle/mode collision-plus-metric hierarchy, source-selected transfer output and physical transfer-seeded live-baryon halo evolution remain separately identified numerical inputs/outputs; none is fabricated from the supplied Born-level tables.
+
+The DQG 1.2-derived abundance remains \(\Omega_D h^2=0.1149967320\). The accepted inference record and all original R3 source arrays remain unchanged.
