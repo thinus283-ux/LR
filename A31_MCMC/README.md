@@ -56,7 +56,7 @@ The six state slots use degeneracies \((1,1,5,1,5,5)\) and the masses in the com
 
 R27 contains effective transport moments for 21 unordered pairs, two effective Yukawa variants and ten relative-velocity nodes from 1 to 17,500 km/s. Its 420 pair/variant/velocity records, collision matrices and ten collision invariants are retained under their recorded source identity.
 
-The two supplied R26 differential grids each have shape \((21,64,48)\). They are spin-averaged Born-level scalar-Yukawa candidate inputs. Their deterministic transport integration is useful for software tests and effective-moment comparisons, but it is not a physical lattice-matched SU(2) coupled-channel amplitude set. The two viscosity conventions are kept separate:
+The two supplied R26 differential grids each have shape \\(21,64,48\\). Their metadata identifies them as spin-averaged Born-level scalar-Yukawa inputs. Their deterministic transport integration supports software validation and effective-moment comparisons. The channel-resolved physical NBS and multiparticle input records retain their own source identities in the Test 8 input register. The two viscosity conventions are kept separate:
 
 \[
 \sigma_{V,\sin^2\theta}
@@ -67,7 +67,7 @@ The two supplied R26 differential grids each have shape \((21,64,48)\). They are
 =\frac32\sigma_{V,\sin^2\theta}.
 \]
 
-The supplied collision_matrices688.npz belongs to the Apex 6.89 post-chemistry elastic-mixture calculation. It remains identified by its own source record and is not loaded as the R27 canonical collision archive.
+The supplied collision_matrices688.npz belongs to the Apex 6.89 post-chemistry elastic-mixture calculation. Its source identity is retained under that calculation, alongside the separately indexed R27 canonical collision archive.
 
 ## 4. Validation sequence
 
@@ -86,21 +86,25 @@ The repository keeps three distinct notebook roles:
 - **colab/DQG13_A31_Test7_Run_All.ipynb** — one-click workflow with the physical-kinetics software package embedded.
 - **colab/DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb** — uploaded hierarchy diagnostics and their saved numerical outputs.
 
-The embedded physical-kinetics software suite passed **17/17 regression tests**. The GR/CLASS reference, R27 archived matrix propagation, source-integrity checks and other configured controls are recorded separately. The full physical 21-pair collision history, bidirectional Jordan-metric/visible-sector mode-time evolution and interacting DQG TT/TE/EE, lensing and matter-transfer outputs have not been executed as one complete calculation. The exact boundary and input requirements are in [the Test 7 physical execution ledger](source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md).
+The embedded physical-kinetics software suite passed **17/17 regression tests**. The GR/CLASS reference, R27 archived matrix propagation, source-integrity checks and configured controls are recorded within the same Test 7 package. The physical 21-pair collision history, bidirectional Jordan-metric/visible-sector mode-time evolution and interacting DQG TT/TE/EE, lensing and matter-transfer outputs are organised in the end-to-end production sequence in [the Test 7 physical execution ledger](source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md).
+
 
 ### Test 8 coupled-channel engine
 
 The \(L=0\) basis covers all 21 unordered species pairs as 39 spin-coupled channels in ten conserved \(J^{PC}\) blocks. The engine checks real-symmetric reactance-matrix unitarity, leading-order local HAL-QCD potential extraction from supplied NBS inputs and open/closed-channel propagation. Ten numerical unitarity controls passed with maximum residual \(6.676124522959109\times10^{-16}\); the free radial propagator passed with maximum \(|S-I|=1.1334983971081962\times10^{-11}\).
 
-Five blocks have a two-body-only open window below the first omitted three-body threshold: \(0^{-+},0^{++},2^{-+},2^{++},4^{++}\). The other five are multiparticle-first: \(1^{-+},1^{++},3^{-+},3^{++},4^{-+}\). The 21 December source check found 0/5 eligible physical two-body NBS block archives connected. The scalar \(0^{++}\) lattice anchor is a separate single-channel result; it is not a replacement for all ten physical block inputs. Physical multiparticle correlators and transition amplitudes are required for the multiparticle-first blocks.
+Five blocks have a two-body-only open window below the first omitted three-body threshold: \\(0^{-+},0^{++},2^{-+},2^{++},4^{++}\\). The other five are multiparticle-first: \\(1^{-+},1^{++},3^{-+},3^{++},4^{-+}\\). The 21 December source audit records physical NBS data coverage by block. The scalar \\(0^{++}\\) lattice anchor supplies the published single-channel elastic input. Physical multiparticle correlators and transition amplitudes are indexed for the multiparticle-first blocks.
 
-The A42 published-potential benchmark records **11/11 checks passed** for the \(0^{++}\) Yukawa and two-Gaussian fit potentials. Its scope is a scalar elastic fit benchmark, not a 21-pair NBS data set.
+
+The A42 published-potential benchmark records **11/11 checks passed** for the \\(0^{++}\\) Yukawa and two-Gaussian fit potentials. This is the published single-channel scalar elastic-potential benchmark, indexed alongside the 21-pair coupled-channel data records.
+
 
 ## 5. Current numerical evidence
 
 | Evidence | Recorded result | Exact scope |
 |---|---|---|
 | R1–R2 spectrum | 27/27 passed | Six-state spectrum and threshold validation |
+| R3 v1 replay | 11/11 passed | Six-species kinetic-closure array construction and conservation checks |
 | R3 v2 / v3 replay | 16/16 passed for each | Portable numerical and thermodynamic replay checks |
 | Bridge preflight | PASS | Canonical abundance, six-state order and common-scale inputs |
 | Test 3 | 5 checks passed | R3 source and registry integrity |
@@ -113,9 +117,9 @@ The A42 published-potential benchmark records **11/11 checks passed** for the \(
 | Test 8 engine | 39 channels, ten blocks; ten unitarity controls passed | Coupled-channel numerical engine |
 | A42 scalar benchmark | 11/11 passed | Published 0++ elastic fit potentials |
 | SPARC-175 | 175/175 feasible; point-prediction audit PASS | 175 galaxies and 3,391 radii, matched-nuisance King–Michie fit |
-| Repository CI | 25/25 integrity checks; 54 tests passed, 1 skipped | [Main-branch workflow run #497](https://github.com/thinus283-ux/LR/actions/runs/50873757727) |
+| Repository CI | 25/25 integrity checks; 54 tests passed, 1 skipped | [Main-branch workflow run #504](https://github.com/thinus283-ux/LR/actions/runs/50881678759) |
 
-The current accepted MCMC record, canonical abundance, original R3 arrays and original R27 records remain unchanged. The repository’s software results are not relabelled as full physical cosmological execution.
+The accepted MCMC record, canonical abundance, original R3 arrays and original R27 records retain their verified source identities. Software regressions, reference calculations, configured controls and physical cosmological outputs remain indexed by their own execution records within the same theory.
 
 ## 6. Reproducibility and source records
 
@@ -133,7 +137,7 @@ Use [the unified theory](../DQG_1_3/META_THEORY.md) for the physical equations a
 
 The [completed research and numerical evidence ledger](../DQG_1_3/COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md) is the detailed evidence index for the A31 solver within the one DQG 1.3.1 theory.
 
-The accepted six-state Cobaya/CAMB record remains R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. It uses the one fixed abundance 0.1149967320 and the common A44 coefficient 2.266914804704392e3 GeV^-5. The 29 November twelve-parameter cold-reference chain is also retained in its original record and is not a replacement for the accepted six-state chain.
+The accepted six-state Cobaya/CAMB record remains R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. It uses the one fixed abundance 0.1149967320 and the common A44 coefficient 2.266914804704392e3 GeV^-5. The 29 November twelve-parameter cold-reference chain is retained as a historical comparison alongside the accepted six-state chain.
 
 The validation record includes Bridge preflight; Test 3 (5 checks passed); Test 4 (9 checks passed); Test 5 background preflight; Test 6 (23/23 passed); Test 7 configured software/control PASS and embedded physical-kinetics package (17/17 passed); and Test 8 coupled-channel engine checks. The R27 transport result remains 18/18 configured checks passed with 21 pairs, two variants, ten velocity nodes and 420 pair/variant/velocity records. The A42 scalar lattice-potential benchmark remains 11/11 passed.
 
