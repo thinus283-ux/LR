@@ -54,7 +54,7 @@ def test_transfer_mode_uses_supplied_power_and_physical_box_normalisation(tmp_pa
     expected_delta = np.sqrt(2.0 * 10.0 / expected_length**3)
     assert np.isclose(mode.box_length_Mpc, expected_length)
     assert np.isclose(mode.density_mode_amplitude, expected_delta)
-    assert mode.P_today_Mpc3 == 80.0
+    assert np.isclose(mode.P_today_Mpc3, 80.0, rtol=1e-12, atol=0.0)
     assert len(mode.transfer_file_sha256) == 64
     assert mode.bulk_velocity_amplitude_per_dln_a < 0.0
 
