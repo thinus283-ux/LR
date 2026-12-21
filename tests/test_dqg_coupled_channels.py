@@ -1,0 +1,63 @@
+"""Regression tests for the A31 symmetry-blocked coupled-channel engine."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+
+SRC = Path(__file__).resolve().parents[1] / "A31_MCMC" / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from dqg_coupled_channels import (
+    CANONICAL_PAIR_ORDER,
+    build_s_wave_channels,
+    group_channels_by_jpc,
+    s_matrix_unitarity_residual,
+    solve_coupled_s_wave_block,
+    unitary_s_matrix_from_reactance,
+)
+
+
+def test_s_wave_basis_covers_all_21_pairs_and_has_10_jpc_blocks():
+    channels = build_s_wave_channels()
+    represented = {(c.i, c.j) for c in channels}
+    blocks = group_channels_by_jpc(channels)
+    assert len(CANONICAL_PAIR_ORDER) == 21
+    assert represented == set(CANONICAL_PAIR_ORDER)
+    assert len(channels) == 39
+    assert len(blocks) == 10
+    assert sum(len(v) for v in blocks.values()) == 39
+
+
+def test_identical_spin_two_bosons_have_only_exchange_symmetric_spin_states():
+    channels = build_s_wave_channels()
+    identical_spin_two = [
+        c for c in channels if c.i == c.j and c.i in (2, 4, 5)
+    ]
+    assert identical_spin_two
+    assert all(c.L == 0 and c.S in (0, 2, 4) for c in identical_spin_two)
+
+
+def test_real_symmetric_reactance_matrix_produces_unitary_s_matrix():
+    rng = np.random.default_rng(731)
+    raw = rng.normal(size=(7, 7))
+    K = 0.5 * (raw + raw.T)
+    S = unitary_s_matrix_from_reactance(K)
+    assert s_matrix_unitarity_residual(S) < 1e-12
+
+
+def test_free_two_channel_radial_problem_returns_identity_scattering():
+    channels = group_channels_by_jpc()[(0, 1, 1)][:2]
+    r_fm = np.linspace(0.0, 8.0, 96)
+    potential = np.zeros((r_fm.size, len(channels), len(channels)))
+    min_energy = max(c.threshold_GeV for c in channels) + 0.08
+    energies = np.asarray([min_energy, min_energy + 0.08, min_energy + 0.16])
+    result = solve_coupled_s_wave_block(
+        r_fm, potential, channels, energies**2
+    )
+    assert np.all(result["open_channel_mask"])
+    assert np.nanmax(result["unitarity_residual"]) < 1e-12
+    assert np.nanmax(np.abs(result["S_matrix_open"] - np.eye(2))) < 2e-5
+    assert np.nanmax(np.abs(result["K_matrix_open"])) < 2e-5
