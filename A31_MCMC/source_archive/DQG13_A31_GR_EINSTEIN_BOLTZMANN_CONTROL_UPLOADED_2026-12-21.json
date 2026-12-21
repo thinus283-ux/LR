@@ -1,0 +1,19 @@
+{
+  "status": "PASS_GR_EINSTEIN_BOLTZMANN_CONTROL",
+  "class_version": "3.4.5.0",
+  "canonical_Omega_D_h2": 0.114996732,
+  "reference_omega_cdm_h2": 0.114996732,
+  "reference_interpretation": "Flat-GR control only: the canonical DQG dark density is represented as CDM to test CLASS/Einstein-Boltzmann execution. These spectra are not the DQG interacting-dark-sector prediction.",
+  "lmax": 1200,
+  "p_k_max_Mpc_inv": 2.0,
+  "omega_m": 0.3023860648592485,
+  "sigma8": 0.8013482205172904,
+  "H0_km_s_Mpc": 67.39999999999999,
+  "checks": {
+    "spectra_finite": true,
+    "matter_power_finite_positive": true,
+    "background_finite": true,
+    "reference_parameters_recovered": true
+  },
+  "output_npz": "/content/drive/MyDrive/DQG13_A31_TEST_7_OUTPUTS/GR_REFERENCE_CONTROL/DQG13_A31_GR_EINSTEIN_BOLTZMANN_CONTROL.npz"
+}
