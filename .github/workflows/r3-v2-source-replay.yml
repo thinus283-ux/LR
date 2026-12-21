@@ -1,0 +1,90 @@
+name: R3 v2 six-state source replay
+
+on:
+  push:
+    paths:
+      - ".github/workflows/r3-v2-source-replay.yml"
+      - "A31_MCMC/source_archive/R3_execution/DQG13_R3_v2_execution.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r3-v2-source-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout preserved source
+        uses: actions/checkout@v4
+      - name: Set up the numerical runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned numerical dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Execute the checked-in A44 R3 v2 source
+        run: python A31_MCMC/source_archive/R3_execution/DQG13_R3_v2_execution.py
+      - name: Validate and fingerprint generated R3 source
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          import numpy as np
+
+          out = Path("A31_MCMC/source_archive/Outputs/DQG13_R3_IndependentEntropy_v2")
+          npz = out / "DQG13_R3_v2_six_species_f_q_a.npz"
+          report_path = out / "DQG13_R3_v2_independent_entropy_report.json"
+          for path in (npz, report_path):
+              if not path.is_file():
+                  raise SystemExit(f"Required R3 output not generated: {path}")
+          report = json.loads(report_path.read_text())
+          if report.get("failed_checks"):
+              raise SystemExit(f"R3 numerical checks did not all pass: {report['failed_checks']}")
+          if report.get("checks_passed") != report.get("checks_total"):
+              raise SystemExit("R3 numerical check count is not complete")
+          with np.load(npz, allow_pickle=False) as z:
+              f = z["f_grid"]
+              a = z["a_grid"]
+              q = z["q_grid_GeV"]
+              if f.shape != (459, 6, 2401):
+                  raise SystemExit(f"Unexpected R3 v2 shape: {f.shape}")
+              if not (np.all(np.isfinite(f)) and np.all(f >= 0)):
+                  raise SystemExit("R3 v2 occupation array is not finite and nonnegative")
+              if not (np.all(np.diff(a) > 0) and np.isclose(a[-1], 1.0, atol=1e-12, rtol=0)):
+                  raise SystemExit("R3 scale-factor grid validation failed")
+              if not (np.all(np.diff(q) > 0) and q[0] == 0):
+                  raise SystemExit("R3 momentum grid validation failed")
+              metadata = json.loads(str(z["metadata_json"].item()))
+          manifest = {
+              "status": "PASS_R3_V2_SOURCE_REPLAY",
+              "source_script": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v2_execution.py",
+              "source_K32_GeV_minus5": metadata["K32_GeV_minus5"],
+              "canonical_registry_masses_GeV_in_source": metadata["masses_GeV"],
+              "canonical_Omega_D_h2_setting": 0.1149967320,
+              "f_grid_shape": list(f.shape),
+              "a_grid_shape": list(a.shape),
+              "q_grid_shape": list(q.shape),
+              "all_values_finite_nonnegative": True,
+              "numerical_checks_passed": report["checks_passed"],
+              "numerical_checks_total": report["checks_total"],
+              "Omega_D_h2_from_f": report["Omega_D_h2_from_f"],
+              "Omega_D_h2_doubled_q_grid": report["Omega_D_h2_doubled_q_grid"],
+              "npz_bytes": npz.stat().st_size,
+              "npz_sha256": hashlib.sha256(npz.read_bytes()).hexdigest(),
+              "report_sha256": hashlib.sha256(report_path.read_bytes()).hexdigest(),
+              "input_abundance_rescaling": False,
+              "accepted_MCMC_modified": False
+          }
+          (out / "R3_V2_SOURCE_REPLAY_MANIFEST.json").write_text(
+              json.dumps(manifest, indent=2, allow_nan=False) + "\n"
+          )
+          print(json.dumps(manifest, indent=2))
+          PY
+      - name: Preserve the generated six-state source and execution evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: DQG13_R3_v2_six_species_source_2026-12-21
+          path: A31_MCMC/source_archive/Outputs/DQG13_R3_IndependentEntropy_v2/
+          if-no-files-found: error
+          retention-days: 90
