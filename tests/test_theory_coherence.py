@@ -65,3 +65,21 @@ def test_canonical_abundance_is_consistent_across_entry_points():
     assert "2.266914804704392" in a31
     assert "0.1149967320" in meta
     assert "0.1149967320" in a31
+
+
+def test_nonminimal_higgs_curvature_response_is_counted_once():
+    paths = [
+        ROOT / "DQG_1_3/META_THEORY.md",
+        ROOT / "DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md",
+        ROOT / "DQG_1_3/QUANTUM_THREAD_CAUSAL_RESPONSE.md",
+    ]
+    for path in paths:
+        content = read(path)
+        assert "Single-counting convention" in content
+        assert r"\zeta RX" in content
+        assert r"\mathcal K^R_{\rm parent}" in content
+        assert r"\Pi^R_{\rm CTP}" in content
+    ctp = read(ROOT / "DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md")
+    assert r"\mathcal O_{\mu\nu}=T_{\mu\nu}" in ctp
+    assert "single-counting convention" in ctp
+    assert "contact contribution is not repeated" in ctp
