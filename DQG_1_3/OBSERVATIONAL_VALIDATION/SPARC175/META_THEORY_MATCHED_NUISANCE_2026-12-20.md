@@ -58,7 +58,7 @@ The full input, source, per-galaxy fits, point predictions and audit are in the 
 
 SHA-256: `66ae5bf4471e07a505171d5c577493b754b2296d9fde87c6477aa0d284e2747a`
 
-The point-prediction audit independently recomputes the total chi-square, pooled RMS and pooled MAE from all 3,391 rows and passes. Input and output hashes are retained in the archive's `SHA256SUMS.txt`.
+The point-prediction audit independently recomputes the total data chi-square, pooled RMS **10.2766881 km/s** and pooled MAE **4.8302565 km/s** from all 3,391 rows and records PASS. The machine-readable current-run metrics also retain median per-galaxy RMS **3.3599673 km/s** and mean per-galaxy RMS **5.0989839 km/s**. All 18 source, input, result and audit files listed in the release SHA-256 manifest match their recorded hashes.
 
 ## Matched-nuisance comparison against the recorded NFW/CDM and MOND controls
 
