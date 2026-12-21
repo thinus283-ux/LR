@@ -29,7 +29,7 @@ The accepted six-state inference record is linked to the current A44 common K32 
 
 **Status: FULL PASS — Test 7 software, source-integrity and configured control suite.**
 
-The repository's canonical one-click [Test 7 Colab notebook](A31_MCMC/colab/DQG13_A31_Test_7.ipynb) runs the consolidated checks and preserves the fixed abundance, R3 source arrays, R27 transport records and accepted inference samples. The recorded controls include R3/R27 source integrity, the Test 6 handoff, the GR Einstein–Boltzmann reference, archived R27 matrix propagation, R3-fed six-state multistream transport, the Jordan vacuum-trace check and source consistency.
+The repository's canonical one-click [Test 7 Colab notebook](A31_MCMC/colab/DQG13_A31_Test_7.ipynb) runs the consolidated checks and preserves the DQG 1.2-derived abundance, R3 source arrays, R27 transport records and accepted inference samples. The recorded controls include R3/R27 source integrity, the Test 6 handoff, the GR Einstein–Boltzmann reference, archived R27 matrix propagation, R3-fed six-state multistream transport, the Jordan vacuum-trace check and source consistency.
 
 The latest recorded GitHub Actions run passed 30 regression tests and all 25 repository-integrity checks. A follow-up regression now also covers the NumPy-boolean JSON reporting case found in the 21 December Colab recording.
 
@@ -138,3 +138,15 @@ Full details and reproducibility records are in [the SPARC-175 execution report]
 ## A31 coupled-channel scattering
 
 The six-state scattering programme begins with 39 spin-coupled (L=0) channels across ten conserved (J^{PC}) blocks, covering all 21 unordered species pairs. The symmetry basis, unitary (S)-matrix solver and leading-order HAL-QCD NBS input contract are documented in [the A31 coupled-channel programme](A31_MCMC/COUPLED_CHANNELS.md). Run the [Test 8 Colab preflight](A31_MCMC/colab/DQG13_A31_Test_8_Coupled_Channel_Preflight.ipynb) to validate the engine and create the exact lattice-data input manifest. Physical channel amplitudes are generated only from validated lattice/NBS inputs; synthetic matrices are numerical controls only.
+
+
+## 21 December 2026 — A31 input integration and causal response
+
+The supplied R3, R26 differential-amplitude and collision-matrix files have been audited without rewriting the original source arrays or changing accepted inference records. The integrated input record, checksums, common-scale mapping, transport derivation and exact evidence scope are recorded in [the DQG 1.3.1 A31 integration report](DQG_1_3/DQG_1_3_1_A31_INPUT_INTEGRATION_2026-12-21.md).
+
+- [Machine-readable supplied-input audit](A31_MCMC/source_archive/DQG13_A31_SUPPLIED_INPUT_INTEGRATION_AUDIT_2026-12-21.json)
+- [Reproducible input and transport audit tool](A31_MCMC/tools/audit_supplied_2026_12_21.py)
+- [Regression tests for the supplied inputs](A31_MCMC/tests/test_supplied_2026_12_21.py)
+- [Causal gravitational response and the Quantum Thread](DQG_1_3/QUANTUM_THREAD_CAUSAL_RESPONSE.md)
+
+The 21-pair transport table derived from the supplied R26 differential grids is separately identified as a Born-level scalar-Yukawa calculation. It is not the physical lattice-matched SU(2) coupled-channel collision operator. The DQG 1.2-derived abundance remains `0.1149967320`; accepted MCMC records and original R3 source arrays are preserved.
