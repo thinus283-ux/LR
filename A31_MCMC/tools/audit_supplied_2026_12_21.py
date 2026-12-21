@@ -158,8 +158,7 @@ def main():
       "physical_scattering":{"basis":"39 L=0 channels in 10 JPC blocks","physical_NBS_archives_present":0,"physical_NBS_archives_required":10,"two_body_blocks_required":5,"multiparticle_first_blocks":["1-+","1++","3-+","3++","4-+"]},
       "R4_R5":{"GR_CLASS_control":"PASS in recorded Test 7 scope","full_physical_collision_metric_hierarchy":"not executed","source_selected_transfer_functions":"not supplied","physical_transfer_seeded_live_baryon_halos":"not executed"},
       "preservation":{"canonical_abundance_changed":False,"original_R3_arrays_modified":False,"accepted_MCMC_modified":False}}
-    rp=out/"DQG13_A31_SUPPLIED_INPUT_INTEGRATION_AUDIT_2026-12-21.json"; rp.write_text(json.dumps(report,indent=2,sort_keys=True)+"
-")
+    rp=out/"DQG13_A31_SUPPLIED_INPUT_INTEGRATION_AUDIT_2026-12-21.json"; rp.write_text(json.dumps(report,indent=2,sort_keys=True)+chr(10))
     print(json.dumps({"status":"AUDIT_COMPLETE","report":str(rp),"derived_transport":str(transport)},indent=2))
 
 if __name__=="__main__": main()
