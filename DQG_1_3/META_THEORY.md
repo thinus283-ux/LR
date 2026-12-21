@@ -299,3 +299,6 @@ The two supplied 21-pair differential amplitude files have been integrated into 
 The supplied collision matrix archive is identified as the Apex 6.89 elastic-mixture reference and is not substituted for the R27 canonical collision archive. Test 7's configured software/control PASS and Test 8's 39-channel/10-block scattering-engine PASS are carried forward at their actual scopes. The physical NBS and multiparticle amplitudes, full q/angle/mode collision-plus-metric hierarchy, source-selected transfer output and physical transfer-seeded live-baryon halo evolution remain separately identified numerical inputs/outputs; none is fabricated from the supplied Born-level tables.
 
 The DQG 1.2-derived abundance remains \(\Omega_D h^2=0.1149967320\). The accepted inference record and all original R3 source arrays remain unchanged.
+
+
+The controlling execution record for this update is the [Consolidated DQG 1.3.1 execution status](DQG_1_3_1_EXECUTION_STATUS_2026-12-21.md), with the external source review in [Public SU(2) lattice/NBS input coverage](PUBLIC_LATTICE_SOURCE_COVERAGE_2026-12-21.md).
