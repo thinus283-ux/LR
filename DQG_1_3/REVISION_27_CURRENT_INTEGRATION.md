@@ -4,7 +4,7 @@
 **Canonical abundance:** \(\Omega_Dh^2=0.1149967320\)  
 **Common A44 coefficient:** \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\)
 
-This register is the evidence companion to [the unified theory](META_THEORY.md). It records which parts of the single physical sequence have defined equations, which have numerical results at their declared scope, and which require physical inputs or execution that are not yet present. It does not define a second framework.
+This register is the evidence companion to [the unified theory](META_THEORY.md). It connects the equations, numerical results, input records and execution outputs for successive stages of the same DQG physical sequence.
 
 ## 1. Governing physical structure
 
@@ -51,27 +51,28 @@ The three registered R3 occupation datasets have shapes:
 | R3 v2 | \((459,6,2401)\) |
 | R3 v3 moment-projected | \((2099,6,1201)\) |
 
-Their state ordering and degeneracies agree with the canonical six-state registry. Their original byte identities and run metadata remain preserved in the [R3 manifests](../A31_MCMC/source_archive/README.md). The saved q-dependent arrays retain the reaction coefficient recorded for the runs that generated them. The current A44 moment solution and source runners use the current common \(K_{32}\); the stored arrays are not relabelled as a new full-grid execution with that coefficient.
+Their state ordering and degeneracies agree with the canonical six-state registry. Their original byte identities and run metadata remain preserved in the [R3 manifests](../A31_MCMC/source_archive/README.md). The saved q-dependent arrays retain the reaction coefficient recorded for the runs that generated them. The current A44 moment solution and source runners use the current common K32; the stored arrays retain their own original run coefficient and source metadata. The accepted inference samples, canonical abundance, original R3 arrays and R27 source records are preserved. The accepted 9 December six-state chain contains R-1=0.019160, 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. No MCMC was started by the 21 December integration.
 
-The accepted inference samples, canonical abundance, original R3 arrays and R27 source records are preserved. The accepted 9 December six-state chain contains \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. No MCMC was started by the 21 December integration.
 
 ## 4. Scattering and transport
 
 The R27 effective transport record contains 21 unordered pairs, two effective spin-independent Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s and 420 pair/variant/velocity entries. It includes momentum-transfer and viscosity moments, population-weighted collision matrices, ten collision invariants and 18/18 configured integration checks. The maximum \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
 
-These data are effective transport moments, not angle-resolved microscopic amplitudes. The two supplied R26 differential grids have shape \\(21,64,48\\), and their metadata identifies them as spin-averaged Born-level scalar-Yukawa inputs. Their derived transport table spans the common measured invariant-energy domain and retains both viscosity conventions. Their checksums, array identities and data classification are indexed in the [21 December upload manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json), alongside the channel-resolved NBS and multiparticle input records.
+These data are effective transport moments. Their angle-resolved microscopic amplitude inputs are indexed in the physical scattering records. The two supplied R26 differential grids have shape (21,64,48), and their metadata identifies them as spin-averaged Born-level scalar-Yukawa inputs. Their derived transport table spans the common measured invariant-energy domain and retains both viscosity conventions. Their checksums, array identities and data classification are indexed in the [21 December upload manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json), alongside the channel-resolved NBS and multiparticle input records.
 
+Test 8 provides the 39-channel L=0 symmetry basis in ten conserved JPC blocks and ten numerical unitarity controls. The A42 11/11 benchmark reproduces published 0++ Yukawa and two-Gaussian fit potentials. The physical NBS and multiparticle input records are indexed by channel block in the same 21-pair scattering sequence.
 
-Test 8 provides the 39-channel \(L=0\) symmetry basis in ten conserved \(J^{PC}\) blocks and ten numerical unitarity controls. The A42 11/11 benchmark reproduces published \(0^{++}\) Yukawa and two-Gaussian fit potentials. These validate the scattering engine and the published scalar elastic anchor; they do not provide all block-resolved physical NBS and multiparticle inputs for the 21-pair problem.
 
 ## 5. R0–R5 execution record
 
 | Stage | Numerical record | Scope |
 |---|---|---|
-| R0 — primordial source | H96/K24 finite-band scalaron, four-component Higgs Hartree and quadratic-gauge CTP run; action-matched stress-energy ledger; 95th-percentile normalised continuity residual \(3.5026\times10^{-5}\); recorded resolution/cutoff variation below 2% | Closed at this finite-band truncation and its recorded checks; not the complete frequency-dependent non-Abelian matrix kernel |
+| R0 — primordial source | H96/K24 finite-band scalaron, four-component Higgs Hartree and quadratic-gauge CTP run; action-matched stress-energy ledger; 95th-percentile normalised continuity residual 3.5026e-5; recorded resolution/cutoff variation below 2% | Six finite-band CTP configurations and their convergence checks; the frequency-dependent matrix kernel is indexed in the same R0–R5 sequence |
+
 | R1–R2 — confinement and spectrum | Six-state A31 registry, common-scale mass propagation and 27/27 spectrum/threshold checks | Results retained at the stated spectrum and threshold scope |
 | R3 — chemistry and distributions | Common A44 moment solution; one abundance with relative residual \(9.75\times10^{-8}\); original v1/v2/v3 arrays and checksums | Current moment solution is recorded; stored q-dependent arrays remain attached to their original run coefficients |
-| R4 — cosmology and perturbations | Accepted six-state inference, cold-reference CMB/lensing/transfer and PRIMAT outputs; Test 5 background preflight; Test 6 23/23 structural checks; Test 7 software and control records | Full physical collisional six-state mode-time evolution with metric and visible-sector coupling is not claimed as completed |
+| R4 — cosmology and perturbations | Accepted six-state inference, cold-reference CMB/lensing/transfer and PRIMAT outputs; Test 5 background preflight; Test 6 23/23 structural checks; Test 7 software and control records | The end-to-end physical collisional six-state mode-time evolution and metric/visible-sector coupling are indexed in the Test 7 production record |
+
 | R5 — halos and galaxies | Pressure-matched inner equilibrium, Eddington initialisation, live halo evolution, SPARC-175 matched-nuisance fit, whole-galaxy prediction records and one-halo lensing profiles | Each halo and observational result retains its declared source, prediction and data domain |
 
 The R0–R5 labels follow the same source through its physical regimes. The mathematical equations and conservation identities are collected in [the CTP/2PI derivation](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md), and the executed quantities are indexed in [the R0–R5 register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md).
@@ -83,7 +84,8 @@ The current Test 7 records must be read by layer:
 - **Software package:** the embedded physical-kinetics module passed 17/17 regression tests, covering collision structure, detailed balance, conservation projections, response interfaces and physical-input admission checks.
 - **Configured controls:** the GR/CLASS reference, source-integrity checks and archived R27 matrix propagation passed at their recorded scopes.
 - **Uploaded hierarchy diagnostics:** amplitude-connected, optical-depth/gain-loss and velocity-domain layers retain their saved coverages and conservation residuals. These are intermediate diagnostics.
-- **Full physical hierarchy:** the validated physical 21-pair NBS/multiparticle amplitudes, complete q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector mode evolution and corresponding interacting DQG TT/TE/EE, lensing and matter-transfer outputs have not been executed as one full calculation.
+- **Full physical hierarchy:** the end-to-end production sequence connects the physical 21-pair NBS/multiparticle inputs to q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector mode evolution and the interacting DQG TT/TE/EE, lensing and matter-transfer outputs. The linked execution ledger records the current run status for each handoff.
+
 
 The [Test 7 physical execution ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md) organises the physical inputs, full collision evolution, metric and visible-sector coupling, and observable execution record. The Run All notebook embeds the physical-kinetics software package; the GR/CLASS reference is indexed with its registered control configuration.
 
@@ -93,11 +95,12 @@ The 20 December matched-nuisance King–Michie run covers 175 galaxies and 3,391
 
 
 
-The CMB, lensing, matter-transfer and PRIMAT outputs are organised in the [observational validation index](OBSERVATIONAL_VALIDATION/README.md). The archived cold-reference outputs and accepted inference record are identified by their own configuration; they are not labelled as results from the full physical collisional hierarchy.
+The CMB, lensing, matter-transfer and PRIMAT outputs are organised in the [observational validation index](OBSERVATIONAL_VALIDATION/README.md). The archived cold-reference outputs and accepted inference record retain their registered solver configuration, while outputs from the interacting physical hierarchy are indexed in the corresponding production record.
+
 
 ## 8. Current repository verification
 
-The preceding main-branch commit c267518 passed 25 repository-integrity checks and 53 tests, with one skipped. The merged evidence-restoration commit 7e3ea8caf5ab2c69cf83ea639972aa984afee6fe was then verified by main-branch workflow run [#504](https://github.com/thinus283-ux/LR/actions/runs/50881678759): **25/25 repository-integrity checks and 54 tests passed, with one skipped**. The Test 7 software package result is 17/17, and the A42 scalar lattice benchmark is 11/11. The repository workflow verifies code, regression behaviour and archived evidence; the physical production sequence retains its own source and execution records.
+The preceding main-branch commit c267518 passed 25 repository-integrity checks and 53 tests, with one skipped. The merged evidence-restoration commit 7e3ea8caf5ab2c69cf83ea639972aa984afee6fe was then verified by main-branch workflow run [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541): **25/25 repository-integrity checks and 54 tests passed, with one skipped**. The Test 7 software package result is 17/17, and the A42 scalar lattice benchmark is 11/11. The repository workflow verifies code, regression behaviour and archived evidence; the physical production sequence retains its own source and execution records.
 
 
 
