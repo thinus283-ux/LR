@@ -252,7 +252,11 @@ def test_dqg_einstein_boltzmann_numerical_contracts() -> None:
 
 def test_one_active_test7_and_meta_theory() -> None:
     colab = ROOT / "A31_MCMC/colab"
-    active = sorted(path.name for path in colab.glob("DQG13_A31_Test*7*.ipynb"))
+    active = sorted(
+        path.name for path in colab.iterdir()
+        if path.is_file() and path.suffix == ".ipynb"
+        and re.search(r"DQG13_A31_Test_?7(?:_|\\.)", path.name)
+    )
     assert active == ["DQG13_A31_Test_7.ipynb"]
     assert not (colab / "archive" / "source_selected_solver_reference.ipynb").exists()
     assert not (colab / "archive" / "registry_fix_development_reference.ipynb").exists()
