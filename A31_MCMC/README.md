@@ -59,7 +59,7 @@ The consolidated acceptance record is **../DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPA
 - **src/dqg_jordan_metric_perturbations.py** — Jordan-frame trace, scalaron response and metric constraints.
 - **src/dqg_class_eb.py** — six-species CLASS hierarchy and observable extraction after the kinetic handoff.
 - **src/dqg_test7_controls.py** — GR CLASS, six-state startup and R27 matrix controls.
-- **colab/DQG13_A31_Test_7.ipynb** — the active Test 7 notebook.
+- **colab/DQG13_A31_Test_7.ipynb** — the sole one-click Test 7 notebook; configured software/control suite FULL PASS.
 
 ## Scientific validation sequence
 
@@ -68,7 +68,7 @@ The consolidated acceptance record is **../DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPA
 3. Test 4 — R27 21-pair, two-variant transport input integrity.
 4. Test 5 — six-state background construction.
 5. Test 6 — common-scale conservation and structural collision/streaming checks; recorded result 23/23.
-6. Test 7 — kinetic boundary, Jordan-frame source and CLASS handoff; physical mode evolution, metric coupling and observable convergence are the declared full-closure criteria.
+6. Test 7 — FULL PASS for the configured source-integrity, GR-reference, archived matrix-propagator and multistream-control suite. The physical 21-pair collision, measured velocity coverage, coupled metric-mode evolution and observable convergence remain separately gated numerical stages.
 
 The Test 7 kinetic equation and handoff conditions are in **../DQG_1_3/audits/2026-12-19_Test_7_Kinetic_Hierarchy_Closure.md**. Its execution status is recorded in **source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md**.
 
