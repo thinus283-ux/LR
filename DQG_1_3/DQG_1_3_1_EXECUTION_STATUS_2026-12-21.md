@@ -41,3 +41,14 @@ Consequently the physical spin-resolved collision operator, its full q/angle/mod
 - [A31 numerical guide](../A31_MCMC/README.md)
 
 The DQG 1.2-derived abundance and accepted inference records are preserved.
+
+
+## 5. 21 December uploaded solver, amplitude and lattice assets
+
+The 21 December upload integration is indexed by [the source checksum manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json). It includes the Run All notebook with its embedded 65,955-byte physical-kinetics module and 17-test regression suite, the byte-identical Einstein–Boltzmann diagnostic notebooks (one copy retained), the 65-point scalar lattice-anchor payload, the two 21-pair candidate grids and A42 lattice-validation evidence.
+
+**Test 7 software regression: 17/17 passed.** The candidate arrays load, satisfy their 21-pair shape and numerical checks, and are correctly refused by the production loader without physical-source validation records. The GR Einstein–Boltzmann reference is a separate flat-GR control. The scalar anchor and A42 result concern the published (0^{++}) elastic channel.
+
+The current physical execution record is [Test 7 physical closure status](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). It explicitly distinguishes the successful software regression from the full physical hierarchy, whose complete q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector feedback and DQG observable output remain unexecuted in the supplied Colab record.
+
+The exact R26 numeric candidate grids can be regenerated with [the reproducible builder](../A31_MCMC/tools/rebuild_r26_yukawa_candidates.py) and verified by its array-digest test. The archive's supplied audit hash mismatch is documented in the reconstruction report. No accepted MCMC samples or original R3/R27 source arrays were changed.
