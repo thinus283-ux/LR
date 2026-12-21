@@ -69,3 +69,17 @@ def test_three_body_threshold_audit_flags_pairs_requiring_inelastic_channels():
     assert audit["count_below"] == 7
     assert audit["count_at_or_above"] == 14
     assert audit["two_to_three_channels_required_for_pairs_at_or_above"] is True
+
+
+def test_two_body_only_solver_rejects_three_body_open_region():
+    channels = group_channels_by_jpc()[(0, 1, 1)][:2]
+    r_fm = np.linspace(0.0, 8.0, 64)
+    potential = np.zeros((r_fm.size, len(channels), len(channels)))
+    from dqg_coupled_channels import LIGHTEST_THREE_BODY_THRESHOLD_GEV
+    energy = LIGHTEST_THREE_BODY_THRESHOLD_GEV + 0.01
+    try:
+        solve_coupled_s_wave_block(r_fm, potential, channels, np.asarray([energy**2]))
+    except ValueError as exc:
+        assert "first omitted inelastic threshold" in str(exc)
+    else:
+        raise AssertionError("Two-body-only solver accepted energy above the 3-body threshold")
