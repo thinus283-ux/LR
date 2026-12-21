@@ -104,6 +104,7 @@ The recorded R27 transport archive SHA-256 is **707919e8724a3cdcd943082f67c4dbff
 | Test | Completed result |
 |---|---|
 | Bridge preflight | Canonical abundance, six-state ordering, common-scale masses and background quantities checked. |
+| **R3 v1 portable replay** | **11/11 checks passed**; the replay log records zero failed checks and an occupation-array shape of (419, 6, 2400). |
 | **R3 v2 portable replay** | **16/16 checks passed**; late comoving number and entropy residuals 6.66e-16 and 5.55e-16. |
 | **R3 v3 portable replay** | **16/16 checks passed**; projected number and energy residuals 4.88e-15 and 7.67e-16. |
 | **Test 3** | R3 execution-source and registry integrity: **5 checks passed**. |
@@ -129,7 +130,7 @@ The 65-point single-channel \(0^{++}\) scalar lattice benchmark has maximum S-ma
 
 The 21 December integration pass recorded the supplied R3 arrays, R26 candidate grids, A42 lattice anchor and diagnostic notebooks by source identity, file size, shape and checksum.
 
-The two R26 candidate differential grids have shape \((21,64,48)\) and are identified in their metadata as spin-averaged Born-level scalar-Yukawa inputs. They are retained as candidate-grid numerical inputs, separately from physical lattice-matched coupled-channel data. The two viscosity definitions in the source records are kept distinct and have the exact relation \(\sigma_{V,\ell=2}=\tfrac32\sigma_{V,\sin^2\theta}\).
+The two R26 differential grids have shape \((21,64,48)\) and are identified in their metadata as spin-averaged Born-level scalar-Yukawa inputs. Their array identities and data classification are retained alongside the channel-resolved physical NBS and multiparticle input records. The two viscosity definitions in the source records are kept distinct and have the exact relation \(\sigma_{V,\ell=2}=\tfrac32\sigma_{V,\sin^2\theta}\).
 
 The supplied collision_matrices688.npz is catalogued as the Apex 6.89 post-chemistry elastic-mixture reference. Its 72×72 and 120×120 arrays retain that source identity; the archive is not re-labelled as the R27 canonical collision archive.
 
