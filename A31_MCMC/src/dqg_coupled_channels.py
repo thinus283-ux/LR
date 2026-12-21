@@ -428,10 +428,14 @@ def solve_coupled_s_wave_block(
             Yeff = Yoo
 
         k_open = np.sqrt(k2[open_indices])
-        j = np.diag(np.sin(k_open * r_max))
-        nfun = np.diag(-np.cos(k_open * r_max))
-        jp = np.diag(k_open * np.cos(k_open * r_max))
-        np_ = np.diag(k_open * np.sin(k_open * r_max))
+        # Unit-flux reference functions.  Their Wronskian is unity in every
+        # channel, so a Hermitian coupled potential produces a symmetric K
+        # matrix even when the open-channel momenta differ.
+        sqrt_k = np.sqrt(k_open)
+        j = np.diag(np.sin(k_open * r_max) / sqrt_k)
+        nfun = np.diag(-np.cos(k_open * r_max) / sqrt_k)
+        jp = np.diag(sqrt_k * np.cos(k_open * r_max))
+        np_ = np.diag(sqrt_k * np.sin(k_open * r_max))
         left = Yeff @ nfun - np_
         right = Yeff @ j - jp
         K_raw = np.linalg.solve(left, right)
