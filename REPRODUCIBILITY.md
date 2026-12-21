@@ -43,7 +43,7 @@ The current A31 configuration is `A31_MCMC/config/dqg13_a31_current_abundance.ya
 2. Run Test 3 and Test 4 for the R3 source and R27 transport data structures.
 3. Run Test 5 for the aggregate six-state background source.
 4. Run Test 6 for common-scale conservation and structural collision/streaming operator checks.
-5. Run the single active Test 7 notebook: `A31_MCMC/colab/DQG13_A31_Test_7.ipynb`. The notebook combines the physical six-state hierarchy, collision operator, metric-source interface and the CLASS control sequence.
+5. Run the single Test 7 notebook: `A31_MCMC/colab/DQG13_A31_Test_7.ipynb` with **Runtime → Run all**. It embeds the solver package, verifies the R3/R27/Test 6 inputs, runs the configured controls and lattice-grounded elastic benchmark, and writes a machine-readable report. The software/control suite is FULL PASS. The physical differential-amplitude, measured-coverage, full-grid collision and coupled metric-mode gates are reported independently and are not promoted to PASS without their required inputs and numerical checks.
 
 The accepted inference archive is not modified by these read-only audits. The integrated theory guide is `DQG_1_3/META_THEORY.md`; the real-time derivation and execution map is `DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md`; the stage register is `DQG_1_3/EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md`.
 
