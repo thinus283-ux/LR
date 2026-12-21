@@ -23,8 +23,8 @@
       "name": "DQG13_A31_GG_LATTICE_ANCHOR.npz",
       "bytes": 4737,
       "sha256": "250b4e7b56a9c0d3b036ab064b6b1c55b774b2313e5aaf3928f9f36d9c3b9f59",
-      "repository_path": "A31_MCMC/source_archive/binary/DQG13_A31_GG_LATTICE_ANCHOR.npz",
-      "note": "Exact scalar 0++ anchor payload; checksum-preserved."
+      "repository_path": "A31_MCMC/source_archive/DQG13_A31_GG_LATTICE_ANCHOR_ARRAYS_2026-12-21.json + A31_MCMC/tools/restore_scalar_lattice_anchor.py",
+      "note": "All eight 65-point float64 arrays are stored in the versioned JSON payload; the restore utility recreates the original 4,737-byte NPZ with the original SHA-256 exactly."
     },
     {
       "name": "Einstein Boltzmann solver  (1)",
@@ -44,8 +44,8 @@
       "name": "DQG_R26_A31_Amplitude_Candidate_Reconstruction.zip",
       "bytes": 927114,
       "sha256": "962cbc836c0f84964f1caf387f658185bcb672aa5ba38aca1fcacd2021c66c43",
-      "repository_path": "A31_MCMC/source_archive/R26_CANDIDATE_GRID_RECONSTRUCTION_2026-12-21.md",
-      "note": "Its two NPZ data grids are reproducible from the maintained rebuild script; source identities and full ZIP hash are recorded."
+      "repository_path": "A31_MCMC/tools/rebuild_r26_yukawa_candidates.py + A31_MCMC/source_archive/R26_CANDIDATE_GRID_RECONSTRUCTION_2026-12-21.md",
+      "note": "The two 21x64x48 numerical M2 grids are reproducible from the committed builder; their array-level SHA-256 values match the two actual NPZ payloads in the supplied ZIP. The original ZIP byte-stream itself is not stored in the Git tree."
     }
   ],
   "embedded_test7_package": {
@@ -110,7 +110,13 @@
       7.430503578600218,
       7.462290393121479
     ],
-    "scope": "single published-fit 0++ elastic scalar anchor"
+    "scope": "single published-fit 0++ elastic scalar anchor",
+    "repository_files": [
+      "A31_MCMC/source_archive/DQG13_A31_GG_LATTICE_ANCHOR_ARRAYS_2026-12-21.json",
+      "A31_MCMC/tools/restore_scalar_lattice_anchor.py",
+      "A31_MCMC/tests/test_scalar_lattice_anchor_restore.py"
+    ],
+    "original_binary_byte_exactly_reproducible": true
   },
   "A42_lattice_reproduction": {
     "archive_bytes": 15681,
@@ -120,7 +126,15 @@
     "yukawa_sigma_Lambda_minus2": 3.7195503343954757,
     "two_gaussian_sigma_Lambda_minus2": 17.976185287055028,
     "max_xmax_refinement_relative_change": 1.7318707762599704e-12,
-    "scope": "independent reproduction of published 0++ fit potentials; not new gauge configurations or a 21-pair lattice extraction"
+    "scope": "independent reproduction of published 0++ fit potentials; not new gauge configurations or a 21-pair lattice extraction",
+    "repository_path": "A31_MCMC/source_archive/A42_SU2_Lattice_2026-12-21/A42_SU2_Lattice_Reproduction.py",
+    "repository_outputs": [
+      "A31_MCMC/source_archive/A42_SU2_Lattice_Tests_2026-12-21.json",
+      "A31_MCMC/source_archive/A42_SU2_Lattice_2026-12-21/README.md"
+    ],
+    "reproduction_command": "python A31_MCMC/source_archive/A42_SU2_Lattice_2026-12-21/A42_SU2_Lattice_Reproduction.py --output-dir /tmp/a42-results",
+    "original_archive_sha256": "4bc03a3c0ae3bfc7120b14d72b2b960c7140ea29e929060f12adca2225f18dfc",
+    "original_archive_stored_in_git_tree": false
   },
   "reconstruction_audit_note": {
     "actual_2021_npz_sha256": "ebe273c54cd86e02f485d09c22279b6ab3c8f0e363d743125a1e8c50b63db375",
@@ -145,12 +159,18 @@
     }
   },
   "execution_scope": {
-    "test7_software_regression": "PASS — 17/17",
+    "test7_software_regression": "PASS — 17/17 independent package tests",
     "test7_physical_preflight": "PHYSICAL_CLOSURE_INPUTS_NOT_CONNECTED",
     "full_q_grid_collision_evolution": false,
     "coupled_mode_time_evolution_through_horizon_entry_and_kinetic_decoupling": false,
     "bidirectional_visible_sector_metric_feedback": false,
     "DQG_TT_TE_EE_lensing_and_Pk": false,
-    "GR_reference_control": "PASS at its recorded flat-GR control scope only"
-  }
+    "GR_reference_control": "PASS at its recorded flat-GR control scope only",
+    "full_physical_hierarchy_executed": false
+  },
+  "repository_tests_added": [
+    "A31_MCMC/tests/test_r26_yukawa_candidates.py",
+    "A31_MCMC/tests/test_scalar_lattice_anchor_restore.py",
+    "tests/test_a42_su2_lattice_reproduction.py"
+  ]
 }
