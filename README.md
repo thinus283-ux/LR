@@ -81,7 +81,7 @@ This is the 20 December 2026 matched-nuisance fitted-population result across 17
 
 The Test 7 record brings together the 17/17 physical-kinetics software regression, GR/CLASS reference, archived matrix propagation, source-integrity controls, R3-fed multistream transport and saved Einstein–Boltzmann diagnostics. The physical 21-pair q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector mode evolution and interacting DQG spectra are tracked in the dedicated [Test 7 physical execution ledger](A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md), within the same DQG calculation sequence.
 
-The latest merged main-branch GitHub Actions workflow, [#504](https://github.com/thinus283-ux/LR/actions/runs/50881678759), passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This workflow verifies repository code and archived research records; physical execution outputs are indexed in their corresponding run records.
+The main-branch GitHub Actions verification workflow, [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541), passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This workflow verifies repository code and archived research records; physical execution outputs are indexed in their corresponding run records.
 
 ## Repository map
 
