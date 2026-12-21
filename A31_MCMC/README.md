@@ -59,6 +59,7 @@ The consolidated acceptance record is **../DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPA
 - **src/dqg_jordan_metric_perturbations.py** — Jordan-frame trace, scalaron response and metric constraints.
 - **src/dqg_class_eb.py** — six-species CLASS hierarchy and observable extraction after the kinetic handoff.
 - **src/dqg_test7_controls.py** — GR CLASS, six-state startup and R27 matrix controls.
+- **src/dqg_coupled_channels.py** — symmetry-blocked 39-channel, 10-block (L=0) scattering basis, HAL-QCD LO potential extraction, closed-channel propagation and unitary (S)-matrix solver.
 - **colab/DQG13_A31_Test_7.ipynb** — the sole one-click Test 7 notebook; configured software/control suite FULL PASS.
 
 ## Scientific validation sequence
@@ -77,3 +78,12 @@ The Test 7 kinetic equation and handoff conditions are in **../DQG_1_3/audits/20
 The six-state Cobaya/CAMB inference is an accepted result with \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. Its model uses the one canonical abundance \(0.1149967320\) and the current A44 common \(K_{32}\). The current model reads the A44 JSON record, verifies the abundance-consistency residual, and includes the rate and residual among the derived inference outputs.
 
 The canonical configuration is **config/dqg13_a31_current_abundance.yaml**. The run manifest records the same abundance, A44 coefficient, source-record path and configuration hashes. Existing accepted samples and original source arrays remain preserved.
+
+
+## Test 8 — coupled-channel lattice programme
+
+**Execution notebook:** `colab/DQG13_A31_Test_8_Coupled_Channel_Preflight.ipynb`.
+
+The initial (L=0) basis covers all 21 unordered species pairs as 39 spin-coupled channels grouped into ten conserved (J^{PC}) blocks. The numerical engine verifies real-symmetric reactance-matrix unitarity, extracts the leading-order local HAL-QCD potential from residue-normalised coupled NBS wavefunctions, and propagates open and closed channels.
+
+The notebook writes the exact ten-block input specification to Drive and processes any supplied lattice-derived NBS blocks. Synthetic matrices are used only as numerical controls; they are never accepted as physical amplitudes. The physical six-state amplitude set remains dependent on the corresponding SU(2)D lattice/NBS inputs and stability studies. Full collision-kernel projection follows after the block (S)-matrices are matched.
