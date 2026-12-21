@@ -1,0 +1,36 @@
+{
+  "test": "DQG 1.3.1 Test 7 physical-kinetics software regression",
+  "status": "PASS_SOFTWARE_CONTRACTS",
+  "result": "17 passed",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pytest": "9.0.2"
+  },
+  "solver_module": {
+    "sha256": "312e5871b95ebebf9599755b8548fcb57c927c359e845105f2fd1b9db6f30d6a",
+    "bytes": 65955
+  },
+  "regression_test": {
+    "sha256": "4f3f9b9c8a71bcb815421baf708f9ed9947b20828046ca17be8032219c75e410",
+    "bytes": 13673
+  },
+  "candidate_inputs": {
+    "R26_2021": {
+      "sha256": "ebe273c54cd86e02f485d09c22279b6ab3c8f0e363d743125a1e8c50b63db375",
+      "admitted_to_production": false
+    },
+    "R26_2024": {
+      "sha256": "0cc4bf548ebbc7b1f88a111a683e136ed9a3d49e6d9a05a5af6500c6fed7f3e2",
+      "admitted_to_production": false
+    }
+  },
+  "controls": {
+    "accepted_MCMC_modified": false,
+    "new_MCMC_started": false,
+    "canonical_Omega_D_h2": 0.114996732,
+    "full_bidirectional_Einstein_Boltzmann_test_executed": false
+  },
+  "interpretation": "All 17 package software tests passed. The candidate files were correctly rejected by the production loader because they lack traceable physical SU(2) validation records. This is not a full physical cosmological hierarchy execution."
+}
