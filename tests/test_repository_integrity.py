@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -250,7 +251,7 @@ def test_dqg_einstein_boltzmann_numerical_contracts() -> None:
 
 def test_one_active_test7_and_meta_theory() -> None:
     colab = ROOT / "A31_MCMC/colab"
-    active = sorted(path.name for path in colab.glob("DQG13_A31_Test_7*.ipynb"))
+    active = sorted(path.name for path in colab.glob("DQG13_A31_Test*7*.ipynb"))
     assert active == ["DQG13_A31_Test_7.ipynb"]
     assert not (colab / "archive" / "source_selected_solver_reference.ipynb").exists()
     assert not (colab / "archive" / "registry_fix_development_reference.ipynb").exists()
@@ -525,3 +526,16 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def test_test7_json_serializer_converts_numpy_boolean_scalars() -> None:
+    import numpy as np
+
+    runner_path = ROOT / "A31_MCMC/colab/DQG13_A31_Test_7_Run.py"
+    spec = importlib.util.spec_from_file_location("dqg_test7_runner_json_check", runner_path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    assert module._json_safe(np.bool_(True)) is True
+    assert module._json_safe(np.bool_(False)) is False
