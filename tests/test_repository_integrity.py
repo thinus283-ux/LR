@@ -268,7 +268,7 @@ def test_maintained_test7_notebooks_and_meta_theory() -> None:
     assert not (ROOT / "notebooks/archive/kinetic_closure_preflight_reference.ipynb").exists()
     meta = (ROOT / "DQG_1_3/META_THEORY.md").read_text(encoding="utf-8")
     for phrase in [
-        "one parent action", "one dynamical Jordan-frame metric",
+        "one parent action", "one dynamical spacetime metric",
         "one pure", "Quantum Thread", "A44", "R27",
         "TT", "TE", "EE", "BBN", "0.1149967320"
     ]:
