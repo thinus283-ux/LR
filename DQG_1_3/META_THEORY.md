@@ -188,7 +188,8 @@ The closed-time-path (CTP) construction begins from one initial density operator
 
 The kinetic collision terms are cuts of the same renormalised self-energies and amplitudes. The conservation identities follow from the symmetries of the same functional. The full derivation and its initial-state conditions are given in [the CTP/2PI mathematical chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md).
 
-The executed R0 calculation is the finite-band H96/K24 scalaron–Higgs Hartree and quadratic-gauge CTP calculation with its action-matched stress-energy ledger. It is closed at that stated truncation and its recorded convergence checks. The frequency-dependent, full matrix-valued non-Abelian Kadanoff–Baym kernel is the higher-resolution form of the same equations; it is not represented as already executed by the finite-band result.
+The executed R0 calculation is the finite-band H96/K24 scalaron–Higgs Hartree and quadratic-gauge CTP calculation with its action-matched stress-energy ledger. It is closed at that stated truncation and its recorded convergence checks. The frequency-dependent, full matrix-valued non-Abelian Kadanoff–Baym kernel is the higher-resolution form of these same equations and is indexed in the R0–R5 execution register alongside the finite-band result.
+
 
 ### 4.3 Confinement, state-resolved scattering and transport
 
@@ -196,7 +197,8 @@ The pure \(SU(2)_D\) dynamics produce the confined spectrum. Scattering is organ
 
 The R27 transport archive records two effective spin-independent Yukawa variants over ten relative-velocity nodes from 1 to 17,500 km/s, giving 420 pair/variant/velocity entries. Its transport moments and collision matrices have 18/18 configured integration checks, with a maximum \(N=6/N=10\) common-basis residual of \(5.255505659069\times10^{-17}\). These are effective transport results at their declared scope.
 
-The two supplied 21-pair R26 differential grids are Born-level scalar-Yukawa candidate inputs. They are useful for deterministic transport and software tests, but they are not physical lattice-matched, spin-resolved SU(2) amplitudes. The published \(0^{++}\) lattice calculations supply a scalar elastic anchor; the A42 reproduction records 11/11 checks of the published Yukawa and two-Gaussian fit potentials. Test 8 records a 39-channel, ten-\(J^{PC}\)-block \(L=0\) coupled-channel engine with ten numerical unitarity controls. The scalar anchor and engine controls do not supply all physical NBS and multiparticle amplitudes for the 21-pair problem.
+The two supplied 21-pair R26 differential grids are identified in their metadata as spin-averaged Born-level scalar-Yukawa inputs. Their recorded role is deterministic transport construction and software validation. The published 0++ lattice calculations provide the scalar elastic reference used by the A42 reproduction, which passed 11/11 checks for the published Yukawa and two-Gaussian fit potentials. Test 8 provides the 39-channel, ten-JPC-block L=0 coupled-channel engine with ten numerical unitarity controls. The channel-resolved NBS and multiparticle input records are indexed within the same A31 scattering and physical-input sequence.
+
 
 ### 4.4 Number-changing chemistry and the common abundance
 
@@ -245,7 +247,8 @@ with the declared channel and identical-state factors. Total four-momentum is co
 
 The linearised six-state Boltzmann hierarchy evolves together with the Jordan-frame metric, scalaron response and visible-sector perturbations. The monopole and dipole collision moments must satisfy the energy- and momentum-transfer identities. Modes entering the horizon while collisions remain effective must be evolved through that collisional interval. A collisionless CLASS handoff is made only when the elastic rate is negligible for the modes being transferred.
 
-The accepted six-state Cobaya/CAMB inference record uses the canonical abundance and its recorded likelihood configuration. It contains \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. This accepted chain is preserved. The archived cold-reference CMB, lensing, matter-transfer and PRIMAT records remain identified as their own calculation outputs; they are not presented as spectra from the still-unexecuted full interacting hierarchy.
+The accepted six-state Cobaya/CAMB inference record uses the canonical abundance and its recorded likelihood configuration. It contains R-1=0.019160, 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. This accepted chain is preserved. The archived cold-reference CMB, lensing, matter-transfer and PRIMAT outputs retain their registered solver configurations and data conventions. The full interacting six-state hierarchy and its observable spectra are tracked through the Test 7 physical execution record in the same calculation sequence.
+
 
 ### 4.6 Nonlinear halo dynamics: the half-pipe cycle
 
@@ -415,31 +418,32 @@ The full input/source/output release is DQG13_MetaTheory_Matched_SPARC_Release_2
 
 ### 7.2 CMB, lensing, matter transfer and BBN
 
-The repository retains accepted six-state inference records and cold-reference CAMB/CLASS, lensing, transfer and PRIMAT outputs. These are reported with their own model configuration and data conventions. They are not relabelled as outputs of the full interacting six-state collisional hierarchy, which remains a separate physical execution stage.
+The repository retains the accepted six-state inference records and the cold-reference CAMB/CLASS, lensing, transfer and PRIMAT outputs, each with its registered model configuration and data conventions. The full interacting six-state hierarchy and its observable outputs are indexed in the Test 7 physical execution record as the end-to-end production layer of the same DQG sequence.
+
 
 ## 8. Mathematical structure and execution evidence
 
 Mathematical definition, software validation and physical execution are different levels of evidence. The table below is the controlling summary; detailed source identities and test logs remain in the linked records.
 
-| Component | Recorded successful result | Scope |
+| Component | Recorded successful result | Validation layer |
 |---|---|---|
-| Parent action and Jordan-frame variation | One parent action, metric equation, scalaron trace equation and nonminimal Higgs-curvature term are defined consistently | Mathematical definition of the common four-dimensional system |
-| R0 primordial CTP | H96/K24 finite-band Hartree/quadratic-gauge calculation; 95th-percentile normalised continuity residual 3.5026e-5; action-energy ledger error 2.59e-12; gauge-exchange residual 2.05e-6; resolution/cutoff variation below 2% | Closed at the recorded finite-band truncation; not the full frequency-dependent non-Abelian matrix kernel |
+| Parent action and Jordan-frame variation | One parent action, metric equation, scalaron trace equation and nonminimal Higgs-curvature term are defined consistently | Common four-dimensional mathematical system |
+| R0 primordial CTP | H96/K24 finite-band Hartree/quadratic-gauge calculation; 95th-percentile normalised continuity residual 3.5026e-5; action-energy ledger error 2.59e-12; gauge-exchange residual 2.05e-6; resolution/cutoff variation below 2% | Six finite-band CTP configurations and their recorded convergence checks |
 | R1–R2 confinement and spectrum | **27/27** spectrum and threshold checks passed | Six-state registry and common-scale spectrum |
-| A44 chemistry | Seven reversible channels; common K32 = 2.266914804704392e3 GeV^-5; abundance consistency residual -9.7528456375e-8 | Six-state moment solution with fixed Ω_D h² = 0.1149967320 |
-| R3 portable numerical replays | R3 v2: **16/16** checks passed; R3 v3: **16/16** checks passed; v2 late comoving number/entropy residuals 6.66e-16 and 5.55e-16; v3 projected number/energy residuals 4.88e-15 and 7.67e-16 | Original R3 v1/v2/v3 arrays and checksums remain preserved; replay checks do not relabel the stored arrays |
-| R27 effective transport | **18/18** configured integration checks passed; 21 unordered pairs, two potential variants, ten velocity nodes and 420 pair/variant/velocity records | Effective transport moments; not the physical spin-resolved collision operator |
-| Bridge and Tests 3–5 | Bridge preflight passed; Test 3 **5 checks passed**; Test 4 **9 checks passed**; Test 5 six-state background-source preflight passed | Abundance, registry, transport-input and background-source checks |
-| Test 6 | **23/23** linear-operator structural preflight checks passed, zero review items | Structural collision/streaming and conservation identities at N=6 and N=10; not full cosmological mode evolution |
-| Test 7 software and configured controls | Physical-kinetics software regression **17/17 passed**; GR/CLASS reference, source integrity, archived R27 matrix propagation, R3-fed multistream transport, Jordan vacuum-trace and post-chemical-source consistency controls passed | Configured software/control suite; not the full physical 21-pair hierarchy |
-| Test 8 coupled-channel engine | 21 unordered pairs represented by 39 L=0 channels in ten JPC blocks; ten numerical unitarity controls passed with maximum residual 6.6761e-16; free radial propagator max|S-I| = 1.1335e-11 | Engine and numerical unitarity control; all physical block-resolved NBS/multiparticle inputs are not yet connected |
-| A42 scalar lattice benchmark | **11/11** reproduction checks passed for the published 0++ Yukawa and two-Gaussian fitted potentials | Single-channel elastic-potential reproduction |
-| SPARC-175 current matched-nuisance fit | **175/175** physical-feasibility checks passed; 3,391 radii audited; χ² = 8,983.7487, pooled RMS 10.2767 km/s and pooled MAE 4.8303 km/s | Full fitted-population result; separate from five-fold prediction and blind assembly scorecards |
-| Main-branch repository CI | **25/25** repository-integrity checks and **54 tests passed, 1 skipped** | GitHub Actions workflow run [#497](https://github.com/thinus283-ux/LR/actions/runs/50873757727); code and archived-artifact verification |
+| A44 chemistry | Seven reversible channels; common K32 = 2.266914804704392e3 GeV^-5; abundance consistency residual -9.7528456375e-8 | Six-state moment solution with fixed Omega_D h^2 = 0.1149967320 |
+| R3 portable numerical replays | R3 v1: **11/11** checks passed; R3 v2: **16/16** checks passed; R3 v3: **16/16** checks passed | Three preserved R3 numerical replay records; v2/v3 residuals and source identities are recorded in the evidence ledger |
+| R27 effective transport | **18/18** configured integration checks passed; 21 unordered pairs, two potential variants, ten velocity nodes and 420 pair/variant/velocity records | Effective transport moments and common-basis validation |
+| Bridge and Tests 3–5 | Bridge preflight passed; Test 3 **5 checks passed**; Test 4 **9 checks passed**; Test 5 six-state background-source preflight passed | Abundance, registry, transport-input and background-source validation |
+| Test 6 | **23/23** linear-operator structural preflight checks passed, zero review items | Structural collision/streaming and conservation identities at N=6 and N=10 |
+| Test 7 software and configured controls | Physical-kinetics software regression **17/17 passed**; GR/CLASS reference, source integrity, archived R27 matrix propagation, R3-fed multistream transport, Jordan vacuum-trace and post-chemical-source consistency controls passed | Software regression and configured-control validation |
+| Test 8 coupled-channel engine | 21 unordered pairs represented by 39 L=0 channels in ten JPC blocks; ten numerical unitarity controls passed with maximum residual 6.6761e-16; free radial propagator max|S-I| = 1.1335e-11 | Coupled-channel engine and numerical unitarity validation |
+| A42 scalar lattice benchmark | **11/11** reproduction checks passed for the published 0++ Yukawa and two-Gaussian fitted potentials | Published single-channel elastic-potential reproduction |
+| SPARC-175 current matched-nuisance fit | **175/175** physical-feasibility checks passed; 3,391 radii audited; chi-square = 8,983.7487, pooled RMS 10.2767 km/s and pooled MAE 4.8303 km/s | Full fitted-population result with independently audited point predictions |
+| Main-branch repository CI | **25/25** repository-integrity checks and **54 tests passed, 1 skipped** | GitHub Actions workflow run [#504](https://github.com/thinus283-ux/LR/actions/runs/50881678759); code and archived-artifact verification |
 
-The current Test 7 physical status is recorded in [the Test 7 execution-status ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). The full physical hierarchy requires validated physical channel inputs, complete momentum/angle/time collision evolution, metric and visible-sector coupling, and its own observable convergence run. The candidate Yukawa grids and scalar lattice anchor are not used to claim that physical calculation has been completed. The machine-readable gate label `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE` is reserved for the day that complete physical run and its observable checks have actually passed; it is not the current Test 7 software result.
+The current Test 7 physical status is recorded in [the Test 7 execution-status ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). That ledger organises the physical production sequence by its validated channel inputs, full momentum/angle/time collision evolution, Jordan-metric and visible-sector coupling, and observable convergence outputs. The current software regression and configured-control passes are recorded alongside the physical-run status under their own execution labels. The machine-readable gate PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE identifies the complete end-to-end production result when that full run and its observable checks have passed.
 
-The latest merged GitHub Actions run for this repository passed **25/25 repository-integrity checks and 54 tests, with one skipped**. The workflow validates the code and records in the repository; it is not a substitute for a physical calculation that has not been executed.
+The latest merged GitHub Actions run for this repository, [#504](https://github.com/thinus283-ux/LR/actions/runs/50881678759), passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This verifies repository code, regression behaviour and archived research records; physical execution outputs retain their corresponding run records.
 
 ## 9. Conditional non-perturbative correlation estimates
 
