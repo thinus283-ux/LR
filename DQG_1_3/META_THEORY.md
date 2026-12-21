@@ -493,3 +493,9 @@ The mathematical sequence defined in this chapter remains one connected DQG theo
 ## Interacting kinetic, metric and multistream evolution
 
 The A31 scattering basis, differential six-state collision operator, Jordan-frame metric response, source-coupled Einstein–Boltzmann modes, live-baryon Vlasov–Poisson evolution and half-pipe stream cycle are developed in [Interacting Kinetic Gravity and Multistream Dynamics](INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md). This chapter uses the same parent action, canonical six-state registry, common A44 coefficient and fixed cosmological abundance as the equations above. It extends the single theory through cosmological observables, halo formation and SPARC galaxy dynamics.
+
+
+
+## Transfer-seeded continuation into halo formation
+
+The same six-state kinetic source is connected to a transfer-seeded, expansion-aware, live-baryon half-pipe evolution in `A31_MCMC/colab/DQG13_A31_Cosmological_HalfPipe_Run.py`. The evolution uses (N=\ln a), a source-selected matter-transfer mode and an explicitly supplied elastic kinetic-decoupling scale factor. The six-state dark streams and baryonic sheet are advanced in one common gravitational field. Fold fraction, turnaround, outbound and returning speeds, velocity dispersion, halo density and total potential are recorded by the driver; the accompanying regression test is part of `make verify`.
