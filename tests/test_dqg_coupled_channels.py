@@ -152,3 +152,25 @@ def test_nbs_energy_window_rejects_levels_at_or_below_the_lowest_pair_threshold(
         assert "above the lowest two-body threshold" in str(exc)
     else:
         raise AssertionError("NBS input at/below the lowest two-body threshold was accepted")
+
+
+
+def test_one_km_s_near_threshold_channel_is_still_open():
+    from dqg_coupled_channels import MASSES_GEV
+
+    channel = next(
+        item for item in group_channels_by_jpc()[(0, 1, 1)]
+        if item.i == 0 and item.j == 0 and item.S == 0
+    )
+    velocity_km_s = 1.0
+    k = float(MASSES_GEV[0]) * velocity_km_s / (2.0 * 299792.458)
+    energy = 2.0 * np.sqrt(float(MASSES_GEV[0])**2 + k*k)
+    r_fm = np.linspace(0.0, 8.0, 128)
+    potential = np.zeros((r_fm.size, 1, 1))
+    result = solve_coupled_s_wave_block(
+        r_fm, potential, (channel,), np.asarray([energy*energy])
+    )
+    assert bool(result["open_channel_mask"][0, 0])
+    assert np.all(np.isfinite(result["S_matrix_open"][0]))
+    assert result["unitarity_residual"][0] < 1e-12
+    assert abs(result["S_matrix_open"][0, 0, 0] - 1.0) < 2e-5

@@ -444,7 +444,8 @@ def solve_coupled_s_wave_block(
     outputs = []
     for s_value in s_grid:
         w = float(np.sqrt(s_value))
-        open_mask = w > thresholds + 1e-10
+        threshold_tolerance = 32.0 * np.finfo(float).eps * np.maximum(np.abs(thresholds), 1.0)
+        open_mask = w > thresholds + threshold_tolerance
         if not np.any(open_mask):
             outputs.append(None)
             continue
