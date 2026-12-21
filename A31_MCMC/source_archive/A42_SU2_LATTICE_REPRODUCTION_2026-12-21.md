@@ -13,4 +13,4 @@ The two-Gaussian (x_{\max}) refinement difference is (1.7318707762599704\times10
 
 The reproduction is a scalar elastic anchor. It does not supply mixed-channel differential amplitudes for all 21 A31 pairs, the coupled two-/three-glueball spectrum, a physical (2\leftrightarrow3) kernel or a five-point LSZ extraction. The contact quartic matching remains separately identified in the source report.
 
-The complete original validation archive is preserved as `A31_MCMC/source_archive/binary/A42_SU2_Lattice_Test_and_Validation.zip`; the report, JSON validation and test summary are maintained beside it.
+The reproducible benchmark source is maintained at `A31_MCMC/source_archive/A42_SU2_Lattice_2026-12-21/A42_SU2_Lattice_Reproduction.py`. It regenerates the full validation JSON, 11-check test register and CSV benchmark; the repository CI reruns all 11 checks. The original uploaded ZIP's SHA-256 remains in the upload manifest, while its executable source and result scope are represented by the checked-in reproduction and evidence records.
