@@ -1,0 +1,196 @@
+{
+  "schema": "DQG-1.3.1-A31-SOURCE-REGISTRY",
+  "record_date": "2026-12-21",
+  "theory_identity": "DQG 1.3.1 — one four-dimensional Jordan-frame theory",
+  "canonical_parameters": {
+    "Omega_D_h2": 0.114996732,
+    "K32_GeV_minus5": 2266.914804704392,
+    "A31_species_order": [
+      "G0++_ground",
+      "G0++_excited",
+      "T2++_ground",
+      "P0-+_ground",
+      "U2-+_ground",
+      "T2++_excited"
+    ],
+    "masses_GeV": [
+      0.5473494001681721,
+      0.8868189431114144,
+      0.7743379904882146,
+      0.8710397626584299,
+      1.0158028936927563,
+      1.0451898097459165
+    ],
+    "degeneracies": [
+      1,
+      1,
+      5,
+      1,
+      5,
+      5
+    ]
+  },
+  "supplied_numerical_sources": [
+    {
+      "file": "DQG13_A31_GG_LATTICE_ANCHOR.npz",
+      "sha256": "250b4e7b56a9c0d3b036ab064b6b1c55b774b2313e5aaf3928f9f36d9c3b9f59",
+      "companion_repository_file": "A31_MCMC/source_archive/DQG13_A31_GG_LATTICE_ANCHOR_65_POINT.csv",
+      "companion_csv_sha256": "9a8c04b8749ecb2c1771fb1ab51cd52b240f94aa0175aa95b1bf0535c24efe1c",
+      "points": 65,
+      "fields": [
+        "velocity_km_s",
+        "phase_shift_rad",
+        "sigma_phase_LambdaD_minus2",
+        "sigma_identical_boson_event_LambdaD_minus2",
+        "S_matrix_real",
+        "S_matrix_imag",
+        "unitarity_residual",
+        "K_symmetry_residual"
+      ],
+      "maximum_unitarity_residual": 4.440892098500626e-16,
+      "maximum_K_symmetry_residual": 0,
+      "physical_scope": "single-channel G0++ ground-state elastic lattice anchor"
+    },
+    {
+      "file": "DQG_R26_2021_Yukawa_differential_amplitudes.npz",
+      "sha256": "ebe273c54cd86e02f485d09c22279b6ab3c8f0e363d743125a1e8c50b63db375",
+      "M2_shape": [
+        21,
+        64,
+        48
+      ],
+      "parameters": {
+        "alpha": 0.12,
+        "mu_GeV": 0.35
+      },
+      "metadata_classification": "Born_Yukawa_scalar_proxy",
+      "spin_averaged": true,
+      "identical_final_state_factor_included": false,
+      "interpretation": "effective-potential candidate grid"
+    },
+    {
+      "file": "DQG_R26_2024_Yukawa_differential_amplitudes.npz",
+      "sha256": "0cc4bf548ebbc7b1f88a111a683e136ed9a3d49e6d9a05a5af6500c6fed7f3e2",
+      "M2_shape": [
+        21,
+        64,
+        48
+      ],
+      "parameters": {
+        "alpha": 0.18,
+        "mu_GeV": 0.28
+      },
+      "metadata_classification": "Born_Yukawa_scalar_proxy",
+      "spin_averaged": true,
+      "identical_final_state_factor_included": false,
+      "interpretation": "effective-potential candidate grid"
+    },
+    {
+      "file": "21 gun's transport test and canonical A31_.pdf",
+      "sha256": "9a27453936f8b857b02ad411443848c51ec360727ab1f14a19735069992f41d4",
+      "pages": 43,
+      "result_scope": "R27 21-pair effective central-Yukawa partial-wave transport",
+      "pair_count": 21,
+      "potential_variants": {
+        "R26_2021_Yukawa": -231,
+        "R26_2024_Yukawa": -17.6
+      },
+      "velocity_nodes_km_s": [
+        1,
+        3,
+        10,
+        30,
+        100,
+        300,
+        1000,
+        3000,
+        10000,
+        17500
+      ],
+      "generated_rows": 420,
+      "angular_nodes": 601,
+      "partial_wave_limit": 12,
+      "scalar_reference_checks": {
+        "R26_2021_Yukawa": {
+          "calculated_sigma_over_m0_cm2_g": 0.3640046017192318,
+          "reference": 0.3640046018,
+          "relative_error": 2.2188773041165177e-10
+        },
+        "R26_2024_Yukawa": {
+          "calculated_sigma_over_m0_cm2_g": 1.685694415621125,
+          "reference": 1.6856944156,
+          "relative_error": 1.2531975457363842e-11
+        }
+      },
+      "radial_refinement_max_residuals": {
+        "R26_2021_Yukawa": 4.5086490096934995e-11,
+        "R26_2024_Yukawa": 3.7558844923069046e-13
+      }
+    },
+    {
+      "file": "DQG13_A31_GR_EINSTEIN_BOLTZMANN_CONTROL.json",
+      "sha256": "f8cab811fe764b96ac06a6ed75b5d79ac7cb5648c3fe41a644c17a141440786f",
+      "repository_copy": "A31_MCMC/source_archive/DQG13_A31_GR_EINSTEIN_BOLTZMANN_CONTROL_UPLOADED_2026-12-21.json",
+      "status": "PASS_GR_EINSTEIN_BOLTZMANN_CONTROL",
+      "class_version": "3.4.5.0",
+      "canonical_Omega_D_h2": 0.114996732,
+      "H0_km_s_Mpc": 67.4,
+      "omega_m": 0.3023860648592485,
+      "sigma8": 0.8013482205172904,
+      "lmax": 1200,
+      "p_k_max_Mpc_inv": 2
+    },
+    {
+      "file": "Einstein Boltzmann solver ",
+      "sha256": "00f35345d317748035caa95f9b2da3c126058db3d38efd726bf74fefbe6e5f72",
+      "duplicate_upload": "Einstein Boltzmann solver  (1)",
+      "repository_path": "A31_MCMC/colab/DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb",
+      "diagnostic_layers": {
+        "amplitude_connected_mean_pair_coverage": 0.423291,
+        "amplitude_connected_max_conservation_residual": 2.716e-8,
+        "full_history_optical_depth_coverage": 0.059916,
+        "optical_depth_max_conservation_residual": 2.746e-19,
+        "velocity_domain_occupation_fraction": 0.069125,
+        "velocity_domain_restricted_coverage": 0.866768,
+        "velocity_domain_max_conservation_residual": 1.805e-10
+      }
+    },
+    {
+      "file": "DQG13_A31_Test7_Run_All.ipynb",
+      "sha256": "8ce2b11b87ff0ff14693fe1c6a8c9740a14e02c0b384cdd8372d304bc6ee4376",
+      "existing_repository_path": "A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb"
+    }
+  ],
+  "existing_repository_components": {
+    "multistream_solver": "A31_MCMC/src/dqg_multistream_gravity.py",
+    "multistream_tests": "tests/test_dqg_multistream_gravity.py",
+    "six_state_kinetics": "A31_MCMC/src/dqg_collisional_kinetics.py",
+    "coupled_channel_engine": "A31_MCMC/src/dqg_coupled_channels.py",
+    "physical_transport": "A31_MCMC/src/dqg_physical_transport.py",
+    "einstein_boltzmann": "A31_MCMC/src/dqg_class_eb.py",
+    "jordan_metric": "A31_MCMC/src/dqg_jordan_metric_perturbations.py",
+    "six_species": "A31_MCMC/src/dqg_six_species.py"
+  },
+  "cosmological_reference_data": {
+    "cmb": "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/REFERENCE_DATA/CMB.csv",
+    "lensing": "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/REFERENCE_DATA/lensing.csv",
+    "matter_transfer": "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/REFERENCE_DATA/matter.csv",
+    "row_counts": {
+      "cmb": 2501,
+      "lensing": 2501,
+      "matter_transfer": 240
+    }
+  },
+  "sparc_reference": {
+    "release_sha256": "66ae5bf4471e07a505171d5c577493b754b2296d9fde87c6477aa0d284e2747a",
+    "galaxies": 175,
+    "radii": 3391,
+    "chi2": 8983.748747672114,
+    "pooled_rms_km_s": 10.276688071462267,
+    "pooled_mae_km_s": 4.8302565244120546,
+    "median_galaxy_rms_km_s": 3.359967313792024,
+    "mean_galaxy_rms_km_s": 5.09898385490587,
+    "physically_feasible_states": 175
+  },
+  "preservation": "All existing repository files, successful results, notebooks, MCMC records and prior SPARC scorecards remain in place."
+}
