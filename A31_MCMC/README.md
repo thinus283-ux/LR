@@ -60,7 +60,9 @@ The consolidated acceptance record is **../DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPA
 - **src/dqg_class_eb.py** — six-species CLASS hierarchy and observable extraction after the kinetic handoff.
 - **src/dqg_test7_controls.py** — GR CLASS, six-state startup and R27 matrix controls.
 - **src/dqg_coupled_channels.py** — symmetry-blocked 39-channel, 10-block (L=0) scattering basis, HAL-QCD LO potential extraction, closed-channel propagation and unitary (S)-matrix solver.
-- **colab/DQG13_A31_Test_7.ipynb** — the sole one-click Test 7 notebook; configured software/control suite FULL PASS.
+- **colab/DQG13_A31_Test_7.ipynb** — the integrated source-integrity and configured-control notebook.
+- **colab/DQG13_A31_Test7_Run_All.ipynb** — the 21 December one-click physical Test 7 workflow; the complete solver package is embedded in this notebook.
+- **colab/DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb** — the uploaded four-cell hierarchy diagnostics and their saved numerical output.
 
 ## Scientific validation sequence
 
@@ -112,3 +114,16 @@ See [the integrated input and execution record](../DQG_1_3/DQG_1_3_1_A31_INPUT_I
 The cosmological value used by DQG 1.3.1 is the **DQG 1.2-derived source-fed six-species abundance** \(\Omega_D h^2=0.1149967320\). DQG 1.2 Section 10.10 records it from the A44 source-fed effective kinetic solution with BDF/Radau agreement \(9.9\times10^{-10}\). Do not use raw Omega_i_h2_today sums from historical R3 diagnostic archives as a replacement.
 
 The current A44 moment solution is linked to \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\) and relative abundance consistency residual \(-9.7528456375\times10^{-8}\). The saved original R3 v1/v2/v3 occupation arrays retain the coefficients and provenance of the runs that generated them; they are preserved without rewriting or relabelling.
+
+
+## 21 December 2026 — uploaded Test 7 solver and lattice evidence
+
+The 21 December upload is integrated into the repository and indexed in **source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json**. The manifest records exact source checksums, sizes, duplicate-file identity, candidate-grid array digests, scalar-anchor results and the original archive audit discrepancy.
+
+The new Run All notebook embeds the 65,955-byte physical-kinetics solver module, the regression suite, physical closure contract, input requirements, execution notebook and preflight records. Its independent software regression result is **17/17 passed**. The physical execution status is maintained separately in **source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md**: the full physical 21-pair collision and bidirectional Jordan-metric/visible-sector hierarchy is not reported as executed.
+
+The two uploaded Einstein–Boltzmann diagnostic notebooks were byte-identical; one copy is retained, with all three saved output layers recorded in the execution-status report.
+
+The 65-point scalar (0^{++}) lattice-anchor payload is checksum-preserved under **source_archive/binary/**. The A42 published-potential reproduction records 11/11 passing checks and remains a single-channel elastic benchmark. The two 21-pair R26 candidate amplitude grids are reproducible with **tools/rebuild_r26_yukawa_candidates.py**; a regression test checks their numerical array digests. The physical production loader continues to require a traceable physical-source validation record.
+
+The canonical abundance \\(\\Omega_D h^2=0.1149967320\\), accepted MCMC samples, and original R3/R27 source records remain unchanged.
