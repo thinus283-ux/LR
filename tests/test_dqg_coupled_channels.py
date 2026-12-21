@@ -53,8 +53,8 @@ def test_free_two_channel_radial_problem_returns_identity_scattering():
     channels = group_channels_by_jpc()[(0, 1, 1)][:2]
     r_fm = np.linspace(0.0, 8.0, 96)
     potential = np.zeros((r_fm.size, len(channels), len(channels)))
-    min_energy = max(c.threshold_GeV for c in channels) + 0.08
-    energies = np.asarray([min_energy, min_energy + 0.08, min_energy + 0.16])
+    min_energy = max(c.threshold_GeV for c in channels) + 0.02
+    energies = np.asarray([min_energy, min_energy + 0.02, min_energy + 0.04])
     result = solve_coupled_s_wave_block(
         r_fm, potential, channels, energies**2
     )
