@@ -35,7 +35,7 @@ The latest recorded GitHub Actions run passed 30 regression tests and all 25 rep
 
 The 21 December recording confirms that both named R26 differential-amplitude files were found and inspected. Their metadata did not meet the physical lattice/nonperturbative validation gate, so the notebook correctly withheld them from the physical 21-pair collision operator. The physical velocity-domain, full-grid collision, coupled metric-mode and observable-convergence stages remain separately reported numerical criteria. This FULL PASS applies to the configured Test 7 software/control suite; it does not represent the full interacting Einstein–Boltzmann prediction as numerically completed.
 
-The repository maintains **one Test 7 notebook only**. The execution evidence and exact scope are recorded in [the consolidated Test 7 execution record](A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md).
+The repository maintains three clearly scoped notebooks: the Test 7 source-integrity/control notebook, the embedded-package Test 7 Run All notebook, and the separately saved Einstein–Boltzmann hierarchy diagnostics. Their roles and exact execution boundaries are recorded in [the consolidated Test 7 execution record](A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md) and [the 21 December physical-closure status](A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md).
 
 ## Revision 27 research record
 
