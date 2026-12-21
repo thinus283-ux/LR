@@ -5,7 +5,7 @@ This register identifies the source code, configurations, numerical evidence and
 | Artifact | Repository location | Role |
 |---|---|---|
 | DQG 1.3 integrated meta-theory | `DQG_1_3/META_THEORY.md` | Unified physical architecture, equations, research chain, validation and operating guide |
-| Canonical Test 7 notebook | `A31_MCMC/colab/DQG13_A31_Test_7.ipynb` | Single maintained Test 7 Colab entry point |
+| Canonical Test 7 notebook | `A31_MCMC/colab/DQG13_A31_Test_7.ipynb` | Sole one-click Test 7 Colab entry point; configured software/control suite FULL PASS |
 | A31 canonical cosmology and A44 rate | `A31_MCMC/config/dqg13_a31_current_abundance.yaml` | Six-state Cobaya/CAMB model connected to the current common K32 and canonical abundance |
 | R26 common-scale A31 ledger | `A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json` | Canonical six-state order, degeneracies, common-scale masses and confinement scale |
 | Six-state Cobaya component | `A31_MCMC/src/dqg_six_species.py` | Cosmology bridge source |
