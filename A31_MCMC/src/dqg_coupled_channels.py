@@ -164,7 +164,9 @@ def two_body_threshold_audit() -> dict:
         "two_body_pairs_at_or_above_three_body_threshold": above,
         "count_below": len(below),
         "count_at_or_above": len(above),
-        "two_to_three_channels_required_for_pairs_at_or_above": True,
+        "two_to_three_channels_potentially_open_for_pairs_at_or_above": True,
+        "JPC_selection_rules_require_blockwise_check": True,
+        "interpretation": "Conservative kinematic threshold flag; the actual allowed 2<->3 final states must be resolved separately in each JPC sector.",
     }
 
 
