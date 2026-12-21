@@ -488,3 +488,8 @@ The detailed numerical outcomes are recorded in the [completed research and nume
 The ledger includes the R0 H96/K24 CTP convergence checks; R1–R2 spectrum and threshold checks; the A44 common-rate and abundance result; preserved R3 source-array identities; accepted six-state inference; CMB, lensing, matter-transfer and PRIMAT references; R5 halo quantities; R27 transport checks; Test 3–Test 8 records; quantum/Ward benchmarks; and the SPARC-175 matched-nuisance results. Each result remains identified by its actual numerical scope and its original source record.
 
 The mathematical sequence defined in this chapter remains one connected DQG theory. The evidence ledger preserves completed work without changing the parent action, canonical abundance, accepted inference or numerical source data.
+
+
+## Interacting kinetic, metric and multistream evolution
+
+The A31 scattering basis, differential six-state collision operator, Jordan-frame metric response, source-coupled Einstein–Boltzmann modes, live-baryon Vlasov–Poisson evolution and half-pipe stream cycle are developed in [Interacting Kinetic Gravity and Multistream Dynamics](INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md). This chapter uses the same parent action, canonical six-state registry, common A44 coefficient and fixed cosmological abundance as the equations above. It extends the single theory through cosmological observables, halo formation and SPARC galaxy dynamics.
