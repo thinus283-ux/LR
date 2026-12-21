@@ -34,3 +34,12 @@ The three saved R3 datasets retain their own direct moment-sum outputs as A44 ef
 ## Separate elastic matrix reference
 
 The supplied `collision_matrices688.npz` is identified as an Apex 6.89 post-chemistry classical dilute elastic Galerkin result with an isotropic common event cross section. It is retained under that calculation's own source identity and is not identified as the R27 canonical A31 collision-matrix dataset.
+
+
+## A31 coupled-channel scattering
+
+| Artifact | Repository location | Role |
+|---|---|---|
+| Coupled-channel engine | `A31_MCMC/src/dqg_coupled_channels.py` | 39 spin-coupled (L=0) channels, ten (J^{PC}) blocks, HAL-QCD LO extraction and unitary scattering solver |
+| Coupled-channel guide | `A31_MCMC/COUPLED_CHANNELS.md` | NBS input contract, method, scope and physical closure sequence |
+| Test 8 Colab | `A31_MCMC/colab/DQG13_A31_Test_8_Coupled_Channel_Preflight.ipynb` | Basis, unitarity and radial controls; processes available lattice/NBS archives |
