@@ -1,5 +1,5 @@
 PYTHON ?= python
-TEST_MODULES = tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py tests/test_dqg_test7_controls.py tests/test_dqg_a44_abundance_rate_solution.py tests/test_dqg_multistream_gravity.py
+TEST_MODULES = tests/test_dqg_coupled_channels.py tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py tests/test_dqg_test7_controls.py tests/test_dqg_a44_abundance_rate_solution.py tests/test_dqg_multistream_gravity.py
 
 .PHONY: install-check-deps verify
 
