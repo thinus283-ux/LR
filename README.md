@@ -155,3 +155,12 @@ The 21-pair transport table derived from the supplied R26 differential grids is 
 The consolidated 21 December execution ledger and public lattice-source review are available here:
 - [DQG 1.3.1 execution status](DQG_1_3/DQG_1_3_1_EXECUTION_STATUS_2026-12-21.md)
 - [Public SU(2) lattice/NBS source coverage](DQG_1_3/PUBLIC_LATTICE_SOURCE_COVERAGE_2026-12-21.md)
+
+
+## 21 December 2026 — complete upload integration index
+
+The five new upload items are indexed by [the exact checksum manifest](A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json). This includes the one-click Test 7 Run All notebook and embedded solver package, the uploaded Einstein–Boltzmann hierarchy result notebook, the scalar lattice-anchor data, the two R26 amplitude candidate grids and the A42 lattice-validation archive.
+
+**Test 7 software regression: 17/17 passed.** This is the solver-package software result. The physical closure ledger explicitly distinguishes it from a full interacting cosmological run: see [Test 7 physical execution status](A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). The full 21-pair physical collision history, coupled Jordan-metric/visible-sector mode evolution and resulting DQG TT/TE/EE, lensing and matter-power spectra are not claimed as executed by this upload integration.
+
+The A42 result is recorded as an 11/11 reproduction of the published scalar (0^{++}) elastic fit potentials. The R26 candidate grids can be rebuilt and their numerical array checksums verified using [the R26 reconstruction utility](A31_MCMC/tools/rebuild_r26_yukawa_candidates.py). The original candidate grid file checksums and the discrepancy in the ZIP's supplied audit hashes are documented in the manifest.
