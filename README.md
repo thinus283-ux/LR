@@ -133,3 +133,8 @@ Full details and reproducibility records are in [the SPARC-175 execution report]
 
 **Publication PDF:** `Dark_Quantum_Gravity_DQG_1_3_1_Publication_Edition_2026-12-20.pdf`  
 **PDF SHA-256:** `47dfd355bf4cfcb75dd9cc027f107d6ed2a0c2b2c63d427a8aad2f076b82e394`
+
+
+## A31 coupled-channel scattering
+
+The six-state scattering programme begins with 39 spin-coupled (L=0) channels across ten conserved (J^{PC}) blocks, covering all 21 unordered species pairs. The symmetry basis, unitary (S)-matrix solver and leading-order HAL-QCD NBS input contract are documented in [the A31 coupled-channel programme](A31_MCMC/COUPLED_CHANNELS.md). Run the [Test 8 Colab preflight](A31_MCMC/colab/DQG13_A31_Test_8_Coupled_Channel_Preflight.ipynb) to validate the engine and create the exact lattice-data input manifest. Physical channel amplitudes are generated only from validated lattice/NBS inputs; synthetic matrices are numerical controls only.
