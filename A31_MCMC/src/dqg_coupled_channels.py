@@ -235,6 +235,12 @@ def extract_leading_order_hal_qcd_potential(
     asymmetries = np.empty(n_r, dtype=float)
     condition_numbers = np.empty(n_r, dtype=float)
     for ir in range(n_r):
+        # Reduced radial s-wave functions vanish at the origin by regularity,
+        # so the channel-amplitude matrix has rank zero at r=0.  The local
+        # potential at that single point is assigned by its first positive-r
+        # neighbour; no origin sample is used in the matrix inversion.
+        if ir == 0:
+            continue
         basis = psi[:, :, ir].T
         target = source[:, :, ir].T
         singular_values = np.linalg.svd(basis, compute_uv=False)
@@ -257,6 +263,10 @@ def extract_leading_order_hal_qcd_potential(
             np.linalg.norm(target - sym @ basis)
             / max(np.linalg.norm(target), 1e-14)
         )
+    potential[0] = potential[1]
+    residuals[0] = residuals[1]
+    asymmetries[0] = asymmetries[1]
+    condition_numbers[0] = condition_numbers[1]
     report = {
         "method": "HAL_QCD_LO_local_derivative_expansion",
         "energy_independent_fit": True,
