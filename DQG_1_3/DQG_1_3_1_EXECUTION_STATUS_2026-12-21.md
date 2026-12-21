@@ -1,0 +1,43 @@
+# DQG 1.3.1 — execution status, 21 December 2026
+
+**Framework:** one continuous four-dimensional DQG theory.  
+**Purpose:** consolidated record of what was integrated and what physical numerical stages have not been executed from the available inputs.
+
+## 1. Integrated and recorded
+
+- DQG 1.2-derived abundance: \(\Omega_D h^2=0.1149967320\); DQG 1.2 records BDF/Radau agreement \(9.9\times10^{-10}\).
+- Current A44 common reaction coefficient: \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\); moment-solution relative consistency residual \(-9.7528456375\times10^{-8}\).
+- Three supplied R3 arrays were read, checksummed and checked for six-state shape, finite nonnegative occupations, degeneracy ordering and R3/R26 common-scale mapping. Original arrays were not modified.
+- Both supplied R26 differential-amplitude arrays were validated and integrated into 21-pair, two-variant transport moments over 192 velocity nodes in their common measured invariant-energy domain. The generated archive carries both viscosity conventions separately.
+- The supplied collision_matrices688.npz archive was identified and retained as its Apex 6.89 elastic-mixture reference identity.
+- The 43-page R27 transport-test record was reviewed; its stated effective central-Yukawa scope and numerical scalar-reference/convergence output were recorded.
+- A causal gravitational-response/Quantum Thread chapter was added, distinguishing standard GR from the DQG CTP-dressed retarded metric-response proposal and stating its gauge, conservation, causality and perturbative requirements.
+- A reproducible audit/transport builder and regression tests were added to GitHub.
+
+## 2. Recorded validations
+
+- Local supplied-input regression tests: 5 passed.
+- GitHub Actions PR verification after the final code correction: success.
+- GitHub Actions main-branch verification for the merged code and theory updates: success on the corresponding commits.
+- Existing Test 6 (23/23), Test 7 configured software/control PASS and Test 8 numerical scattering-engine PASS are preserved at their recorded scopes.
+- Accepted MCMC records, the DQG 1.2-derived abundance and original R3/R27 source arrays were not changed.
+
+## 3. Physical numerical stages not executed by the supplied files
+
+The uploaded data do not contain the ten physical A31 coupled-channel input sets: five two-body-window block NBS archives and the correlator/transition information for the five multiparticle-first blocks. The supplied differential-amplitude archives are Born-level scalar-Yukawa constructions, not those physical lattice results.
+
+The public 2020 and 2024 SU(2) glueball scattering studies located in this audit address the \(0^{++}+0^{++}\) scalar channel. The 2022 Schwinger-function study is also scalar \(0^{++}\) single-particle data. The source review is recorded in [Public SU(2) lattice/NBS input coverage](PUBLIC_LATTICE_SOURCE_COVERAGE_2026-12-21.md).
+
+The saved q-dependent R3 arrays were generated with their recorded earlier \(K_{32}\). Although the current source runners and A44 moment solution carry the updated \(K_{32}\), the current q-dependent production output has not been re-executed in this session. The supplied collision_matrices688.npz is not the R27 canonical collision archive.
+
+Consequently the physical spin-resolved collision operator, its full q/angle/mode evolution with the Jordan-frame metric source, source-selected Einstein–Boltzmann transfer arrays, same-branch CMB/BAO likelihood, and physical transfer-seeded live-baryon cosmological halo run are not claimed as executed results. Those quantities cannot be derived uniquely from the uploaded Born tables or the scalar-only public lattice papers. The current accepted inference remains preserved and was not restarted.
+
+## 4. Controlling files
+
+- [A31 input integration report](DQG_1_3_1_A31_INPUT_INTEGRATION_2026-12-21.md)
+- [Machine-readable input audit](../A31_MCMC/source_archive/DQG13_A31_SUPPLIED_INPUT_INTEGRATION_AUDIT_2026-12-21.json)
+- [Reproducible audit and transport builder](../A31_MCMC/tools/audit_supplied_2026_12_21.py)
+- [Causal gravitational response and Quantum Thread](QUANTUM_THREAD_CAUSAL_RESPONSE.md)
+- [A31 numerical guide](../A31_MCMC/README.md)
+
+The DQG 1.2-derived abundance and accepted inference records are preserved.
