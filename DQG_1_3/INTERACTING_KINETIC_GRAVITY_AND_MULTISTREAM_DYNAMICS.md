@@ -256,3 +256,24 @@ The Revision 27 scorecard remains separately recorded: chi-square 10,196.50, poo
 \end{aligned}
 \]
 Every stage uses the same action, state registry, abundance, collision convention, stress-energy sum and metric-response definition.
+
+
+
+## 11. Transfer-seeded live-baryon half-pipe execution
+
+The post-kinetic-decoupling evolution has a runnable transfer-seeded implementation in `A31_MCMC/colab/DQG13_A31_Cosmological_HalfPipe_Run.py`. It reads the six-state R3 occupation archive through the canonical A31 source loader, reads a selected linear matter-transfer mode, and requires the kinetic-decoupling scale factor as a distinct input. The seed is a real periodic cosine mode with `delta_mode = sqrt(2 P(k)/V)` and its growing-mode bulk velocity. The six dark-state populations are projected from their own R3 momentum distributions; live baryonic sheets are added as an independently tracked gravitating component. Both components source and respond to the same Poisson solve at every expansion step.
+
+The time coordinate is (N=\ln a). The comoving sheet equation is
+
+\[
+\frac{d^2x}{dN^2}+\left(2+\frac{d\ln H}{d\ln a}\right)\frac{dx}{dN}
+=-\frac{1}{a^2H^2}\nabla_x\Phi,
+\qquad
+\nabla_x^2\Phi=\frac32\Omega_m(a)\,\delta.
+\]
+
+The recorded histories include the six-state kinetic moments, live-baryon and dark mass, one common density and potential field, phase-space folds, turnaround fraction, the one-dimensional comoving turnaround-axis extent, outbound and returning stream speeds, velocity dispersion, and total momentum diagnostics. Expansion work is retained in the energy bookkeeping; total energy is not imposed as a constant in the time-dependent cosmological potential. No post-decoupling binary collision term is added.
+
+The current solver is a plane-symmetric realization of the cosmological transfer mode. The axis turnaround extent is reported in Mpc and retains its one-dimensional geometric meaning. The seed transfer file, selected wavenumber, R3 SHA-256, kinetic-decoupling epoch, canonical abundance and complete numerical histories are written alongside the run outputs.
+
+Regression coverage is in `tests/test_dqg_cosmological_multistream.py` and is included in `make verify`.
