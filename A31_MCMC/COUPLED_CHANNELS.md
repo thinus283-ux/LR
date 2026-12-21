@@ -41,7 +41,26 @@ The lightest registered two-body state is the ground-state (0^{++}) glueball wit
 W_{3G}=3m_0=1.642048200504 mathrm{GeV}.
 ]
 
-Comparing all 21 pair thresholds with this value gives **7 pairs below** and **14 pairs at or above** the three-particle threshold. Above (W_{3G}), a two-body-only (S)-matrix omits kinematically available multiparticle states and cannot be used as the complete unitary scattering description. The exact (J^{PC}) selection rules and allowed three-body partial waves must be resolved block by block, but the 14-pair set is the conservative input list for the (2\leftrightarrow3) analysis.
+Comparing all 21 pair thresholds with this value gives **7 pairs below** and **14 pairs at or above** the three-particle threshold. This is a conservative kinematic screen: the actual allowed three-body final states must still be resolved from conserved JPC and their partial waves.
+
+### 2.2 Blockwise two-body energy windows
+
+Applying the same threshold to each of the ten JPC blocks gives five blocks with at least one open two-body channel below W3 and five blocks with no two-body on-shell window before that boundary.
+
+| JPC block | Channels | Lowest two-body threshold (GeV) | Channels below W3 | Two-body window |
+|---|---:|---:|---:|---|
+| 0-+ | 4 | 1.418389 | 1 | Yes |
+| 0++ | 8 | 1.094699 | 3 | Yes |
+| 1-+ | 2 | 1.790141 | 0 | No |
+| 1++ | 1 | 1.819528 | 0 | No |
+| 2-+ | 6 | 1.563152 | 1 | Yes |
+| 2++ | 9 | 1.321687 | 3 | Yes |
+| 3-+ | 2 | 1.790141 | 0 | No |
+| 3++ | 1 | 1.819528 | 0 | No |
+| 4-+ | 2 | 1.790141 | 0 | No |
+| 4++ | 4 | 1.548676 | 1 | Yes |
+
+The five elastic-window blocks are 0-+, 0++, 2-+, 2++, and 4++. The five multiparticle-first blocks are 1-+, 1++, 3-+, 3++, and 4-+. This classification says only whether a two-body channel is kinematically on shell below the first omitted three-body threshold. It does not assume that every pair above the threshold has an allowed 2-to-3 transition; those channels are determined by a separate blockwise selection-rule calculation.
 
 The current radial solver enforces the two-body energy ceiling and refuses to report a two-body-only result above it. Closed two-body channels can still be retained below this ceiling through their evanescent radial components. This is why the NBS energy window is defined below the first omitted three-body threshold, not above every two-body threshold.
 
@@ -87,6 +106,19 @@ Method references:
 - Coupled-channel HAL-QCD method and NBS wavefunctions: [Phys. Rev. D 109, 074506 (2024)](https://doi.org/10.1103/PhysRevD.109.074506).
 - SU(2) dark-glueball potential comparison used for the existing \(0^{++}\) anchor: [Chinese Physics C 48 (2024) 083108](https://doi.org/10.1088/1674-1137/ad4e24).
 
+## 3.1 Published ground-state scalar lattice anchor
+
+The Test 8 notebook now re-solves the published SU(2) lattice-fitted Gaussian potential for the single G_0++ + G_0++ elastic channel using the maintained radial S-matrix engine. The fit is
+
+V_G(r) = Z1 Lambda_D exp[-(m_g r)^2/8] + Z2 Lambda_D exp[-(m_g r)^2/2],
+with (Z1,Z2)=(12.46,-40.0) and m_g/Lambda_D=6.35.
+
+Chu et al. report fit statistical errors 0.35 and 4.3 for Z1 and Z2, respectively. The notebook checks the near-threshold phase cross-section against the published 3.716 +/- 0.052 Lambda_D^-2 result and verifies S-matrix unitarity over 1–17,500 km/s.
+
+This is a source-grounded one-channel scattering anchor derived from the published lattice NBS fit. The raw Euclidean correlators and residue-normalised multi-energy NBS functions are not supplied by the fit table/figure, so this calculation does not pass the ten-block raw-NBS archive gate and does not fill mixed or excited-state matrix elements.
+
+Reference: Chu et al., Chinese Physics C 48 (2024) 083108, DOI 10.1088/1674-1137/ad4e24.
+
 ## 4. Drive input contract
 
 The Colab notebook creates:
@@ -106,7 +138,7 @@ Each block file is named \`DQG13_A31_HALQCD_NBS_J{J}_P{p|m}_C{p|m}.npz\` and con
 | \`reduced_radial_nbs_wavefunctions\` | \`(n_energy, n_channel, n_r)\` | Residue-normalised reduced-radial NBS functions |
 | \`metadata_json\` | scalar JSON string | Source, lattice and channel-order declarations |
 
-At least \(n_{\rm channel}+1\) linearly independent energy levels are required by the current overdetermined extraction. For this first implementation, all supplied levels must lie above every channel threshold in their block. The metadata must declare:
+At least \(n_{\rm channel}+1\) linearly independent energy levels are required by the current overdetermined extraction. For a block with a two-body-only open window, supplied NBS levels must lie above the lowest two-body threshold in the block and below the first omitted three-body threshold. They do not need to exceed every channel threshold: closed channels remain in the basis as evanescent components. At least n_channel+1 increasing, linearly independent energy levels are required by the current overdetermined extraction. The metadata must declare:
 
 - \`input_kind = A31_HALQCD_REDUCED_RADIAL_NBS\`;
 - \`normalisation_status = SINGLE_PARTICLE_RESIDUES_REMOVED\`;
@@ -153,12 +185,13 @@ This projection must be completed before the coupled-channel outputs can be trea
 
 The current implementation closes the **basis construction and numerical scattering engine preflight**, not the external lattice calculation. Full physical closure proceeds in this order:
 
-1. provide the ten block-resolved NBS correlation/wavefunction archives;
-2. check energy-independent potential extraction and its stability;
+1. provide the five block-resolved NBS archives with a two-body-only open window;
+2. resolve JPC-allowed three-body channels for the five multiparticle-first blocks, then provide their correlator and transition-amplitude inputs;
+3. check energy-independent potential extraction and its stability;
 3. extend the \(L=0\) calculation to required higher partial waves and tensor-induced mixing;
-4. validate the infinite-volume scattering solution against finite-volume energy levels where available;
-5. project the full spin-resolved \(S\)-matrices into differential transition amplitudes;
-6. validate collision invariants, detailed balance, and velocity-domain convergence;
-7. connect the collision hierarchy to the Jordan-frame metric source and complete mode-time evolution.
+5. validate the infinite-volume scattering solution against finite-volume energy levels where available;
+6. project the full spin-resolved \(S\)-matrices into differential transition amplitudes;
+7. validate collision invariants, detailed balance, and velocity-domain convergence;
+8. connect the collision hierarchy to the Jordan-frame metric source and complete mode-time evolution.
 
 The existing ground-state \(0^{++}+0^{++}\) lattice result is retained as a physical anchor for that one channel. It does not determine the mixed or excited-state interactions. No values are invented for those matrix elements.
