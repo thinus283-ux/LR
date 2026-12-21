@@ -88,6 +88,8 @@ The initial (L=0) basis covers all 21 unordered species pairs as 39 spin-coupled
 
 The notebook writes the exact ten-block input specification to Drive and processes any supplied lattice-derived NBS blocks. Synthetic matrices are used only as numerical controls; they are never accepted as physical amplitudes. The physical six-state amplitude set remains dependent on the corresponding SU(2)D lattice/NBS inputs and stability studies. Full collision-kernel projection follows after the block (S)-matrices are matched.
 
+**Recorded Colab run (2026-12-21):** the 21-pair, 39-channel, ten-block basis passed; all ten synthetic unitarity controls passed with maximum residual `6.676124522959109e-16`; and the free radial propagator passed with maximum `|S-I| = 1.1334983971081962e-11`. The run found 0/10 physical NBS block archives, so the result is a successful software preflight while physical coupled-channel amplitudes remain pending. The machine-readable record is `source_archive/DQG13_A31_COUPLED_CHANNEL_TEST8_RESULT_2026-12-21.json`.
+
 
 ### Multiparticle scattering boundary
 
