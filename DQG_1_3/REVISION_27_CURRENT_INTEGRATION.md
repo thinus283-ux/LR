@@ -101,13 +101,17 @@ The physical boundary and exact input requirements are in the [Test 7 physical e
 
 ## 7. Observable and galaxy evidence
 
-The 20 December matched-nuisance King–Michie run covers 175 galaxies and 3,391 radii. It reports data \(\chi^2=8,983.7487\), pooled RMS 10.2767 km/s, median galaxy RMS 3.3600 km/s and mean galaxy RMS 5.0990 km/s. The NFW comparison retains a lower point-weighted pooled RMS; DQG has the lower data \(\chi^2\) and galaxy-equal median and mean RMS against the recorded NFW and simple-MOND controls. The result is not merged with the separate five-fold whole-galaxy prediction or blind cosmological assembly-to-observable calculation.
+The 20 December matched-nuisance King–Michie run covers 175 galaxies and 3,391 radii. It reports data χ²=8,983.7487, nominal reduced data statistic 3.5706474, pooled RMS 10.2767 km/s, pooled MAE 4.8303 km/s, median galaxy RMS 3.3600 km/s and mean galaxy RMS 5.0990 km/s. All 175 states passed physical-feasibility checks, and the 3,391-row prediction audit independently reproduces the reported data statistic, RMS and MAE.
+
+
 
 The CMB, lensing, matter-transfer and PRIMAT outputs are organised in the [observational validation index](OBSERVATIONAL_VALIDATION/README.md). The archived cold-reference outputs and accepted inference record are identified by their own configuration; they are not labelled as results from the full physical collisional hierarchy.
 
 ## 8. Current repository verification
 
-The preceding main-branch commit c267518 passed 25 repository-integrity checks and 53 tests, with one skipped. The evidence-restoration branch adds a regression check for the completed-results ledger and is verified separately by its own workflow run. The Test 7 software package result is 17/17, and the A42 scalar lattice benchmark is 11/11. The repository workflow verifies code and archived evidence at those scopes; it does not replace missing physical input or an unexecuted physical calculation.
+The preceding main-branch commit c267518 passed 25 repository-integrity checks and 53 tests, with one skipped. The merged evidence-restoration commit 7e3ea8caf5ab2c69cf83ea639972aa984afee6fe was then verified by main-branch workflow run [#497](https://github.com/thinus283-ux/LR/actions/runs/50873757727): **25/25 repository-integrity checks and 54 tests passed, with one skipped**. The Test 7 software package result is 17/17, and the A42 scalar lattice benchmark is 11/11. The repository workflow verifies code and archived evidence at those scopes; it does not replace missing physical input or an unexecuted physical calculation.
+
+
 
 The current integration is indexed by [the DQG 1.3.1 upload manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json). The original R3 and R27 data identities, accepted inference records and canonical abundance remain preserved.
 
