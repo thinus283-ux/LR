@@ -104,7 +104,7 @@ The recorded R27 transport archive SHA-256 is **707919e8724a3cdcd943082f67c4dbff
 | Test | Completed result |
 |---|---|
 | Bridge preflight | Canonical abundance, six-state ordering, common-scale masses and background quantities checked. |
-| **R3 v1 portable replay** | **11/11 checks passed**; the replay log records zero failed checks and an occupation-array shape of (419, 6, 2400). |
+| **R3 v1 portable replay** | **11/11 checks passed**; the replay log lists all 11 validation checks as passed and records an occupation-array shape of (419, 6, 2400). |
 | **R3 v2 portable replay** | **16/16 checks passed**; late comoving number and entropy residuals 6.66e-16 and 5.55e-16. |
 | **R3 v3 portable replay** | **16/16 checks passed**; projected number and energy residuals 4.88e-15 and 7.67e-16. |
 | **Test 3** | R3 execution-source and registry integrity: **5 checks passed**. |
