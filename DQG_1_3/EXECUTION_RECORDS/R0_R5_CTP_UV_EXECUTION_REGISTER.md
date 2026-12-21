@@ -60,7 +60,7 @@ The R0 finite-band calculations, six-state R3 source records, accepted inference
 
 ## Closure interpretation
 
-The R0–R5 chain is integrated as one physical sequence. The execution register links the primordial source, SU(2)D confinement, A44 chemistry, six-state kinetic evolution, cosmological perturbations, halo dynamics and galaxy observables through the same action, metric and summed stress-energy. Finite-band CTP, A44 moment, accepted inference, R27 transport, halo and SPARC results are indexed alongside the corresponding higher-resolution equations and numerical interfaces.
+The R0–R5 chain is integrated as one physical sequence. The execution register links the primordial source, SU(2)D confinement, A44 chemistry, six-state kinetic evolution, cosmological perturbations, halo dynamics and galaxy observables through the same action, metric and summed stress-energy. Finite-band CTP, A44 moment, accepted inference, R27 transport, halo and SPARC results are indexed alongside the corresponding higher-resolution equations and numerical interfaces. The embedded Test 7 physical-kinetics software regression passed 17/17 tests; the full physical interacting hierarchy remains separately gated by its validated channel inputs and end-to-end mode-time execution.
 
 
 
