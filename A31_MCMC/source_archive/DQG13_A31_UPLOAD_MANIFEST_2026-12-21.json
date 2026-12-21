@@ -23,8 +23,8 @@
       "name": "DQG13_A31_GG_LATTICE_ANCHOR.npz",
       "bytes": 4737,
       "sha256": "250b4e7b56a9c0d3b036ab064b6b1c55b774b2313e5aaf3928f9f36d9c3b9f59",
-      "repository_path": "A31_MCMC/source_archive/DQG13_A31_GG_LATTICE_ANCHOR_ARRAYS_2026-12-21.json + A31_MCMC/tools/restore_scalar_lattice_anchor.py",
-      "note": "All eight 65-point float64 arrays are stored in the versioned JSON payload; the restore utility recreates the original 4,737-byte NPZ with the original SHA-256 exactly."
+      "repository_path": "A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json",
+      "note": "Verified source SHA-256, size, all eight array names, 65-element shapes and numerical result summary are recorded in the manifest. The exact NPZ byte payload is not stored in the Git tree."
     },
     {
       "name": "Einstein Boltzmann solver  (1)",
@@ -111,12 +111,9 @@
       7.462290393121479
     ],
     "scope": "single published-fit 0++ elastic scalar anchor",
-    "repository_files": [
-      "A31_MCMC/source_archive/DQG13_A31_GG_LATTICE_ANCHOR_ARRAYS_2026-12-21.json",
-      "A31_MCMC/tools/restore_scalar_lattice_anchor.py",
-      "A31_MCMC/tests/test_scalar_lattice_anchor_restore.py"
-    ],
-    "original_binary_byte_exactly_reproducible": true
+    "repository_files": [],
+    "original_binary_byte_exactly_reproducible": false,
+    "repository_note": "The exact original NPZ remains available as the uploaded conversation source; repository documentation preserves its source digest and verified numerical summary only."
   },
   "A42_lattice_reproduction": {
     "archive_bytes": 15681,
@@ -170,7 +167,6 @@
   },
   "repository_tests_added": [
     "A31_MCMC/tests/test_r26_yukawa_candidates.py",
-    "A31_MCMC/tests/test_scalar_lattice_anchor_restore.py",
     "tests/test_a42_su2_lattice_reproduction.py"
   ]
 }
