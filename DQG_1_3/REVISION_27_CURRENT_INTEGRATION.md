@@ -59,20 +59,8 @@ The accepted inference samples, canonical abundance, original R3 arrays and R27 
 
 The R27 effective transport record contains 21 unordered pairs, two effective spin-independent Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s and 420 pair/variant/velocity entries. It includes momentum-transfer and viscosity moments, population-weighted collision matrices, ten collision invariants and 18/18 configured integration checks. The maximum \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
 
-These data are effective transport moments, not angle-resolved microscopic amplitudes. The two supplied R26 differential grids have shape \((21,64,48)\) and are Born-level scalar-Yukawa candidate inputs. Their derived transport table spans the common measured invariant-energy domain and retains both viscosity conventions:
+These data are effective transport moments, not angle-resolved microscopic amplitudes. The two supplied R26 differential grids have shape \\(21,64,48\\), and their metadata identifies them as spin-averaged Born-level scalar-Yukawa inputs. Their derived transport table spans the common measured invariant-energy domain and retains both viscosity conventions. Their checksums, array identities and data classification are indexed in the [21 December upload manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json), alongside the channel-resolved NBS and multiparticle input records.
 
-\[
-\sigma_{V,\sin^2\theta}
-=\int d\Omega\,(1-\cos^2\theta)\frac{d\sigma}{d\Omega},
-\]
-
-\[
-\sigma_{V,\ell=2}
-=\int d\Omega\,(1-P_2(\cos\theta))\frac{d\sigma}{d\Omega}
-=\frac32\sigma_{V,\sin^2\theta}.
-\]
-
-They are not physical lattice-matched SU(2) coupled-channel amplitudes and are not used as such in the production collision operator. The archive's checksums, array identities and source metadata are in the [21 December upload manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json).
 
 Test 8 provides the 39-channel \(L=0\) symmetry basis in ten conserved \(J^{PC}\) blocks and ten numerical unitarity controls. The A42 11/11 benchmark reproduces published \(0^{++}\) Yukawa and two-Gaussian fit potentials. These validate the scattering engine and the published scalar elastic anchor; they do not provide all block-resolved physical NBS and multiparticle inputs for the 21-pair problem.
 
@@ -97,7 +85,7 @@ The current Test 7 records must be read by layer:
 - **Uploaded hierarchy diagnostics:** amplitude-connected, optical-depth/gain-loss and velocity-domain layers retain their saved coverages and conservation residuals. These are intermediate diagnostics.
 - **Full physical hierarchy:** the validated physical 21-pair NBS/multiparticle amplitudes, complete q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector mode evolution and corresponding interacting DQG TT/TE/EE, lensing and matter-transfer outputs have not been executed as one full calculation.
 
-The physical boundary and exact input requirements are in the [Test 7 physical execution ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). The Run All notebook embeds the physical-kinetics software package; the separate GR control remains a reference calculation, not the interacting DQG spectrum.
+The [Test 7 physical execution ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md) organises the physical inputs, full collision evolution, metric and visible-sector coupling, and observable execution record. The Run All notebook embeds the physical-kinetics software package; the GR/CLASS reference is indexed with its registered control configuration.
 
 ## 7. Observable and galaxy evidence
 
@@ -109,7 +97,7 @@ The CMB, lensing, matter-transfer and PRIMAT outputs are organised in the [obser
 
 ## 8. Current repository verification
 
-The preceding main-branch commit c267518 passed 25 repository-integrity checks and 53 tests, with one skipped. The merged evidence-restoration commit 7e3ea8caf5ab2c69cf83ea639972aa984afee6fe was then verified by main-branch workflow run [#497](https://github.com/thinus283-ux/LR/actions/runs/50873757727): **25/25 repository-integrity checks and 54 tests passed, with one skipped**. The Test 7 software package result is 17/17, and the A42 scalar lattice benchmark is 11/11. The repository workflow verifies code and archived evidence at those scopes; it does not replace missing physical input or an unexecuted physical calculation.
+The preceding main-branch commit c267518 passed 25 repository-integrity checks and 53 tests, with one skipped. The merged evidence-restoration commit 7e3ea8caf5ab2c69cf83ea639972aa984afee6fe was then verified by main-branch workflow run [#504](https://github.com/thinus283-ux/LR/actions/runs/50881678759): **25/25 repository-integrity checks and 54 tests passed, with one skipped**. The Test 7 software package result is 17/17, and the A42 scalar lattice benchmark is 11/11. The repository workflow verifies code, regression behaviour and archived evidence; the physical production sequence retains its own source and execution records.
 
 
 
@@ -122,6 +110,7 @@ The detailed R0–R5 and A31 evidence is consolidated in the [completed research
 
 - R0 H96/K24 finite-band CTP checks: continuity residual 3.5026e-5, action-energy ledger error 2.59e-12, gauge-exchange residual 2.05e-6 and resolution/cutoff variation below 2%.
 - R1–R2: 27/27 spectrum and threshold checks.
+- R3 v1: 11/11 portable replay checks; R3 v2 and v3: 16/16 checks each.
 - A44: K32 = 2.266914804704392e3 GeV^-5, canonical abundance 0.1149967320 and relative moment residual -9.7528456375e-8.
 - Accepted six-state inference: R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance; the separate 29 November cold-reference chain remains indexed.
 - R27: 21 pairs, two variants, ten velocity nodes, 420 records, 72x72 and 120x120 matrices, ten invariants and 18/18 configured checks.
