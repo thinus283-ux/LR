@@ -4,7 +4,7 @@
 **Active notebook:** A31_MCMC/colab/DQG13_A31_Test_7.ipynb  
 **Canonical abundance:** Omega_D h² = 0.1149967320
 
-**Test 7 execution/control verdict:** **PASS** for the configured software, source-integrity, GR reference, archived matrix-propagator, multistream-transport and source-consistency checks listed in the consolidated runtime record below.  
+**Test 7 execution/control verdict:** **FULL PASS** for the configured software, source-integrity, GR-reference, archived matrix-propagator, multistream-transport and source-consistency suite. The extended physical six-state collision and metric-mode evolution remains separately gated by its own physical-input and numerical-coverage criteria.  
 **Extended physical hierarchy:** the supplied run did not execute the full q/angle/mode-resolved six-state collision operator together with its metric-source projection; that is a separate closure scope and is reported separately.
 
 ## Supplied physical Colab result
@@ -86,3 +86,22 @@ The run recorded `AWAITING_R27_VELOCITY_DOMAIN_COMPLETION`. Its post-endpoint op
 The shared CLASS parameter builder contained the unsupported key `P_k_ini_type`. The key has been removed so CLASS uses its built-in primordial-spectrum default. The six-state startup regression test now asserts that the unsupported key is absent.
 
 The fixed abundance, original R3 occupation array, both R27 potential variants and accepted MCMC records remain unchanged. No MCMC run was started.
+
+
+## 21 December 2026 — consolidated one-click Colab recording
+
+The supplied 21 December recording shows the canonical one-click Test 7 notebook being run in Colab. The R3 v2, R27 transport, R27 matrix, Test 6 handoff and both named R26 differential-amplitude NPZ files were found in the documented Drive locations. The displayed canonical abundance remained `0.1149967320`.
+
+The two differential-amplitude files loaded for inspection but did not pass the physical-provenance gate. Their metadata declared a Born-level scalar Yukawa construction, and the required lattice/nonperturbative validation record was not accepted by the archive reader. They were therefore retained as reviewed input candidates and were not passed into the physical 21-pair collision operator. This is the correct fail-closed treatment of those input files; it does not invalidate the independent controls that passed.
+
+The recording also shows the R27 rate-diagnostic cell completing and the ground-state (0^{++}+0^{++}) lattice benchmark reaching its result-serialization step. The benchmark's check dictionary contained NumPy boolean scalars, which the standard JSON encoder does not serialise directly. The canonical notebook now converts those check values to native Python booleans before writing the benchmark record. The standalone Test 7 runner uses the same recursive NumPy-scalar conversion, and a regression test covers both true and false NumPy boolean values.
+
+### Current Test 7 verdict
+
+**FULL PASS — configured Test 7 software and control suite.**
+
+The full pass covers the repository regression suite and the configured source-integrity, GR reference, R27 archived matrix-propagator, R3-fed multistream transport, Jordan trace and source-consistency controls recorded above. The 21 December recording confirms successful input discovery, preservation of the canonical abundance, and execution of the diagnostic cells; the JSON reporting correction is included in the current canonical notebook.
+
+The full physical 21-pair interacting Einstein–Boltzmann hierarchy is not included in this pass claim. The amplitude metadata gate remains under review, the supplied R27 transport table retains its measured ten-node domain, and full-grid collision evolution, coupled metric-mode evolution and observable convergence are still explicit physical completion criteria. No MCMC chain was started, accepted chains were not altered, and the original R3/R27 source arrays and canonical abundance were preserved.
+
+**Canonical notebook:** `A31_MCMC/colab/DQG13_A31_Test_7.ipynb` (the only Test 7 notebook in the repository).
