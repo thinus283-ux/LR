@@ -104,6 +104,8 @@ The recorded R27 transport archive SHA-256 is **707919e8724a3cdcd943082f67c4dbff
 | Test | Completed result |
 |---|---|
 | Bridge preflight | Canonical abundance, six-state ordering, common-scale masses and background quantities checked. |
+| **R3 v2 portable replay** | **16/16 checks passed**; late comoving number and entropy residuals 6.66e-16 and 5.55e-16. |
+| **R3 v3 portable replay** | **16/16 checks passed**; projected number and energy residuals 4.88e-15 and 7.67e-16. |
 | **Test 3** | R3 execution-source and registry integrity: **5 checks passed**. |
 | **Test 4** | R27 transport inputs, pair coverage and matrix metadata: **9 checks passed**. |
 | **Test 5** | Six-state R3 background moments and aggregate source: recorded background preflight passed. |
@@ -139,10 +141,13 @@ The 20 December 2026 DQG 1.3.1 King–Michie run covered **175 galaxies and 3,39
 
 | Metric | Revision 27 DQG | DQG 1.3.1 current result |
 |---|---:|---:|
-| Data \(\chi^2\) | 10,196.50 | **8,983.7487** |
+| Data χ² | 10,196.50 | **8,983.7487** |
+| Nominal reduced data statistic | 4.0527 | **3.5706** |
 | Pooled RMS (km/s) | 11.428 | **10.2767** |
 | Median galaxy RMS (km/s) | 3.438 | **3.3600** |
 | Mean galaxy RMS (km/s) | 5.633 | **5.0990** |
+
+The 3,391-row current-run audit also records pooled MAE **4.8302565 km/s**. This MAE is included in the current machine-readable run and is not imputed for the archived Revision 27 comparison.
 
 The current result improves the Revision 27 DQG score by 11.89% in data \(\chi^2\), 10.07% in pooled RMS, 2.27% in median galaxy RMS and 9.48% in mean galaxy RMS. The nominal degrees of freedom are 2,516: 3,391 measured radii minus five effective fitted quantities for each of 175 galaxies.
 
