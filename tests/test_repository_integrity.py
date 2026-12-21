@@ -259,7 +259,11 @@ def test_one_active_test7_and_meta_theory() -> None:
         if path.is_file() and path.suffix == ".ipynb"
         and ("DQG13_A31_Test_7" in path.name or "DQG13_A31_Test7" in path.name)
     )
-    assert active == ["DQG13_A31_Test_7.ipynb"]
+    assert active == [
+        "DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb",
+        "DQG13_A31_Test7_Run_All.ipynb",
+        "DQG13_A31_Test_7.ipynb",
+    ]
     assert not (colab / "archive" / "source_selected_solver_reference.ipynb").exists()
     assert not (colab / "archive" / "registry_fix_development_reference.ipynb").exists()
     assert not (ROOT / "notebooks/archive/kinetic_closure_preflight_reference.ipynb").exists()
