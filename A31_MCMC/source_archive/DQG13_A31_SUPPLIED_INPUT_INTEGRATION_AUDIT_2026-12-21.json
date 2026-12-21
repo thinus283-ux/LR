@@ -1,0 +1,129 @@
+{
+  "title": "DQG 1.3.1 A31 supplied-input integration audit",
+  "date": "2026-12-21",
+  "abundance": {
+    "Omega_D_h2": 0.114996732,
+    "origin": "DQG 1.2 source-fed A44 six-species effective kinetic solution",
+    "current_A44_K32_GeV_minus5": 2266.914804704392,
+    "BDF_Radau_agreement": 9.9e-10,
+    "R3_Omega_i_sums_used": false
+  },
+  "R3_inputs": [
+    {
+      "file": "DQG13_R3_A31_six_species_f_q_a.npz",
+      "bytes": 41517694,
+      "sha256": "fd7939bc979bc06b2ceb220196cd7fc49eb8a7f441648405263e4fef8f440cba",
+      "shape_f_grid": [
+        419,
+        6,
+        2400
+      ],
+      "recorded_K32_GeV_minus5": 12166.635105,
+      "common_scale_R26_over_R3": 1.094666398210613
+    },
+    {
+      "file": "DQG13_R3_v2_six_species_f_q_a.npz",
+      "bytes": 44163006,
+      "sha256": "943bdf0524f57fc9ba242043dcbfbf84868daa899684e82609fab1a164e01b96",
+      "shape_f_grid": [
+        459,
+        6,
+        2401
+      ],
+      "recorded_K32_GeV_minus5": 12166.635105,
+      "common_scale_R26_over_R3": 1.094666398210613
+    },
+    {
+      "file": "DQG13_R3_v3_moment_projected_f_q_a.npz",
+      "bytes": 88746281,
+      "sha256": "bb641dd8f160d2288bcd143e5eea04ad055a6a77501e9acde89e1e04e1e6f9a8",
+      "shape_f_grid": [
+        2099,
+        6,
+        1201
+      ],
+      "recorded_K32_GeV_minus5": 12166.635105,
+      "common_scale_R26_over_R3": 1.094666398210613
+    }
+  ],
+  "differential_amplitude_inputs": {
+    "classification": "spin-averaged Born-level scalar Yukawa differential amplitude tables",
+    "physical_lattice_matched": false,
+    "pair_count": 21,
+    "energy_nodes": 64,
+    "angle_nodes": 48,
+    "files": [
+      {
+        "name": "DQG_R26_2021_Yukawa_differential_amplitudes.npz",
+        "bytes": 452335,
+        "sha256": "ebe273c54cd86e02f485d09c22279b6ab3c8f0e363d743125a1e8c50b63db375"
+      },
+      {
+        "name": "DQG_R26_2024_Yukawa_differential_amplitudes.npz",
+        "bytes": 452674,
+        "sha256": "0cc4bf548ebbc7b1f88a111a683e136ed9a3d49e6d9a05a5af6500c6fed7f3e2"
+      }
+    ],
+    "derived_transport": {
+      "file": "DQG13_A31_BORN_AMPLITUDE_DERIVED_TRANSPORT_2026-12-21.npz",
+      "bytes": 192910,
+      "sha256": "42affb4f099e67f050fde697134ca77f98a4db4aedb664c84b1b18dd6f744d7b",
+      "velocity_nodes": 192,
+      "velocity_domain_km_s": [
+        1,
+        299479.3232799128
+      ],
+      "sigma_V_legendre_equals_1_5_times_sin2": true
+    }
+  },
+  "collision_matrix_input": {
+    "file": "collision_matrices688.npz",
+    "bytes": 84032,
+    "sha256": "1d6c1d83296bdf854498500cd6d8133f4c2574757fa20419501b94b8693c8a37",
+    "shapes": {
+      "6_0": [
+        72,
+        72
+      ],
+      "6_2": [
+        72,
+        72
+      ],
+      "10_0": [
+        120,
+        120
+      ]
+    },
+    "classification": "Apex 6.89 post-chemistry elastic-matrix reference; not the current R27 A31 collision archive"
+  },
+  "physical_scattering": {
+    "basis": "39 L=0 channels in 10 JPC blocks",
+    "physical_NBS_archives_present": 0,
+    "physical_NBS_archives_required": 10,
+    "two_body_blocks_required": [
+      "0-+",
+      "0++",
+      "2-+",
+      "2++",
+      "4++"
+    ],
+    "multiparticle_first_blocks": [
+      "1-+",
+      "1++",
+      "3-+",
+      "3++",
+      "4-+"
+    ]
+  },
+  "R4_R5": {
+    "GR_CLASS_control": "PASS in recorded Test 7 scope",
+    "full_physical_collision_metric_hierarchy": "not executed",
+    "source_selected_transfer_functions": "not supplied",
+    "physical_transfer_seeded_live_baryon_halos": "not executed"
+  },
+  "preservation": {
+    "canonical_abundance_changed": false,
+    "original_R3_arrays_modified": false,
+    "accepted_MCMC_modified": false
+  }
+}
