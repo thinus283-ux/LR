@@ -1,0 +1,10 @@
+{
+  "status": "PASS_GR_EINSTEIN_BOLTZMANN_CONTROL",
+  "class_version": "3.4.5.0",
+  "canonical_Omega_D_h2": 0.114996732,
+  "control_scope": "flat-GR reference cosmology with the fixed dark density represented as standard CDM",
+  "lmax": 1200,
+  "P_k_max_Mpc_inv": 2.0,
+  "interaction_scope": "GR reference only; not the interacting DQG hierarchy",
+  "full_DQG_collision_hierarchy_executed": false
+}
