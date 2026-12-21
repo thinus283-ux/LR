@@ -62,3 +62,15 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 - Recorded R0 as closed at the H96/K24 finite-band Hartree/quadratic-gauge CTP truncation; the full frequency-dependent non-Abelian matrix CTP/2PI solution is not relabelled as executed.
 - Preserved the single canonical abundance `Omega_D h² = 0.1149967320`, original R3 arrays, accepted inference chains, R27 transport record and R5 halo/galaxy results.
 - No new CTP matrix solver, full-q R3 projection, Test 7 physical hierarchy, CMB spectrum or MCMC chain was executed by this derivation update.
+
+
+## 21 December 2026 — unified theory and notation
+
+- Reorganised the canonical theory narrative so the parent action, Jordan-frame metric equation, six-state source, A44 chemistry, CTP/2PI dynamics, Einstein–Boltzmann hierarchy, nonlinear multistream evolution and observable outputs read as one continuous physical system.
+- Added the explicit metric variation using \(\mathcal F=\frac{M_{\rm Pl}^2}{2}F(R)+\zeta X\), with the \(\zeta RX\) term counted exactly once, and stated the associated scalar trace equation.
+- Unified the Quantum Thread definition across the theory chapters as \(\chi^R_{\rm DQG}=[\mathcal K^R_{\rm parent}-\Pi^R_{\rm CTP}]^{-1}_{\rm ret}\), distinguishing matter stress response from metric susceptibility.
+- Consolidated the half-pipe description into the orbital equations for static and time-dependent gravitational potentials and the multistream velocity-dispersion stress.
+- Reorganised the A31, R0–R5 and Test 7 guides around one six-state registry, one canonical abundance and explicit distinctions between software validation, archived controls and physical execution.
+- Added automated theory-coherence tests for the shared action, common retarded response operator, canonical abundance and unified narrative.
+- Preserved the accepted MCMC samples, canonical abundance, original R3 arrays and original R27 source records.
+- The documentation pass does not claim a new physical 21-pair Einstein–Boltzmann run or new CMB/transfer observables.
