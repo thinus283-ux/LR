@@ -110,3 +110,20 @@ The CMB, lensing, matter-transfer and PRIMAT outputs are organised in the [obser
 The merged main branch passed 25 repository-integrity checks and 48 tests, with one skipped. The Test 7 software package result is 17/17, and the A42 scalar lattice benchmark is 11/11. The repository workflow verifies code and archived evidence at those scopes; it does not replace missing physical input or an unexecuted physical calculation.
 
 The current integration is indexed by [the DQG 1.3.1 upload manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json). The original R3 and R27 data identities, accepted inference records and canonical abundance remain preserved.
+
+
+## 9. Restored completed-results index
+
+The detailed R0–R5 and A31 evidence is consolidated in the [completed research and numerical evidence ledger](COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md). The restored record includes:
+
+- R0 H96/K24 finite-band CTP checks: continuity residual 3.5026e-5, action-energy ledger error 2.59e-12, gauge-exchange residual 2.05e-6 and resolution/cutoff variation below 2%.
+- R1–R2: 27/27 spectrum and threshold checks.
+- A44: K32 = 2.266914804704392e3 GeV^-5, canonical abundance 0.1149967320 and relative moment residual -9.7528456375e-8.
+- Accepted six-state inference: R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance; the separate 29 November cold-reference chain remains indexed.
+- R27: 21 pairs, two variants, ten velocity nodes, 420 records, 72x72 and 120x120 matrices, ten invariants and 18/18 configured checks.
+- Test 3: 5 checks; Test 4: 9 checks; Test 6: 23/23; Test 7 embedded package: 17/17; A42 scalar-lattice benchmark: 11/11.
+- Test 8: 39 coupled channels in ten JPC blocks, ten numerical unitarity controls and a passing free radial propagator.
+- R4 reference outputs: 2,501 CMB/lensing multipoles, 240 matter-transfer samples and PRIMAT values.
+- R5 SPARC-175: 175 galaxies, 3,391 radii, chi-square 8,983.7487 and pooled RMS 10.2767 km/s, with the NFW and MOND comparator statistics retained alongside them.
+
+The ledger supplies the detailed residuals, checksums, result files and reproducibility links. These records keep completed calculations easy to locate without changing the single theory narrative or relabelling a software-control pass as a different physical calculation.
