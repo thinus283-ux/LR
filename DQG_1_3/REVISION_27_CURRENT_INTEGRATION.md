@@ -107,7 +107,7 @@ The CMB, lensing, matter-transfer and PRIMAT outputs are organised in the [obser
 
 ## 8. Current repository verification
 
-The merged main branch passed 25 repository-integrity checks and 48 tests, with one skipped. The Test 7 software package result is 17/17, and the A42 scalar lattice benchmark is 11/11. The repository workflow verifies code and archived evidence at those scopes; it does not replace missing physical input or an unexecuted physical calculation.
+The preceding main-branch commit c267518 passed 25 repository-integrity checks and 53 tests, with one skipped. The evidence-restoration branch adds a regression check for the completed-results ledger and is verified separately by its own workflow run. The Test 7 software package result is 17/17, and the A42 scalar lattice benchmark is 11/11. The repository workflow verifies code and archived evidence at those scopes; it does not replace missing physical input or an unexecuted physical calculation.
 
 The current integration is indexed by [the DQG 1.3.1 upload manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json). The original R3 and R27 data identities, accepted inference records and canonical abundance remain preserved.
 
