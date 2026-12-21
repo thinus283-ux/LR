@@ -83,3 +83,24 @@ def test_nonminimal_higgs_curvature_response_is_counted_once():
     assert r"\mathcal O_{\mu\nu}=T_{\mu\nu}" in ctp
     assert "single-counting convention" in ctp
     assert "contact contribution is not repeated" in ctp
+
+
+def test_completed_research_evidence_register_is_preserved():
+    evidence_path = ROOT / "DQG_1_3/COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md"
+    assert evidence_path.exists()
+    evidence = read(evidence_path)
+    for required in [
+        "0.1149967320",
+        "2.266914804704392",
+        "27/27 spectrum/threshold checks",
+        "18/18 configured integration checks passed",
+        "23/23 checks passed",
+        "17/17 regression tests",
+        "11/11 checks passed",
+        "0.019160",
+        "0.802656",
+        "8,983.7487",
+        "3.5026",
+    ]:
+        assert required in evidence, required
+    assert "reconstruction" not in evidence.lower()

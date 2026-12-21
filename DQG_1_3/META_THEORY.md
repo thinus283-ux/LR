@@ -447,3 +447,12 @@ The maintained Test 7 notebooks have distinct roles: the source-integrity/contro
 For a readable introduction, start with the [repository overview](../README.md). Use this chapter as the canonical theory narrative, the [CTP/2PI chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md) for the real-time derivation, and the [execution register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md) for the R0–R5 numerical evidence. The [A31 guide](../A31_MCMC/README.md) gives the solver inputs and reproduction instructions.
 
 The earlier Revision 27 dated record is retained as part of the research chronology of this same DQG theory. It is not a separate framework or a different physical model.
+
+
+## 11. Completed research and numerical evidence
+
+The detailed numerical outcomes are recorded in the [completed research and numerical evidence ledger](COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md). It is the evidence companion to this canonical theory chapter and restores the values and pass records that should remain visible next to the unified equations.
+
+The ledger includes the R0 H96/K24 CTP convergence checks; R1–R2 spectrum and threshold checks; the A44 common-rate and abundance result; preserved R3 source-array identities; accepted six-state inference; CMB, lensing, matter-transfer and PRIMAT references; R5 halo quantities; R27 transport checks; Test 3–Test 8 records; quantum/Ward benchmarks; and the SPARC-175 matched-nuisance results. Each result remains identified by its actual numerical scope and its original source record.
+
+The mathematical sequence defined in this chapter remains one connected DQG theory. The evidence ledger preserves completed work without changing the parent action, canonical abundance, accepted inference or numerical source data.
