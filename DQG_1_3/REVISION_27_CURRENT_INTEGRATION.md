@@ -23,7 +23,7 @@ The common parent-boundary vector remains $M_\chi=3.0\times10^{13}\,\mathrm{GeV}
 
 ## 2. Controlling A44 cannibalism result
 
-The current DQG 1.3.1 cosmological record uses one fixed source-fed abundance:
+The current DQG 1.3.1 cosmological record uses one DQG 1.2-derived abundance:
 
 \[
 \boxed{\Omega_D h^2=0.1149967320}
@@ -132,4 +132,21 @@ The current DQG 1.3.1 King–Michie run completed 175 galaxies and 3,391 radii u
 
 The same matched-nuisance scorecard places the current DQG data chi-square and galaxy-equal median/mean RMS below the archived NFW flat-halo-prior and fixed-a0 MOND controls. DQG pooled RMS is below MOND; the NFW pooled RMS remains lower than DQG pooled RMS. Comparator metrics are carried from the published Revision 27 Chapter 9 record, while the current run refreshes the DQG column. See [SPARC execution results](OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md).
 
-All 175 physical checks pass; 169 optimizer calls report successful termination, with six feasible retained states at the iteration limit. The full 3,391-row point prediction audit and every archive SHA-256 check pass. The fixed abundance and accepted inference chains are unchanged.
+All 175 physical checks pass; 169 optimizer calls report successful termination, with six feasible retained states at the iteration limit. The full 3,391-row point prediction audit and every archive SHA-256 check pass. The DQG 1.2-derived abundance and accepted inference chains are unchanged.
+
+
+## 21 December 2026 — A31 source integration and Quantum Thread response
+
+The abundance used by the current DQG 1.3.1 branch is the **DQG 1.2-derived source-fed six-species result**, \(\Omega_D h^2=0.1149967320\). DQG 1.2 Section 10.10 records its origin in the source-fed A44 effective kinetic solution and its BDF/Radau agreement \(9.9\times10^{-10}\). The separate effective-chemistry replay remains a separately identified result. The raw abundance sums recorded in the historical R3 diagnostic arrays are not substituted for the DQG 1.2-derived value.
+
+The current A44 common coefficient is \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\), with relative consistency residual \(-9.7528456375\times10^{-8}\). The supplied v1/v2/v3 q-dependent occupation archives were generated under an earlier recorded coefficient. They remain checksum-preserved; they have not been overwritten or relabelled as output from a fresh run using the current coefficient.
+
+The uploaded R3 mass vectors map to the R26 A31 common-scale ledger through the recorded common factor. The six-state ordering and degeneracies match. The two supplied R26 differential amplitude tables have been integrated over their common measured invariant-energy interval to produce a separate 21-pair transport table. Its source metadata remains Born-level spin-averaged scalar-Yukawa. It is not a physical lattice-matched SU(2) collision operator. The two viscosity weighting conventions are stored separately and linked by their exact \(3/2\) relation.
+
+The uploaded collision_matrices688.npz belongs to the Apex 6.89 post-chemistry elastic-mixture calculation. Its 72×72 and 120×120 arrays do not implement the current R27 variant/velocity-resolved canonical collision-archive schema, so the archive is retained under its own identity.
+
+The [A31 input integration report](DQG_1_3_1_A31_INPUT_INTEGRATION_2026-12-21.md), [machine-readable input audit](../A31_MCMC/source_archive/DQG13_A31_SUPPLIED_INPUT_INTEGRATION_AUDIT_2026-12-21.json) and [reproducible audit/transport builder](../A31_MCMC/tools/audit_supplied_2026_12_21.py) document the exact arrays, hashes, common-scale check, generated transport convention, source provenance and preservation rules.
+
+The [causal gravitational response and Quantum Thread chapter](QUANTUM_THREAD_CAUSAL_RESPONSE.md) states the GR foundation, DQG's CTP-dressed retarded susceptibility, stress-response distinction, diffeomorphism/Ward requirements, causal support and perturbative scope.
+
+The existing Test 7 software/control PASS and Test 8 numerical scattering-engine PASS remain valid within their recorded scopes. The physical NBS/multiparticle input sets, current-K32 q-dependent R3 re-execution, full collision/metric-mode hierarchy, source-selected R4 transfer arrays and physical transfer-seeded live-baryon halo run are distinct numerical products and are not manufactured from the supplied Born-level amplitudes. Accepted MCMC and original source arrays remain unchanged.
