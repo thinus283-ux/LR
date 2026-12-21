@@ -1,8 +1,8 @@
-# DQG 1.3.1 — CTP/2PI derivation and R0–R5 mathematical closure
+# DQG 1.3.1 — CTP/2PI Dynamics and R0–R5 Physical Sequence
 
 **Governing theory:** Dark Quantum Gravity 1.3.1, unified four-dimensional meta-theory  
 **One canonical abundance:** \(\Omega_D h^2=0.1149967320\)  
-**Purpose:** derive the real-time quantum source and response equations from the DQG action, show their kinetic and gravitational handoffs, and state exactly which R0–R5 calculations are closed at their recorded scopes.
+**Purpose:** derive the real-time quantum source and response equations from the one DQG parent action, connect them to the six-state kinetic and gravitational equations, and register the numerical scope of each calculation.
 
 This chapter is part of the same DQG theory. It introduces no new field, metric, gauge sector, matter component or cosmological abundance. It makes explicit the mathematical relationships already used by the primordial, confinement, six-state kinetic, cosmological, halo and galaxy calculations.
 
@@ -616,7 +616,7 @@ R0–R5 form one continuous physical sequence. The register below maps the deriv
 | R0 — primordial source | H96/K24 finite-band scalaron, four-component Higgs Hartree and quadratic-gauge CTP evolution; six finite-band configurations; action-matched stress-energy ledger; recorded Wronskian, Friedmann, exchange, cutoff and resolution checks. | The frequency-dependent non-Abelian Kadanoff–Baym kernel is derived from the same CTP action and supplies the higher-resolution real-time extension of the primordial source calculation. |
 | R1–R2 — confinement, spectrum and chemistry | One pure \(SU(2)_D\) sector; canonical six-state A31 registry; 27/27 recorded spectrum/threshold checks; three-loop common-scale propagation; seven reversible A44 channels; R27 effective-Yukawa transport with 21 pairs, 420 rows and 18/18 configured checks. | Pairwise amplitudes, state-resolved scattering, lattice matching and transport moments use the same six-state registry and gauge-sector interaction definitions. |
 | R3 — distributions and abundance | Preserved six-state source records and array-integrity checks; common \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\); one canonical abundance \(0.1149967320\), reproduced by the six-species moment system with relative consistency residual \(9.75\times10^{-8}\). | The R3 source archive retains the phase-space arrays, original checksums, common-rate input and canonical six-state registry. |
-| R4 — background, perturbations and inference | Accepted inference records; cold-reference CAMB/CLASS spectra and PRIMAT outputs; Test 5 background-source preflight; Test 6 linear kinetic-operator preflight; Test 7 GR and matrix-propagator controls. | Test 7 defines the physical six-state collisional mode-time hierarchy, its metric/visible-sector source projection and the TT/TE/EE, lensing and matter-transfer output sequence. |
+| R4 — background, perturbations and inference | Accepted inference records; cold-reference CAMB/CLASS spectra and PRIMAT outputs; Test 5 background-source preflight; Test 6 linear kinetic-operator preflight (23/23); Test 7 physical-kinetics software regression (17/17) plus GR and matrix-propagator controls. | Test 7 defines the physical six-state collisional mode-time hierarchy, its metric/visible-sector source projection and the TT/TE/EE, lensing and matter-transfer output sequence. The full interacting hierarchy is not yet recorded as executed. |
 | R5 — halo and galaxy observables | Pressure-matched inner equilibrium; Eddington-initialized and live halo runs; recorded boundary/conservation checks; 175-galaxy SPARC population analysis; whole-galaxy out-of-fold predictions; one-halo lensing profiles. | The source-fed assembly, halo and galaxy calculations use the common gravitational potential; their prediction profiles and observational comparison statistics are indexed in the same galaxy-phenomenology record. |
 
 ### 9.1 CTP status
@@ -627,7 +627,7 @@ The CTP/2PI derivation defines the common initial density operator, its correlat
 
 ### 9.2 Cross-scale status
 
-The integrated DQG calculation map connects R0–R5 through one source-fed sequence. The common A44 rate, six-state phase-space data, accepted cosmological inference, cold-reference CMB spectra, Test 7 kinetic hierarchy and halo observables are documented with their source identities and physical handoffs. Each execution record identifies its numerical domain, solver inputs and observable outputs, so the same theory definitions can be followed from primordial evolution through galaxy dynamics.
+The integrated DQG calculation map connects R0–R5 through one source-fed sequence. The common A44 rate, six-state phase-space records, accepted cosmological inference, cold-reference CMB spectra, Test 7 software and diagnostic interfaces, and halo observables are documented with their source identities and numerical handoffs. The physical collisional Test 7 mode-time hierarchy and its DQG observable outputs remain a separate execution stage. Each execution record identifies its numerical domain, solver inputs and outputs, so the same theory definitions can be followed from primordial evolution through galaxy dynamics.
 
 ## 10. Canonical controls and preservation
 

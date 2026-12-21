@@ -1,21 +1,23 @@
-# DQG 1.3.1 — unified four-dimensional theory guide
+# DQG 1.3.1 — unified theory guide
 
-DQG 1.3.1 is the current publication edition of one continuous four-dimensional Jordan-frame theory. DQG 1.3 Revision 27 remains preserved as the preceding public edition, providing a direct publication comparison within the same theory history.
+This directory contains the canonical theory narrative and its supporting mathematical derivations and evidence records. It is one four-dimensional Jordan-frame theory: one parent action, one metric, the Standard Model, one secluded pure \(SU(2)_D\) gauge sector, six state-resolved glueball configurations and one summed dark-sector stress-energy source.
 
-Start with **META_THEORY.md** for the complete theory narrative: the parent action, common Jordan-frame metric, secluded SU(2)D gauge sector, six canonical A31 configurations, summed dark-sector stress-energy, Quantum Thread response, cosmological evolution, nonlinear halo dynamics and galaxy observables.
+Start with [META_THEORY.md](META_THEORY.md). It defines the parent action and metric equation, the six-state distributions, A44 chemistry, the relativistic kinetic and Einstein–Boltzmann evolution, nonlinear multistream halo dynamics, observable connections and the current evidence status.
 
-The [gauge-invariant stress-energy and Quantum Thread chapter](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md) gives the action-derived connection from the renormalised SU(2) trace and A31 composite states to the retarded response of the common metric. The [CTP/2PI and R0–R5 mathematical chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md) gives the real-time derivation and links the physical stages through their conservation identities and execution records.
+The supporting chapters have distinct technical roles within that same theory:
 
-The current single abundance is \(\Omega_D h^2=0.1149967320\). The common A44 coefficient, six-state moment evolution and accepted inference record all use this same canonical value. The complete A31 inputs and source instructions are in **../A31_MCMC/README.md**.
+- [CTP/2PI derivation and R0–R5 equations](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md): real-time quantum dynamics, Keldysh response/noise, 2PI stationarity, Kadanoff–Baym memory equations, stress-energy conservation and cross-scale handoffs.
+- [Gauge stress-energy and Quantum Thread](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md): trace anomaly, composite-state stress-tensor form factors, causal metric response and conditional correlation estimates.
+- [Causal response formulation](QUANTUM_THREAD_CAUSAL_RESPONSE.md): the parent metric operator, CTP matter-response kernel, retarded susceptibility, Ward identities and the domain of linear response.
+- [R0–R5 execution register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md): recorded numerical results and the precise scope of each calculation.
+- [Current theory and execution register](REVISION_27_CURRENT_INTEGRATION.md): current source identities, abundance, MCMC, transport and physical execution record.
 
-Observational results are integrated into the [validation chapter index](OBSERVATIONAL_VALIDATION/README.md), covering SPARC-175 galaxy dynamics, CMB and matter-transfer reference outputs, halo predictions and the Test 7 hierarchy interface.
+The one canonical cosmological abundance is \(\Omega_Dh^2=0.1149967320\). The common A44 coefficient is \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\). The accepted inference record, original R3 arrays and R27 source records remain preserved.
 
-## Test 7 execution/control result: PASS
+## Current execution boundary
 
-The supplied single-run Test 7 workflow completed and passed every executed repository/software, source-integrity, R3/R27 archive, Test 6 handoff (23/23), GR Einstein–Boltzmann reference, archived collision-matrix propagator, multistream-transport and source-consistency check. The post-chemical-source residual was \(2.2987379770592616\times10^{-16}\). The accepted MCMC, original source arrays and canonical abundance were preserved. See the [Test 7 execution and control-validation record](../A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md) for the pinned source identity and complete output summary.
+The Test 7 physical-kinetics software package passed 17/17 regression tests. The configured GR/CLASS and archived matrix-propagation controls are recorded at their own scopes. The full physical 21-pair collision history, bidirectional Jordan-metric/visible-sector mode evolution and interacting DQG observable spectra are not claimed as completed by those software controls. See the [Test 7 physical execution ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md).
 
-The same machine-readable run record retains its separate kinetic-boundary status and records that the full q/angle/mode-resolved interacting hierarchy was not executed by that particular run. The PASS above refers to the Test 7 workflow and all controls that this execution actually ran.
+The A42 11/11 validation is a reproduction of published \(0^{++}\) elastic fit potentials. It does not supply all state-resolved physical amplitudes. The two R26 differential grids remain reproducible scalar-Yukawa candidate inputs, not physical lattice-matched SU(2) amplitudes.
 
-The R0–R5 execution register, Test 7 notebook and source archive provide the numerical record for the integrated theory. The root [reproducibility guide](../REPRODUCIBILITY.md) gives the exact commands and source locations.
-
-All of these components are part of DQG 1.3.1.
+The numbered Revision 27 documents are dated evidence within the history of this same theory. They are not a separate framework. The repository root [README](../README.md) provides the concise overview and reproduction entry point.
