@@ -68,7 +68,7 @@ def test_three_body_threshold_audit_flags_pairs_requiring_inelastic_channels():
     audit = two_body_threshold_audit()
     assert audit["count_below"] == 7
     assert audit["count_at_or_above"] == 14
-    assert audit["two_to_three_channels_required_for_pairs_at_or_above"] is True
+    assert audit["two_to_three_channels_potentially_open_for_pairs_at_or_above"] is True
 
 
 def test_two_body_only_solver_rejects_three_body_open_region():
