@@ -117,7 +117,7 @@ The A42 published-potential benchmark records **11/11 checks passed** for the \\
 | Test 8 engine | 39 channels, ten blocks; ten unitarity controls passed | Coupled-channel numerical engine |
 | A42 scalar benchmark | 11/11 passed | Published 0++ elastic fit potentials |
 | SPARC-175 | 175/175 feasible; point-prediction audit PASS | 175 galaxies and 3,391 radii, matched-nuisance King–Michie fit |
-| Repository CI | 25/25 integrity checks; 54 tests passed, 1 skipped | [Main-branch workflow run #504](https://github.com/thinus283-ux/LR/actions/runs/50881678759) |
+| Repository CI | 25/25 integrity checks; 54 tests passed, 1 skipped | [Main-branch workflow run #509](https://github.com/thinus283-ux/LR/actions/runs/50882711541) |
 
 The accepted MCMC record, canonical abundance, original R3 arrays and original R27 records retain their verified source identities. Software regressions, reference calculations, configured controls and physical cosmological outputs remain indexed by their own execution records within the same theory.
 
