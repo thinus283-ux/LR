@@ -1,6 +1,6 @@
 from pathlib import Path
 import numpy as np
-from rebuild_r26_yukawa_candidates import EXPECTED_M2_SHA256, array_sha256, build
+from A31_MCMC.tools.rebuild_r26_yukawa_candidates import EXPECTED_M2_SHA256, array_sha256, build
 
 def test_rebuilt_candidate_grids_match_uploaded_M2_payloads(tmp_path):
     paths = build(tmp_path)
