@@ -87,3 +87,8 @@ The canonical configuration is **config/dqg13_a31_current_abundance.yaml**. The 
 The initial (L=0) basis covers all 21 unordered species pairs as 39 spin-coupled channels grouped into ten conserved (J^{PC}) blocks. The numerical engine verifies real-symmetric reactance-matrix unitarity, extracts the leading-order local HAL-QCD potential from residue-normalised coupled NBS wavefunctions, and propagates open and closed channels.
 
 The notebook writes the exact ten-block input specification to Drive and processes any supplied lattice-derived NBS blocks. Synthetic matrices are used only as numerical controls; they are never accepted as physical amplitudes. The physical six-state amplitude set remains dependent on the corresponding SU(2)D lattice/NBS inputs and stability studies. Full collision-kernel projection follows after the block (S)-matrices are matched.
+
+
+### Multiparticle scattering boundary
+
+The lightest three-ground-state threshold is (3m_{0^{++}}=1.642048200504) GeV. A kinematic audit places 14 of the 21 unordered two-body pair thresholds at or above this value. Their full physical treatment requires the corresponding (2\leftrightarrow3) amplitudes and open three-body channels. The coupled two-body radial solver therefore enforces the conservative three-body energy ceiling; it does not mark the 21-pair scattering problem complete from elastic (2\to2) information alone.
