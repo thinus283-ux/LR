@@ -100,12 +100,20 @@ The A42 published-potential benchmark records **11/11 checks passed** for the \(
 
 | Evidence | Recorded result | Exact scope |
 |---|---|---|
-| Test 6 | 23/23 passed | Linear-operator structural preflight |
+| R1–R2 spectrum | 27/27 passed | Six-state spectrum and threshold validation |
+| R3 v2 / v3 replay | 16/16 passed for each | Portable numerical and thermodynamic replay checks |
+| Bridge preflight | PASS | Canonical abundance, six-state order and common-scale inputs |
+| Test 3 | 5 checks passed | R3 source and registry integrity |
+| Test 4 | 9 checks passed | R27 pair coverage and matrix metadata |
+| Test 5 | PASS | Six-state background-source preflight |
+| R27 transport | 18/18 passed | 21 pairs, two variants, ten velocity nodes and 420 records |
+| Test 6 | 23/23 passed, zero review items | Linear-operator structural preflight |
 | Test 7 software | 17/17 passed | Physical-kinetics software regression |
-| Test 7 configured controls | PASS | GR reference, source integrity and archived matrix propagation |
+| Test 7 configured controls | PASS | GR reference, source integrity, archived matrix propagation and recorded source-consistency checks |
 | Test 8 engine | 39 channels, ten blocks; ten unitarity controls passed | Coupled-channel numerical engine |
-| A42 scalar benchmark | 11/11 passed | Published \(0^{++}\) elastic fit potentials |
-| Repository CI | 25 integrity checks and 48 tests passed; one skipped | GitHub code and artifact verification |
+| A42 scalar benchmark | 11/11 passed | Published 0++ elastic fit potentials |
+| SPARC-175 | 175/175 feasible; point-prediction audit PASS | 175 galaxies and 3,391 radii, matched-nuisance King–Michie fit |
+| Repository CI | 25/25 integrity checks; 54 tests passed, 1 skipped | [Main-branch workflow run #497](https://github.com/thinus283-ux/LR/actions/runs/50873757727) |
 
 The current accepted MCMC record, canonical abundance, original R3 arrays and original R27 records remain unchanged. The repository’s software results are not relabelled as full physical cosmological execution.
 
