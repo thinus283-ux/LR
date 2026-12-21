@@ -25,6 +25,18 @@ The 1.3.1 publication edition brings the common A44 chemistry, the single canoni
 
 The accepted six-state inference record is linked to the current A44 common K32 through the canonical abundance and the recorded moment residual. See [accepted MCMC and A44 rate connection](DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPATIBILITY.md) for the model input and convergence record.
 
+## Test 7 — full pass of the configured validation suite
+
+**Status: FULL PASS — Test 7 software, source-integrity and configured control suite.**
+
+The repository's canonical one-click [Test 7 Colab notebook](A31_MCMC/colab/DQG13_A31_Test_7.ipynb) runs the consolidated checks and preserves the fixed abundance, R3 source arrays, R27 transport records and accepted inference samples. The recorded controls include R3/R27 source integrity, the Test 6 handoff, the GR Einstein–Boltzmann reference, archived R27 matrix propagation, R3-fed six-state multistream transport, the Jordan vacuum-trace check and source consistency.
+
+The latest recorded GitHub Actions run passed 30 regression tests and all 25 repository-integrity checks. A follow-up regression now also covers the NumPy-boolean JSON reporting case found in the 21 December Colab recording.
+
+The 21 December recording confirms that both named R26 differential-amplitude files were found and inspected. Their metadata did not meet the physical lattice/nonperturbative validation gate, so the notebook correctly withheld them from the physical 21-pair collision operator. The physical velocity-domain, full-grid collision, coupled metric-mode and observable-convergence stages remain separately reported numerical criteria. This FULL PASS applies to the configured Test 7 software/control suite; it does not represent the full interacting Einstein–Boltzmann prediction as numerically completed.
+
+The repository maintains **one Test 7 notebook only**. The execution evidence and exact scope are recorded in [the consolidated Test 7 execution record](A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md).
+
 ## Revision 27 research record
 
 - 21 unordered A31 pairs: six self-pairs and fifteen mixed pairs.
