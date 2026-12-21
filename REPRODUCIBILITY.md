@@ -56,3 +56,8 @@ The R3 source archive is indexed under `A31_MCMC/source_archive/`. Its source in
 For each reproduced calculation, record the exact repository commit, software environment, input SHA-256 values, command or notebook, solver configuration, unedited outputs and numerical comparison. The companion `DQG_1_3/PEER_REVIEW/INDEPENDENT_REPLICATION_CHECKLIST.md` supplies the run record template.
 
 The publication PDF links directly to `https://github.com/thinus283-ux/LR`, which is the source repository for the equations, numerical tables and reproduction instructions.
+
+
+## Test 8 — coupled-channel lattice inputs
+
+Run `A31_MCMC/colab/DQG13_A31_Test_8_Coupled_Channel_Preflight.ipynb` with **Runtime → Run all**. It verifies the complete (L=0) symmetry basis and scattering engine, then writes the ten-block HAL-QCD NBS input specification to Google Drive. Correctly formatted residue-normalised NBS block archives are processed automatically. The generated manifest separates numerical-control passes from physical lattice-input completion. See `A31_MCMC/COUPLED_CHANNELS.md` for the exact input arrays and metadata requirements.
