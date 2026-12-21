@@ -95,3 +95,10 @@ The latest merged main-branch GitHub Actions workflow passed **25 repository-int
 Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md), then follow the [A31 guide](A31_MCMC/README.md) for the numerical workflow. The [source archive manifest](A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json) and [R3 numerical data manifest](A31_MCMC/source_archive/R3_NUMERICAL_DATA_MANIFEST_2026-12-19.json) identify the original numerical inputs and their checksums.
 
 The accepted MCMC records, canonical abundance, original R3 arrays and original R27 source records remain preserved. The numbered Revision 27 material is retained as dated research evidence within the same DQG theory history, not as a different framework.
+
+
+## Completed research and numerical evidence
+
+The full results index is now available in the [DQG 1.3.1 completed research and numerical evidence ledger](DQG_1_3/COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md). It restores the detailed R0–R5 results, accepted inference records, CMB/BBN reference outputs, R27 transport checks, Test 3–Test 8 validation records, A42 lattice benchmark, halo results and SPARC-175 scorecards in one place.
+
+The ledger preserves the exact scope of each recorded pass and links to its controlling numerical record. The concise theory overview above is an entry point; it is not a replacement for the full execution evidence.
