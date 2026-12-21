@@ -33,6 +33,20 @@ Applying these rules gives **39 spin-coupled channels in 10 independent \(J^{PC}
 
 This is the complete \(L=0\) basis. Higher orbital angular momenta and tensor-induced \(L\)-mixing are an explicit subsequent extension.
 
+## 2.1 Multiparticle threshold audit
+
+The lightest registered two-body state is the ground-state (0^{++}) glueball with mass (m_0=0.547349400168) GeV. The conservative three-ground-state threshold is therefore
+
+[
+W_{3G}=3m_0=1.642048200504 mathrm{GeV}.
+]
+
+Comparing all 21 pair thresholds with this value gives **7 pairs below** and **14 pairs at or above** the three-particle threshold. Above (W_{3G}), a two-body-only (S)-matrix omits kinematically available multiparticle states and cannot be used as the complete unitary scattering description. The exact (J^{PC}) selection rules and allowed three-body partial waves must be resolved block by block, but the 14-pair set is the conservative input list for the (2\leftrightarrow3) analysis.
+
+The current radial solver enforces the two-body energy ceiling and refuses to report a two-body-only result above it. Closed two-body channels can still be retained below this ceiling through their evanescent radial components. This is why the NBS energy window is defined below the first omitted three-body threshold, not above every two-body threshold.
+
+For the 14 affected incoming pairs, the complete programme must add the appropriate three-particle continuum channels and their physical (2\leftrightarrow3) amplitudes. The A44 common abundance-rate record is not a substitute for those differential, state-resolved amplitudes.
+
 ## 2. Coupled-channel scattering matrix
 
 Within each block the input reactance matrix \(K(W)\) is real and symmetric below unaccounted inelastic thresholds. The scattering matrix is obtained with the Cayley transform
