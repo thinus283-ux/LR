@@ -83,3 +83,22 @@ def test_two_body_only_solver_rejects_three_body_open_region():
         assert "first omitted inelastic threshold" in str(exc)
     else:
         raise AssertionError("Two-body-only solver accepted energy above the 3-body threshold")
+
+
+def test_coupled_radial_matching_uses_symmetric_unit_flux_k_matrix():
+    channels = group_channels_by_jpc()[(0, 1, 1)][:2]
+    r_fm = np.linspace(0.0, 8.0, 160)
+    potential = np.zeros((r_fm.size, 2, 2))
+    profile = np.exp(-((r_fm - 0.65) / 0.45) ** 2)
+    potential[:, 0, 0] = 0.018 * profile
+    potential[:, 1, 1] = -0.012 * profile
+    potential[:, 0, 1] = 0.004 * profile
+    potential[:, 1, 0] = potential[:, 0, 1]
+    energy0 = max(c.threshold_GeV for c in channels) + 0.015
+    energies = np.asarray([energy0, energy0 + 0.02, energy0 + 0.04])
+    result = solve_coupled_s_wave_block(r_fm, potential, channels, energies**2)
+    assert np.nanmax(result["K_symmetry_residual"]) < 2e-6
+    assert np.nanmax(result["unitarity_residual"]) < 1e-12
+    S = result["S_matrix_open"]
+    for matrix in S:
+        assert np.allclose(matrix, matrix.T, rtol=0.0, atol=2e-6)
