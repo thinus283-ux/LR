@@ -252,7 +252,7 @@ def test_dqg_einstein_boltzmann_numerical_contracts() -> None:
 
 
 
-def test_one_active_test7_and_meta_theory() -> None:
+def test_maintained_test7_notebooks_and_meta_theory() -> None:
     colab = ROOT / "A31_MCMC/colab"
     active = sorted(
         path.name for path in colab.iterdir()
@@ -260,7 +260,6 @@ def test_one_active_test7_and_meta_theory() -> None:
         and ("DQG13_A31_Test_7" in path.name or "DQG13_A31_Test7" in path.name)
     )
     assert active == [
-        "DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb",
         "DQG13_A31_Test7_Run_All.ipynb",
         "DQG13_A31_Test_7.ipynb",
     ]
