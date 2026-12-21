@@ -38,6 +38,7 @@ PARITIES = (+1, +1, +1, -1, -1, +1)
 CHARGE_CONJUGATIONS = (+1, +1, +1, +1, +1, +1)
 CANONICAL_PAIR_ORDER = tuple((i, j) for i in range(6) for j in range(i, 6))
 HBARC_GEV_FM = 0.1973269804
+LIGHTEST_THREE_BODY_THRESHOLD_GEV = 3.0 * float(np.min(MASSES_GEV))
 BASIS_NAME = "A31_complete_L0_spin_coupled_basis_v1"
 
 
@@ -141,6 +142,32 @@ def channel_basis_manifest() -> dict:
     }
 
 
+def two_body_threshold_audit() -> dict:
+    """Flag pair thresholds above the lightest three-particle threshold.
+
+    Above this conservative threshold, a two-body-only S matrix omits open
+    multiparticle channels and cannot represent the full unitary scattering
+    problem. Those incoming pairs require explicit 2<->3 dynamics.
+    """
+    below, above = [], []
+    for i, j in CANONICAL_PAIR_ORDER:
+        threshold = float(MASSES_GEV[i] + MASSES_GEV[j])
+        item = {
+            "pair": [SPECIES[i], SPECIES[j]],
+            "pair_threshold_GeV": threshold,
+            "three_lightest_threshold_GeV": LIGHTEST_THREE_BODY_THRESHOLD_GEV,
+        }
+        (below if threshold < LIGHTEST_THREE_BODY_THRESHOLD_GEV else above).append(item)
+    return {
+        "lightest_three_body_threshold_GeV": LIGHTEST_THREE_BODY_THRESHOLD_GEV,
+        "two_body_pairs_below_three_body_threshold": below,
+        "two_body_pairs_at_or_above_three_body_threshold": above,
+        "count_below": len(below),
+        "count_at_or_above": len(above),
+        "two_to_three_channels_required_for_pairs_at_or_above": True,
+    }
+
+
 def unitary_s_matrix_from_reactance(K: np.ndarray) -> np.ndarray:
     """Cayley-transform a real symmetric reactance matrix to a unitary S."""
     matrix = np.asarray(K, dtype=float)
@@ -192,10 +219,11 @@ def _validate_nbs_input(
         )
     if not np.all(np.isfinite(psi)):
         raise ValueError("NBS wavefunctions must be finite")
-    if np.any(energies <= max(c.threshold_GeV for c in channels)):
+    if energies[-1] >= LIGHTEST_THREE_BODY_THRESHOLD_GEV:
         raise ValueError(
-            "LO matrix extraction currently requires all included channels open "
-            "at every supplied NBS energy"
+            "Two-body HAL-QCD extraction window must remain below the "
+            "lightest omitted three-body threshold; include the 2<->3 sector "
+            "before extending above it"
         )
     return r, energies, psi
 
@@ -289,6 +317,7 @@ def solve_coupled_s_wave_block(
     channels: tuple[TwoBodyChannel, ...],
     s_grid_GeV2: np.ndarray,
     *,
+    first_omitted_inelastic_threshold_GeV: float = LIGHTEST_THREE_BODY_THRESHOLD_GEV,
     rtol: float = 2e-9,
     atol: float = 2e-11,
 ) -> dict:
@@ -310,6 +339,11 @@ def solve_coupled_s_wave_block(
         raise ValueError(f"Potential matrix must have shape {(r.size,n,n)} and be finite")
     if s_grid.size == 0 or np.any(~np.isfinite(s_grid)) or np.any(s_grid <= 0):
         raise ValueError("s_grid_GeV2 must contain finite positive energies")
+    if np.max(np.sqrt(s_grid)) >= float(first_omitted_inelastic_threshold_GeV):
+        raise ValueError(
+            "Two-body-only S-matrix energy grid reaches the first omitted "
+            "inelastic threshold; include the multiparticle sector before proceeding"
+        )
     asym = np.max(
         np.linalg.norm(V - np.swapaxes(V, 1, 2), axis=(1, 2))
         / np.maximum(np.linalg.norm(V, axis=(1, 2)), 1e-14)
