@@ -443,7 +443,7 @@ Mathematical definition, software validation and physical execution are differen
 
 The current Test 7 physical status is recorded in [the Test 7 execution-status ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). That ledger organises the physical production sequence by its validated channel inputs, full momentum/angle/time collision evolution, Jordan-metric and visible-sector coupling, and observable convergence outputs. The current software regression and configured-control passes are recorded alongside the physical-run status under their own execution labels. The machine-readable gate PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE identifies the complete end-to-end production result when that full run and its observable checks have passed.
 
-The latest merged GitHub Actions run for this repository, [#504](https://github.com/thinus283-ux/LR/actions/runs/50882711541), passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This verifies repository code, regression behaviour and archived research records; physical execution outputs retain their corresponding run records.
+The main-branch GitHub Actions verification run [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541) passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This verifies repository code, regression behaviour and archived research records; physical execution outputs retain their corresponding run records.
 
 ## 9. Conditional non-perturbative correlation estimates
 
@@ -478,7 +478,7 @@ The maintained Test 7 notebooks have distinct roles: the source-integrity/contro
 
 For a readable introduction, start with the [repository overview](../README.md). Use this chapter as the canonical theory narrative, the [CTP/2PI chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md) for the real-time derivation, and the [execution register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md) for the R0–R5 numerical evidence. The [A31 guide](../A31_MCMC/README.md) gives the solver inputs and reproduction instructions.
 
-The earlier Revision 27 dated record is retained as part of the research chronology of this same DQG theory. It is not a separate framework or a different physical model.
+The Revision 27 dated record remains an earlier entry in the continuous research history of the same DQG theory.
 
 
 ## 11. Completed research and numerical evidence
