@@ -459,6 +459,7 @@ def solve_coupled_s_wave_block(
     S_full = np.full((s_grid.size, max_n, max_n), np.nan + 1j*np.nan, dtype=complex)
     open_mask_full = np.zeros((s_grid.size, n), dtype=bool)
     unitary = np.full(s_grid.size, np.nan, dtype=float)
+    k_symmetry = np.full(s_grid.size, np.nan, dtype=float)
     for index, item in enumerate(outputs):
         if item is None:
             continue
@@ -467,6 +468,7 @@ def solve_coupled_s_wave_block(
         K_full[index][np.ix_(ids, ids)] = item["K"]
         S_full[index][np.ix_(ids, ids)] = item["S"]
         unitary[index] = item["S_unitarity_residual"]
+        k_symmetry[index] = item["K_symmetry_residual"]
     return {
         "s_grid_GeV2": s_grid,
         "channel_labels": [c.label for c in channels],
@@ -474,6 +476,7 @@ def solve_coupled_s_wave_block(
         "K_matrix_open": K_full,
         "S_matrix_open": S_full,
         "unitarity_residual": unitary,
+        "K_symmetry_residual": k_symmetry,
         "potential_symmetry_residual": float(asym),
         "radial_method": "coupled_DOP853_LO_HAL_QCD",
         "energy_domain": "near-threshold nonrelativistic reduction of the lattice-extracted NBS potential",
