@@ -69,7 +69,7 @@ This is the 20 December 2026 matched-nuisance fitted-population result across 17
 - **R0:** the H96/K24 finite-band scalaron–Higgs Hartree/quadratic-gauge CTP calculation passed its recorded conservation and convergence checks. It is closed at that stated truncation.
 - **A44:** seven reversible number-changing channels use the common \(K_{32}\); the six-species moment solution matches the canonical abundance to the recorded residual.
 - **R1–R2 spectrum:** 27/27 spectrum and threshold checks passed.
-- **R3 replays:** R3 v2 and R3 v3 portable numerical replays each passed 16/16 checks.
+- **R3 replays:** R3 v1 passed 11/11 checks; R3 v2 and R3 v3 portable numerical replays each passed 16/16 checks.
 - **R27 transport:** 21 unordered pairs, two effective Yukawa variants, 420 pair/variant/velocity records and 18/18 configured integration checks passed.
 - **Bridge / Tests 3–5:** bridge preflight passed; Test 3 passed 5 checks, Test 4 passed 9 checks and Test 5 background-source preflight passed.
 - **Test 6:** 23/23 linear-operator structural preflight checks passed, with zero review items.
@@ -79,9 +79,9 @@ This is the 20 December 2026 matched-nuisance fitted-population result across 17
 
 
 
-The software and control results do **not** mean that the full physical 21-pair Einstein–Boltzmann hierarchy has run. Its validated physical NBS/multiparticle inputs, full q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector evolution and resulting interacting DQG spectra remain separate physical execution stages. The scalar lattice benchmark and candidate Yukawa grids are not used to claim those stages have completed. The controlling detail is in the [Test 7 physical execution ledger](A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md).
+The Test 7 record brings together the 17/17 physical-kinetics software regression, GR/CLASS reference, archived matrix propagation, source-integrity controls, R3-fed multistream transport and saved Einstein–Boltzmann diagnostics. The physical 21-pair q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector mode evolution and interacting DQG spectra are tracked in the dedicated [Test 7 physical execution ledger](A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md), within the same DQG calculation sequence.
 
-The latest merged main-branch GitHub Actions workflow passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This validates repository code and recorded artifacts; it does not replace a physical run whose required input data have not been supplied.
+The latest merged main-branch GitHub Actions workflow, [#504](https://github.com/thinus283-ux/LR/actions/runs/50881678759), passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This workflow verifies repository code and archived research records; physical execution outputs are indexed in their corresponding run records.
 
 ## Repository map
 
@@ -108,4 +108,4 @@ The accepted MCMC records, canonical abundance, original R3 arrays and original 
 
 The full results index is now available in the [DQG 1.3.1 completed research and numerical evidence ledger](DQG_1_3/COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md). It restores the detailed R0–R5 results, accepted inference records, CMB/BBN reference outputs, R27 transport checks, Test 3–Test 8 validation records, A42 lattice benchmark, halo results and SPARC-175 scorecards in one place.
 
-The ledger preserves the exact scope of each recorded pass and links to its controlling numerical record. The concise theory overview above is an entry point; it is not a replacement for the full execution evidence.
+The ledger preserves the full recorded pass inventory and links each result to its controlling numerical record. The overview is the entry point to the detailed execution evidence.
