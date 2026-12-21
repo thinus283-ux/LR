@@ -15,6 +15,7 @@ from dqg_coupled_channels import (
     build_s_wave_channels,
     group_channels_by_jpc,
     s_matrix_unitarity_residual,
+    two_body_threshold_audit,
     solve_coupled_s_wave_block,
     unitary_s_matrix_from_reactance,
 )
@@ -61,3 +62,10 @@ def test_free_two_channel_radial_problem_returns_identity_scattering():
     assert np.nanmax(result["unitarity_residual"]) < 1e-12
     assert np.nanmax(np.abs(result["S_matrix_open"] - np.eye(2))) < 2e-5
     assert np.nanmax(np.abs(result["K_matrix_open"])) < 2e-5
+
+
+def test_three_body_threshold_audit_flags_pairs_requiring_inelastic_channels():
+    audit = two_body_threshold_audit()
+    assert audit["count_below"] == 7
+    assert audit["count_at_or_above"] == 14
+    assert audit["two_to_three_channels_required_for_pairs_at_or_above"] is True
