@@ -85,7 +85,7 @@ The full-population King–Michie calculation uses the single canonical DQG 1.3.
 | Mean galaxy RMS (km/s) | 5.633 | **5.0990** |
 | Nominal reduced data statistic | 4.0527 | **3.5706** |
 
-The DQG 1.3.1 meta-theory reduces data chi-square by 11.89% and pooled RMS by 10.07% relative to the Revision 27 DQG matched-nuisance result. All 175 galaxy states pass the physical King–Michie checks. The optimizer concluded successfully for 169 systems, and six retained physically feasible states at their configured iteration boundary; every state remains identified in the per-galaxy record.
+The DQG 1.3.1 meta-theory reduces data chi-square by 11.89% and pooled RMS by 10.07% relative to the Revision 27 DQG matched-nuisance result. Its independently audited pooled MAE is **4.8302565 km/s** across all 3,391 radii; this metric is reported for the current fit and is not imputed for the historical comparator records. All 175 galaxy states pass the physical King–Michie checks. The optimizer concluded successfully for 169 systems, and six retained physically feasible states at their configured iteration boundary; every state remains identified in the per-galaxy record.
 
 This matched-nuisance population fit is integrated with the whole-galaxy photometric prediction, frozen pilot and lensing-forecast profiles in the same DQG 1.3.1 galaxy-phenomenology chapter. The NFW and MOND control columns retain their documented Revision 27 input and scoring definitions.
 
