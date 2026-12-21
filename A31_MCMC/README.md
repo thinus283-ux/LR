@@ -105,3 +105,10 @@ The two supplied R26 21-pair differential grids have been integrated over their 
 The uploaded `collision_matrices688.npz` is the Apex 6.89 reference set and does not match the R27 canonical collision-archive schema. The physical A31 scattering engine remains the L=0 39-channel/10-block implementation; physical NBS and multiparticle correlation data are still needed to populate its physical interaction matrices.
 
 See [the integrated input and execution record](../DQG_1_3/DQG_1_3_1_A31_INPUT_INTEGRATION_2026-12-21.md), [machine-readable audit](source_archive/DQG13_A31_SUPPLIED_INPUT_INTEGRATION_AUDIT_2026-12-21.json), and [reproducible audit tool](tools/audit_supplied_2026_12_21.py). The audit does not start MCMC, modify accepted chains, change the abundance, or rewrite original R3/R27 files.
+
+
+## 21 December 2026 — abundance provenance
+
+The cosmological value used by DQG 1.3.1 is the **DQG 1.2-derived source-fed six-species abundance** \(\Omega_D h^2=0.1149967320\). DQG 1.2 Section 10.10 records it from the A44 source-fed effective kinetic solution with BDF/Radau agreement \(9.9\times10^{-10}\). Do not use raw Omega_i_h2_today sums from historical R3 diagnostic archives as a replacement.
+
+The current A44 moment solution is linked to \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\) and relative abundance consistency residual \(-9.7528456375\times10^{-8}\). The saved original R3 v1/v2/v3 occupation arrays retain the coefficients and provenance of the runs that generated them; they are preserved without rewriting or relabelling.
