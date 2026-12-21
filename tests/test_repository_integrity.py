@@ -96,6 +96,8 @@ def test_notebook_json_and_code_syntax() -> None:
         ROOT / "notebooks/DQG13_R3_Original_Data_Integrity.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Test_7.ipynb",
+        ROOT / "A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb",
+        ROOT / "A31_MCMC/colab/DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Test_8_Coupled_Channel_Preflight.ipynb",
     ]
     for path in notebooks:
