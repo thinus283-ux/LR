@@ -1,0 +1,87 @@
+{
+  "summary": {
+    "passed": 11,
+    "total": 11
+  },
+  "tests": [
+    {
+      "name": "Yukawa potential reproduces published fit band",
+      "passed": true,
+      "detail": 3.7195503343954757
+    },
+    {
+      "name": "two-Gaussian potential reproduces published fit band",
+      "passed": true,
+      "detail": 17.976185287055028
+    },
+    {
+      "name": "Yukawa central value reproduces 3.716 reference",
+      "passed": true,
+      "detail": 3.7195503343954757
+    },
+    {
+      "name": "two-Gaussian central value is distinct from Yukawa reference",
+      "passed": true,
+      "detail": {
+        "Yukawa": 3.7195503343954757,
+        "two_gaussian": 17.976185287055028
+      }
+    },
+    {
+      "name": "active scale bridge changes fit output reproducibly",
+      "passed": true,
+      "detail": {
+        "active": 17.976185287055028,
+        "legacy": 39.08438736389795
+      }
+    },
+    {
+      "name": "cubic pole coupling agrees with lattice A about 190 Lambda",
+      "passed": true,
+      "detail": 184.23587365849403
+    },
+    {
+      "name": "A26 tree expansion remains flagged strong-coupling",
+      "passed": true,
+      "detail": [
+        5.851298355345007,
+        2.5745712763518025
+      ]
+    },
+    {
+      "name": "asymptotic scattering length is stable under xmax refinement",
+      "passed": true,
+      "detail": 1.7318707762599704e-12
+    },
+    {
+      "name": "two-Gaussian fit coefficient sensitivity scan finite",
+      "passed": true,
+      "detail": [
+        33.615283594927476,
+        22.552047161966698,
+        16.702408448582062,
+        24.6157618218525,
+        17.976185287055028,
+        13.987539096309021,
+        19.443608080250126,
+        14.987941295111424,
+        12.059198579597128
+      ]
+    },
+    {
+      "name": "published 3-to-2 lattice extraction is not present in this dataset",
+      "passed": true,
+      "detail": "The cited SU(2) lattice work measures 0++ two-body elastic interactions and does not publish the coupled two-/three-glueball spectrum, connected 2<->3 kernel K23, or infinite-volume five-point LSZ amplitude."
+    },
+    {
+      "name": "3.716 label correction identified",
+      "passed": true,
+      "detail": {
+        "existing_A25_reference_value": 3.716,
+        "three_point_seven_one_six_is_yukawa_central": true,
+        "reproduced_yukawa_central": 3.7195503343954757,
+        "reproduced_two_gaussian_central": 17.976185287055028
+      }
+    }
+  ]
+}

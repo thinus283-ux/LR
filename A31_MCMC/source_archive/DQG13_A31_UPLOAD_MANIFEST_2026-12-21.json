@@ -1,0 +1,172 @@
+{
+  "schema": "DQG13_A31_UPLOAD_MANIFEST_V1",
+  "date": "2026-12-21",
+  "repository": "thinus283-ux/LR",
+  "branch": "dqg13-1.3.1-complete-upload-integration-2026-12-21",
+  "preservation": {
+    "canonical_Omega_D_h2": 0.114996732,
+    "canonical_abundance_changed": false,
+    "accepted_MCMC_restarted": false,
+    "accepted_MCMC_modified": false,
+    "original_R3_arrays_modified": false,
+    "original_R27_records_modified": false
+  },
+  "uploaded_files": [
+    {
+      "name": "DQG13_A31_Test7_Run_All.ipynb",
+      "bytes": 130619,
+      "sha256": "8ce2b11b87ff0ff14693fe1c6a8c9740a14e02c0b384cdd8372d304bc6ee4376",
+      "repository_path": "A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb",
+      "note": "17-cell one-click Colab notebook; embeds the exact Test 7 closure package."
+    },
+    {
+      "name": "DQG13_A31_GG_LATTICE_ANCHOR.npz",
+      "bytes": 4737,
+      "sha256": "250b4e7b56a9c0d3b036ab064b6b1c55b774b2313e5aaf3928f9f36d9c3b9f59",
+      "repository_path": "A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json",
+      "note": "Verified source SHA-256, size, all eight array names, 65-element shapes and numerical result summary are recorded in the manifest. The exact NPZ byte payload is not stored in the Git tree."
+    },
+    {
+      "name": "Einstein Boltzmann solver  (1)",
+      "bytes": 31499,
+      "sha256": "00f35345d317748035caa95f9b2da3c126058db3d38efd726bf74fefbe6e5f72",
+      "repository_path": "A31_MCMC/colab/DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb",
+      "note": "Byte-identical to the second uploaded solver notebook; a single canonical copy is retained."
+    },
+    {
+      "name": "Einstein Boltzmann solver ",
+      "bytes": 31499,
+      "sha256": "00f35345d317748035caa95f9b2da3c126058db3d38efd726bf74fefbe6e5f72",
+      "repository_path": "A31_MCMC/colab/DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb",
+      "note": "Exact duplicate of the preceding notebook; no second copy required."
+    },
+    {
+      "name": "DQG_R26_A31_Amplitude_Candidate_Reconstruction.zip",
+      "bytes": 927114,
+      "sha256": "962cbc836c0f84964f1caf387f658185bcb672aa5ba38aca1fcacd2021c66c43",
+      "repository_path": "A31_MCMC/tools/rebuild_r26_yukawa_candidates.py + A31_MCMC/source_archive/R26_CANDIDATE_GRID_RECONSTRUCTION_2026-12-21.md",
+      "note": "The two 21x64x48 numerical M2 grids are reproducible from the committed builder; their array-level SHA-256 values match the two actual NPZ payloads in the supplied ZIP. The original ZIP byte-stream itself is not stored in the Git tree."
+    }
+  ],
+  "embedded_test7_package": {
+    "bytes": 62810,
+    "sha256": "112e8dd4f860ae8144379654eaee3f8f638b9e20fb974d1875516bb5c6e860e6",
+    "embedded_in": "A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb",
+    "solver_module": {
+      "path": "src/dqg13_a31_physical_kinetics.py",
+      "bytes": 65955,
+      "sha256": "312e5871b95ebebf9599755b8548fcb57c927c359e845105f2fd1b9db6f30d6a"
+    },
+    "regression_suite": {
+      "path": "tests/test_physical_kinetics.py",
+      "bytes": 13673,
+      "sha256": "4f3f9b9c8a71bcb815421baf708f9ed9947b20828046ca17be8032219c75e410",
+      "result": "17 passed"
+    },
+    "preflight_status": "PHYSICAL_CLOSURE_INPUTS_NOT_CONNECTED",
+    "physical_hierarchy_executed": false
+  },
+  "amplitude_candidates": [
+    {
+      "variant": "R26_2021_Yukawa",
+      "file": "DQG_R26_2021_Yukawa_differential_amplitudes.npz",
+      "bytes": 452335,
+      "sha256": "ebe273c54cd86e02f485d09c22279b6ab3c8f0e363d743125a1e8c50b63db375",
+      "M2_shape": [
+        21,
+        64,
+        48
+      ],
+      "M2_array_sha256": "1bb99ee6fe0e5d9a2b30f66b2c3ac5f0d8b73e35caba2fa40435ea6a3cd126f4",
+      "physical_validation_record": false
+    },
+    {
+      "variant": "R26_2024_Yukawa",
+      "file": "DQG_R26_2024_Yukawa_differential_amplitudes.npz",
+      "bytes": 452674,
+      "sha256": "0cc4bf548ebbc7b1f88a111a683e136ed9a3d49e6d9a05a5af6500c6fed7f3e2",
+      "M2_shape": [
+        21,
+        64,
+        48
+      ],
+      "M2_array_sha256": "e0c0a2a87d86abc486ca72b28d60b1c29576935973bf72e0d37dcaff3a026c7d",
+      "physical_validation_record": false
+    }
+  ],
+  "scalar_lattice_anchor": {
+    "velocity_nodes": 65,
+    "velocity_domain_km_s": [
+      1,
+      17500
+    ],
+    "max_S_matrix_unitarity_residual": 4.440892098500626e-16,
+    "max_K_symmetry_residual": 0,
+    "phase_cross_section_range_LambdaD_minus2": [
+      3.715251789300109,
+      3.7311451965607394
+    ],
+    "identical_boson_event_cross_section_range_LambdaD_minus2": [
+      7.430503578600218,
+      7.462290393121479
+    ],
+    "scope": "single published-fit 0++ elastic scalar anchor",
+    "repository_files": [],
+    "original_binary_byte_exactly_reproducible": false,
+    "repository_note": "The exact original NPZ remains available as the uploaded conversation source; repository documentation preserves its source digest and verified numerical summary only."
+  },
+  "A42_lattice_reproduction": {
+    "archive_bytes": 15681,
+    "archive_sha256": "4bc03a3c0ae3bfc7120b14d72b2b960c7140ea29e929060f12adca2225f18dfc",
+    "validation_passed": 11,
+    "validation_total": 11,
+    "yukawa_sigma_Lambda_minus2": 3.7195503343954757,
+    "two_gaussian_sigma_Lambda_minus2": 17.976185287055028,
+    "max_xmax_refinement_relative_change": 1.7318707762599704e-12,
+    "scope": "independent reproduction of published 0++ fit potentials; not new gauge configurations or a 21-pair lattice extraction",
+    "repository_path": "A31_MCMC/source_archive/A42_SU2_Lattice_2026-12-21/A42_SU2_Lattice_Reproduction.py",
+    "repository_outputs": [
+      "A31_MCMC/source_archive/A42_SU2_Lattice_Tests_2026-12-21.json",
+      "A31_MCMC/source_archive/A42_SU2_Lattice_2026-12-21/README.md"
+    ],
+    "reproduction_command": "python A31_MCMC/source_archive/A42_SU2_Lattice_2026-12-21/A42_SU2_Lattice_Reproduction.py --output-dir /tmp/a42-results",
+    "original_archive_sha256": "4bc03a3c0ae3bfc7120b14d72b2b960c7140ea29e929060f12adca2225f18dfc",
+    "original_archive_stored_in_git_tree": false
+  },
+  "reconstruction_audit_note": {
+    "actual_2021_npz_sha256": "ebe273c54cd86e02f485d09c22279b6ab3c8f0e363d743125a1e8c50b63db375",
+    "audit_claimed_2021_npz_sha256": "e8e22b364442a11426f103ed11bb4fa1f2b90d5b1710bb838224b71e5e781f01",
+    "actual_2024_npz_sha256": "0cc4bf548ebbc7b1f88a111a683e136ed9a3d49e6d9a05a5af6500c6fed7f3e2",
+    "audit_claimed_2024_npz_sha256": "d5af847f0cc67dad105b23e9319f424b27c81c950248ea8d4674946b81727e84",
+    "interpretation": "The audit's per-file hash/size entries do not match the NPZ files physically present in the ZIP. The actual byte sizes, NPZ hashes and M2 array hashes are recorded above; the uploaded reconstruction script regenerates the same numerical M2 arrays."
+  },
+  "solver_diagnostic_results": {
+    "HIERARCHY_AMPLITUDES_CONNECTED": {
+      "mean_pair_resolved_coverage": 0.423291,
+      "maximum_conservation_residual": 2.716e-8
+    },
+    "HIERARCHY_OPTICAL_DEPTH_AND_GAINLOSS_SKELETON": {
+      "full_history_optical_depth_coverage": 0.059916,
+      "maximum_conservation_residual": 2.746e-19
+    },
+    "HIERARCHY_VELOCITY_DOMAIN_LAYER": {
+      "occupation_fraction_in_R27_domain": 0.069125,
+      "domain_restricted_coverage": 0.866768,
+      "maximum_conservation_residual": 1.805e-10
+    }
+  },
+  "execution_scope": {
+    "test7_software_regression": "PASS — 17/17 independent package tests",
+    "test7_physical_preflight": "PHYSICAL_CLOSURE_INPUTS_NOT_CONNECTED",
+    "full_q_grid_collision_evolution": false,
+    "coupled_mode_time_evolution_through_horizon_entry_and_kinetic_decoupling": false,
+    "bidirectional_visible_sector_metric_feedback": false,
+    "DQG_TT_TE_EE_lensing_and_Pk": false,
+    "GR_reference_control": "PASS at its recorded flat-GR control scope only",
+    "full_physical_hierarchy_executed": false
+  },
+  "repository_tests_added": [
+    "A31_MCMC/tests/test_r26_yukawa_candidates.py",
+    "tests/test_a42_su2_lattice_reproduction.py"
+  ]
+}

@@ -104,4 +104,15 @@ The full pass covers the repository regression suite and the configured source-i
 
 The full physical 21-pair interacting Einstein–Boltzmann hierarchy is not included in this pass claim. The amplitude metadata gate remains under review, the supplied R27 transport table retains its measured ten-node domain, and full-grid collision evolution, coupled metric-mode evolution and observable convergence are still explicit physical completion criteria. No MCMC chain was started, accepted chains were not altered, and the original R3/R27 source arrays and canonical abundance were preserved.
 
-**Canonical notebook:** `A31_MCMC/colab/DQG13_A31_Test_7.ipynb` (the only Test 7 notebook in the repository).
+**Maintained Test 7 notebooks:** `A31_MCMC/colab/DQG13_A31_Test_7.ipynb` (source-integrity and configured controls), `A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb` (embedded physical-kinetics package and gated execution workflow), and `A31_MCMC/colab/DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb` (uploaded hierarchy diagnostics).
+
+
+## 21 December 2026 — Run All package regression and upload integration
+
+The uploaded Run All notebook and embedded solver package are now included in the repository. The 17-test physical-kinetics regression was rerun with the two supplied candidate amplitude archives in the expected candidate-input directory: **17 passed**. The loader rejected both archives for production use because neither carries the required traceable physical SU(2) validation record. These results verify the software contracts and the intended admission gate.
+
+The three saved outputs in the separately uploaded four-cell Einstein–Boltzmann notebook have also been archived under `A31_MCMC/colab/DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb`. They remain diagnostic layers, not a complete coupled physical hierarchy.
+
+The scalar lattice anchor is preserved as a 65-point binary payload, with maximum S-matrix unitarity residual (4.440892098500626\times10^{-16}). A42 supplies 11/11 passed checks for independent reproduction of the published (0^{++}) Yukawa and two-Gaussian fit potentials. It does not supply the mixed-channel amplitudes for all 21 A31 pairs.
+
+**Physical Test 7 status remains distinct:** the complete full-grid collision evolution and the bidirectional Jordan-metric/visible-sector mode-time hierarchy are not recorded as executed. The detailed readiness and execution scope are in `DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md`. The accepted MCMC samples, canonical abundance, R3 arrays and R27 records were preserved.

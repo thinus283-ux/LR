@@ -96,6 +96,8 @@ def test_notebook_json_and_code_syntax() -> None:
         ROOT / "notebooks/DQG13_R3_Original_Data_Integrity.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Test_7.ipynb",
+        ROOT / "A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb",
+        ROOT / "A31_MCMC/colab/DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb",
         ROOT / "A31_MCMC/colab/DQG13_A31_Test_8_Coupled_Channel_Preflight.ipynb",
     ]
     for path in notebooks:
@@ -250,14 +252,17 @@ def test_dqg_einstein_boltzmann_numerical_contracts() -> None:
 
 
 
-def test_one_active_test7_and_meta_theory() -> None:
+def test_maintained_test7_notebooks_and_meta_theory() -> None:
     colab = ROOT / "A31_MCMC/colab"
     active = sorted(
         path.name for path in colab.iterdir()
         if path.is_file() and path.suffix == ".ipynb"
         and ("DQG13_A31_Test_7" in path.name or "DQG13_A31_Test7" in path.name)
     )
-    assert active == ["DQG13_A31_Test_7.ipynb"]
+    assert active == [
+        "DQG13_A31_Test7_Run_All.ipynb",
+        "DQG13_A31_Test_7.ipynb",
+    ]
     assert not (colab / "archive" / "source_selected_solver_reference.ipynb").exists()
     assert not (colab / "archive" / "registry_fix_development_reference.ipynb").exists()
     assert not (ROOT / "notebooks/archive/kinetic_closure_preflight_reference.ipynb").exists()
@@ -516,7 +521,7 @@ def main() -> None:
         ("notebook structure and code syntax", test_notebook_json_and_code_syntax),
         ("DQG Einstein-Boltzmann numerical contracts", test_dqg_einstein_boltzmann_numerical_contracts),
         ("Test 1 recorded Colab output", test_test1_record_contains_supplied_output),
-        ("one active Test 7 and integrated meta-theory", test_one_active_test7_and_meta_theory),
+        ("maintained Test 7 notebooks and integrated meta-theory", test_maintained_test7_notebooks_and_meta_theory),
         ("Test 7 pins the Revision 27 source commit", test_test7_notebook_pins_revision_27_source_commit),
         ("CI dependencies are fully version-pinned", test_ci_dependency_lock_is_complete_and_exact),
         ("collisionless multistream gravity transport is tested", test_multistream_gravity_transport_is_part_of_revision_27_verification),
