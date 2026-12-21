@@ -45,7 +45,7 @@ The DQG 1.2-derived abundance and accepted inference records are preserved.
 
 ## 5. 21 December uploaded solver, amplitude and lattice assets
 
-The 21 December upload integration is indexed by [the source checksum manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json). It includes the Run All notebook with its embedded 65,955-byte physical-kinetics module and 17-test regression suite, the byte-identical Einstein–Boltzmann diagnostic notebooks (one copy retained), the 65-point scalar lattice-anchor payload, the two 21-pair candidate grids and A42 lattice-validation evidence.
+The 21 December upload integration is indexed by [the source checksum manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json). It includes the Run All notebook with its embedded 65,955-byte physical-kinetics module and 17-test regression suite, the byte-identical Einstein–Boltzmann diagnostic notebooks (one copy retained), the 65-point scalar lattice-anchor source identity and numerical summary, the two 21-pair candidate grids and A42 lattice-validation evidence.
 
 **Test 7 software regression: 17/17 passed.** The candidate arrays load, satisfy their 21-pair shape and numerical checks, and are correctly refused by the production loader without physical-source validation records. The GR Einstein–Boltzmann reference is a separate flat-GR control. The scalar anchor and A42 result concern the published (0^{++}) elastic channel.
 
