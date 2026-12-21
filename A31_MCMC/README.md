@@ -94,3 +94,14 @@ The notebook writes the exact ten-block basis and a blockwise energy-window audi
 ### Multiparticle scattering boundary
 
 The lightest three-ground-state threshold is (3m_{0^{++}}=1.642048200504) GeV. A kinematic audit places 14 of the 21 unordered two-body pair thresholds at or above this value. Their full physical treatment requires the corresponding (2\leftrightarrow3) amplitudes and open three-body channels. The coupled two-body radial solver therefore enforces the conservative three-body energy ceiling; it does not mark the 21-pair scattering problem complete from elastic (2\to2) information alone.
+
+
+## 21 December 2026 — supplied-input integration
+
+The three supplied R3 archives have been read and checksummed. Their six-state masses map to the R26 ledger through the recorded common scale, while their stored kinetic arrays retain the earlier K32 metadata from the runs that generated them. They are preserved unchanged. The DQG 1.2-derived abundance remains `0.1149967320`, with its provenance in the DQG 1.2 source-fed A44 kinetic calculation; no R3 array sum is substituted for it.
+
+The two supplied R26 21-pair differential grids have been integrated over their common measured invariant-energy domain. The resulting transport table is a separately classified spin-averaged Born-level scalar-Yukawa result. Both viscosity weights are retained explicitly because the supplied R27 transport notebook uses `1-cos(theta)^2`, whereas the current amplitude reader uses `1-P2(cos(theta))`; the latter is exactly 3/2 of the former for the same differential cross section. Neither table is labelled as physical lattice-matched SU(2) scattering.
+
+The uploaded `collision_matrices688.npz` is the Apex 6.89 reference set and does not match the R27 canonical collision-archive schema. The physical A31 scattering engine remains the L=0 39-channel/10-block implementation; physical NBS and multiparticle correlation data are still needed to populate its physical interaction matrices.
+
+See [the integrated input and execution record](../DQG_1_3/DQG_1_3_1_A31_INPUT_INTEGRATION_2026-12-21.md), [machine-readable audit](source_archive/DQG13_A31_SUPPLIED_INPUT_INTEGRATION_AUDIT_2026-12-21.json), and [reproducible audit tool](tools/audit_supplied_2026_12_21.py). The audit does not start MCMC, modify accepted chains, change the abundance, or rewrite original R3/R27 files.
