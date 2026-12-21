@@ -124,6 +124,6 @@ The new Run All notebook embeds the 65,955-byte physical-kinetics solver module,
 
 The two uploaded Einstein–Boltzmann diagnostic notebooks were byte-identical; one copy is retained, with all three saved output layers recorded in the execution-status report.
 
-The 65-point scalar (0^{++}) lattice-anchor payload is checksum-preserved under **source_archive/binary/**. The A42 published-potential reproduction records 11/11 passing checks and remains a single-channel elastic benchmark. The two 21-pair R26 candidate amplitude grids are reproducible with **tools/rebuild_r26_yukawa_candidates.py**; a regression test checks their numerical array digests. The physical production loader continues to require a traceable physical-source validation record.
+The complete 65-point scalar (0^{++}) lattice-anchor arrays are stored in **source_archive/DQG13_A31_GG_LATTICE_ANCHOR_ARRAYS_2026-12-21.json**. **tools/restore_scalar_lattice_anchor.py** reconstructs the original 4,737-byte NPZ and verifies its original SHA-256. The A42 published-potential reproduction records 11/11 passing checks and remains a single-channel elastic benchmark. The two 21-pair R26 candidate amplitude grids are reproducible with **tools/rebuild_r26_yukawa_candidates.py**; a regression test checks their numerical array digests. The physical production loader continues to require a traceable physical-source validation record.
 
 The canonical abundance \\(\\Omega_D h^2=0.1149967320\\), accepted MCMC samples, and original R3/R27 source records remain unchanged.
