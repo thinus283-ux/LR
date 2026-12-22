@@ -509,3 +509,8 @@ The state-resolved covariant Boltzmann equations, the 21-pair elastic collision 
 ## SU(2) lattice evidence and physical scattering interface
 
 The A45 analytic amplitude audit, A46 inverse-unitarity and coupled-channel projection, and the A47–A49 finite-volume SU(2) correlator records are connected to the A31 elastic and A44 number-changing collision kernels in [SU(2) Lattice Evidence and the Scattering-Amplitude Interface](SU2_LATTICE_EVIDENCE_AND_SCATTERING_INTERFACE.md). The chapter preserves the source hashes and measured diagnostics, and maps the finite-volume correlator matrix through spectral extraction and infinite-volume integral equations to the channel-resolved amplitudes used by the common kinetic system.
+
+
+## Source-fed R3–R27 effective transport bridge
+
+The original R3 v2 production source is replayed byte-for-byte against its preserved 16/16 result record, then connected to the regenerated 21-pair, two-variant, ten-node R27 effective Yukawa table. The rate bridge records both potential variants, species-resolved collision-event coverage and hierarchy-gate results in R3_R27_RATE_BRIDGE_2026-12-22. The canonical abundance remains 0.1149967320 and the R3 occupation is not rescaled. The effective-table rate crossings remain diagnostics, not physical elastic kinetic-decoupling times; the computed in-domain coverage is reported explicitly for each variant.
