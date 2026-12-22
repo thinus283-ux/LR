@@ -1,0 +1,90 @@
+{
+  "status": "PASS_R3_R27_VERIFIED_EFFECTIVE_RATE_BRIDGE",
+  "canonical_Omega_D_h2": 0.114996732,
+  "r3_v2_sha256": "b120fb4265d2b7d092732e0e4c759fbb294c82c2cfcf0cd5da8fc25622c650a3",
+  "r3_v2_shape": [
+    459,
+    6,
+    2401
+  ],
+  "r3_v2_recorded_numerical_checks": "16/16",
+  "r27_transport_sha256": "690494b5d0ec24e061518fc9c67802a91a8995784b5bdcf2cc69cdb1a188ea1d",
+  "r27_transport_pair_count": 21,
+  "r27_transport_variants": [
+    "R26_2021_Yukawa",
+    "R26_2024_Yukawa"
+  ],
+  "r27_velocity_nodes_km_s": [
+    1.0,
+    3.0,
+    10.0,
+    30.0,
+    100.0,
+    300.0,
+    1000.0,
+    3000.0,
+    10000.0,
+    17500.0
+  ],
+  "rate_reports": [
+    {
+      "variant": "R26_2021_Yukawa",
+      "report_file": "R3_R27_EFFECTIVE_RATE_DIAGNOSTIC_VARIANT_0.json",
+      "collisionless_hierarchy_justified": false,
+      "kinetic_input_coverage_fraction": 0.08186684523692679,
+      "kinetic_input_coverage_by_species": [
+        0.08186684523692679,
+        0.12788935139843471,
+        0.12848363280875216,
+        0.1304803801343247,
+        0.1151964435863452,
+        0.11519545235547622
+      ],
+      "source_chemical_endpoint_a": 1.4494951262079677e-11,
+      "maximum_post_endpoint_q99_gamma_over_H": 25927611881.777344,
+      "first_persistent_low_rate_diagnostic_candidate_a": 1.938588122655585e-05,
+      "candidate_is_physical_kinetic_decoupling_time": false,
+      "edge_extrapolated_flux_fraction_by_species": [
+        0.9181331547630732,
+        0.8721106486015653,
+        0.8715163671912478,
+        0.8695196198656753,
+        0.8848035564136548,
+        0.8848045476445238
+      ],
+      "source_tail_collisionless_justified": false
+    },
+    {
+      "variant": "R26_2024_Yukawa",
+      "report_file": "R3_R27_EFFECTIVE_RATE_DIAGNOSTIC_VARIANT_1.json",
+      "collisionless_hierarchy_justified": false,
+      "kinetic_input_coverage_fraction": 0.10427326473781419,
+      "kinetic_input_coverage_by_species": [
+        0.10427326473781419,
+        0.1731421277213863,
+        0.19095485868050005,
+        0.1994227005277244,
+        0.12546085784913882,
+        0.12168397261183193
+      ],
+      "source_chemical_endpoint_a": 1.4494951262079677e-11,
+      "maximum_post_endpoint_q99_gamma_over_H": 667041939545.554,
+      "first_persistent_low_rate_diagnostic_candidate_a": 0.00016981984418204776,
+      "candidate_is_physical_kinetic_decoupling_time": false,
+      "edge_extrapolated_flux_fraction_by_species": [
+        0.8957267352621858,
+        0.8268578722786137,
+        0.8090451413194999,
+        0.8005772994722756,
+        0.8745391421508611,
+        0.878316027388168
+      ],
+      "source_tail_collisionless_justified": false
+    }
+  ],
+  "mcmc_started": false,
+  "occupation_rescaled": false,
+  "SPARC_results_modified": false,
+  "existing_pass_results_modified": false,
+  "scope": "The rate bridge uses effective central-Yukawa elastic moments. It connects R3 and R27 inputs numerically but is not a first-principles physical SU(2) amplitude solution."
+}
