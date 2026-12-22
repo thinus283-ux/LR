@@ -1,0 +1,98 @@
+{
+  "status": "PASS_R3_V2_SOURCE_REPLAY",
+  "record_date": "2026-12-22",
+  "source_script": "A31_MCMC/source_archive/R3_execution/DQG13_R3_v2_execution.py",
+  "source_branch": "A31_R2_UTDC_kinetic_equilibrium_R3_v2",
+  "source_K32_GeV_minus5": 2266.9148047,
+  "canonical_Omega_D_h2": 0.114996732,
+  "computed_Omega_D_h2_from_f": 0.11499671216795486,
+  "computed_Omega_D_h2_doubled_q_grid": 0.11499671216795497,
+  "relative_difference_doubled_q_grid": 9.654389275092091e-16,
+  "relative_difference_from_canonical_reference": 1.7245746726955907e-7,
+  "abundance_rescaling_applied": false,
+  "f_grid_shape": [
+    459,
+    6,
+    2401
+  ],
+  "a_grid_shape": [
+    459
+  ],
+  "q_grid_shape": [
+    2401
+  ],
+  "npz_bytes": 46605538,
+  "npz_sha256": "b120fb4265d2b7d092732e0e4c759fbb294c82c2cfcf0cd5da8fc25622c650a3",
+  "full_execution_report_sha256": "a4653a44469a946d9e4070e27aa420ed66e7b9efa1b19171ad47274ef80c32f5",
+  "checks_passed": 16,
+  "checks_total": 16,
+  "failed_checks": [],
+  "numerical_diagnostics": {
+    "max_energy_residual_finite_difference": 0.0003091802915050293,
+    "max_entropy_ledger_residual": 4.1666421929375233e-7,
+    "max_phase_space_number_residual": 6.291661226805645e-10,
+    "max_phase_space_energy_residual": 1.3926360698762575e-10,
+    "max_phase_space_entropy_residual": 1.4994121426979007e-10,
+    "late_comoving_number_residual": 4.440892098500626e-16,
+    "late_comoving_entropy_residual": 6.661338147750939e-16,
+    "BDF_tolerance_relative_difference": 0.000001633753469144453
+  },
+  "species": [
+    {
+      "index": 0,
+      "label": "G_0++_gs",
+      "mass_GeV": 0.5000148,
+      "degeneracy": 1,
+      "Omega_i_h2": 0.11046597416690392,
+      "fraction_of_total": 0.9606011518448134
+    },
+    {
+      "index": 1,
+      "label": "Gstar_0++_ex1",
+      "mass_GeV": 0.810127126,
+      "degeneracy": 1,
+      "Omega_i_h2": 0.0008076446176038495,
+      "fraction_of_total": 0.0070231974669351365
+    },
+    {
+      "index": 2,
+      "label": "T_2++_gs",
+      "mass_GeV": 0.70737349,
+      "degeneracy": 5,
+      "Omega_i_h2": 0.0016168243419045361,
+      "fraction_of_total": 0.014059744069405513
+    },
+    {
+      "index": 3,
+      "label": "P_0-+_gs",
+      "mass_GeV": 0.795712524,
+      "degeneracy": 1,
+      "Omega_i_h2": 0.0013910615375232352,
+      "fraction_of_total": 0.012096533120804042
+    },
+    {
+      "index": 4,
+      "label": "U_2-+_gs",
+      "mass_GeV": 0.927956586,
+      "degeneracy": 5,
+      "Omega_i_h2": 0.000714069060375004,
+      "fraction_of_total": 0.0062094737050576955
+    },
+    {
+      "index": 5,
+      "label": "Tstar_2++_ex1",
+      "mass_GeV": 0.954802131,
+      "degeneracy": 5,
+      "Omega_i_h2": 0.0000011384436443090522,
+      "fraction_of_total": 0.000009899792984049264
+    }
+  ],
+  "execution_scope": "A44 UTDC 3-to-2 species network with a common kinetic temperature and Maxwell-Boltzmann moments through x=150, followed by the saved fixed-comoving-q collisionless tail. This replay validates the supplied R3 v2 source run; it does not calculate the separate elastic 2-to-2 kinetic-decoupling epoch or the nonthermal physical CTP collision source.",
+  "preservation": {
+    "accepted_MCMC_modified": false,
+    "accepted_MCMC_rerun": false,
+    "occupation_array_rescaled": false,
+    "prior_R3_files_modified": false,
+    "SPARC_results_modified": false
+  }
+}
