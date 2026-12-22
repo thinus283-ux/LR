@@ -504,3 +504,8 @@ The same six-state kinetic source is connected to a transfer-seeded, expansion-a
 ## Covariant kinetic and gravitational closure
 
 The state-resolved covariant Boltzmann equations, the 21-pair elastic collision integral, A44 number-changing conservation identities, the ten-dimensional elastic invariant subspace, the CTP retarded stress response, the coupled Jordan-frame Einstein–Boltzmann hierarchy, mode-resolved kinetic handoff and Vlasov continuation are developed in [Covariant Kinetic and Gravity Closure](COVARIANT_KINETIC_AND_GRAVITY_CLOSURE.md). This is a direct continuation of the same DQG parent action and A31/A44 system. It uses the fixed canonical abundance and preserves the existing SPARC, MCMC, lattice and software-validation records.
+
+
+## SU(2) lattice evidence and physical scattering interface
+
+The A45 analytic amplitude audit, A46 inverse-unitarity and coupled-channel projection, and the A47–A49 finite-volume SU(2) correlator records are connected to the A31 elastic and A44 number-changing collision kernels in [SU(2) Lattice Evidence and the Scattering-Amplitude Interface](SU2_LATTICE_EVIDENCE_AND_SCATTERING_INTERFACE.md). The chapter preserves the source hashes and measured diagnostics, and maps the finite-volume correlator matrix through spectral extraction and infinite-volume integral equations to the channel-resolved amplitudes used by the common kinetic system.
