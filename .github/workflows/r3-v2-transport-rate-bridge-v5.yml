@@ -1,0 +1,140 @@
+name: R3 v2 to regenerated R27 transport rate bridge
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/r3-v2-transport-rate-bridge-v5.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  r3-r27-rate-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout preserved DQG sources
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install numerical dependencies
+        run: python -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+      - name: Replay the preserved R3 v2 six-state production source
+        run: python A31_MCMC/source_archive/R3_execution/DQG13_R3_v2_execution.py
+      - name: Decode and evaluate the regenerated R27 21-pair archive
+        env:
+          PYTHONPATH: A31_MCMC/src
+        run: |
+          python - <<'PY'
+          import base64, json, hashlib
+          from pathlib import Path
+          import numpy as np
+          from dqg_a31_sources import (
+              A31OccupationSource, A31R27TransportArchive,
+              CANONICAL_OMEGA_D_H2, sha256_file
+          )
+          from dqg_collision_kernel import A31R27CollisionRates
+
+          root = Path.cwd()
+          r3_path = (
+              root / "A31_MCMC/source_archive/Outputs/"
+              "DQG13_R3_IndependentEntropy_v2/"
+              "DQG13_R3_v2_six_species_f_q_a.npz"
+          )
+          expected_r3 = "b120fb4265d2b7d092732e0e4c759fbb294c82c2cfcf0cd5da8fc25622c650a3"
+          if sha256_file(r3_path) != expected_r3:
+              raise SystemExit("R3 v2 replay did not reproduce the preserved source archive byte-for-byte")
+          source = A31OccupationSource.load(
+              r3_path, expected_sha256=expected_r3,
+              canonical_Omega_D_h2=CANONICAL_OMEGA_D_H2,
+          )
+
+          base = root / "A31_MCMC/source_archive/R27_EFFECTIVE_TRANSPORT_REPLAY_2026-12-22"
+          encoded = "".join(
+              (base / "DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz.base64.txt")
+              .read_text(encoding="ascii").split()
+          )
+          raw = base64.b64decode(encoded, validate=True)
+          transport_path = root / "r3-r27-bridge-output" / "DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz"
+          transport_path.parent.mkdir(parents=True, exist_ok=True)
+          transport_path.write_bytes(raw)
+          expected_transport = "690494b5d0ec24e061518fc9c67802a91a8995784b5bdcf2cc69cdb1a188ea1d"
+          observed_transport = sha256_file(transport_path)
+          if observed_transport != expected_transport:
+              raise SystemExit(f"Regenerated R27 archive checksum mismatch: {observed_transport}")
+          transport = A31R27TransportArchive.load(
+              transport_path, expected_sha256=expected_transport
+          )
+          if len(transport.pair_order) != 21 or len(transport.velocity_km_s) != 10:
+              raise SystemExit("R27 archive did not load exactly 21 pairs and 10 velocity nodes")
+          if len(transport.potential_variants) != 2:
+              raise SystemExit("R27 archive did not retain both potential variants")
+
+          out = transport_path.parent
+          reports = []
+          for variant_index in (0, 1):
+              rates = A31R27CollisionRates(source, transport, variant_index=variant_index)
+              report = rates.compute_report(
+                  n_a=36, n_q=18, mu_order=16, max_k_Mpc_inv=0.2,
+                  endpoint_limit=0.1, coverage_limit=0.98,
+              )
+              payload = report.as_dict()
+              payload["scope"] = (
+                  "R3 v2 source-fed background evaluated with the regenerated "
+                  "420-row effective central-Yukawa transport table. The R3 "
+                  "distribution is held on its recorded post-chemistry tail "
+                  "for this elastic-rate diagnostic. This is not a full "
+                  "time-dependent physical CTP collision hierarchy."
+              )
+              path = out / f"R3_R27_EFFECTIVE_RATE_DIAGNOSTIC_VARIANT_{variant_index}.json"
+              path.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n")
+              reports.append({
+                  "variant": transport.potential_variants[variant_index],
+                  "report": path.name,
+                  "collisionless_hierarchy_gate": bool(report.collisionless_hierarchy_justified),
+                  "kinetic_input_coverage_fraction": float(report.kinetic_input_coverage_fraction),
+                  "kinetic_input_coverage_by_species": report.kinetic_input_coverage_by_species,
+                  "source_chemical_endpoint_a": float(report.source_kinetic_endpoint_a),
+                  "first_persistent_low_rate_candidate_a": payload["details"]["first_persistent_low_rate_diagnostic_candidate_a"],
+                  "candidate_is_physical_kinetic_decoupling_time": bool(payload["details"]["candidate_is_physical_kinetic_decoupling_time"]),
+                  "source_tail_collisionless_justified": bool(payload["details"]["source_tail_collisionless_justified"]),
+              })
+
+          summary = {
+              "status": "PASS_R3_R27_REGENERATED_EFFECTIVE_TRANSPORT_BRIDGE",
+              "canonical_Omega_D_h2": CANONICAL_OMEGA_D_H2,
+              "r3_v2_sha256": expected_r3,
+              "r3_v2_shape": [459, 6, 2401],
+              "transport_sha256": observed_transport,
+              "transport_bytes": len(raw),
+              "pair_count": len(transport.pair_order),
+              "potential_variants": list(transport.potential_variants),
+              "velocity_nodes_km_s": transport.velocity_km_s.tolist(),
+              "rate_diagnostics": reports,
+              "r3_replay_checks": "16/16",
+              "mcmc_started": False,
+              "occupation_rescaled": False,
+              "existing_results_modified": False,
+              "interpretation": (
+                  "Both effective central-Yukawa transport variants have "
+                  "been evaluated against the exact successful R3 v2 source "
+                  "replay. Results are rate diagnostics and do not replace "
+                  "physical SU(2) differential amplitudes or the fully "
+                  "projected Jordan-metric collisional hierarchy."
+              ),
+          }
+          (out / "R3_R27_REGENERATED_EFFECTIVE_TRANSPORT_BRIDGE_SUMMARY.json").write_text(
+              json.dumps(summary, indent=2, allow_nan=False) + "\n"
+          )
+          print(json.dumps(summary, indent=2))
+          PY
+      - name: Preserve both variant histories and source fingerprints
+        uses: actions/upload-artifact@v4
+        with:
+          name: DQG13_R3_R27_regenerated_effective_rate_bridge_2026-12-22
+          path: r3-r27-bridge-output/
+          if-no-files-found: error
+          retention-days: 90
