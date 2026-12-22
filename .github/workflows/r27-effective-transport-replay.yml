@@ -1,0 +1,149 @@
+name: Regenerate and validate R27 21-pair effective transport
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/r27-effective-transport-replay.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate-r27-effective-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout preserved DQG sources
+        uses: actions/checkout@v4
+      - name: Set up numerical runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install numerical dependencies
+        run: python -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+      - name: Run the recovered R27 source
+        run: python A31_MCMC/source_archive/R27_EFFECTIVE_TRANSPORT_REPLAY_2026-12-22_verified/DQG_R27_21PAIR_EFFECTIVE_YUKAWA_REPLAY.py
+      - name: Validate all 420 rows and numerical references
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json, platform
+          from pathlib import Path
+          import numpy as np
+          import scipy
+
+          root = Path("A31_MCMC/source_archive/R27_EFFECTIVE_TRANSPORT_REPLAY_2026-12-22_verified")
+          out = root / "generated"
+          npz = out / "DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz"
+          csv_path = out / "DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.csv"
+          summary_path = out / "DQG_R27_A31_21PAIR_SUMMARY.json"
+          source_path = root / "DQG_R27_21PAIR_EFFECTIVE_YUKAWA_REPLAY.py"
+          for p in (npz, csv_path, summary_path, source_path):
+              if not p.is_file():
+                  raise SystemExit(f"Required replay file is missing: {p}")
+
+          with np.load(npz, allow_pickle=False) as z:
+              required = (
+                  "velocity_km_s", "pair_i", "pair_j", "potential_variants",
+                  "sigma_T_over_mean_mass_cm2_g", "sigma_V_over_mean_mass_cm2_g",
+                  "masses_GeV", "degeneracy", "closure",
+              )
+              missing = [k for k in required if k not in z.files]
+              if missing:
+                  raise SystemExit(f"NPZ archive schema missing keys: {missing}")
+              velocity = z["velocity_km_s"]
+              pair_i = z["pair_i"]
+              pair_j = z["pair_j"]
+              variants = z["potential_variants"].astype(str).tolist()
+              st = z["sigma_T_over_mean_mass_cm2_g"]
+              sv = z["sigma_V_over_mean_mass_cm2_g"]
+              if len(velocity) != 10 or len(pair_i) != 21 or len(pair_j) != 21:
+                  raise SystemExit("R27 schema must contain 21 pairs and 10 velocity nodes")
+              if st.shape != (2, 10, 21) or sv.shape != (2, 10, 21):
+                  raise SystemExit(f"Unexpected R27 moment shapes: {st.shape}, {sv.shape}")
+              if len(variants) != 2 or len(set(variants)) != 2:
+                  raise SystemExit("Both named R27 potential variants are required")
+              if not np.all(np.isfinite(st)) or not np.all(np.isfinite(sv)):
+                  raise SystemExit("R27 moment arrays contain non-finite entries")
+              if np.any(st < 0) or np.any(sv < 0):
+                  raise SystemExit("R27 moment arrays contain negative cross-sections")
+              pairs = list(zip(pair_i.tolist(), pair_j.tolist()))
+              if len(set(pairs)) != 21 or set(pairs) != {(i,j) for i in range(6) for j in range(i,6)}:
+                  raise SystemExit("R27 pair registry does not cover the 21 canonical unordered pairs")
+              if not np.all(np.diff(velocity) > 0):
+                  raise SystemExit("R27 velocity nodes are not strictly increasing")
+
+          with csv_path.open(newline="", encoding="utf-8") as f:
+              rows = list(csv.DictReader(f))
+          keys = {
+              (r["potential_variant"], int(r["i"]), int(r["j"]), float(r["velocity_km_s"]))
+              for r in rows
+          }
+          if len(rows) != 420 or len(keys) != 420:
+              raise SystemExit(f"Expected 420 unique CSV rows, found {len(rows)} rows / {len(keys)} keys")
+
+          summary = json.loads(summary_path.read_text())
+          checks = summary["scalar_reference_checks"]
+          if len(checks) != 2 or max(float(x["relative_error"]) for x in checks) >= 5e-5:
+              raise SystemExit("R27 scalar reference reproduction did not pass")
+          refinements = summary["radial_convergence"]
+          if len(refinements) != 6:
+              raise SystemExit("Expected six independent radial refinement checks")
+          max_refinement = max(
+              max(float(x["sigma_T_refinement_residual"]), float(x["sigma_V_refinement_residual"]))
+              for x in refinements
+          )
+          if max_refinement >= 1e-8:
+              raise SystemExit(f"R27 radial refinement limit exceeded: {max_refinement}")
+
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          manifest = {
+              "status": "PASS_R27_REGENERATED_21PAIR_EFFECTIVE_TRANSPORT",
+              "source_pdf_sha256": "9a27453936f8b857b02ad411443848c51ec360727ab1f14a19735069992f41d4",
+              "replay_source_sha256": sha(source_path),
+              "python": platform.python_version(),
+              "numpy": np.__version__,
+              "scipy": scipy.__version__,
+              "pair_count": 21,
+              "variant_count": 2,
+              "velocity_node_count": 10,
+              "csv_rows": len(rows),
+              "sigma_T_shape": [2,10,21],
+              "sigma_V_shape": [2,10,21],
+              "potential_variants": variants,
+              "velocity_nodes_km_s": velocity.tolist(),
+              "scalar_reference_checks": checks,
+              "radial_refinement_checks": refinements,
+              "maximum_radial_refinement_residual": max_refinement,
+              "npz_bytes": npz.stat().st_size,
+              "npz_sha256": sha(npz),
+              "csv_bytes": csv_path.stat().st_size,
+              "csv_sha256": sha(csv_path),
+              "summary_sha256": sha(summary_path),
+              "scope": (
+                  "Effective central spin-independent Yukawa potential. "
+                  "This is not a first-principles spin-resolved SU(2) "
+                  "differential-amplitude extraction."
+              ),
+              "existing_results_modified": False,
+              "accepted_MCMC_modified": False,
+              "SPARC_modified": False
+          }
+          (out / "R27_EFFECTIVE_TRANSPORT_VALIDATION_MANIFEST.json").write_text(
+              json.dumps(manifest, indent=2, allow_nan=False) + "\n"
+          )
+          print(json.dumps(manifest, indent=2))
+          PY
+      - name: Commit only the newly generated replay outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add A31_MCMC/source_archive/R27_EFFECTIVE_TRANSPORT_REPLAY_2026-12-22_verified/generated/
+          if git diff --cached --quiet; then
+            echo "No new generated R27 outputs to commit."
+          else
+            git commit -m "Add regenerated and validated R27 21-pair transport outputs"
+            git push origin HEAD:main
+          fi
