@@ -241,3 +241,8 @@ The source-fed R3-to-R27 bridge workflow evaluates both effective transport vari
 The mathematical chain is now expressed through one parent-action source, one covariant six-state kinetic equation, collision integrals with explicit conservation laws, one CTP retarded metric response, one coupled Einstein–Boltzmann hierarchy, a mode-resolved kinetic handoff and one collisionless Vlasov continuation. The same six A31 configurations, degeneracies, mass ordering and canonical abundance appear in every stage.
 
 A physical full-history TT/TE/EE and lensing calculation requires the traceable physical SU(2) differential amplitudes and their complete source-fed collision history. The supplied effective Yukawa table and the single-channel \(G_{0^{++}}\) lattice anchor remain usable within their documented roles, but do not mathematically define the other twenty physical pair amplitudes. The chapter therefore completes the governing equation interfaces without substituting proxy data for a physical lattice result. All previously completed mathematical derivations, numerical checks, MCMC passes, SPARC fits and closed modules remain intact.
+
+
+## 22 December 2026 — implemented solver cross-reference
+
+The six-state Einstein–Boltzmann software implementation is present in the maintained Test 7 Run All package and the associated CLASS, Jordan-metric and R27 source modules. Its software-contract suite records 17/17 passing tests. The physical-input and full-history production gates are tracked separately from implementation status. See [the solver implementation record](EINSTEIN_BOLTZMANN_SOLVER_IMPLEMENTATION_AND_EXECUTION_BOUNDARY_2026-12-22.md) for the precise component map and completed-versus-production boundary.

@@ -52,3 +52,12 @@ The 21 December upload integration is indexed by [the source checksum manifest](
 The current physical execution record is [Test 7 physical closure status](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). It explicitly distinguishes the successful software regression from the full physical hierarchy, whose complete q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector feedback and DQG observable output remain unexecuted in the supplied Colab record.
 
 The exact R26 numeric candidate grids can be regenerated with [the reproducible builder](../A31_MCMC/tools/rebuild_r26_yukawa_candidates.py) and verified by its array-digest test. The archive's supplied audit hash mismatch is documented in the reconstruction report. No accepted MCMC samples or original R3/R27 source arrays were changed.
+
+
+## 22 December 2026 — Einstein–Boltzmann solver implementation clarification
+
+The Test 7 Run All package contains the implemented six-state Einstein–Boltzmann solver core, including the invariant relativistic elastic collision operator, its linear variation, six-state stress-energy moments, Jordan-frame metric-source coupling and mode-time integrator. The embedded source and regression-test hashes are recorded in the A31 upload manifest. The 17-test software-contract suite was reproduced for this update with **17/17 passed**.
+
+The solver implementation is complete at the software/core level. The remaining Test 7 milestone is the physically validated production execution over the full momentum/angular/time domain, including the complete bidirectional visible-sector/metric history and the resulting interacting DQG observable spectra. This does not reopen the successful Test 7 controls or alter the separate GR reference PASS. The fixed abundance, accepted MCMC records, original R3/R27 arrays, SPARC results and closed modules remain unchanged.
+
+See [the Einstein–Boltzmann solver implementation record](EINSTEIN_BOLTZMANN_SOLVER_IMPLEMENTATION_AND_EXECUTION_BOUNDARY_2026-12-22.md) for the maintained component map and status table.
