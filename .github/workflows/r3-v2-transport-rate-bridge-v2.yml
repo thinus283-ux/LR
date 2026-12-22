@@ -1,0 +1,142 @@
+name: R3 to R27 elastic-rate source bridge v2
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/r3-v2-transport-rate-bridge-v2.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  r3-r27-rate-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout preserved DQG sources
+        uses: actions/checkout@v4
+      - name: Download the successful R3 v2 replay artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: DQG13_R3_v2_six_species_source_2026-12-21
+          run-id: 50907134776
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          path: r3-v2-source
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install numerical dependencies
+        run: python -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+      - name: Evaluate both R27 effective transport variants against the R3 six-state source
+        env:
+          PYTHONPATH: A31_MCMC/src
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          from dqg_a31_sources import (
+              A31OccupationSource, A31R27TransportArchive,
+              CANONICAL_OMEGA_D_H2, sha256_file
+          )
+          from dqg_collision_kernel import A31R27CollisionRates
+
+          root = Path.cwd()
+          r3_candidates = list((root / "r3-v2-source").rglob("DQG13_R3_v2_six_species_f_q_a.npz"))
+          if len(r3_candidates) != 1:
+              raise SystemExit(f"Expected one successful R3 v2 NPZ, found {r3_candidates}")
+          r3_path = r3_candidates[0]
+          expected_r3 = "b120fb4265d2b7d092732e0e4c759fbb294c82c2cfcf0cd5da8fc25622c650a3"
+          r3_sha = sha256_file(r3_path)
+          if r3_sha != expected_r3:
+              raise SystemExit(f"R3 replay artifact checksum mismatch: {r3_sha}")
+          source = A31OccupationSource.load(
+              r3_path, expected_sha256=expected_r3,
+              canonical_Omega_D_h2=CANONICAL_OMEGA_D_H2,
+          )
+
+          transport_rel = Path("A31_MCMC/source_archive/DQG_R27_A31_21PAIR_EFFECTIVE_TRANSPORT_NUMEROV_REPLAY.npz")
+          transport_path = root / transport_rel
+          expected_git_blob = "dd0d2a4e8989439a73451849313b16e77d05d7f7"
+          observed_git_blob = subprocess.check_output(
+              ["git", "rev-parse", f"HEAD:{transport_rel.as_posix()}"], text=True
+          ).strip()
+          if observed_git_blob != expected_git_blob:
+              raise SystemExit(
+                  f"Checked-in transport blob identity changed: {observed_git_blob}"
+              )
+          transport_sha256 = sha256_file(transport_path)
+          transport = A31R27TransportArchive.load(transport_path)
+          if len(transport.pair_order) != 21 or len(transport.velocity_km_s) != 10:
+              raise SystemExit("R27 transport archive did not load the canonical 21-pair x 10-node table")
+          if len(transport.potential_variants) != 2:
+              raise SystemExit("R27 archive did not preserve both potential variants")
+
+          out = root / "r3-r27-bridge-output"
+          out.mkdir(parents=True, exist_ok=True)
+          reports = []
+          for variant_index in (0, 1):
+              rates = A31R27CollisionRates(source, transport, variant_index=variant_index)
+              report = rates.compute_report(
+                  n_a=36, n_q=18, mu_order=16, max_k_Mpc_inv=0.2,
+                  endpoint_limit=0.1, coverage_limit=0.98,
+              )
+              payload = report.as_dict()
+              payload["scope"] = (
+                  "Source-fed R3-v2 background evaluated with the preserved "
+                  "21-pair R27 effective Yukawa transport table. The frozen "
+                  "R3 occupation is used for the rate diagnostic. The output "
+                  "does not assert physical kinetic decoupling or a completed "
+                  "metric-coupled collisional hierarchy."
+              )
+              path = out / f"R3_R27_EFFECTIVE_RATE_DIAGNOSTIC_VARIANT_{variant_index}.json"
+              path.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n")
+              reports.append({
+                  "variant": transport.potential_variants[variant_index],
+                  "diagnostic_report": path.name,
+                  "collisionless_hierarchy_gate": bool(report.collisionless_hierarchy_justified),
+                  "kinetic_input_coverage_fraction": float(report.kinetic_input_coverage_fraction),
+                  "kinetic_input_coverage_by_species": report.kinetic_input_coverage_by_species,
+                  "source_chemical_endpoint_a": float(report.source_kinetic_endpoint_a),
+                  "first_persistent_low_rate_candidate_a": payload["details"]["first_persistent_low_rate_diagnostic_candidate_a"],
+                  "candidate_is_physical_kinetic_decoupling_time": bool(payload["details"]["candidate_is_physical_kinetic_decoupling_time"]),
+                  "source_tail_collisionless_justified": bool(payload["details"]["source_tail_collisionless_justified"]),
+                  "transport_source_sha256": transport.source_sha256,
+              })
+
+          summary = {
+              "status": "PASS_R3_R27_EFFECTIVE_RATE_SOURCE_BRIDGE",
+              "canonical_Omega_D_h2": CANONICAL_OMEGA_D_H2,
+              "r3_v2_sha256": r3_sha,
+              "r3_v2_shape": [459, 6, 2401],
+              "transport_git_blob_sha": observed_git_blob,
+              "transport_file_sha256": transport_sha256,
+              "pair_count": len(transport.pair_order),
+              "potential_variants": list(transport.potential_variants),
+              "velocity_nodes_km_s": transport.velocity_km_s.tolist(),
+              "rate_diagnostics": reports,
+              "mcmc_started": False,
+              "occupation_rescaled": False,
+              "existing_results_modified": False,
+              "interpretation": (
+                  "Both effective transport variants are evaluated against "
+                  "the successful source-fed six-state R3 v2 distribution. "
+                  "This successful source bridge is a numerical rate "
+                  "diagnostic; it does not promote an effective transport "
+                  "candidate to physical SU(2) kinetic decoupling."
+              ),
+          }
+          (out / "R3_R27_EFFECTIVE_RATE_BRIDGE_SUMMARY.json").write_text(
+              json.dumps(summary, indent=2, allow_nan=False) + "\n"
+          )
+          print(json.dumps(summary, indent=2))
+          PY
+      - name: Preserve both variant histories and source fingerprints
+        uses: actions/upload-artifact@v4
+        with:
+          name: DQG13_R3_R27_effective_rate_bridge_v2_2026-12-22
+          path: r3-r27-bridge-output/
+          if-no-files-found: error
+          retention-days: 90
