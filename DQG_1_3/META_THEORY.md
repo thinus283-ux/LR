@@ -499,3 +499,8 @@ The A31 scattering basis, differential six-state collision operator, Jordan-fram
 ## Transfer-seeded continuation into halo formation
 
 The same six-state kinetic source is connected to a transfer-seeded, expansion-aware, live-baryon half-pipe evolution in `A31_MCMC/colab/DQG13_A31_Cosmological_HalfPipe_Run.py`. The evolution uses (N=\ln a), a source-selected matter-transfer mode and an explicitly supplied elastic kinetic-decoupling scale factor. The six-state dark streams and baryonic sheet are advanced in one common gravitational field. Fold fraction, turnaround, outbound and returning speeds, velocity dispersion, halo density and total potential are recorded by the driver; the accompanying regression test is part of `make verify`.
+
+
+## Covariant kinetic and gravitational closure
+
+The state-resolved covariant Boltzmann equations, the 21-pair elastic collision integral, A44 number-changing conservation identities, the ten-dimensional elastic invariant subspace, the CTP retarded stress response, the coupled Jordan-frame Einstein–Boltzmann hierarchy, mode-resolved kinetic handoff and Vlasov continuation are developed in [Covariant Kinetic and Gravity Closure](COVARIANT_KINETIC_AND_GRAVITY_CLOSURE.md). This is a direct continuation of the same DQG parent action and A31/A44 system. It uses the fixed canonical abundance and preserves the existing SPARC, MCMC, lattice and software-validation records.
