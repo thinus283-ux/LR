@@ -1,0 +1,155 @@
+name: R3 v2 to verified R27 transport rate bridge
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/r3-v2-transport-rate-bridge-v6.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  r3-r27-source-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout preserved DQG sources and LFS transport objects
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Set up numerical runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install numerical dependencies
+        run: python -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+      - name: Replay the successful R3 v2 source
+        run: python A31_MCMC/source_archive/R3_execution/DQG13_R3_v2_execution.py
+      - name: Connect R3 v2 to the verified 21-pair R27 effective transport source
+        env:
+          PYTHONPATH: A31_MCMC/src
+        run: |
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          from dqg_a31_sources import (
+              A31OccupationSource, A31R27TransportArchive,
+              CANONICAL_OMEGA_D_H2, sha256_file
+          )
+          from dqg_collision_kernel import A31R27CollisionRates
+
+          root = Path.cwd()
+          r3_path = (
+              root / "A31_MCMC/source_archive/Outputs/"
+              "DQG13_R3_IndependentEntropy_v2/"
+              "DQG13_R3_v2_six_species_f_q_a.npz"
+          )
+          expected_r3 = "b120fb4265d2b7d092732e0e4c759fbb294c82c2cfcf0cd5da8fc25622c650a3"
+          observed_r3 = sha256_file(r3_path)
+          if observed_r3 != expected_r3:
+              raise SystemExit(f"R3 v2 source replay checksum mismatch: {observed_r3}")
+          source = A31OccupationSource.load(
+              r3_path, expected_sha256=expected_r3,
+              canonical_Omega_D_h2=CANONICAL_OMEGA_D_H2,
+          )
+
+          transport_path = (
+              root / "A31_MCMC/source_archive/"
+              "R27_EFFECTIVE_TRANSPORT_REPLAY_2026-12-22_verified/"
+              "generated/DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz"
+          )
+          expected_transport = "690494b5d0ec24e061518fc9c67802a91a8995784b5bdcf2cc69cdb1a188ea1d"
+          observed_transport = sha256_file(transport_path)
+          if observed_transport != expected_transport:
+              raise SystemExit(f"R27 LFS object checksum mismatch: {observed_transport}")
+          transport = A31R27TransportArchive.load(
+              transport_path, expected_sha256=expected_transport
+          )
+
+          output = root / "A31_MCMC/source_archive/R3_R27_RATE_BRIDGE_2026-12-22"
+          output.mkdir(parents=True, exist_ok=True)
+          rate_reports = []
+          for variant_index in (0, 1):
+              solver = A31R27CollisionRates(
+                  source, transport, variant_index=variant_index
+              )
+              report = solver.compute_report(
+                  n_a=36, n_q=18, mu_order=16,
+                  max_k_Mpc_inv=0.2,
+                  endpoint_limit=0.1,
+                  coverage_limit=0.98,
+              )
+              payload = report.as_dict()
+              payload["interpretation"] = (
+                  "Elastic-rate diagnostic formed from the byte-verified "
+                  "R3 v2 six-state source and the verified 21-pair R27 "
+                  "effective central-Yukawa transport table. The post-R3 "
+                  "occupation tail is the recorded source tail. This report "
+                  "does not assert a physical kinetic-decoupling time and "
+                  "does not claim a completed metric-coupled collision hierarchy."
+              )
+              report_path = output / f"R3_R27_EFFECTIVE_RATE_DIAGNOSTIC_VARIANT_{variant_index}.json"
+              report_path.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n")
+              details = report.details
+              rate_reports.append({
+                  "variant": report.transport_variant,
+                  "report_file": report_path.name,
+                  "collisionless_hierarchy_justified": bool(report.collisionless_hierarchy_justified),
+                  "kinetic_input_coverage_fraction": float(report.kinetic_input_coverage_fraction),
+                  "kinetic_input_coverage_by_species": report.kinetic_input_coverage_by_species,
+                  "source_chemical_endpoint_a": float(report.source_kinetic_endpoint_a),
+                  "maximum_post_endpoint_q99_gamma_over_H": float(
+                      report.maximum_post_start_q99_gamma_over_H
+                  ),
+                  "first_persistent_low_rate_diagnostic_candidate_a": details[
+                      "first_persistent_low_rate_diagnostic_candidate_a"
+                  ],
+                  "candidate_is_physical_kinetic_decoupling_time": bool(
+                      details["candidate_is_physical_kinetic_decoupling_time"]
+                  ),
+                  "edge_extrapolated_flux_fraction_by_species": details[
+                      "edge_extrapolated_flux_fraction_by_species"
+                  ],
+                  "source_tail_collisionless_justified": bool(
+                      details["source_tail_collisionless_justified"]
+                  ),
+              })
+
+          summary = {
+              "status": "PASS_R3_R27_VERIFIED_EFFECTIVE_RATE_BRIDGE",
+              "canonical_Omega_D_h2": CANONICAL_OMEGA_D_H2,
+              "r3_v2_sha256": observed_r3,
+              "r3_v2_shape": [459, 6, 2401],
+              "r3_v2_recorded_numerical_checks": "16/16",
+              "r27_transport_sha256": observed_transport,
+              "r27_transport_pair_count": len(transport.pair_order),
+              "r27_transport_variants": list(transport.potential_variants),
+              "r27_velocity_nodes_km_s": transport.velocity_km_s.tolist(),
+              "rate_reports": rate_reports,
+              "mcmc_started": False,
+              "occupation_rescaled": False,
+              "SPARC_results_modified": False,
+              "existing_pass_results_modified": False,
+              "scope": (
+                  "The rate bridge uses effective central-Yukawa elastic "
+                  "moments. It connects R3 and R27 inputs numerically but is "
+                  "not a first-principles physical SU(2) amplitude solution."
+              ),
+          }
+          (output / "R3_R27_VERIFIED_EFFECTIVE_RATE_BRIDGE_SUMMARY.json").write_text(
+              json.dumps(summary, indent=2, allow_nan=False) + "\n"
+          )
+          print(json.dumps(summary, indent=2))
+          PY
+      - name: Commit only the additive rate diagnostic outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add A31_MCMC/source_archive/R3_R27_RATE_BRIDGE_2026-12-22/
+          if git diff --cached --quiet; then
+            echo "No new R3-to-R27 rate reports to commit."
+          else
+            git commit -m "Add R3 v2 to verified R27 effective rate diagnostics"
+            git push origin HEAD:main
+          fi
