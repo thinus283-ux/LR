@@ -1,0 +1,167 @@
+{
+  "status": "PASS_R27_EFFECTIVE_21_PAIR_SOURCE_REPLAY",
+  "record_date": "2026-12-22",
+  "source_pdf": "21 gun's transport test and canonical A31_.pdf",
+  "source_pdf_sha256": "9a27453936f8b857b02ad411443848c51ec360727ab1f14a19735069992f41d4",
+  "replay_source": "DQG_R27_21PAIR_EFFECTIVE_YUKAWA_REPLAY.py inside the replay bundle",
+  "replay_source_sha256": "426f16a931f4b70ea3719b6ab01255a4b35e284def7e5cfdb10e1ade12302400",
+  "execution_environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "numerical_method": {
+    "radial_solver": "SciPy solve_ivp DOP853",
+    "origin_cutoff_X_MIN": 0.000001,
+    "radial_range_R_MAX": 45,
+    "relative_tolerance": 1e-9,
+    "absolute_tolerance_rule": "0.01 * rtol",
+    "maximum_step": 0.08,
+    "angular_quadrature_nodes": 601,
+    "maximum_partial_wave": 12,
+    "refinement": {
+      "base_r_max": 45,
+      "refined_r_max": 50,
+      "base_rtol": 1e-9,
+      "refined_rtol": 2e-10
+    }
+  },
+  "grid": {
+    "species_count": 6,
+    "unordered_pair_count": 21,
+    "potential_variant_count": 2,
+    "velocity_nodes_km_s": [
+      1,
+      3,
+      10,
+      30,
+      100,
+      300,
+      1000,
+      3000,
+      10000,
+      17500
+    ],
+    "csv_rows": 420,
+    "sigma_T_shape": [
+      2,
+      10,
+      21
+    ],
+    "sigma_V_shape": [
+      2,
+      10,
+      21
+    ]
+  },
+  "species": [
+    "G0++_ground",
+    "G0++_excited",
+    "T2++_ground",
+    "P0-+_ground",
+    "U2-+_ground",
+    "T2++_excited"
+  ],
+  "masses_GeV": [
+    0.5473494001681721,
+    0.8868189431114144,
+    0.7743379904882146,
+    0.8710397626584299,
+    1.0158028936927563,
+    1.0451898097459165
+  ],
+  "degeneracies": [
+    1,
+    1,
+    5,
+    1,
+    5,
+    5
+  ],
+  "potential_variants": {
+    "R26_2021_Yukawa": -231,
+    "R26_2024_Yukawa": -17.6
+  },
+  "scalar_reference_checks": [
+    {
+      "variant": "R26_2021_Yukawa",
+      "calculated_sigma_over_m_cm2_g": 0.3640046017192245,
+      "reference": 0.3640046018,
+      "relative_error": 2.2190793647069995e-10
+    },
+    {
+      "variant": "R26_2024_Yukawa",
+      "calculated_sigma_over_m_cm2_g": 1.685694415621125,
+      "reference": 1.6856944156,
+      "relative_error": 1.2531975457363842e-11
+    }
+  ],
+  "radial_refinement_checks": [
+    {
+      "potential": "R26_2021_Yukawa",
+      "velocity_km_s": 1,
+      "sigma_T": 4.505706918678243e-11,
+      "sigma_V": 4.50577353205972e-11
+    },
+    {
+      "potential": "R26_2021_Yukawa",
+      "velocity_km_s": 1000,
+      "sigma_T": 4.5090486899823645e-11,
+      "sigma_V": 4.5090486899823645e-11
+    },
+    {
+      "potential": "R26_2021_Yukawa",
+      "velocity_km_s": 17500,
+      "sigma_T": 4.4833581291925384e-11,
+      "sigma_V": 4.4833248225017996e-11
+    },
+    {
+      "potential": "R26_2024_Yukawa",
+      "velocity_km_s": 1,
+      "sigma_T": 0,
+      "sigma_V": 0
+    },
+    {
+      "potential": "R26_2024_Yukawa",
+      "velocity_km_s": 1000,
+      "sigma_T": 3.0042635046356736e-13,
+      "sigma_V": 3.000932835561798e-13
+    },
+    {
+      "potential": "R26_2024_Yukawa",
+      "velocity_km_s": 17500,
+      "sigma_T": 3.5993430458347575e-13,
+      "sigma_V": 3.5860203695392556e-13
+    }
+  ],
+  "outputs": {
+    "npz": {
+      "filename": "DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.npz",
+      "bytes": 11784,
+      "sha256": "690494b5d0ec24e061518fc9c67802a91a8995784b5bdcf2cc69cdb1a188ea1d"
+    },
+    "csv": {
+      "filename": "DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.csv",
+      "bytes": 122710,
+      "sha256": "98c9276d33de201af47314ca5cc33f1f473fd300fd188374a3714211950360b7"
+    },
+    "csv_gzip": {
+      "filename": "DQG_R27_A31_21PAIR_YUKAWA_TRANSPORT.csv.gz",
+      "bytes": 21704,
+      "sha256": "0a2d8d977dd5b2e1debec5af52109305d93b9ada6655ef5e3f1bd603bcb085fa"
+    },
+    "bundle_zip": {
+      "filename": "DQG_R27_21PAIR_EFFECTIVE_TRANSPORT_REPLAY_2026-12-22.zip",
+      "bytes": 41572,
+      "sha256": "0301d1cc591333026c545ccdd8d18784928db118fbbdcbedf55bc6018adee478"
+    }
+  },
+  "scope": "Effective central Yukawa potential; spin-independent pair interaction; symmetric-boson self-pair channel.",
+  "interpretation": "This output is a reproducible effective-potential transport table, not a first-principles spin-resolved SU(2) lattice differential-amplitude extraction.",
+  "preservation": {
+    "existing_GitHub_files_modified": false,
+    "existing_successful_results_modified": false,
+    "accepted_MCMC_modified": false,
+    "SPARC_results_modified": false
+  }
+}
