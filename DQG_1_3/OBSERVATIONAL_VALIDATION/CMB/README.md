@@ -25,6 +25,10 @@ The associated PRIMAT reference values are:
 - helium mass fraction Yp = 0.246933
 - Neff = 3.0439773
 
+### Light-element observational cross-check
+
+The 2025 Particle Data Group review reports primordial \\(D/H=(25.08\\pm0.29)\\times10^{-6}\\) and recommends \\(Y_p=0.245\\pm0.003\\). Comparing these with the stored PRIMAT values gives observational-only pulls of \\(-1.466\\sigma\\) for D/H and \\(+0.644\\sigma\\) for helium. The corresponding central-value offsets are \\(-1.695\\%\\) and \\(+0.789\\%\\). These are separate one-dimensional checks; a combined BBN likelihood requires the nuclear-rate and abundance covariance. See the [2025 PDG BBN review](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf) and the full [scale-by-scale comparison](../../SCALE_BY_SCALE_COSMOLOGICAL_AND_GRAVITATIONAL_BENCHMARKS.md).
+
 ## Connection to the unified cosmological calculation
 
 These CAMB/CLASS spectra, lensing-potential samples, matter-transfer outputs and PRIMAT values form the cosmological reference layer in the same DQG theory. The A31 six-state model uses the single canonical abundance \(\Omega_D h^2=0.1149967320\), and the accepted six-state Cobaya/CAMB inference record is linked to the common A44 reaction coefficient.
@@ -39,7 +43,7 @@ The accepted six-state inference record is:
 
 The accepted twelve-parameter cold-reference chain remains preserved with its convergence metadata. The DQG 1.3.1 cosmological model, A31 six-state registry and A44 rate connection all use the single canonical abundance above.
 
-The Test 7 execution record provides the physical collisional Einstein–Boltzmann hierarchy and metric-source interface, connecting the six-state kinetics to CMB and matter-transfer observables.
+The Test 7 execution record provides the implemented physical collisional Einstein–Boltzmann hierarchy and metric-source interface, connecting the six-state kinetics to CMB and matter-transfer observables. The solver core has its 17/17 software regression record; the full physical 21-pair source-amplitude-fed mode-time history and its interacting TT/TE/EE, lensing and matter spectra remain separately gated in the Test 7 physical execution ledger.
 
 ## Machine-readable output layout
 
