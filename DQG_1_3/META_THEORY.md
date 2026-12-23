@@ -407,7 +407,26 @@ The derivation and implementation boundary are documented in [the causal-respons
 | Common seven-channel \(K_{32}\) | \(2.2669148047\times10^3\) GeV\(^{-5}\) |
 | R26 event cross-section per \(m_0\) | 0.4406590133 cm\(^2\) g\(^{-1}\) |
 
-There is one canonical abundance in the current cosmological configuration. It is fixed in the model input, not sampled as a free MCMC parameter. The accepted inference samples and original R3/R27 source records are preserved.
+There is one canonical abundance in the current cosmological configuration. It is derived by the upstream source-fed production and A44 spectrum-population calculation, with the recorded relative consistency residual. The evaluated result is passed to the downstream cosmological likelihood interface; it is not an independently chosen dark-matter density parameter and is not sampled as a separate MCMC coordinate. The accepted inference samples and original R3/R27 source records are preserved.
+
+
+### 6.1 Global theory parameter ledger
+
+The ledger separates the parent/sector boundary quantities from the non-perturbative spectrum match and the outputs calculated by the theory. Every global quantity is counted once for the single SU(2)\(_D\) sector.
+
+| Fundamental action / sector inputs | Lattice and non-perturbative matching | Theory-derived outputs |
+|---|---|---|
+| \(M_\chi=3.0\times10^{13}\,\mathrm{GeV}\); \(\zeta=-245.330646335\); \(g_D(M_\chi)=0.5524739133\); common confinement scale \(\Lambda_D=0.08619675593196852\,\mathrm{GeV}\). | \(m_0/\Lambda_D=6.35\); the six A31 mass/quantum-number configurations, their degeneracies and common-scale mass ratios. These define one confined-sector spectrum. | Active \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\); registered \(\sigma_{\rm event}/m_0=0.4406590133\,\mathrm{cm^2\,g^{-1}}\); source-derived \(\Omega_Dh^2=0.1149967320\). |
+
+The abundance is a calculated consequence of the DQG source and A44 population evolution. A downstream solver may receive its evaluated numerical value at the theory-to-likelihood boundary, but that transfer does not turn the abundance into a fundamental parameter or an independently fitted \(\Omega_ch^2\). In the present Cobaya configuration, the sampled cosmological coordinates are \(\Omega_bh^2\), \(\theta_{\rm MC}\), \(\tau\), \(\ln(10^{10}A_s)\) and \(n_s\), with \(A_{\rm Planck}\) as a separate likelihood-calibration nuisance. \(H_0\) and \(A_s\) are derived from their configured parameterization; \(n_s\) remains sampled in this record, so the current chain does not claim that an inflationary relation has already removed it.
+
+### 6.2 Parameter accounting at the SPARC level
+
+The 20 December matched King–Michie calculation uses three King-state coordinates subject to one connected first-saddle equality, leaving two effective equilibrium-state coordinates per galaxy. Together with the three matched observational nuisance coordinates—stellar \(M_*/L\), distance and inclination—the count is five effective fitted coordinates per galaxy, or 875 over 175 galaxies. The recorded NFW flat-halo-prior comparison also uses two halo coordinates plus the same three observational nuisance coordinates: five per galaxy, or 875 in total.
+
+Accordingly, “zero DQG parameters per galaxy” refers to **additional microphysical dark-sector parameters**: the spectrum, confinement scale, interaction law and collision normalization are global theory quantities and are not independently refitted for individual galaxies. It does not mean that the matched King–Michie equilibrium fit has zero local state coordinates. The separate five-fold photometric predictor does have zero galaxy-specific fitted state coordinates and 15 global ridge coefficients, but it is a distinct out-of-fold prediction branch and is not the source of the matched-fit \(\chi^2=8,983.7487\).
+
+The scorecard retains both levels of comparison. DQG has the lower data \(\chi^2\), median galaxy RMS and mean galaxy RMS; NFW has the lower point-weighted pooled RMS. Since both matched models have the same nominal number of fitted coordinates, that pooled-RMS difference is not explained by a 350-parameter count advantage for NFW. The DQG economy is the global physical law governing the population without per-galaxy microphysical interaction parameters. The recorded MAP scores are not presented as AIC, BIC or Bayesian evidence.
 
 ## 7. Observational results in their declared scopes
 
@@ -424,7 +443,7 @@ The 20 December 2026 DQG 1.3.1 King–Michie matched-nuisance execution evaluate
 | Median galaxy RMS (km/s) | **3.3599673** |
 | Mean galaxy RMS (km/s) | **5.0989839** |
 
-The same nominal effective-parameter convention is used as in Revision 27: five effective continuous fitted quantities per galaxy, giving 2,516 nominal degrees of freedom over the 3,391 measured radii. The nuisance treatment uses a Gaussian 0.10-dex prior on the logarithmic stellar M/L scale and the SPARC Table 1 Gaussian distance and inclination uncertainties. Disk and bulge terms use Upsilon_disk = 0.5 Upsilon and Upsilon_bulge = 0.7 Upsilon; the SPARC gas term already includes its helium correction. The reported data χ² excludes prior penalties; the separately recorded MAP objective includes them. The canonical abundance Ω_D h² = 0.1149967320 was held fixed, and no MCMC chain was started or modified.
+The same nominal effective-parameter convention is used as in Revision 27: five effective continuous fitted quantities per galaxy, giving 2,516 nominal degrees of freedom over the 3,391 measured radii. The nuisance treatment uses a Gaussian 0.10-dex prior on the logarithmic stellar M/L scale and the SPARC Table 1 Gaussian distance and inclination uncertainties. Disk and bulge terms use Upsilon_disk = 0.5 Upsilon and Upsilon_bulge = 0.7 Upsilon; the SPARC gas term already includes its helium correction. The reported data χ² excludes prior penalties; the separately recorded MAP objective includes them. The theory-derived abundance Ω_D h² = 0.1149967320 was supplied from the upstream A44 production result; it was not varied as an independent cosmological coordinate, and no MCMC chain was started or modified.
 
 | Matched-nuisance metric | Current DQG 1.3.1 | Revision 27 DQG | NFW flat-halo-prior | Simple MOND fixed-a0 |
 |---|---:|---:|---:|---:|
@@ -467,7 +486,7 @@ Mathematical definition, software validation and physical execution are differen
 | Parent action and Jordan-frame variation | One parent action, metric equation, scalaron trace equation and nonminimal Higgs-curvature term are defined consistently | Common four-dimensional mathematical system |
 | R0 primordial CTP | H96/K24 finite-band Hartree/quadratic-gauge calculation; 95th-percentile normalised continuity residual 3.5026e-5; action-energy ledger error 2.59e-12; gauge-exchange residual 2.05e-6; resolution/cutoff variation below 2% | Six finite-band CTP configurations and their recorded convergence checks |
 | R1–R2 confinement and spectrum | **27/27** spectrum and threshold checks passed | Six-state registry and common-scale spectrum |
-| A44 chemistry | Seven reversible channels; common K32 = 2.266914804704392e3 GeV^-5; abundance consistency residual -9.7528456375e-8 | Six-state moment solution with fixed Omega_D h^2 = 0.1149967320 |
+| A44 chemistry | Seven reversible channels; common K32 = 2.266914804704392e3 GeV^-5; abundance consistency residual -9.7528456375e-8 | Six-state moment solution derives Omega_D h^2 = 0.1149967320 |
 | R3 portable numerical replays | R3 v1: **11/11** checks passed; R3 v2: **16/16** checks passed; R3 v3: **16/16** checks passed | Three preserved R3 numerical replay records; v2/v3 residuals and source identities are recorded in the evidence ledger |
 | R27 effective transport | **18/18** configured integration checks passed; 21 unordered pairs, two potential variants, ten velocity nodes and 420 pair/variant/velocity records | Effective transport moments and common-basis validation |
 | Bridge and Tests 3–5 | Bridge preflight passed; Test 3 **5 checks passed**; Test 4 **9 checks passed**; Test 5 six-state background-source preflight passed | Abundance, registry, transport-input and background-source validation |
@@ -529,7 +548,7 @@ The mathematical sequence defined in this chapter remains one connected DQG theo
 
 ## Interacting kinetic, metric and multistream evolution
 
-The A31 scattering basis, differential six-state collision operator, Jordan-frame metric response, source-coupled Einstein–Boltzmann modes, live-baryon Vlasov–Poisson evolution and half-pipe stream cycle are developed in [Interacting Kinetic Gravity and Multistream Dynamics](INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md). This chapter uses the same parent action, canonical six-state registry, common A44 coefficient and fixed cosmological abundance as the equations above. It extends the single theory through cosmological observables, halo formation and SPARC galaxy dynamics.
+The A31 scattering basis, differential six-state collision operator, Jordan-frame metric response, source-coupled Einstein–Boltzmann modes, live-baryon Vlasov–Poisson evolution and half-pipe stream cycle are developed in [Interacting Kinetic Gravity and Multistream Dynamics](INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md). This chapter uses the same parent action, canonical six-state registry, common A44 coefficient and canonical theory-derived abundance as the equations above. It extends the single theory through cosmological observables, halo formation and SPARC galaxy dynamics.
 
 
 
@@ -540,7 +559,7 @@ The same six-state kinetic source is connected to a transfer-seeded, expansion-a
 
 ## Covariant kinetic and gravitational closure
 
-The state-resolved covariant Boltzmann equations, the 21-pair elastic collision integral, A44 number-changing conservation identities, the ten-dimensional elastic invariant subspace, the CTP retarded stress response, the coupled Jordan-frame Einstein–Boltzmann hierarchy, mode-resolved kinetic handoff and Vlasov continuation are developed in [Covariant Kinetic and Gravity Closure](COVARIANT_KINETIC_AND_GRAVITY_CLOSURE.md). This is a direct continuation of the same DQG parent action and A31/A44 system. It uses the fixed canonical abundance and preserves the existing SPARC, MCMC, lattice and software-validation records.
+The state-resolved covariant Boltzmann equations, the 21-pair elastic collision integral, A44 number-changing conservation identities, the ten-dimensional elastic invariant subspace, the CTP retarded stress response, the coupled Jordan-frame Einstein–Boltzmann hierarchy, mode-resolved kinetic handoff and Vlasov continuation are developed in [Covariant Kinetic and Gravity Closure](COVARIANT_KINETIC_AND_GRAVITY_CLOSURE.md). This is a direct continuation of the same DQG parent action and A31/A44 system. It uses the canonical theory-derived abundance and preserves the existing SPARC, MCMC, lattice and software-validation records.
 
 
 ## SU(2) lattice evidence and physical scattering interface
