@@ -2,7 +2,7 @@
 
 This note connects the existing A45–A49 analytic and finite-volume SU(2) work to the single DQG 1.3.1 kinetic and gravitational theory. It preserves the interpretation of each numerical record and defines the mathematical interface through which lattice observables enter the A31 collision operators.
 
-The six A31 species, their canonical registry, the common Jordan metric, the A44 chemistry, and the fixed abundance \(\Omega_Dh^2=0.1149967320\) remain the same throughout. The lattice calculations do not define a second hidden sector or a second set of relic parameters.
+The six A31 entries are mass/quantum-number configurations within one confined \(SU(2)_D\) dark-matter sector. Their canonical registry, the common Jordan metric, the A44 chemistry, and the fixed abundance \(\Omega_Dh^2=0.1149967320\) remain the same throughout. The lattice calculations do not define six independent dark-matter sectors, a second hidden sector or a second set of relic parameters.
 
 ## 1. Amplitude and unitarity results
 
@@ -32,7 +32,7 @@ A46 evaluates the inverse \(2\to3\) phase-space integral with identical-particle
 - Maximum independent QMC comparison difference: \(2.3890275065530098\times10^{-4}\).
 - Inverse-threshold scaling exponent: \(2.000694298907664\).
 
-The rank-one projection is a mathematically unitary two-channel example and a useful amplitude-consistency tool. Its free diagonal scan is a non-identifiability demonstration, not a fitted DQG coupling. The physical six-state continuum problem uses the full channel-resolved scattering matrix and the same A31 state registry.
+The rank-one projection is a mathematically unitary two-channel example and a useful amplitude-consistency tool. Its free diagonal scan is a non-identifiability demonstration, not a fitted DQG coupling. The physical one-sector, six-configuration continuum problem uses the full channel-resolved scattering matrix and the same A31 state registry.
 
 ## 2. Finite-volume SU(2) correlator programme
 
@@ -83,7 +83,7 @@ where \(F(E,L)\) is the known finite-volume geometric function in the selected p
 After determining the finite-volume spectrum and the corresponding matrix elements, the infinite-volume integral equations map the finite-volume information to the physical amplitudes. The resulting outputs required by the DQG kinetic system are:
 \[
 \mathcal M_{ij\rightarrow kl}(s,t)
-\quad\text{for the 21 unordered elastic A31 pair inputs,}
+\quad\text{for the 21 unordered A31 configuration-pair inputs,}
 \]
 and the state-resolved five-leg amplitudes
 \[
@@ -93,6 +93,21 @@ and the state-resolved five-leg amplitudes
 Their differential cross sections are integrated with the correct phase-space factors, degeneracies, and identical-particle symmetry factors to construct \(C_i^{2\leftrightarrow2}\) and \(C_i^{3\leftrightarrow2}\). The stress-energy moments are then summed once and coupled to the same Jordan-frame metric and CTP retarded response described in COVARIANT_KINETIC_AND_GRAVITY_CLOSURE.md.
 
 This interface preserves the distinction between the observable that a lattice ensemble directly measures, the finite-volume spectrum inferred from correlators, the infinite-volume scattering amplitude, and the collision kernel used in cosmological evolution. Each is connected by an explicit mathematical map; they are not interchangeable data types.
+
+
+
+## 3.1 Physical meaning of the 21-pair amplitude basis
+
+The six A31 labels identify internal confined configurations of one gauge sector. Their unordered incoming two-body combinations are
+\[
+\mathcal P=\{(i,j):0\leq i\leq j\leq5\},\qquad
+|\mathcal P|=21=6\ \text{self-pairs}+15\ \text{mixed pairs}.
+\]
+“Self-pair” means two collision partners in the same registered configuration. It does not mean an independent dark-matter species or a free relic component. Spin, polarisation, identical-boson exchange and conserved \(J^{PC}\) symmetries resolve these 21 incoming pair labels into the coupled-channel basis.
+
+The A44 chemistry is a distinct seven-branch number-changing subset with product-pair indices \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\). It does not contain configuration indices 3 or 4. Consequently, the A44 moment record alone does not establish how those two configurations redistribute toward the ground state. Their permitted two-body transitions and any open multiparticle channels must be determined by the coupled-channel scattering programme.
+
+The physical amplitude production gate therefore continues to require the full 21-pair configuration basis, the symmetry-allowed inelastic transitions and the required multiparticle amplitudes. The effective R27 transport table and the single-channel \(G_{0^{++}}G_{0^{++}}\) lattice anchor remain valuable, separately scoped results; neither replaces the full physical pair-resolved amplitude set. This gate is required for the early collisional history and kinetic handoff, even if a separate, correctly source-matched calculation later demonstrates a small residual abundance in some heavier configuration.
 
 ## 4. Archive identity and preservation
 
@@ -108,4 +123,4 @@ The original replay bundles are retained as supplied source archives. Their SHA-
 
 The accepted A45–A49 outputs and all previously recorded software validations remain distinct, named source records. The single-channel \(G_{0^{++}}\) lattice anchor and the regenerated 21-pair effective Yukawa transport table also remain distinct from the full spin-resolved physical scattering amplitudes. The effective transport table is available for its defined central-potential role; it is not substituted for lattice-matched amplitudes.
 
-The parent action, six-state species definitions, canonical abundance, SPARC scorecards, accepted inference chains, and previously closed DQG derivations are unchanged by this evidence integration.
+The parent action, six-configuration registry, one-sector interpretation, canonical abundance, full 21-pair collision requirement, SPARC scorecards, accepted inference chains, and previously closed DQG derivations are unchanged by this evidence integration.
