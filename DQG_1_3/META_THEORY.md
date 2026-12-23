@@ -45,7 +45,7 @@ The name **Quantum Thread** denotes the causal retarded response of the existing
 \end{gathered}}
 \]
 
-The tracked phase-space distributions are internal mass/quantum-number channels of one gauge-bound dark-matter sector, not six independent dark-matter sectors or six unrelated relic candidates. The lightest registered \(G_{0^{++}}\) state is the stable relic candidate. The A44 network is reversible: its inverse branches permit heavier-channel populations to convert back toward three lightest-state quanta, while the forward branches encode the corresponding reverse chemistry. The net transfer follows the chemical affinities. Each channel moves in the same metric, and its contribution enters one summed dark-sector stress-energy. After kinetic decoupling, gravitational phase-space evolution governs halo-scale multistreaming.
+The tracked phase-space distributions are internal mass/quantum-number channels of one gauge-bound dark-matter sector, not six independent dark-matter sectors or six unrelated relic candidates. The lightest registered \(G_{0^{++}}\) state is the stable relic candidate. The seven A44 branches are reversible and act only on their registered product-pair subset; indices 3 and 4 do not occur in that list. Redistribution involving those configurations is not established by A44 alone and remains part of the full symmetry-allowed 21-pair scattering programme. The net population history is collision-mediated, not a one-body radiative decay chain. Each channel moves in the same metric, and its contribution enters one summed dark-sector stress-energy. After kinetic decoupling, gravitational phase-space evolution governs halo-scale multistreaming.
 
 ## 2. Parent action and field equations
 
