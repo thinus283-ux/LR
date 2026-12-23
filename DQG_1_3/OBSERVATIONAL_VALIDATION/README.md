@@ -4,6 +4,9 @@ This directory contains the observational evidence used by the unified DQG 1.3.1
 
 ## Integrated evidence map
 
+- [Scale-by-scale cosmological and gravitational benchmarks](../SCALE_BY_SCALE_COSMOLOGICAL_AND_GRAVITATIONAL_BENCHMARKS.md) — primordial tensor origin, PDG 2025 BBN pulls, CMB/BAO likelihood definitions, matter growth, CMB and galaxy lensing, SPARC performance and the physical execution boundary.
+- [Machine-readable scale-by-scale evidence](SCALE_BY_SCALE_EVIDENCE_2026-12-23.json) — exact stored values, abundance source checks, BBN observational pulls and provenance for the current cross-scale scorecard.
+
 - [SPARC-175 population analysis](SPARC175/README.md) — 175 galaxies and 3,391 measured radii, matched-nuisance catalogue fits, whole-galaxy prediction, paired population analysis and the frozen pilot.
 - [CMB and matter-transfer reference](CMB/README.md) — CAMB/CLASS spectra, lensing-potential spectrum, matter-transfer samples and PRIMAT outputs.
 - [R0–R5 and CTP/UV execution register](../EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md) — the physical sequence and its numerical execution records.
