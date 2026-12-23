@@ -349,7 +349,7 @@ For \(i(p_1)+j(p_2)\leftrightarrow k(p_3)+l(p_4)\),
 \[
 \begin{aligned}
 \mathscr I_i^{2\leftrightarrow2}(p_1)
-={}&\sum_{jkl}\frac{1}{S_{ijkl}}
+={}&\sum_{jkl}\frac{1}{S_{kl}}
 \int d\Pi_2\,d\Pi_3\,d\Pi_4\,
 (2\pi)^4\delta^{(4)}(p_1+p_2-p_3-p_4)
 |\mathcal M_{ij\to kl}|^2\\
@@ -360,7 +360,7 @@ f_kf_l(1+f_i)(1+f_j)
 \end{aligned}
 \tag{4.4}
 \]
-The A44 \(3\leftrightarrow2\) terms have five on-shell legs, the same four-momentum delta function, the declared identical-particle factors and Bose gain/loss factors. The common moment coefficient \(K_{32}\) is the normalization of the reduced A44 rate system; it does not replace the angle- and energy-resolved microscopic amplitudes.
+Here \(S_{kl}\) is the final-state identical-particle symmetry factor for the ordered channel convention. For a fixed incoming particle, the partner-state sum is performed once; no additional external \(1/(2E_1)\) factor belongs in this invariant \(p\cdot\partial\) equation. The A44 \(3\leftrightarrow2\) terms have five on-shell legs, the same four-momentum delta function, the declared identical-particle factors and Bose gain/loss factors. The common moment coefficient \(K_{32}\) is the normalization of the reduced A44 rate system; it does not replace the angle- and energy-resolved microscopic amplitudes.
 
 ### 4.3 Exact stress-energy moment
 
