@@ -2,9 +2,9 @@
 
 **Governing theory:** the single four-dimensional Jordan-frame DQG 1.3.1 parent action  
 **Canonical abundance:** \(\Omega_D h^2=0.1149967320\)  
-**Role:** equation-level connection of the confined six-state source, CTP response, Einstein–Boltzmann perturbations and collisionless halo evolution.
+**Role:** equation-level connection of one confined dark-matter sector, its six internal mass/quantum-number configurations and 21 collision-pair channels, CTP response, Einstein–Boltzmann perturbations and collisionless halo evolution.
 
-This chapter is a continuation of the canonical DQG theory. It introduces no extra field, metric, spatial dimension, matter sector, force or abundance. The parent action, pure \(SU(2)_D\) sector, six A31 configurations, A44 chemistry, common Jordan metric and SPARC observable definitions remain those already specified in META_THEORY.md and INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md.
+This chapter describes one confined pure \(SU(2)_D\) dark-matter sector. The six A31 entries are its internal mass/quantum-number configurations and separate kinetic channels; they are not six independently sourced dark sectors or six independent relic abundances. It introduces no extra field, metric, spatial dimension, matter sector, force or abundance. The parent action, A44 chemistry, 21 unordered configuration-pair collision basis, common Jordan metric and SPARC observable definitions remain those already specified in META_THEORY.md and INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md.
 
 ## 1. Covariant source and phase-space variables
 
@@ -51,7 +51,7 @@ The six coupled kinetic equations are
 +C_i^{3\leftrightarrow2}[f].
 \quad}
 \]
-The elastic term contains the 21 unordered A31 pairs and the relevant Bose symmetry factors. The number-changing term is the A44 \(3\leftrightarrow2\) network. Both are collision operators of the same secluded gauge sector; neither is an additional fluid.
+The elastic term contains the 21 unordered A31 configuration-pair channels—six self-pairs and fifteen mixed pairs—and the relevant Bose symmetry factors. The number-changing term is the seven-branch A44 \(3\leftrightarrow2\) network. Both are collision operators of the same secluded gauge sector; neither is an additional fluid or an independent dark-matter component.
 
 For an elastic reaction \(i(p_1)+j(p_2)\leftrightarrow k(p_3)+l(p_4)\), the invariant collision integral has the form
 \[
@@ -87,12 +87,12 @@ The collision operator obeys detailed balance in equilibrium. Its exact four-mom
 \sum_i g_i\int dP_i\,p^\nu
 \left(C_i^{2\leftrightarrow2}+C_i^{3\leftrightarrow2}\right)=0.
 \]
-This identity is the kinetic statement of local energy-momentum conservation for internal dark-sector reactions. Elastic collisions also conserve the number of each A31 state:
+This identity is the kinetic statement of local energy-momentum conservation for internal dark-sector reactions. The six number moments here label the six internal A31 configurations; they are kinetic bookkeeping variables within one sector, not six independent sectors. Elastic collisions also conserve the number in each configuration channel:
 \[
 g_i\int dP_i\,C_i^{2\leftrightarrow2}=0
 \quad (i=1,\ldots,6).
 \]
-The \(3\leftrightarrow2\) reactions change particle numbers according to the A44 stoichiometric matrix; they do not conserve each species number separately. The total four-momentum identity remains valid in both eras.
+The seven registered \(3\leftrightarrow2\) branches change the configuration populations according to the A44 stoichiometric matrix; they do not conserve each configuration number separately. The A44 product-pair list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\), so indices 3 and 4 are not directly present in this number-changing subset. Their population redistribution is not established by A44 alone and remains part of the full 21-pair two-body/multiparticle collision programme. The total four-momentum identity remains valid in both eras.
 
 After chemical freeze-out, linearise the elastic collision operator around the state-resolved background:
 \[
@@ -104,7 +104,7 @@ With the detailed-balance weight in the phase-space inner product, the linearise
 \[
 \langle\chi,\mathsf L\chi\rangle\geq0.
 \]
-The coefficient-space collision generator is consequently negative semidefinite. Its null space contains the six independent elastic particle-number modes, one common energy mode and three common momentum modes: ten collision invariants for a fully connected six-state elastic mixture. This is the invariant structure tested by the six-state \(N=6\) and \(N=10\) moment representations. If number-changing reactions are active, the six species-number directions are replaced by the conserved reaction charges of the chemical network; the ten-dimensional elastic null-space count is used only for the post-chemistry elastic operator.
+The coefficient-space collision generator is consequently negative semidefinite. Its null space contains six configuration-number modes, one common energy mode and three common momentum modes: ten collision invariants for a fully connected elastic mixture of the six internal configurations of the one sector. These are kinetic invariants of the state-resolved collision operator, not six independent dark-matter sectors. This is the invariant structure tested by the \(N=6\) and \(N=10\) moment representations. If number-changing reactions are active, the six species-number directions are replaced by the conserved reaction charges of the chemical network; the ten-dimensional elastic null-space count is used only for the post-chemistry elastic operator.
 
 This distinction makes the background chemistry and perturbative elastic relaxation consistent without forcing them into one approximate rate law.
 
@@ -176,7 +176,7 @@ d\ln a\,\frac{\gamma_r(a)}{H(a)}.
 \]
 For a mode \(k\), the streaming scale is \(k/(aH)\). A collisionless handoff is justified only when the relevant non-conserved modes have sufficiently small remaining optical depth, the measured velocity-domain coverage supports the collision integral over the interval, and the handoff occurs with the required perturbation modes and metric constraints consistently specified. The criterion is applied to all six populations and to the \(k\)-range used by the observable calculation.
 
-The chemical endpoint \(x=M_0/T_D=150\) identifies the end of the A44 number-changing production stage. It is not, by definition, the elastic kinetic-decoupling epoch. Elastic transport is computed separately from the 21-pair rate source. Where an effective transport table is used, the calculation records the in-domain collision-event fraction; endpoint-held values may be used for finite diagnostic interpolation but are never counted as measured velocity support. The physical production calculation uses the amplitude-derived collision operator and its measured domain.
+The chemical endpoint \(x=M_0/T_D=150\) identifies the end of the A44 number-changing production stage. It is not, by definition, the elastic kinetic-decoupling epoch, and it does not by itself prove that all heavier configuration populations are negligible. Elastic transport is computed separately from the 21-pair rate source. Where an effective transport table is used, the calculation records the in-domain collision-event fraction; endpoint-held values may be used for finite diagnostic interpolation but are never counted as measured velocity support. The physical production calculation uses the amplitude-derived collision operator and its measured domain.
 
 At the matching surface, the state-resolved distribution and the complete kinetic moments are passed continuously:
 \[
