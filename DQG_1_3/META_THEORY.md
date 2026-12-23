@@ -15,6 +15,13 @@ The name **Quantum Thread** denotes the causal retarded response of the existing
 
 ## 1. Physical structure at a glance
 
+
+![Unified confined-sector spectrum, reversible heavy-to-light A44 population transfer, and the single late-time ground-state relic](../assets/unified-dark-sector-cascade.svg)
+
+**Reading the diagram.** The six registry entries are mass/quantum-number channels inside one confined sector. They are not six independent dark-matter theories or six independently adjustable relic abundances. The common gauge interaction and confinement scale determine the spectrum. A44 retains the reversible \(3G_0\leftrightarrow G_i+G_j\) branches; the inverse branches return heavier-channel population toward the lightest state. The ball-mill graphic is a visual analogy for repeated interactions and population/energy redistribution, not a literal microscopic fragmentation mechanism. The late-time halo is represented by one summed source.
+
+
+
 \[
 \boxed{
 \begin{gathered}
