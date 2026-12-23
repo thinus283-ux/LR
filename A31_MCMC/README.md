@@ -39,7 +39,7 @@ The branching fractions retain their canonical values and sum to 0.9999999999999
 \epsilon_\Omega=-9.7528456375\times10^{-8}.
 \]
 
-The A31 Cobaya/CAMB bridge evaluates the spectrum-population moment equations at the common \(K_{32}\), checks the result against the A44 numerical record and exposes **K32_A44** and **A44_relative_abundance_residual** as derived outputs. CAMB receives the fixed canonical abundance; it is not sampled as a free MCMC parameter.
+The A31 Cobaya/CAMB bridge evaluates the spectrum-population moment equations at the common \(K_{32}\), checks the result against the A44 numerical record and exposes **K32_A44** and **A44_relative_abundance_residual** as derived outputs. CAMB receives the evaluated abundance produced by the upstream DQG source and A44 spectrum-population calculation; it is not independently selected or sampled as a free MCMC parameter.
 
 **Controlling files**
 - Model input: **config/dqg13_a31_current_abundance.yaml**
