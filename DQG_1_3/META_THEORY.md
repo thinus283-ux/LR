@@ -7,7 +7,7 @@
 
 DQG is one theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron already carried by the \(R^2\) term. Confinement gives this single sector a common bound-state mass spectrum. Its lightest registered state, \(G_{0^{++}}\), is the stable relic candidate; the heavier registered mass eigenstates are higher-mass configurations of the same confined sector, not independent dark-matter sectors or unrelated fundamental particles.
 
-The A31 registry keeps six mass/quantum-number channels as separate kinetic components because their masses, degeneracies, thresholds and occupations enter the collision integrals differently. The A44 network couples the ground-state population to selected heavier channels through seven reversible \(3\leftrightarrow2\) branches. The components are summed once into one total dark-sector stress-energy and one total cosmological abundance.
+The A31 registry keeps six mass/quantum-number configurations as separate kinetic channels because their masses, degeneracies, thresholds and occupations enter the collision integrals differently. They are internal configurations of the one confined sector, not six independent dark-matter candidates. The A44 network couples the ground-state population to selected configuration-pair channels through seven reversible \(3\leftrightarrow2\) branches. The elastic collision programme separately retains all 21 unordered configuration pairs—six self-pairs and fifteen mixed pairs. Every channel contribution is summed once into one total dark-sector stress-energy and one total cosmological abundance.
 
 The same action governs the primordial source, confinement, chemical evolution, cosmological perturbations, nonlinear halo dynamics and galaxy observables. The scale-dependent calculations are different descriptions of that one physical system, joined by common field definitions, stress-energy identities and explicit source handoffs.
 
@@ -18,7 +18,7 @@ The name **Quantum Thread** denotes the causal retarded response of the existing
 
 ![Unified confined-sector spectrum, reversible heavy-to-light A44 population transfer, and the single late-time ground-state relic](../assets/unified-dark-sector-cascade.svg)
 
-**Reading the diagram.** The six registry entries are mass/quantum-number channels inside one confined sector. They are not six independent dark-matter theories or six independently adjustable relic abundances. The common gauge interaction and confinement scale determine the spectrum. A44 retains the reversible \(3G_0\leftrightarrow G_i+G_j\) branches; the inverse branches return heavier-channel population toward the lightest state. The ball-mill graphic is a visual analogy for repeated interactions and population/energy redistribution, not a literal microscopic fragmentation mechanism. The late-time halo is represented by one summed source.
+**Reading the diagram.** The six registry entries are mass/quantum-number configurations inside one confined sector. The 21 pair labels are the unordered collision combinations of those configurations: six self-pairs and fifteen mixed pairs. Neither count represents independent dark-matter sectors or independently adjustable relic abundances. The common gauge interaction and confinement scale determine the spectrum. A44 retains its seven documented reversible \(3G_0\leftrightarrow G_i+G_j\) branches; the full R27 elastic/inelastic collision programme retains all 21 incoming configuration-pair channels. The ball-mill graphic is a visual analogy for repeated interactions and population/energy redistribution, not a literal microscopic fragmentation mechanism. The late-time halo is represented by one summed source.
 
 
 
@@ -206,14 +206,14 @@ The executed R0 calculation is the finite-band H96/K24 scalaron–Higgs Hartree 
 
 The pure \(SU(2)_D\) dynamics produce the confined spectrum. Scattering is organised over the 21 unordered pairs of six canonical configurations. Spin, polarisation, identical-particle factors, partial waves and channel thresholds are part of the amplitude definition.
 
-The R27 transport archive records two effective spin-independent Yukawa variants over ten relative-velocity nodes from 1 to 17,500 km/s, giving 420 pair/variant/velocity entries. Its transport moments and collision matrices have 18/18 configured integration checks, with a maximum \(N=6/N=10\) common-basis residual of \(5.255505659069\times10^{-17}\). These are effective transport results at their declared scope.
+The R27 transport archive records all 21 unordered incoming configuration-pair channels (six self-pairs and fifteen mixed pairs), two effective spin-independent Yukawa variants over ten relative-velocity nodes from 1 to 17,500 km/s, giving 420 pair/variant/velocity entries. Its transport moments and collision matrices have 18/18 configured integration checks, with a maximum \(N=6/N=10\) common-basis residual of \(5.255505659069\times10^{-17}\). These are effective transport results at their declared scope.
 
 The two supplied 21-pair R26 differential grids are identified in their metadata as spin-averaged Born-level scalar-Yukawa inputs. Their recorded role is deterministic transport construction and software validation. The published 0++ lattice calculations provide the scalar elastic reference used by the A42 reproduction, which passed 11/11 checks for the published Yukawa and two-Gaussian fit potentials. Test 8 provides the 39-channel, ten-JPC-block L=0 coupled-channel engine with ten numerical unitarity controls. The channel-resolved NBS and multiparticle input records are indexed within the same A31 scattering and physical-input sequence.
 
 
 ### 4.4 Number-changing chemistry and the common abundance
 
-The seven-channel A44 network describes reversible number-changing chemistry within the one confined dark-matter sector. In the implementation, the forward channel orientation is \(3G_0\leftrightarrow G_i+G_j\), with the seven registered branches \((i,j)=(0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\) in canonical A31 ordering. The repeated \((2,2)\) entries are separate registered branches and retain their individual branching weights. The inverse reactions convert the corresponding heavier channel pairs back toward three lightest-state quanta. This is a reversible chemical population network, not a set of six independent dark-matter particle abundances and not a postulated one-way decay law. In the moment reduction, the common reaction coefficient is
+The seven-channel A44 network describes reversible number-changing chemistry within the one confined dark-matter sector. In the implementation, the forward channel orientation is \(3G_0\leftrightarrow G_i+G_j\), with the seven registered branches \((i,j)=(0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\) in canonical A31 ordering. The repeated \((2,2)\) entries are separate registered branches and retain their individual branching weights. The inverse reaction orientation transfers the relevant registered pair-channel population toward three lightest-state quanta. This is a reversible chemical population network, not six independent dark-matter sectors and not a postulated one-way one-particle decay law. The branch list does not include indices 3 or 4; redistribution involving those configurations must be described by the symmetry- and threshold-allowed two-body coupled-channel network and any open multiparticle channels. In the moment reduction, the common reaction coefficient is
 
 \[
 K_{32}=2.266914804704392\times10^3\ {\rm GeV}^{-5}.
@@ -234,6 +234,28 @@ with relative consistency residual
 The chemical relaxation rate crosses the Hubble rate near \(x=M_0/T_D\simeq22.21\). The common \(K_{32}\) is the normalisation of the reduced A44 moment network; it is not a replacement for the underlying momentum- and angle-dependent amplitudes.
 
 The accepted R3 v1/v2/v3 occupation arrays remain byte-for-byte preserved with their original checksums. Their run metadata retains the coefficient used when each array was generated. The current A44 moment solution and source runners use the common coefficient above; the saved q-dependent arrays are not silently relabelled as a fresh full-grid execution with that coefficient. The canonical abundance is not recomputed from raw historical diagnostic sums, and no accepted MCMC chain is restarted or modified.
+
+
+
+### 4.4.1 Collision-mediated heavy-to-light population transfer
+
+The phrase “cascade to the lightest relic” describes the net population history of one confined sector. It does not introduce a one-body emission process. The parent action contains no dark-photon field or portal interaction that would provide an independent radiative transition. The six registered masses satisfy
+\[
+2m_0=1.094698800336\ {\rm GeV},\qquad
+\max_i m_i=1.045189809746\ {\rm GeV}<2m_0,
+\]
+so a single heavier configuration cannot decay on shell into two \(G_{0^{++}}\) ground-state particles. The physical population transfer is therefore collision-mediated.
+
+The A44 network supplies its seven explicitly registered reversible \(3\leftrightarrow2\) branches. Its product-pair index list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\). Indices 3 (\(P_{0^{-+}}\)) and 4 (\(U_{2^{-+}}\)) do not occur in that list; A44 alone therefore does not establish depletion of those two configurations. Their redistribution must be resolved through the applicable symmetry-allowed \(2\leftrightarrow2\) coupled-channel interactions and, where kinematically open, multiparticle channels.
+
+For the six internal configurations, the complete unordered incoming-pair basis is
+\[
+\mathcal P=\{(i,j):0\leq i\leq j\leq5\},\qquad
+|\mathcal P|=21=6\ {\rm self\!-\!pairs}+15\ {\rm mixed\ pairs}.
+\]
+The 21-pair requirement is not a count of independent dark-matter species. It is the collision-channel basis needed to compute early-era transport, inelastic redistribution, mode-dependent relaxation and the elastic kinetic-decoupling history. It remains a physical production requirement even if a later abundance calculation finds a small residual occupation in some heavier configuration. The 39 spin-coupled \(L=0\) channels in ten \(J^{PC}\) blocks are the symmetry-resolved expansion of this pair basis.
+
+The R27 two-variant, ten-velocity table is an effective transport product, and the published \(G_{0^{++}}G_{0^{++}}\) lattice anchor is a physical single-channel benchmark. Neither substitutes for the full physical differential amplitudes and coupled-channel/multiparticle inputs across the 21-pair basis. Chemical endpoint \(x=M_0/T_D=150\) is not the elastic kinetic-decoupling epoch; the preserved R3 q-dependent arrays retain their original run coefficients and are not relabelled as a new full-grid execution at the current common \(K_{32}\). Accordingly, neither that endpoint nor an unverified state-fraction estimate retires the 21-pair physical collision gate.
 
 ### 4.5 Relativistic kinetics and Einstein–Boltzmann evolution
 
