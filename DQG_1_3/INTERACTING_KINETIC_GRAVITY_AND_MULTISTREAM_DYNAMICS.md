@@ -201,7 +201,7 @@ The repository carries the 2,501-point CMB and lensing reference arrays and 240-
 
 ## 8. Live baryons, Vlasov–Poisson evolution and the half-pipe cycle
 
-After kinetic decoupling, the six species evolve collisionlessly in the common gravitational field. In comoving position x and canonical momentum q,
+After kinetic decoupling, the six internal configuration distributions of the one confined dark-matter sector evolve collisionlessly in the common gravitational field. In comoving position x and canonical momentum q,
 \[
 \frac{\partial f_i}{\partial\tau}
 +\frac{\mathbf q}{am_i}\cdot\nabla_{\mathbf x}f_i
