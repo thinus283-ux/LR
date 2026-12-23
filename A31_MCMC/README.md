@@ -11,6 +11,19 @@ The diagram is a population-level overview. A31 keeps the registered mass/quantu
 
 
 
+
+
+### One-sector terminology and collision bookkeeping
+
+The A31 source code retains established API identifiers such as SPECIES, dqg_six_species.py and the array-axis name species. These are stable implementation labels for the six registered mass/quantum-number configurations of one confined \(SU(2)_D\) sector. They do not define six independent dark-matter sectors or six independent abundance parameters. In prose, “configuration”, “mass eigenstate” and “state channel” describe the physical meaning.
+
+For pair bookkeeping, \(i,j\in\{0,\ldots,5\}\) label the two incoming configurations and \(i\leq j\) avoids double-counting exchange-equivalent incoming pairs:
+\[
+N_{\rm pair}=\frac{6\cdot7}{2}=21
+=6\ {\rm self\!-\!pairs}+15\ {\rm mixed\ pairs}.
+\]
+A self-pair is an ordinary two-body collision between two quanta in the same configuration. All 21 channels remain in the physical early-era collision operator; their necessity is not conditional on a claim that every heavier configuration has already disappeared by the chemical endpoint.
+
 ## 1. Canonical abundance and A44 chemistry
 
 The one canonical abundance is
@@ -19,7 +32,7 @@ The one canonical abundance is
 \boxed{\Omega_Dh^2=0.1149967320}.
 \]
 
-The seven reversible A44 \(3\leftrightarrow2\) channels operate within the one dark-matter sector. In the implemented stoichiometry they connect three lightest-state quanta with registered two-channel final states; the inverse reactions move population from those heavier channels back toward the lightest state. The common rate is
+The seven reversible A44 \(3\leftrightarrow2\) branches operate within the one dark-matter sector. They use the registered product-pair index list \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\) in the implemented orientation \(3G_0\leftrightarrow G_i+G_j\). The inverse reactions carry those registered pair channels back toward three ground-state quanta. Indices 3 and 4 are not present in this A44 branch list; their population redistribution is not inferred from A44 alone and remains part of the coupled two-body/multiparticle collision programme. The common rate is
 
 \[
 K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}.
@@ -61,7 +74,7 @@ The accepted spectrum-resolved Cobaya/CAMB record remains preserved with \(R-1=0
 
 The six registered spectrum-channel slots use degeneracies \((1,1,5,1,5,5)\) and the masses in the common-scale ledger. R3 v1/v2/v3 occupation arrays retain their original byte identities, grid shapes, source metadata and checksums. Their stored arrays are not rescaled or relabelled. The current A44 moment solution and the source programs use the common \(K_{32}\); the saved q-dependent arrays retain the coefficient recorded for their original runs.
 
-R27 contains effective transport moments for 21 unordered pairs, two effective Yukawa variants and ten relative-velocity nodes from 1 to 17,500 km/s. Its 420 pair/variant/velocity records, collision matrices and ten collision invariants are retained under their recorded source identity.
+The R27 transport record contains all 21 unordered configuration-pair channels from the six internal configurations: six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),\ i<j\). These are collision-channel labels within one confined sector, not 21 scalar amplitudes or 21 independent dark-matter species. The archive retains two effective Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, transport moments, collision matrices and ten collision invariants under their recorded source identity. The full physical 21-pair differential-amplitude and lattice/coupled-channel production gate remains required; the effective table does not replace it.
 
 The two supplied R26 differential grids each have shape \\(21,64,48\\). Their metadata identifies them as spin-averaged Born-level scalar-Yukawa inputs. Their deterministic transport integration supports software validation and effective-moment comparisons. The channel-resolved physical NBS and multiparticle input records retain their own source identities in the Test 8 input register. The two viscosity conventions are kept separate:
 
@@ -98,9 +111,9 @@ The embedded physical-kinetics software suite passed **17/17 regression tests**.
 
 ### Test 8 coupled-channel engine
 
-The \(L=0\) basis covers all 21 unordered species pairs as 39 spin-coupled channels in ten conserved \(J^{PC}\) blocks. The engine checks real-symmetric reactance-matrix unitarity, leading-order local HAL-QCD potential extraction from supplied NBS inputs and open/closed-channel propagation. Ten numerical unitarity controls passed with maximum residual \(6.676124522959109\times10^{-16}\); the free radial propagator passed with maximum \(|S-I|=1.1334983971081962\times10^{-11}\).
+The \(L=0\) basis covers all 21 unordered configuration-pair channels—six self-pairs and fifteen mixed pairs—as 39 spin-coupled channels in ten conserved \(J^{PC}\) blocks. The engine checks real-symmetric reactance-matrix unitarity, leading-order local HAL-QCD potential extraction from supplied NBS inputs and open/closed-channel propagation. Ten numerical unitarity controls passed with maximum residual \(6.676124522959109\times10^{-16}\); the free radial propagator passed with maximum \(|S-I|=1.1334983971081962\times10^{-11}\).
 
-Five blocks have a two-body-only open window below the first omitted three-body threshold: \\(0^{-+},0^{++},2^{-+},2^{++},4^{++}\\). The other five are multiparticle-first: \\(1^{-+},1^{++},3^{-+},3^{++},4^{-+}\\). The 21 December source audit records physical NBS data coverage by block. The scalar \\(0^{++}\\) lattice anchor supplies the published single-channel elastic input. Physical multiparticle correlators and transition amplitudes are indexed for the multiparticle-first blocks.
+Five blocks have a two-body-only open window below the first omitted three-body threshold. The threshold audit also identifies 14 incoming configuration pairs at or above the conservative three-ground-state threshold; their complete treatment requires the corresponding selection-rule-resolved multiparticle continuum and physical \(2\leftrightarrow3\) amplitudes: \\(0^{-+},0^{++},2^{-+},2^{++},4^{++}\\). The other five are multiparticle-first: \\(1^{-+},1^{++},3^{-+},3^{++},4^{-+}\\). The 21 December source audit records physical NBS data coverage by block. The scalar \\(0^{++}\\) lattice anchor supplies the published single-channel elastic input. Physical multiparticle correlators and transition amplitudes are indexed for the multiparticle-first blocks.
 
 
 The A42 published-potential benchmark records **11/11 checks passed** for the \\(0^{++}\\) Yukawa and two-Gaussian fit potentials. This is the published single-channel scalar elastic-potential benchmark, indexed alongside the 21-pair coupled-channel data records.
