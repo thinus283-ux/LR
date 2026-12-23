@@ -104,7 +104,7 @@ With the detailed-balance weight in the phase-space inner product, the linearise
 \[
 \langle\chi,\mathsf L\chi\rangle\geq0.
 \]
-The coefficient-space collision generator is consequently negative semidefinite. Its null space contains six configuration-number modes, one common energy mode and three common momentum modes: ten collision invariants for a fully connected elastic mixture of the six internal configurations of the one sector. These are kinetic invariants of the state-resolved collision operator, not six independent dark-matter sectors. This is the invariant structure tested by the \(N=6\) and \(N=10\) moment representations. If number-changing reactions are active, the six species-number directions are replaced by the conserved reaction charges of the chemical network; the ten-dimensional elastic null-space count is used only for the post-chemistry elastic operator.
+The coefficient-space collision generator is consequently negative semidefinite. Its null space contains six configuration-number modes, one common energy mode and three common momentum modes: ten collision invariants for a fully connected elastic mixture of the six internal configurations of the one sector. These are kinetic invariants of the state-resolved collision operator, not six independent dark-matter sectors. This is the invariant structure tested by the \(N=6\) and \(N=10\) moment representations. If number-changing reactions are active, the six configuration-number directions are replaced by the conserved reaction charges of the A44 chemical network; the ten-dimensional elastic null-space count is used only for the post-chemistry elastic operator.
 
 This distinction makes the background chemistry and perturbative elastic relaxation consistent without forcing them into one approximate rate law.
 
@@ -195,7 +195,7 @@ After elastic interactions become dynamically negligible, the same distributions
 \qquad
 \nabla^2\Phi=4\pi G\,a^2(\rho-\bar\rho)
 \]
-in comoving coordinates with the conventional factors assigned to the chosen velocity and potential variables. All six species source one common potential:
+in comoving coordinates with the conventional factors assigned to the chosen velocity and potential variables. All six internal configuration channels of the one confined sector source one common potential:
 \[
 \rho_D(\mathbf x,t)=\sum_i m_i\int d^3v\,f_i(\mathbf x,\mathbf v,t).
 \]
