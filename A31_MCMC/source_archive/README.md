@@ -10,11 +10,11 @@ The original R3 v1, v2 and v3 execution scripts are archived in:
 - `R3_execution/DQG13_R3_v2_execution.py`
 - `R3_execution/DQG13_R3_v3_execution.py`
 
-The read-only audit notebook is `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb`. It checks available Drive data, script presence, occupation-array structure and the canonical density consistency setting. It does not run R3, Cobaya, CAMB or MCMC.
+The read-only audit notebook is `notebooks/DQG_1_3_R3_Source_Archive_Audit.ipynb`. It checks available Drive data, script presence, occupation-array structure and the fixed density setting. It does not run R3, Cobaya, CAMB or MCMC.
 
-## Theory-derived canonical abundance
+## Fixed abundance
 
-The DQG 1.3 canonical source-fed abundance is calculated by the production and A44 spectrum-population chemistry chain:
+The DQG 1.3 canonical source-fed abundance is:
 
 `Omega_D h^2 = 0.1149967320`
 
