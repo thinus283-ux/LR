@@ -116,6 +116,14 @@ Five blocks have a two-body-only open window below the first omitted three-body 
 The A42 published-potential benchmark records **11/11 checks passed** for the \\(0^{++}\\) Yukawa and two-Gaussian fit potentials. This is the published single-channel scalar elastic-potential benchmark, indexed alongside the 21-pair coupled-channel data records.
 
 
+### Test 9 — R26 candidate recovery and 21-pair transport
+
+**Run:** [Open Test 9 in Google Colab](https://colab.research.google.com/github/thinus283-ux/LR/blob/dqg13-test9-r26-candidate-transport-2026-12-23/A31_MCMC/colab/DQG13_A31_Test9_R26_Candidate_Recovery_and_Transport.ipynb) and select **Runtime → Run all**.
+
+The recorded Colab execution passed the candidate-grid and transport bridge. Both deterministic R26 candidates reproduce their exact \(M^2\) hashes at \((21,64,48)\); both rebuilt archives load through the maintained reader; and the output contains 21 pairs × 2 variants × 128 velocity nodes. The order-64/order-96 quadrature differences are 0.84353% for \(\sigma_T\) and 0.85834% for the \(P_2\)-weighted \(\sigma_V\), below the 2% criterion. No velocity extrapolation was used.
+
+The ten expected NBS files were absent from the configured Test 9 Drive input directory at the time of execution. This run therefore closes the reproducible candidate grid/transport path, not physical lattice-amplitude admission. Full details and exact hashes are in [the Test 9 execution record](source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.md) and [machine-readable result](source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.json).
+
 ## 5. Current numerical evidence
 
 | Evidence | Recorded result | Exact scope |
