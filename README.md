@@ -18,6 +18,7 @@ The visual distinguishes three levels: one confined sector with six internal con
 
 - **[Unified theory — META_THEORY.md](DQG_1_3/META_THEORY.md):** the canonical narrative, parent action, field equations, the unified confined-sector spectrum and its reaction channels, cosmological evolution, half-pipe multistream dynamics, Quantum Thread and evidence boundaries.
 - **[CTP/2PI derivation](DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md):** the real-time contour, response/noise kernels, Kadanoff–Baym equations, action-derived stress-energy and kinetic/Einstein–Boltzmann/halo handoffs.
+- **[Mathematical closure and cross-scale derivations](DQG_1_3/MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md):** action variation and trace identities, A44 stoichiometric rank and entropy production, 21-pair threshold and unitarity structure, collision invariants, metric response, Einstein–Boltzmann hierarchy, Vlasov limit and King–Michie/SPARC equations.
 - **[Gauge stress-energy and causal response](DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md):** the SU(2) trace anomaly, composite-state stress-tensor form factors, causal metric susceptibility and conditional correlation estimates.
 - **[Current theory and execution register](DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md):** the stage-by-stage source identities, numerical records and physical execution scope.
 - **[A31 numerical guide](A31_MCMC/README.md):** the common-scale spectrum-channel registry, shared A44 rate, transport inputs, solver interfaces and reproduction order.
@@ -85,7 +86,7 @@ This is the 20 December 2026 matched-nuisance fitted-population result across 17
 
 
 
-The Test 7 record brings together the 17/17 physical-kinetics software regression, GR/CLASS reference, archived matrix propagation, source-integrity controls, R3-fed multistream transport and saved Einstein–Boltzmann diagnostics. The physical 21-pair q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector mode evolution and interacting DQG spectra are tracked in the dedicated [Test 7 physical execution ledger](A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md), within the same DQG calculation sequence.
+**Einstein–Boltzmann solver implementation: COMPLETE.** The maintained solver core includes the configuration-resolved 21-pair collision and linear-response implementation, Jordan-frame metric-source interface, mode-time integrator and CLASS bridge; its embedded physical-kinetics regression suite records **17/17 passed**. The separate [Test 7 physical execution ledger](A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md) records the source-validated full-history production outputs and their physical-input scope. That separate production record does not mean the solver implementation is incomplete, invalid or awaiting construction.
 
 The main-branch GitHub Actions verification workflow, [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541), passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This workflow verifies repository code and archived research records; physical execution outputs are indexed in their corresponding run records.
 
