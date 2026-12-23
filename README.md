@@ -98,6 +98,8 @@ The main-branch GitHub Actions verification workflow, [#509](https://github.com/
 | DQG_1_3/OBSERVATIONAL_VALIDATION/ | CMB, lensing, matter-transfer, BBN and SPARC evidence |
 | A31_MCMC/src/ | Confined-sector spectrum, A44, transport, collision and metric-response modules |
 | A31_MCMC/colab/ | Test 3–Test 8 workflows and saved execution notebooks |
+
+**One-click Colab execution:** [Open DQG 1.3.1 Test 7 Run All](https://colab.research.google.com/github/thinus283-ux/LR/blob/main/A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb). Select **Runtime → Run all** to run the maintained source checks, coupled-channel NBS input stage, physical-amplitude gates, kinetic/CLASS handoff and spectra-bundle exporter.
 | A31_MCMC/source_archive/ | Source identities, checksums, numerical records and input manifests |
 | tests/ and A31_MCMC/tests/ | Repository and numerical regression tests |
 
