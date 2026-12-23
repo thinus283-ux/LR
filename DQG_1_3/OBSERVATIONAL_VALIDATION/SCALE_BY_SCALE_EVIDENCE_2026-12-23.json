@@ -127,7 +127,8 @@
     "matched_fit_effective_coordinates_per_galaxy": 5,
     "matched_fit_nuisance_and_equilibrium": "two equilibrium-state coordinates after one saddle equality plus three observational nuisance coordinates",
     "DQG_per_galaxy_microphysical_dark_sector_inputs": 0,
-    "NFW_per_galaxy_halo_coordinates": 2
+    "NFW_per_galaxy_halo_coordinates": 2,
+    "nominal_degrees_of_freedom": 2516
   },
   "scope_rules": [
     "Do not interpret CAMB/CLASS parity as a residual against Planck observations.",
