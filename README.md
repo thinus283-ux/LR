@@ -40,20 +40,15 @@ The visual distinguishes three levels: one confined sector with six internal con
 
 The registered mass eigenstates are internal configurations of one confined dark-matter sector and share one metric. The 21 unordered configuration-pair combinations govern the full elastic/inelastic collision basis, while A44 supplies its seven registered reversible \(3\leftrightarrow2\) branches. Their stress-energy contributions are summed once into the total source. The late halo evolution follows the common gravitational field after the kinetic handoff. After kinetic decoupling, the populated phase-space components evolve collisionlessly under the common gravitational field. Outgoing branches slow as they climb the potential, turn when their radial motion reverses, and accelerate inward. Their interpenetrating streams phase-mix without particle contact or a late-time bounce term.
 
-## Canonical numerical record
+## Canonical theory inputs and derived outputs
 
-| Quantity | Current value |
-|---|---:|
-| Scalaron mass \(M_\chi\) | \(3.0\times10^{13}\) GeV |
-| Higgs-curvature coefficient \(\zeta\) | \(-245.330646335\) |
-| Hidden coupling \(g_D(M_\chi)\) | 0.5524739133 |
-| Common-scale ratio \(m_0/\Lambda_D\) | 6.35 |
-| Confinement scale \(\Lambda_D\) | 0.08619675593196852 GeV |
-| Canonical abundance \(\Omega_Dh^2\) | **0.1149967320** |
-| Common A44 coefficient \(K_{32}\) | \(2.266914804704392\times10^3\) GeV\(^{-5}\) |
-| R26 event cross-section per \(m_0\) | 0.4406590133 cm\(^2\) g\(^{-1}\) |
+DQG 1.3.1 has **four core global gravitational/dark-sector inputs**. These are shared by the one parent theory and are not multiplied by the number of galaxies.
 
-The common A44 moment solution reproduces the canonical abundance with relative consistency residual \(-9.7528456375\times10^{-8}\). The accepted spectrum-resolved MCMC record remains preserved: \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. The canonical abundance is a fixed model input, not a sampled parameter.
+| Four fundamental DQG inputs | Non-perturbative confinement result | Theory-derived outputs |
+|---|---|---|
+| Scalaron mass \(M_\chi=3.0\times10^{13}\,\mathrm{GeV}\); Higgs-curvature coefficient \(\zeta=-245.330646335\); hidden coupling \(g_D(M_\chi)=0.5524739133\); common confinement scale \(\Lambda_D=0.08619675593196852\,\mathrm{GeV}\). | \(m_0/\Lambda_D=6.35\) and the six A31 mass/quantum-number configurations. The ratio and spectrum are fixed by the common confined-sector dynamics; they are not extra independently varied global parameters. | \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\); \(\sigma_{\rm event}/m_0=0.4406590133\,\mathrm{cm^2\,g^{-1}}\); \(\Omega_Dh^2=0.1149967320\). These are outputs of the interaction and production/chemistry calculations. |
+
+The relic abundance is derived by the DQG production and A44 spectrum-population calculation. Its downstream use in the cosmological solver is a handoff of the evaluated theory result, not a fifth free parameter. The recorded abundance-consistency residual is \(-9.7528456375\times10^{-8}\). The accepted spectrum-resolved MCMC record remains preserved: \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction.
 
 ## Results and evidence status
 
