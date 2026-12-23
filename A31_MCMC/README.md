@@ -98,8 +98,10 @@ The supplied collision_matrices688.npz belongs to the Apex 6.89 post-chemistry e
 
 The repository keeps three distinct notebook roles:
 - **colab/DQG13_A31_Test_7.ipynb** — source-integrity and configured-control notebook.
-- **colab/DQG13_A31_Test7_Run_All.ipynb** — one-click workflow with the physical-kinetics software package embedded.
+- **colab/DQG13_A31_Test7_Run_All.ipynb** — the maintained one-click physical Einstein–Boltzmann workflow, including the 17-test software package, coupled-channel NBS input/solver stage, strict physical-amplitude admission gate, kinetic and CLASS handoff gates, and TT/TE/EE/lensing/P(k) bundle exporter.
 - **colab/DQG13_A31_Einstein_Boltzmann_Hierarchy_Results.ipynb** — uploaded hierarchy diagnostics and their saved numerical outputs.
+
+**Run directly in Colab:** [Open DQG 1.3.1 Test 7 Run All](https://colab.research.google.com/github/thinus283-ux/LR/blob/main/A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb), then select **Runtime → Run all**. The notebook creates the documented Drive folders, writes the ten-block HAL-QCD input specification, validates all supplied source files, and saves a final JSON report. When both physical differential-amplitude archives and the kinetic handoff gates pass, it exports the two-variant post-decoupling CLASS spectra bundle to `MyDrive/DQG13_A31_TEST7_PHYSICAL_OUTPUTS/DQG13_A31_SPECTRA_BUNDLE.zip`. When a source gate is not met, it saves the exact missing/rejected-input report and does not manufacture placeholder spectra.
 
 The embedded physical-kinetics software suite passed **17/17 regression tests**. The GR/CLASS reference, R27 archived matrix propagation, source-integrity checks and configured controls are recorded within the same Test 7 package. The physical 21-pair collision history, bidirectional Jordan-metric/visible-sector mode-time evolution and interacting DQG TT/TE/EE, lensing and matter-transfer outputs are organised in the end-to-end production sequence in [the Test 7 physical execution ledger](source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md).
 
