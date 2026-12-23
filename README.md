@@ -10,11 +10,11 @@ The spectrum channels are tracked separately only where their masses, degeneraci
 
 ## Start here
 
-- **[Unified theory — META_THEORY.md](DQG_1_3/META_THEORY.md):** the canonical narrative, parent action, field equations, six-state matter content, cosmological evolution, half-pipe multistream dynamics, Quantum Thread and evidence boundaries.
+- **[Unified theory — META_THEORY.md](DQG_1_3/META_THEORY.md):** the canonical narrative, parent action, field equations, the unified confined-sector spectrum and its reaction channels, cosmological evolution, half-pipe multistream dynamics, Quantum Thread and evidence boundaries.
 - **[CTP/2PI derivation](DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md):** the real-time contour, response/noise kernels, Kadanoff–Baym equations, action-derived stress-energy and kinetic/Einstein–Boltzmann/halo handoffs.
 - **[Gauge stress-energy and causal response](DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md):** the SU(2) trace anomaly, composite-state stress-tensor form factors, causal metric susceptibility and conditional correlation estimates.
 - **[Current theory and execution register](DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md):** the stage-by-stage source identities, numerical records and physical execution scope.
-- **[A31 numerical guide](A31_MCMC/README.md):** the six-state registry, common A44 rate, transport inputs, solver interfaces and reproduction order.
+- **[A31 numerical guide](A31_MCMC/README.md):** the common-scale spectrum-channel registry, shared A44 rate, transport inputs, solver interfaces and reproduction order.
 
 ## One physical sequence
 
