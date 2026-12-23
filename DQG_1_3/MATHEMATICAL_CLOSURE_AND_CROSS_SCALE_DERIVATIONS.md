@@ -505,7 +505,7 @@ From \(\dot\rho_D+3H(\rho_D+P_D)=0\) and (5.2),
 \]
 This equation includes the rest-mass and kinetic-energy redistribution caused by the reactions. It uses one common dark temperature and one total-sector energy ledger.
 
-The recorded common rate is \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\). The source-fed moment solution reports \(\Gamma_{\rm chem}/H\simeq1\) at \(x=M_0/T_D\simeq22.2102\), and reaches the stored A44 endpoint \(x=150\) with relative abundance-consistency residual \(-9.7528456375\times10^{-8}\). The single total abundance is
+The active seven-branch A44 solver records the current common rate as \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\). The preserved [R26 common-scale ledger](../A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json) also retains its source-era field \(K_{32}=7740.3669\,\mathrm{GeV}^{-5}\). These are dated source records from different A44 rate evaluations: the current equations (5.5)–(5.8) use the active abundance-consistent value above, while the R26 ledger's original value and checksum remain preserved and are not substituted into that current solve. The source-fed moment solution reports \(\Gamma_{\rm chem}/H\simeq1\) at \(x=M_0/T_D\simeq22.2102\), and reaches the stored A44 endpoint \(x=150\) with relative abundance-consistency residual \(-9.7528456375\times10^{-8}\). The single total abundance is
 \[
 \Omega_D h^2
 =\frac{\sum_i m_i n_i(a)a^3}{\rho_{\rm crit,0}/h^2}
