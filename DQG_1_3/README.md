@@ -6,6 +6,12 @@ Start with [META_THEORY.md](META_THEORY.md). It defines the parent action and me
 
 The supporting chapters have distinct technical roles within that same theory:
 
+
+![Unified dark-sector cascade: one confined sector, reversible A44 chemistry, one stable ground-state relic](../assets/unified-dark-sector-cascade.svg)
+
+The graphic is the quick visual guide to the unified-sector interpretation: one common spectrum, internal reaction channels, a reversible heavy-to-light population history, and one late-time relic source.
+
+
 - [CTP/2PI derivation and R0–R5 equations](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md): real-time quantum dynamics, Keldysh response/noise, 2PI stationarity, Kadanoff–Baym memory equations, stress-energy conservation and cross-scale handoffs.
 - [Gauge stress-energy and Quantum Thread](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md): trace anomaly, composite-state stress-tensor form factors, causal metric response and conditional correlation estimates.
 - [Causal response formulation](QUANTUM_THREAD_CAUSAL_RESPONSE.md): the parent metric operator, CTP matter-response kernel, retarded susceptibility, Ward identities and the domain of linear response.
