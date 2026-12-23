@@ -19,6 +19,18 @@ The DQG comparison is anchored to the same four global gravitational/dark-sector
 
 The common-scale ratio \(m_0/\Lambda_D=6.35\), the six A31 mass/quantum-number configurations, the seven-channel \(K_{32}\), the elastic cross-section and the relic abundance are not additional independently varied fundamental inputs. They are spectrum, interaction or evolution results of the same theory.
 
+### 1.1 Theory-input comparison with the standard cosmological baseline
+
+Under the framework-level accounting convention, the core global DQG gravity/dark-sector budget is four inputs. The standard spatially flat six-parameter \(\Lambda\)CDM baseline uses
+
+\[
+\left\{\Omega_bh^2,\ \Omega_ch^2,\ \theta_*,\ \tau,\ A_s,\ n_s\right\}.
+\]
+
+DQG's \(\Omega_Dh^2\) is the output of the source-fed production and A44 population calculation. It is not a fifth independently sampled DQG core input. The confinement ratio, six-state spectrum, common \(K_{32}\) and interaction cross-section are likewise results of the shared confined-sector dynamics, not extra free parameters. The comparison is specifically between the four DQG global gravitational/dark-sector inputs and the conventional six-parameter cosmological baseline; experimental calibration and likelihood nuisance coordinates are kept in their observational-interface category rather than reclassified as new DQG microphysics.
+
+At the galaxy level, the matched SPARC King–Michie and NFW fits each use five effective fitted coordinates per galaxy under the recorded common nuisance convention. DQG's parameter advantage at that scale is that the dark-sector spectrum and interaction law are shared globally: it adds zero independently specified per-galaxy microphysical dark-sector parameters. The 875 effective coordinates in the catalogue fit are not 875 fundamental DQG inputs.
+
 The dark-sector abundance is obtained from the state-resolved distributions. At the homogeneous level,
 
 \[
