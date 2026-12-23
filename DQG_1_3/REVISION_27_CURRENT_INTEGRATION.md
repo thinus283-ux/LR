@@ -41,7 +41,7 @@ The chemical relaxation crossing \(\Gamma_{\rm chem}/H=1\) occurs near \(x=M_0/T
 
 The controlling implementation is [the A44 moment solver](../A31_MCMC/src/dqg_a44_abundance_rate_solution.py), with its machine-readable result in [A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json](../A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json). The accepted six-state Cobaya/CAMB model uses the same abundance and exposes the common coefficient and consistency residual as derived outputs.
 
-## 3. Six-state phase-space source and preservation
+## 3. Confined-sector spectrum-channel phase-space source and preservation
 
 The three registered R3 occupation datasets have shapes:
 
@@ -69,7 +69,7 @@ Test 8 provides the 39-channel L=0 symmetry basis in ten conserved JPC blocks an
 |---|---|---|
 | R0 — primordial source | H96/K24 finite-band scalaron, four-component Higgs Hartree and quadratic-gauge CTP run; action-matched stress-energy ledger; 95th-percentile normalised continuity residual 3.5026e-5; recorded resolution/cutoff variation below 2% | Six finite-band CTP configurations and their convergence checks; the frequency-dependent matrix kernel is indexed in the same R0–R5 sequence |
 
-| R1–R2 — confinement and spectrum | Six-state A31 registry, common-scale mass propagation and 27/27 spectrum/threshold checks | Results retained at the stated spectrum and threshold scope |
+| R1–R2 — confinement and spectrum | Common-scale A31 mass/quantum-number registry and 27/27 spectrum/threshold checks | Results retained at the stated spectrum and threshold scope |
 | R3 — chemistry and distributions | Common A44 moment solution; one abundance with relative residual \(9.75\times10^{-8}\); original v1/v2/v3 arrays and checksums | Current moment solution is recorded; stored q-dependent arrays remain attached to their original run coefficients |
 | R4 — cosmology and perturbations | Accepted six-state inference, cold-reference CMB/lensing/transfer and PRIMAT outputs; Test 5 background preflight; Test 6 23/23 structural checks; Test 7 software and control records | The end-to-end physical collisional six-state mode-time evolution and metric/visible-sector coupling are indexed in the Test 7 production record |
 
