@@ -1,0 +1,197 @@
+{
+  "schema": "DQG13_A31_TEST9_RESULT_V1",
+  "test": "R26 candidate recovery and 21-pair transport replay",
+  "execution_record_date": "2026-12-23",
+  "repository": "https://github.com/thinus283-ux/LR",
+  "notebook_path": "A31_MCMC/colab/DQG13_A31_Test9_R26_Candidate_Recovery_and_Transport.ipynb",
+  "notebook_source_commit": "c9c5c4895c857416db4e8e448a55dd9e2926c709",
+  "canonical_abundance_Omega_D_h2": 0.114996732,
+  "candidate_archive_recovery": {
+    "canonical_pair_count": 21,
+    "s_grid_GeV2": {
+      "count": 64,
+      "min": 0.1,
+      "max": 50
+    },
+    "cos_theta_grid": {
+      "count": 48,
+      "min": -1,
+      "max": 1
+    },
+    "M2_shape": [
+      21,
+      64,
+      48
+    ],
+    "variants": {
+      "R26_2021_Yukawa": {
+        "original_uploaded_archive_sha256": "baab6a4130252ae6f42740e835c6a6b6e903ad71031635c697463568cd0b0121",
+        "original_reader_status": "NOT_LOADED",
+        "original_reader_message": "ValueError: Amplitude metadata must declare spin averaging",
+        "rebuilt_archive_sha256": "2fca037785ef7719387bf4289735d72cf1cd1b80c79792d1ac7589a579202e5f",
+        "M2_sha256": "1bb99ee6fe0e5d9a2b30f66b2c3ac5f0d8b73e35caba2fa40435ea6a3cd126f4",
+        "yukawa_alpha": 0.12,
+        "yukawa_mu_GeV": 0.35,
+        "spin_averaged": true,
+        "identical_final_state_factor_included": false,
+        "rebuilt_maintained_reader_status": "PASS"
+      },
+      "R26_2024_Yukawa": {
+        "original_uploaded_archive_sha256": "80a89bad039c7fbd50390a70da69e698c50e276454a2d46ec94af7cc7ef2879",
+        "original_reader_status": "NOT_LOADED",
+        "original_reader_message": "ValueError: Amplitude metadata must declare spin averaging",
+        "rebuilt_archive_sha256": "074ebda532d20a87f8286628ced0d125fc076dc1a126f135a9b5425b646ac7f2",
+        "M2_sha256": "e0c0a2a87d86abc486ca72b28d60b1c29576935973bf72e0d37dcaff3a026c7d",
+        "yukawa_alpha": 0.18,
+        "yukawa_mu_GeV": 0.28,
+        "spin_averaged": true,
+        "identical_final_state_factor_included": false,
+        "rebuilt_maintained_reader_status": "PASS"
+      }
+    },
+    "deterministic_rebuild_status": "PASS",
+    "maintained_reader_rebuilt_archive_status": "PASS"
+  },
+  "candidate_transport": {
+    "status": "PASS",
+    "classification": "CANDIDATE_ONLY_NOT_PHYSICAL_PRODUCTION_INPUT",
+    "array_shape": [
+      21,
+      2,
+      128
+    ],
+    "potential_variant_order": [
+      "R26_2021_Yukawa",
+      "R26_2024_Yukawa"
+    ],
+    "velocity_node_count": 128,
+    "velocity_domain_km_s": [
+      1,
+      299479.3232799128
+    ],
+    "extrapolation_used": false,
+    "angular_quadrature_orders_compared": [
+      64,
+      96
+    ],
+    "quadrature_max_relative_difference": {
+      "sigma_T": 0.008435299871950581,
+      "sigma_V_P2": 0.008583432898263752,
+      "pass_threshold": 0.02,
+      "passed": true
+    },
+    "outputs_written_to_drive": "MyDrive/DQG13_A31_TEST9_CANDIDATE_RECOVERY/",
+    "files_created": [
+      "DQG13_A31_TEST9_CANDIDATE_ONLY_TRANSPORT.npz",
+      "DQG13_A31_TEST9_RESULT_2026-12-23.json",
+      "DQG13_A31_TEST9_SHA256_MANIFEST.json",
+      "DQG13_A31_TEST9_RESULT_BUNDLE.zip",
+      "DQG13_A31_TEST9_BUNDLE_README.txt"
+    ]
+  },
+  "physical_NBS_inventory": {
+    "configured_drive_directory": "MyDrive/DQG13_A31_HALQCD_NBS_INPUTS/",
+    "expected_block_count": 10,
+    "configured_drive_blocks_present": 0,
+    "two_body_window_blocks": 5,
+    "multiparticle_first_blocks": 5,
+    "blocks": [
+      {
+        "JPC": "0-+",
+        "filename": "DQG13_A31_HALQCD_NBS_J0_Pm_Cp.npz",
+        "two_body_window": true,
+        "configured_drive_input_present": false,
+        "sha256": null
+      },
+      {
+        "JPC": "0++",
+        "filename": "DQG13_A31_HALQCD_NBS_J0_Pp_Cp.npz",
+        "two_body_window": true,
+        "configured_drive_input_present": false,
+        "sha256": null
+      },
+      {
+        "JPC": "1-+",
+        "filename": "DQG13_A31_HALQCD_NBS_J1_Pm_Cp.npz",
+        "two_body_window": false,
+        "configured_drive_input_present": false,
+        "sha256": null
+      },
+      {
+        "JPC": "1++",
+        "filename": "DQG13_A31_HALQCD_NBS_J1_Pp_Cp.npz",
+        "two_body_window": false,
+        "configured_drive_input_present": false,
+        "sha256": null
+      },
+      {
+        "JPC": "2-+",
+        "filename": "DQG13_A31_HALQCD_NBS_J2_Pm_Cp.npz",
+        "two_body_window": true,
+        "configured_drive_input_present": false,
+        "sha256": null
+      },
+      {
+        "JPC": "2++",
+        "filename": "DQG13_A31_HALQCD_NBS_J2_Pp_Cp.npz",
+        "two_body_window": true,
+        "configured_drive_input_present": false,
+        "sha256": null
+      },
+      {
+        "JPC": "3-+",
+        "filename": "DQG13_A31_HALQCD_NBS_J3_Pm_Cp.npz",
+        "two_body_window": false,
+        "configured_drive_input_present": false,
+        "sha256": null
+      },
+      {
+        "JPC": "3++",
+        "filename": "DQG13_A31_HALQCD_NBS_J3_Pp_Cp.npz",
+        "two_body_window": false,
+        "configured_drive_input_present": false,
+        "sha256": null
+      },
+      {
+        "JPC": "4-+",
+        "filename": "DQG13_A31_HALQCD_NBS_J4_Pm_Cp.npz",
+        "two_body_window": false,
+        "configured_drive_input_present": false,
+        "sha256": null
+      },
+      {
+        "JPC": "4++",
+        "filename": "DQG13_A31_HALQCD_NBS_J4_Pp_Cp.npz",
+        "two_body_window": true,
+        "configured_drive_input_present": false,
+        "sha256": null
+      }
+    ]
+  },
+  "physical_admission": {
+    "status": "NOT_ADMITTED_CANDIDATE_ONLY",
+    "full_physical_21_pair_amplitudes_generated": false,
+    "physical_NBS_scattering_generated": false,
+    "multiparticle_2_to_3_amplitudes_generated": false
+  },
+  "downstream_execution": {
+    "full_q_grid_physical_collision_history_run": false,
+    "collisional_mode_time_evolution_run": false,
+    "bidirectional_Jordan_metric_visible_sector_feedback_run": false,
+    "CLASS_handoff_run": false,
+    "DQG_TT_TE_EE_spectra_produced": false,
+    "CMB_lensing_spectrum_produced": false,
+    "linear_matter_power_spectrum_produced": false
+  },
+  "preservation": {
+    "MCMC_started": false,
+    "accepted_MCMC_modified": false,
+    "canonical_abundance_modified": false,
+    "original_R3_arrays_modified": false,
+    "original_R27_archives_modified": false,
+    "original_SPARC_results_modified": false,
+    "original_candidate_files_modified": false,
+    "GitHub_write_operations_by_Colab_notebook": false
+  },
+  "overall_status": "PASS_CANDIDATE_GRID_AND_TRANSPORT_TEST__PHYSICAL_SOURCE_GATE_REMAINS_OPEN"
+}
