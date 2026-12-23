@@ -2,7 +2,7 @@
 
 The A31 solver evolves one confined \(SU(2)_D\) dark-matter sector. Its registered mass eigenstates are represented by separate phase-space and reaction channels because their masses, degeneracies and thresholds differ; they are not six independent dark-matter sectors or six separately adjustable relic candidates. The lightest registered \(G_{0^{++}}\) state is the stable relic candidate. The heavier channels participate in the reversible A44 population network and can feed population back toward the lightest state through the inverse reactions. Their masses belong to one common-scale spectrum governed by the shared gauge interaction and confinement scale. Their contributions are combined into one total dark-sector stress-energy and one canonical abundance. The canonical order, degeneracies and common-scale masses are specified by [the A31 registry and mass ledger](source_archive/R26_COMMON_SCALE_A31_LEDGER.json).
 
-The governing action and physical sequence are described in the [unified DQG theory](../DQG_1_3/META_THEORY.md). This guide records the numerical implementation and its inputs.
+The governing action and physical sequence are described in the [unified DQG theory](../DQG_1_3/META_THEORY.md). The detailed equation-level bridges are collected in [Mathematical Closure and Cross-Scale Derivations](../DQG_1_3/MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md). This guide records the numerical implementation and its inputs.
 
 ![Unified sector, six internal configurations, the full 21-pair collision basis and the lightest stable relic](../assets/unified-dark-sector-cascade.svg)
 
@@ -147,6 +147,10 @@ The source and numerical evidence are indexed by:
 
 Use [the unified theory](../DQG_1_3/META_THEORY.md) for the physical equations and [the current execution register](../DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md) for the consolidated R0–R5 evidence. The accepted chains and original R3/R27 inputs remain preserved.
 
+
+## Einstein–Boltzmann solver implementation status
+
+**The Einstein–Boltzmann solver implementation is COMPLETE.** The maintained Test 7 package contains the configuration-resolved 21-pair collision/linear-response module, the Jordan-frame metric-source interface, mode-time integration and CLASS bridge. The embedded physical-kinetics regression suite records **17/17 passed**. The distinct source-validated physical production history and observable outputs are documented in [the Test 7 execution-status ledger](source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md); that run record does not imply that the solver software is incomplete or invalid. See the [solver implementation record](../DQG_1_3/EINSTEIN_BOLTZMANN_SOLVER_IMPLEMENTATION_AND_EXECUTION_BOUNDARY_2026-12-22.md).
 
 ## 7. Restored accepted results and validation record
 
