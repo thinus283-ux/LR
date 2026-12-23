@@ -5,7 +5,7 @@
 **Solver implementation status:** **COMPLETE — software core implemented and regression tested**  
 **Physical production execution status:** **GATED — physical input and full-history execution criteria remain separate**
 
-This record makes the implementation boundary explicit. The Einstein–Boltzmann solver is not waiting to be built from scratch. Its six-state kinetic, collision, metric-source and mode-integration software is present in the maintained Test 7 implementation. The remaining work concerns a fully source-validated physical execution through the cosmological history and its final observable outputs.
+This record makes the implementation boundary explicit. The Einstein–Boltzmann solver is not waiting to be built from scratch. Its configuration-resolved kinetic, full 21-pair collision, metric-source and mode-integration software is present in the maintained Test 7 implementation for one confined dark-matter sector. The remaining work concerns a fully source-validated physical execution through the cosmological history and its final observable outputs.
 
 ## 1. Implemented solver components
 
@@ -13,11 +13,11 @@ The maintained code is distributed across the same DQG 1.3.1 calculation sequenc
 
 | Component | Maintained implementation | Implemented function |
 |---|---|---|
-| Six-state source and background moments | `A31_MCMC/src/dqg_a31_sources.py` | Read the canonical R3 source, preserve the six-state order and compute the source moments. |
+| One-sector, six-configuration source and background moments | `A31_MCMC/src/dqg_a31_sources.py` | Read the canonical R3 source, preserve the six-state order and compute the source moments. |
 | R27 transport and rate history | `A31_MCMC/src/dqg_collision_kernel.py` | Evaluate the 21-pair, two-variant transport rates and the mode-relevant kinetic handoff diagnostics. |
 | Jordan-frame metric constraints | `A31_MCMC/src/dqg_jordan_metric_perturbations.py` | Evaluate the scalaron response, Newtonian-gauge metric potentials and constraint residual. |
-| CLASS Einstein–Boltzmann interface | `A31_MCMC/src/dqg_class_eb.py` | Configure and run the six-species CLASS handoff, with per-species momentum/hierarchy settings and observable-output extraction. |
-| Relativistic six-state collision and perturbation solver | Embedded module `src/dqg13_a31_physical_kinetics.py` in the Run All package | Evaluate the invariant 21-pair elastic collision integral, its exact linear variation, six-state moments, metric forcing, streaming multipoles and mode-time integration. |
+| CLASS Einstein–Boltzmann interface | `A31_MCMC/src/dqg_class_eb.py` | Configure and run the configuration-channel CLASS handoff, with per-configuration momentum/hierarchy settings and observable-output extraction. |
+| Relativistic configuration-resolved collision and perturbation solver | Embedded module `src/dqg13_a31_physical_kinetics.py` in the Run All package | Evaluate the invariant 21-pair elastic collision integral, its exact linear variation, six-state moments, metric forcing, streaming multipoles and mode-time integration. |
 | Integrated execution and regression | `A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb` | Load and verify the maintained sources, run the software suite, apply physical-input gates and conditionally execute the physical collision and CLASS stages. |
 
 The embedded solver module is byte-identified in the existing upload manifest:
@@ -27,7 +27,7 @@ The embedded solver module is byte-identified in the existing upload manifest:
 - Regression test source: 13,673 bytes.
 - Test-source SHA-256: `4f3f9b9c8a71bcb815421baf708f9ed9947b20828046ca17be8032219c75e410`.
 
-The implementation includes the six-state (F_{i\ell}(k,q,\eta)) hierarchy, massive-particle streaming, the linearized gain/loss collision response, the Newtonian-gauge metric source, density/pressure/momentum/shear moments and a time integrator that evaluates the Jordan-frame constraints during the mode evolution. The solver records q-domain escape, angular-projection, conservation-projection and metric-constraint diagnostics. The physical-amplitude loader requires a traceable validation record before a production amplitude can be used.
+The implementation includes the six-configuration (F_{i\ell}(k,q,\eta)) hierarchy of one dark sector, massive-particle streaming, the full 21-pair linearized gain/loss collision response, the Newtonian-gauge metric source, density/pressure/momentum/shear moments and a time integrator that evaluates the Jordan-frame constraints during the mode evolution. The solver records q-domain escape, angular-projection, conservation-projection and metric-constraint diagnostics. The physical-amplitude loader requires a traceable validation record before a production amplitude can be used.
 
 ## 2. Recorded software validation
 
