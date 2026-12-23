@@ -2,17 +2,17 @@
 
 **Date:** 21 December 2026  
 **Framework:** Dark Quantum Gravity 1.3.1 — one four-dimensional Jordan-frame theory  
-**Purpose:** record the uploaded input files, their integration, preserved numerical conventions and current execution interfaces.
+**Purpose:** record the uploaded input files, their integration, preserved numerical conventions and current execution interfaces. The A31 registry contains six internal mass/quantum-number configuration channels of one confined dark-matter sector; the historical NPZ and source-code term “species” refers to this configuration index, not six independent dark-matter sectors.
 
 ## 1. Cosmological abundance provenance
 
-The DQG 1.3.1 cosmological branch carries the DQG 1.2-derived source-fed six-species result
+The DQG 1.3.1 cosmological branch carries the DQG 1.2-derived source-fed result for the six internal configurations of the one dark-matter sector
 
 [
 \boxed{\Omega_D h^2=0.1149967320}.
 ]
 
-DQG 1.2 Section 10.10 reports this value from the source-fed six-species effective kinetic solution using the accepted DQG chemistry network and Maxwell–Jüttner kinetic-equilibrium closure. The reported BDF/Radau agreement is (9.9\times10^{-10}). The abundance is calculated from late comoving species number densities and rest masses at (x=150). The distinct effective-chemistry replay near 0.1177709653 has different source and chemistry conventions and is not combined with this branch.
+DQG 1.2 Section 10.10 reports this value from the source-fed configuration-resolved effective kinetic solution using the accepted DQG chemistry network and Maxwell–Jüttner kinetic-equilibrium closure. The reported BDF/Radau agreement is (9.9\times10^{-10}). The abundance is calculated from late comoving species number densities and rest masses at (x=150). The distinct effective-chemistry replay near 0.1177709653 has different source and chemistry conventions and is not combined with this branch.
 
 The DQG 1.3.1 A44 common-rate moment solution records
 
@@ -26,7 +26,7 @@ No abundance is calculated from the raw `Omega_i_h2_today` fields in the supplie
 
 ## 2. Supplied R3 archives
 
-The three uploaded source archives were read and checksum-verified. Each contains six species and finite, nonnegative occupations.
+The three uploaded source archives were read and checksum-verified. Each contains six configuration-indexed occupation channels with finite, nonnegative values. The stored axis name is retained for exact source compatibility.
 
 | Source | Occupation shape |
 |---|---:|
@@ -81,9 +81,9 @@ The executable sequence is:
 
 1. Re-run the q-dependent R3 production with the current A44 common (K_{32}), preserving the supplied R3 files as original source records.
 2. Populate the ten physical A31 scattering blocks from residue-normalised NBS and allowed multiparticle correlator data; then perform stability, higher-partial-wave and finite-volume checks.
-3. Project the resulting spin-resolved amplitudes into the six-species collision operator and validate collision invariants, detailed balance, velocity coverage and stress-energy conservation.
-4. Execute the coupled six-species Einstein–Boltzmann hierarchy with the Jordan-frame metric-source projection through horizon entry and elastic kinetic decoupling; produce source-selected transfer functions and observables.
-5. Seed the nonlinear six-species and baryon calculation from those transfer functions; carry out resolution, phase, stationarity and observable comparisons.
+3. Project the resulting spin-resolved amplitudes into the full 21-pair collision operator for the six internal configurations of the one sector and validate collision invariants, detailed balance, velocity coverage and stress-energy conservation.
+4. Execute the coupled configuration-resolved Einstein–Boltzmann hierarchy with the full 21-pair collision source and Jordan-frame metric projection through horizon entry and elastic kinetic decoupling; produce source-selected transfer functions and observables.
+5. Seed the nonlinear six-configuration and baryon calculation from those transfer functions; carry out resolution, phase, stationarity and observable comparisons.
 
 The accepted DQG 1.3.1 inference records are preserved. The previously recorded SPARC-175 and nonlinear tests remain valid within their declared numerical scopes.
 
