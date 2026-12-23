@@ -38,7 +38,7 @@ The name **Quantum Thread** denotes the causal retarded response of the existing
 \end{gathered}}
 \]
 
-The six tracked distributions are internal mass/quantum-number channels of one gauge-bound dark-matter sector, not six independent dark-matter substances. The lightest registered \(G_{0^{++}}\) state is the stable relic candidate. The A44 network is reversible: its inverse branches permit heavier-channel populations to convert back toward three lightest-state quanta, while the forward branches encode the corresponding reverse chemistry. The net transfer follows the chemical affinities. Each channel moves in the same metric, and its contribution enters one summed dark-sector stress-energy. After kinetic decoupling, gravitational phase-space evolution governs halo-scale multistreaming.
+The tracked phase-space distributions are internal mass/quantum-number channels of one gauge-bound dark-matter sector, not six independent dark-matter sectors or six unrelated relic candidates. The lightest registered \(G_{0^{++}}\) state is the stable relic candidate. The A44 network is reversible: its inverse branches permit heavier-channel populations to convert back toward three lightest-state quanta, while the forward branches encode the corresponding reverse chemistry. The net transfer follows the chemical affinities. Each channel moves in the same metric, and its contribution enters one summed dark-sector stress-energy. After kinetic decoupling, gravitational phase-space evolution governs halo-scale multistreaming.
 
 ## 2. Parent action and field equations
 
@@ -117,7 +117,7 @@ The FLRW background, scalar perturbations and weak-field limit are derived from 
 
 ## 3. One confined dark-matter sector and its registered mass spectrum
 
-The canonical A31 registry is the mass/quantum-number spectrum of one pure \(SU(2)_D\) confining dark-matter sector. Its six entries are tracked as separate mass eigenstate channels for kinetic and reaction calculations; they do not represent six unrelated dark-matter sectors. The lightest entry \(G_{0^{++}}\) is the ground-state relic candidate. The remaining entries are heavier bound-state configurations, including excited levels and states with different \(J^{PC}\) quantum numbers; they should not all be read as radial excitations of one identical quantum-number state.
+The canonical A31 registry is the mass/quantum-number spectrum of one pure \(SU(2)_D\) confining dark-matter sector. Its six entries are tracked as separate mass eigenstate channels for kinetic and reaction calculations; they do not represent six unrelated dark-matter sectors. The lightest entry \(G_{0^{++}}\) is the ground-state relic candidate. The remaining entries are heavier bound-state channels in the same confined sector. Their masses are linked by the common-scale spectrum calculation governed by the shared gauge interaction and confinement scale; they are fixed registry outputs, not six independently sampled dark-matter masses in the SPARC fit. Some entries carry different \(J^{PC}\) quantum numbers, so the spectrum is not simply six radial excitations of one identical state.
 
 | Slot | Registered mass eigenstate / channel | Degeneracy \(g_i\) | Common-scale mass \(m_i\) (GeV) |
 |---:|---|---:|---:|
@@ -256,7 +256,7 @@ The accepted six-state Cobaya/CAMB inference record uses the canonical abundance
 
 ### 4.6 Nonlinear halo dynamics: the half-pipe cycle
 
-After elastic kinetic decoupling, the six distributions continue to evolve under the common gravitational field. In the nonrelativistic limit, the dynamics are described by the Vlasov–Poisson system for all six populations. Multiple streams can occupy the same spatial position with different velocities. They pass through one another in phase space; no contact, merger, bounce or late-time hard-sphere collision is introduced.
+After elastic kinetic decoupling, the populated phase-space channels continue to evolve under the common gravitational field. In the nonrelativistic limit, their collisionless dynamics are described together by the Vlasov–Poisson system, with one summed density and one common potential. Multiple streams can occupy the same spatial position with different velocities. They pass through one another in phase space; no contact, merger, bounce or late-time hard-sphere collision is introduced.
 
 For a branch in a static spherical potential, the radial motion obeys
 
