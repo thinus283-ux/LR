@@ -8,7 +8,7 @@ This register is the evidence companion to [the unified theory](META_THEORY.md).
 
 ## 1. Governing physical structure
 
-DQG 1.3.1 is one four-dimensional Jordan-frame theory with one parent action and one dynamical metric. It contains the Standard Model, one secluded pure \(SU(2)_D\) gauge sector and the scalaron already carried by the \(R^2\) term. Confinement of the hidden gauge sector gives six state-resolved A31 configurations. Their populations remain distinct in kinetic calculations; their stress tensors sum once into the unique dark-sector source.
+DQG 1.3.1 is one four-dimensional Jordan-frame theory with one parent action and one dynamical metric. It contains the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron already carried by the \(R^2\) term. Confinement gives the sector one registered mass spectrum whose lightest \(G_{0^{++}}\) state is the stable relic candidate. Heavier mass eigenstate channels are retained separately for their reaction kinematics and occupancies; they are not six independent dark-matter substances. The A44 reversible network couples the lightest population to selected heavier channels, and all channel contributions are summed once into the unique dark-sector source.
 
 | Slot | A31 configuration | Degeneracy | Common-scale mass (GeV) |
 |---:|---|---:|---:|
@@ -23,13 +23,13 @@ The common parameters are \(M_\chi=3.0\times10^{13}\,\mathrm{GeV}\), \(\zeta=-24
 
 ## 2. Chemical evolution and canonical abundance
 
-The seven reversible A44 \(3\leftrightarrow2\) channels use the common coefficient
+The seven reversible A44 \(3\leftrightarrow2\) branches describe number-changing chemistry within the one dark-matter sector. Their implemented orientation is \(3G_0\leftrightarrow G_i+G_j\); inverse reactions carry the heavier paired channels back toward three lightest-state quanta. The common coefficient is
 
 \[
 K_{32}=2.266914804704392\times10^3\ \mathrm{GeV}^{-5}.
 \]
 
-The existing channel branching fractions are preserved, with a sum of 0.9999999999999999. The six-species number/temperature moment solution gives
+The existing channel branching fractions are preserved, with a sum of 0.9999999999999999. The coupled spectrum-population number/temperature moment solution gives
 
 \[
 \Omega_Dh^2=0.1149967320,
