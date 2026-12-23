@@ -53,7 +53,7 @@ The registered mass eigenstates are internal configurations of one confined dark
 | Common A44 coefficient \(K_{32}\) | \(2.266914804704392\times10^3\) GeV\(^{-5}\) |
 | R26 event cross-section per \(m_0\) | 0.4406590133 cm\(^2\) g\(^{-1}\) |
 
-The common A44 moment solution reproduces the canonical abundance with relative consistency residual \(-9.7528456375\times10^{-8}\). The accepted spectrum-resolved MCMC record remains preserved: \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. The canonical abundance is a fixed model input, not a sampled parameter.
+The common A44 moment solution reproduces the canonical abundance with relative consistency residual \(-9.7528456375\times10^{-8}\). The accepted spectrum-resolved MCMC record remains preserved: \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. The canonical abundance is derived by the upstream DQG source and A44 spectrum-population calculation. The downstream Cobaya/CAMB interface receives that evaluated theory output; it is not an independently selected density parameter or a galaxy-by-galaxy fit coordinate.
 
 
 ## Parameter ledger and economy
