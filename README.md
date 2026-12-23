@@ -55,6 +55,25 @@ The registered mass eigenstates are internal configurations of one confined dark
 
 The common A44 moment solution reproduces the canonical abundance with relative consistency residual \(-9.7528456375\times10^{-8}\). The accepted spectrum-resolved MCMC record remains preserved: \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. The canonical abundance is a fixed model input, not a sampled parameter.
 
+
+## Parameter ledger and economy
+
+DQG separates global theory quantities, non-perturbative spectrum matching and physical outputs. These quantities are counted once for the one confined sector; none is multiplied by the 175 SPARC galaxies.
+
+| Fundamental action / sector inputs | Lattice and non-perturbative matching | Theory-derived outputs |
+|---|---|---|
+| Scalaron scale \(M_\chi=3.0\times10^{13}\,\mathrm{GeV}\); Higgs-curvature coefficient \(\zeta=-245.330646335\); hidden gauge coupling \(g_D(M_\chi)=0.5524739133\); one common confinement scale \(\Lambda_D=0.08619675593196852\,\mathrm{GeV}\). | Common ratio \(m_0/\Lambda_D=6.35\); one A31 six-configuration mass/quantum-number registry and its degeneracies. These are one shared SU(2)\(_D\) spectrum, not galaxy-specific mass parameters. | Active A44 moment coefficient \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\); registered event cross-section per ground-state mass \(\sigma_{\rm event}/m_0=0.4406590133\,\mathrm{cm^2\,g^{-1}}\); source-derived relic abundance \(\Omega_Dh^2=0.1149967320\). |
+
+The abundance is calculated by the DQG production/chemistry chain and checked against the A44 moment solution. When the evaluated value is passed into the downstream likelihood interface, it is an upstream theory output—not a new free parameter, an independently chosen cold-dark-matter density, or a parameter that is fitted separately to each galaxy. The current Cobaya configuration samples five cosmological coordinates (\(\Omega_bh^2,\theta_{\rm MC},\tau,\ln(10^{10}A_s),n_s\)) and a separate Planck calibration nuisance \(A_{\rm Planck}\); the dark-sector density is supplied by the theory rather than sampled as \(\Omega_ch^2\). In that current configuration, \(A_s\) and \(n_s\) remain sampled coordinates; they are not counted as already eliminated by an inflationary consistency relation.
+
+### SPARC parameter accounting
+
+For the matched 175-galaxy King–Michie fit, three King-state coordinates subject to one connected-saddle equality leave **two effective halo-state coordinates per galaxy**. Adding the same three observational nuisance coordinates (stellar \(M_*/L\), distance and inclination) gives **five effective fitted coordinates per galaxy, or 875 across the sample**. The matched NFW comparison likewise has two halo coordinates (\(M_{200}\)/\(V_{200}\) and concentration) plus the same three observational nuisances: **five per galaxy, or 875 total**.
+
+The DQG parameter-economy advantage is therefore stated at the correct level: **zero additional per-galaxy microphysical dark-sector parameters**. The confinement scale, spectrum, interaction law and collision normalization are shared global theory quantities. They are not independently refitted for every galaxy. This is distinct from the two effective King–Michie equilibrium-state coordinates used in the matched catalogue fit. The separate five-fold photometric state-prediction branch has zero galaxy-specific fitted state coordinates and 15 global ridge coefficients, but its 27.103 km/s pooled RMS is a separate out-of-fold prediction score—not the 20 December 2026 matched-fit \(\chi^2\).
+
+On the current matched scorecard, DQG has lower data \(\chi^2\), median galaxy RMS and mean galaxy RMS; NFW retains the lower point-weighted pooled RMS (9.530 versus 10.277 km/s). Because the matched fitted-coordinate counts are equal, the pooled-RMS difference is not attributed to a 350-parameter NFW advantage. DQG's stronger theoretical economy is that a common particle model and interaction law govern every halo while the empirical equilibrium state is constrained within one shared family. The archived MAP comparison does not by itself define AIC, BIC or a Bayes factor.
+
 ## Results and evidence status
 
 ### Galaxy-scale result
