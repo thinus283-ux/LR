@@ -8,13 +8,13 @@ This ledger restores the detailed evidence that was previously distributed acros
 
 ## 1. One theory and its mathematical sequence
 
-DQG 1.3.1 is one four-dimensional Jordan-frame theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) gauge sector and the scalaron carried by the \(R^2\) term. Confinement gives six state-resolved A31 configurations. Their distributions remain separately represented in kinetic calculations, while their stress-energy contributes once to the common dark-sector source.
+DQG 1.3.1 is one four-dimensional Jordan-frame theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron carried by the \(R^2\) term. Confinement gives this single sector a registered mass spectrum. The lightest \(G_{0^{++}}\) state is the stable relic candidate; heavier mass eigenstates are tracked as reaction/kinetic channels of the same sector, not as independent dark-matter substances. Their separately represented phase-space contributions are summed once into the common dark-sector source.
 
 The physical sequence is: parent action and curvature dynamics; CTP/2PI evolution and renormalised stress-energy; \(SU(2)_D\) confinement and A31 scattering; A44 chemistry and six-state phase-space evolution; relativistic kinetic and Einstein–Boltzmann equations; nonlinear halo dynamics, turnaround and multistream phase mixing; cosmological, halo and galaxy observables.
 
 The detailed equations are in [the canonical Meta-Theory](META_THEORY.md), [the CTP/2PI derivation](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md), [the gauge stress-energy and Quantum Thread chapter](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md) and [the causal response chapter](QUANTUM_THREAD_CAUSAL_RESPONSE.md). The half-pipe cycle is expressed through the orbital energy and radial equations: an outgoing bound stream climbs the gravitational potential and loses radial speed, reaches turnaround, then accelerates inward and recovers kinetic energy. Different orbital phases create multiple streams at the same location; their velocity dispersion supplies the coarse-grained momentum flux.
 
-## 2. Canonical parameters, six-state registry and A44 result
+## 2. Canonical parameters, confined-sector spectrum and A44 result
 
 | Quantity | Canonical value |
 |---|---:|
@@ -38,7 +38,7 @@ The canonical A31 ordering, degeneracies and common-scale masses are in [the R26
 | 5 | \(U_{2^{-+}}\), ground | 5 | 1.015802893693 |
 | 6 | \(T_{2^{++}}^*\), first excited | 5 | 1.045189809746 |
 
-The seven reversible A44 \(3\leftrightarrow2\) channels retain their canonical branching fractions, whose sum is 0.9999999999999999. The common moment calculation records:
+The seven reversible A44 \(3\leftrightarrow2\) branches operate within the one confined dark-matter sector. Their implemented stoichiometry is \(3G_0\leftrightarrow G_i+G_j\); the inverse orientation carries the paired heavier channels back toward three lightest-state quanta. The canonical branching fractions sum to 0.9999999999999999. The common moment calculation records:
 
 - \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\).
 - An 81.3677751889% reduction from the previous common seven-channel coefficient.
