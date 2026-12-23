@@ -10,6 +10,14 @@ The spectrum channels are tracked separately only where their masses, degeneraci
 
 ## Start here
 
+## Unified dark-sector picture
+
+![One confined dark-matter sector evolving through reversible A44 population transfer toward the lightest stable ground-state relic and one late-time halo source](assets/unified-dark-sector-cascade.svg)
+
+The visual separates the **one-sector ontology** from the **internal spectrum channels** used in the kinetic calculation. The ball-mill image is an analogy for repeated collision-driven redistribution: the actual microscopic process is the reversible A44 reaction network, not literal fragmentation. During the collisional era both directions are retained; the late-time relic candidate is the lightest registered \(G_{0^{++}}\) state. The halo description then uses one collisionless distribution and one total gravitational source.
+
+
+
 - **[Unified theory — META_THEORY.md](DQG_1_3/META_THEORY.md):** the canonical narrative, parent action, field equations, the unified confined-sector spectrum and its reaction channels, cosmological evolution, half-pipe multistream dynamics, Quantum Thread and evidence boundaries.
 - **[CTP/2PI derivation](DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md):** the real-time contour, response/noise kernels, Kadanoff–Baym equations, action-derived stress-energy and kinetic/Einstein–Boltzmann/halo handoffs.
 - **[Gauge stress-energy and causal response](DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md):** the SU(2) trace anomaly, composite-state stress-tensor form factors, causal metric susceptibility and conditional correlation estimates.
