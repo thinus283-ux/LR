@@ -11,6 +11,8 @@ The A31 registry keeps six mass/quantum-number configurations as separate kineti
 
 The same action governs the primordial source, confinement, chemical evolution, cosmological perturbations, nonlinear halo dynamics and galaxy observables. The scale-dependent calculations are different descriptions of that one physical system, joined by common field definitions, stress-energy identities and explicit source handoffs.
 
+The explicit derivations tying these layers together are collected in [Mathematical Closure and Cross-Scale Derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md). That companion expands the action variation and Bianchi identities, the A44 reaction matrix and entropy law, the complete 21-pair scattering/threshold basis, the collision-invariant theorem, the CTP-to-kinetic projection, the metric/Einstein–Boltzmann system, the Vlasov limit and the King–Michie/SPARC construction. It supplements this canonical theory chapter; it does not replace or shorten any existing chapter or evidence record.
+
 The name **Quantum Thread** denotes the causal retarded response of the existing Jordan-frame metric to the renormalised stress-energy and its CTP correlations. It is not another matter field, a second metric, an additional force, or an extra spatial dimension.
 
 ## 1. Physical structure at a glance
@@ -451,7 +453,7 @@ The full input/source/output release is DQG13_MetaTheory_Matched_SPARC_Release_2
 
 ### 7.2 CMB, lensing, matter transfer and BBN
 
-The repository retains the accepted six-state inference records and the cold-reference CAMB/CLASS, lensing, transfer and PRIMAT outputs, each with its registered model configuration and data conventions. The full interacting six-state hierarchy and its observable outputs are indexed in the Test 7 physical execution record as the end-to-end production layer of the same DQG sequence.
+The repository retains the accepted configuration-resolved inference records and the cold-reference CAMB/CLASS, lensing, transfer and PRIMAT outputs, each with its registered model configuration and data conventions. The Einstein–Boltzmann solver implementation is complete: its configuration-resolved collision/linear-response module, Jordan-frame metric-source interface, mode integrator and CLASS bridge are maintained, and the embedded software regression records 17/17 passed. The separately labelled Test 7 physical production record documents the source-validated full-history execution and its observable outputs; this is a production-run status, not a statement that the solver itself is unfinished.
 
 
 ## 8. Mathematical structure and execution evidence
@@ -468,13 +470,13 @@ Mathematical definition, software validation and physical execution are differen
 | R27 effective transport | **18/18** configured integration checks passed; 21 unordered pairs, two potential variants, ten velocity nodes and 420 pair/variant/velocity records | Effective transport moments and common-basis validation |
 | Bridge and Tests 3–5 | Bridge preflight passed; Test 3 **5 checks passed**; Test 4 **9 checks passed**; Test 5 six-state background-source preflight passed | Abundance, registry, transport-input and background-source validation |
 | Test 6 | **23/23** linear-operator structural preflight checks passed, zero review items | Structural collision/streaming and conservation identities at N=6 and N=10 |
-| Test 7 software and configured controls | Physical-kinetics software regression **17/17 passed**; GR/CLASS reference, source integrity, archived R27 matrix propagation, R3-fed multistream transport, Jordan vacuum-trace and post-chemical-source consistency controls passed | Software regression and configured-control validation |
+| Einstein–Boltzmann solver implementation | **COMPLETE**; configuration-resolved 21-pair collision/linear-response, Jordan metric-source, mode-time and CLASS interfaces implemented; embedded regression **17/17 passed** | Solver software implementation and regression validation |
 | Test 8 coupled-channel engine | 21 unordered pairs represented by 39 L=0 channels in ten JPC blocks; ten numerical unitarity controls passed with maximum residual 6.6761e-16; free radial propagator max|S-I| = 1.1335e-11 | Coupled-channel engine and numerical unitarity validation |
 | A42 scalar lattice benchmark | **11/11** reproduction checks passed for the published 0++ Yukawa and two-Gaussian fitted potentials | Published single-channel elastic-potential reproduction |
 | SPARC-175 current matched-nuisance fit | **175/175** physical-feasibility checks passed; 3,391 radii audited; chi-square = 8,983.7487, pooled RMS 10.2767 km/s and pooled MAE 4.8303 km/s | Full fitted-population result with independently audited point predictions |
 | Main-branch repository CI | **25/25** repository-integrity checks and **54 tests passed, 1 skipped** | GitHub Actions workflow run [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541); code and archived-artifact verification |
 
-The current Test 7 physical status is recorded in [the Test 7 execution-status ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). That ledger organises the physical production sequence by its validated channel inputs, full momentum/angle/time collision evolution, Jordan-metric and visible-sector coupling, and observable convergence outputs. The current software regression and configured-control passes are recorded alongside the physical-run status under their own execution labels. The machine-readable gate PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE identifies the complete end-to-end production result when that full run and its observable checks have passed.
+The Einstein–Boltzmann solver implementation is complete and regression-tested; it is not waiting to be written or reconstructed. The separate physical production status is recorded in [the Test 7 execution-status ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). That ledger tracks the source-validated amplitude inputs, full momentum/angle/time collision run, coupled Jordan-metric/visible-sector history and final observable convergence as production outputs of the completed solver. The machine-readable gate PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE denotes completion of that end-to-end physical run and its observable checks, not completion of the solver software.
 
 The main-branch GitHub Actions verification run [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541) passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This verifies repository code, regression behaviour and archived research records; physical execution outputs retain their corresponding run records.
 
@@ -503,13 +505,13 @@ The software and evidence are organised in the same physical order:
 3. Test 4 — R27 transport integrity.
 4. Test 5 — six-state background-source preflight.
 5. Test 6 — linear kinetic-operator structural preflight.
-6. Test 7 — physical-kinetics package and gated Einstein–Boltzmann workflow.
+6. Test 7 — completed Einstein–Boltzmann solver implementation, its 17/17 software regression and the separately recorded source-validated physical production sequence.
 7. Test 8 — coupled-channel scattering-engine preflight.
 8. R5 — nonlinear halo, galaxy and observable calculations.
 
 The maintained Test 7 notebooks have distinct roles: the source-integrity/control notebook, the Run All notebook containing the physical-kinetics package, and the saved Einstein–Boltzmann diagnostic notebook. They are not three theories or three versions of the theory.
 
-For a readable introduction, start with the [repository overview](../README.md). Use this chapter as the canonical theory narrative, the [CTP/2PI chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md) for the real-time derivation, and the [execution register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md) for the R0–R5 numerical evidence. The [A31 guide](../A31_MCMC/README.md) gives the solver inputs and reproduction instructions.
+For a readable introduction, start with the [repository overview](../README.md). Use this chapter as the canonical theory narrative, [Mathematical Closure and Cross-Scale Derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md) for the equation-level bridges, the [CTP/2PI chapter](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md) for the real-time derivation, and the [execution register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md) for the R0–R5 numerical evidence. The [A31 guide](../A31_MCMC/README.md) gives the completed solver implementation, physical inputs and reproduction instructions.
 
 The Revision 27 dated record remains an earlier entry in the continuous research history of the same DQG theory.
 
