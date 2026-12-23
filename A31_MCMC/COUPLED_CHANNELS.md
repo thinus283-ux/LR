@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This calculation resolves the six registered glueball configurations into symmetry-allowed two-body scattering channels and solves the coupled-channel interaction within each conserved \(J^{PC}\) block. It is the next numerical stage between the current 21-pair transport-moment archive and the physical six-state collision operator.
+This calculation resolves the six registered mass/quantum-number configurations inside one confined pure \(SU(2)_D\) dark-matter sector into symmetry-allowed two-body scattering channels and solves the coupled-channel interaction within each conserved \(J^{PC}\) block. These six entries are internal state/configuration channels of one sector, not six independent dark-matter sectors or six independently adjustable relic candidates. This is the next numerical stage between the current 21-pair transport-moment archive and the physical configuration-resolved collision operator.
 
-The canonical species, common-scale masses, intrinsic spins, parities and charge-conjugations are read from the A31 registry in \`dqg_coupled_channels.py\`. The single cosmological abundance remains
+The canonical state/configuration labels, common-scale masses, intrinsic spins, parities and charge-conjugations are read from the A31 registry in \`dqg_coupled_channels.py\`. The six registry entries share one common gauge-sector origin and one total cosmological abundance, which remains
 
 \[
 \Omega_D h^2=0.1149967320.
@@ -23,15 +23,15 @@ For the six states
 
 the registered spins are \((0,0,2,0,2,2)\), intrinsic parities are \((+,+,+,-,-,+)\), and all have \(C=+\).
 
-The 21 unordered species pairs are not 21 independent scalar amplitudes. Each pair can contribute to one or more spin-coupled partial-wave states. In the initial \(L=0\) basis, \(J=S\); identical integer-spin bosons obey the symmetric exchange condition
+The 21 unordered configuration-pair channels are not 21 independent scalar amplitudes, 21 dark-matter species, or 21 free interaction models. Each pair can contribute to one or more spin-coupled partial-wave states. In the initial \(L=0\) basis, \(J=S\); identical integer-spin bosons obey the symmetric exchange condition
 
 \[
 (-1)^{L+S}=+1.
 \]
 
-Applying these rules gives **39 spin-coupled channels in 10 independent \(J^{PC}\) blocks**, with every one of the 21 species pairs represented. Transitions between channels are allowed only inside a common conserved-symmetry block.
+Applying these rules gives **39 spin-coupled channels in 10 independent \(J^{PC}\) blocks**, with every one of the 21 configuration-pair channels represented. Transitions between channels are allowed only inside a common conserved-symmetry block.
 
-This is the complete \(L=0\) basis. Higher orbital angular momenta and tensor-induced \(L\)-mixing are an explicit subsequent extension.
+This is the complete \(L=0\) basis for the six-configuration sector. Higher orbital angular momenta and tensor-induced \(L\)-mixing are an explicit subsequent extension.
 
 ## 2.1 Multiparticle threshold audit
 
@@ -174,10 +174,10 @@ The current A31 physical-amplitude reader accepts pair-resolved spin-averaged di
 
 The next interface step after lattice matching is therefore to project the block \(S\)-matrices onto the spin-resolved transition amplitudes, perform the correct initial-state spin averages and identical-particle factors once, and then construct:
 
-- all 21 elastic incoming-pair transport channels;
+- all 21 elastic incoming configuration-pair transport channels;
 - symmetry-allowed inelastic two-body transitions;
 - differential, transfer and viscosity cross-sections;
-- species-resolved collision terms with detailed balance and exact total energy-momentum conservation.
+- configuration-resolved collision terms (using the established state-indexed implementation) with detailed balance and exact total energy-momentum conservation.
 
 This projection must be completed before the coupled-channel outputs can be treated as production inputs to the cosmological collision hierarchy.
 
@@ -192,6 +192,6 @@ The current implementation closes the **basis construction and numerical scatter
 5. validate the infinite-volume scattering solution against finite-volume energy levels where available;
 6. project the full spin-resolved \(S\)-matrices into differential transition amplitudes;
 7. validate collision invariants, detailed balance, and velocity-domain convergence;
-8. connect the collision hierarchy to the Jordan-frame metric source and complete mode-time evolution.
+8. connect the full configuration-pair collision hierarchy to the Jordan-frame metric source and complete mode-time evolution.
 
 The existing ground-state \(0^{++}+0^{++}\) lattice result is retained as a physical anchor for that one channel. It does not determine the mixed or excited-state interactions. No values are invented for those matrix elements.
