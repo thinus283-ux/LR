@@ -5,7 +5,9 @@
 **Author:** Thinus Pieterse  
 **Canonical cosmological abundance:** \(\Omega_D h^2=0.1149967320\)
 
-DQG is one theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) gauge sector and the scalaron already carried by the \(R^2\) term. Confinement of that gauge sector supplies six state-resolved glueball configurations. Their distributions are followed separately because their masses, degeneracies and collision histories differ; their stress-energy is summed once to form the single dark-sector source.
+DQG is one theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron already carried by the \(R^2\) term. Confinement gives this single sector a common bound-state mass spectrum. Its lightest registered state, \(G_{0^{++}}\), is the stable relic candidate; the heavier registered mass eigenstates are higher-mass configurations of the same confined sector, not independent dark-matter sectors or unrelated fundamental particles.
+
+The A31 registry keeps six mass/quantum-number channels as separate kinetic components because their masses, degeneracies, thresholds and occupations enter the collision integrals differently. The A44 network couples the ground-state population to selected heavier channels through seven reversible \(3\leftrightarrow2\) branches. The components are summed once into one total dark-sector stress-energy and one total cosmological abundance.
 
 The same action governs the primordial source, confinement, chemical evolution, cosmological perturbations, nonlinear halo dynamics and galaxy observables. The scale-dependent calculations are different descriptions of that one physical system, joined by common field definitions, stress-energy identities and explicit source handoffs.
 
@@ -20,9 +22,11 @@ The name **Quantum Thread** denotes the causal retarded response of the existing
 \Downarrow\\
 \text{one metric}+\text{Standard Model}+\text{one pure }SU(2)_D\\
 \Downarrow\\
-\text{confinement and six A31 configurations}\\
+\text{one confined sector and its registered mass spectrum}\\
 \Downarrow\\
-\text{A44 }3\leftrightarrow2\text{ chemistry and six }f_i(q,a)\\
+\text{reversible A44 }3\leftrightarrow2\text{ transfer between ground and heavier channels}\\
+\Downarrow\\
+\text{state-resolved phase-space components }f_i(q,a)\\
 \Downarrow\\
 \text{one summed dark stress-energy }T_D^{\mu\nu}\\
 \Downarrow\\
@@ -34,7 +38,7 @@ The name **Quantum Thread** denotes the causal retarded response of the existing
 \end{gathered}}
 \]
 
-The six distributions are internal state populations of the same gauge sector. They are not six dark sectors. The six stress tensors are added once, and all six populations move in the same metric. Elastic scattering governs the early collisional era; after kinetic decoupling, gravitational phase-space evolution governs halo-scale multistreaming.
+The six tracked distributions are internal mass/quantum-number channels of one gauge-bound dark-matter sector, not six independent dark-matter substances. The lightest registered \(G_{0^{++}}\) state is the stable relic candidate. The A44 network is reversible: its inverse branches permit heavier-channel populations to convert back toward three lightest-state quanta, while the forward branches encode the corresponding reverse chemistry. The net transfer follows the chemical affinities. Each channel moves in the same metric, and its contribution enters one summed dark-sector stress-energy. After kinetic decoupling, gravitational phase-space evolution governs halo-scale multistreaming.
 
 ## 2. Parent action and field equations
 
@@ -111,11 +115,11 @@ The \(R^2\) term therefore supplies the scalaron trace dynamics, while the renor
 
 The FLRW background, scalar perturbations and weak-field limit are derived from these same equations. Where the DQG source and curvature corrections vanish or become negligible, the theory retains the corresponding GR vacuum branch. No fifth dimension is used.
 
-## 3. The one hidden gauge sector and its six configurations
+## 3. One confined dark-matter sector and its registered mass spectrum
 
-The six canonical A31 configurations are confined, gauge-invariant states of the one pure \(SU(2)_D\) gauge theory.
+The canonical A31 registry is the mass/quantum-number spectrum of one pure \(SU(2)_D\) confining dark-matter sector. Its six entries are tracked as separate mass eigenstate channels for kinetic and reaction calculations; they do not represent six unrelated dark-matter sectors. The lightest entry \(G_{0^{++}}\) is the ground-state relic candidate. The remaining entries are heavier bound-state configurations, including excited levels and states with different \(J^{PC}\) quantum numbers; they should not all be read as radial excitations of one identical quantum-number state.
 
-| Slot | Configuration | Degeneracy \(g_i\) | Common-scale mass \(m_i\) (GeV) |
+| Slot | Registered mass eigenstate / channel | Degeneracy \(g_i\) | Common-scale mass \(m_i\) (GeV) |
 |---:|---|---:|---:|
 | 1 | \(G_{0^{++}}\), ground | 1 | 0.547349400168 |
 | 2 | \(G_{0^{++}}^*\), first excited | 1 | 0.886818943111 |
@@ -202,13 +206,13 @@ The two supplied 21-pair R26 differential grids are identified in their metadata
 
 ### 4.4 Number-changing chemistry and the common abundance
 
-The seven-channel A44 network describes reversible \(3\leftrightarrow2\) reactions among the six A31 configurations. It determines chemical populations and feeds the six-state kinetic description. In the moment reduction, the common reaction coefficient is
+The seven-channel A44 network describes reversible number-changing chemistry within the one confined dark-matter sector. In the implementation, the forward channel orientation is \(3G_0\leftrightarrow G_i+G_j\), with the seven registered branches \((i,j)=(0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\) in canonical A31 ordering. The repeated \((2,2)\) entries are separate registered branches and retain their individual branching weights. The inverse reactions convert the corresponding heavier channel pairs back toward three lightest-state quanta. This is a reversible chemical population network, not a set of six independent dark-matter particle abundances and not a postulated one-way decay law. In the moment reduction, the common reaction coefficient is
 
 \[
 K_{32}=2.266914804704392\times10^3\ {\rm GeV}^{-5}.
 \]
 
-The original seven branching fractions are retained. The six-species number/temperature moment solution gives the canonical source-fed abundance
+The original seven branching fractions are retained. The coupled spectrum-population number/temperature moment solution gives the one canonical source-fed dark-sector abundance
 
 \[
 \boxed{\Omega_Dh^2=0.1149967320}
