@@ -4,6 +4,13 @@ The A31 solver evolves one confined \(SU(2)_D\) dark-matter sector. Its register
 
 The governing action and physical sequence are described in the [unified DQG theory](../DQG_1_3/META_THEORY.md). This guide records the numerical implementation and its inputs.
 
+
+![A31 common-scale spectrum and reversible heavy-to-light population transfer within one dark-matter sector](../assets/unified-dark-sector-cascade.svg)
+
+The diagram is a population-level overview. A31 keeps the registered mass/quantum-number channels explicit for collision kinematics and transport, while the cosmological abundance and gravitational source remain those of one unified dark-matter sector.
+
+
+
 ## 1. Canonical abundance and A44 chemistry
 
 The one canonical abundance is
