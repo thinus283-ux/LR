@@ -45,7 +45,7 @@ The registered mass eigenstates belong to one confined dark-matter sector and sh
 | Common A44 coefficient \(K_{32}\) | \(2.266914804704392\times10^3\) GeV\(^{-5}\) |
 | R26 event cross-section per \(m_0\) | 0.4406590133 cm\(^2\) g\(^{-1}\) |
 
-The common A44 moment solution reproduces the canonical abundance with relative consistency residual \(-9.7528456375\times10^{-8}\). The accepted six-state MCMC record remains preserved: \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. The canonical abundance is a fixed model input, not a sampled parameter.
+The common A44 moment solution reproduces the canonical abundance with relative consistency residual \(-9.7528456375\times10^{-8}\). The accepted spectrum-resolved MCMC record remains preserved: \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. The canonical abundance is a fixed model input, not a sampled parameter.
 
 ## Results and evidence status
 
@@ -92,7 +92,7 @@ The main-branch GitHub Actions verification workflow, [#509](https://github.com/
 | DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md | Gauge trace, composite stress-energy and causal response |
 | DQG_1_3/EXECUTION_RECORDS/ | R0–R5 numerical evidence register |
 | DQG_1_3/OBSERVATIONAL_VALIDATION/ | CMB, lensing, matter-transfer, BBN and SPARC evidence |
-| A31_MCMC/src/ | Six-state, A44, transport, collision and metric-response modules |
+| A31_MCMC/src/ | Confined-sector spectrum, A44, transport, collision and metric-response modules |
 | A31_MCMC/colab/ | Test 3–Test 8 workflows and saved execution notebooks |
 | A31_MCMC/source_archive/ | Source identities, checksums, numerical records and input manifests |
 | tests/ and A31_MCMC/tests/ | Repository and numerical regression tests |
