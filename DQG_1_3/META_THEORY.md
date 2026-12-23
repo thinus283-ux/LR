@@ -163,7 +163,7 @@ P_D=\sum_{i=1}^{6}P_i.
 }
 \]
 
-This sum is formed once. The same six-state registry and normalisation are used in the background, collision integrals, perturbations and halo calculations.
+This sum is formed once. The same confined-sector spectrum registry and normalisation are used in the background, collision integrals, perturbations and halo calculations.
 
 ## 4. One physical evolution across scales
 
@@ -249,9 +249,9 @@ d\Pi_i=\frac{d^3p_i}{(2\pi)^3\,2E_i},
 
 with the declared channel and identical-state factors. Total four-momentum is conserved by the hidden-sector collisions; total particle number need not be conserved because of \(3\leftrightarrow2\) chemistry.
 
-The linearised six-state Boltzmann hierarchy evolves together with the Jordan-frame metric, scalaron response and visible-sector perturbations. The monopole and dipole collision moments must satisfy the energy- and momentum-transfer identities. Modes entering the horizon while collisions remain effective must be evolved through that collisional interval. A collisionless CLASS handoff is made only when the elastic rate is negligible for the modes being transferred.
+The linearised Boltzmann hierarchy for the registered spectrum channels evolves together with the Jordan-frame metric, scalaron response and visible-sector perturbations. The monopole and dipole collision moments must satisfy the energy- and momentum-transfer identities. Modes entering the horizon while collisions remain effective must be evolved through that collisional interval. A collisionless CLASS handoff is made only when the elastic rate is negligible for the modes being transferred.
 
-The accepted six-state Cobaya/CAMB inference record uses the canonical abundance and its recorded likelihood configuration. It contains R-1=0.019160, 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. This accepted chain is preserved. The archived cold-reference CMB, lensing, matter-transfer and PRIMAT outputs retain their registered solver configurations and data conventions. The full interacting six-state hierarchy and its observable spectra are tracked through the Test 7 physical execution record in the same calculation sequence.
+The accepted spectrum-resolved Cobaya/CAMB inference record uses the canonical abundance and its recorded likelihood configuration. It contains R-1=0.019160, 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. This accepted chain is preserved. The archived cold-reference CMB, lensing, matter-transfer and PRIMAT outputs retain their registered solver configurations and data conventions. The full interacting spectrum-channel hierarchy and its observable spectra are tracked through the Test 7 physical execution record in the same calculation sequence.
 
 
 ### 4.6 Nonlinear halo dynamics: the half-pipe cycle
@@ -294,7 +294,7 @@ the momentum equation contains the flux \(\partial_j(\rho u_i u_j+\Pi_{ij})\). F
 
 This term describes momentum transport through the interpenetrating populations. It is not an extra force. In a static isolated potential the orbital energy is conserved; in a cosmological or evolving halo potential the energy balance also includes expansion work and \(\partial_t\Phi\).
 
-The nonlinear calculation therefore continues the same six-state phase-space dynamics used by the relativistic hierarchy. Its outputs include shell crossing, fold fraction, turnaround, returning-stream speeds, phase mixing, halo density and the total gravitational potential.
+The nonlinear calculation therefore continues the same confined-sector phase-space dynamics used by the relativistic hierarchy. Its outputs include shell crossing, fold fraction, turnaround, returning-stream speeds, phase mixing, halo density and the total gravitational potential.
 
 ### 4.7 Observable predictions
 
