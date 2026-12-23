@@ -102,7 +102,7 @@
   <circle cx="145" cy="835" r="11" fill="#edfffc" opacity=".65"/>
   <line x1="180" y1="835" x2="205" y2="835" stroke="#65d8d3" stroke-width="2"/>
   <text x="219" y="829" class="mathSmall">G<tspan baseline-shift="sub" font-size="12">0⁺⁺</tspan> ground state</text>
-  <text x="219" y="853" class="small">lightest stable relic candidate · m₀ = 0.54735 GeV</text>
+  <text x="219" y="853" class="small">lightest stable relic · m₀ = 0.54735 GeV</text>
 </g>
 <rect x="105" y="883" width="416" height="60" rx="12" fill="#102b43" stroke="#31556f"/>
 <text x="126" y="908" class="small">A31 labels track transition kinematics; they are</text>
@@ -142,7 +142,7 @@
   <path d="M760 705 C835 750 1005 750 1096 703" fill="none" stroke="#f3ba70" stroke-width="3" marker-end="url(#arrowAmber)"/>
   <text x="910" y="515" text-anchor="middle" class="tiny">REPEATED COLLISIONAL INTERACTIONS</text>
 </g>
-<text x="910" y="758" text-anchor="middle" class="small">BALL-MILL ANALOGY: repeated interactions redistribute energy; no literal fragmentation is implied.</text>
+<text x="910" y="758" text-anchor="middle" class="small">BALL-MILL ANALOGY: repeated collisions redistribute energy; no literal break-up.</text>
 
 <!-- Exact reversible network form -->
 <rect x="635" y="786" width="170" height="57" rx="12" fill="#1a3b55" stroke="#e0a85f" stroke-width="1.5"/>
