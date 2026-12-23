@@ -100,6 +100,8 @@ The main-branch GitHub Actions verification workflow, [#509](https://github.com/
 | A31_MCMC/colab/ | Test 3–Test 8 workflows and saved execution notebooks |
 
 **One-click Colab execution:** [Open DQG 1.3.1 Test 7 Run All](https://colab.research.google.com/github/thinus283-ux/LR/blob/main/A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb). Select **Runtime → Run all** to run the maintained source checks, coupled-channel NBS input stage, physical-amplitude gates, kinetic/CLASS handoff and spectra-bundle exporter.
+
+**Test 9 — R26 candidate recovery and 21-pair transport:** [Open the dedicated Test 9 notebook in Google Colab](https://colab.research.google.com/github/thinus283-ux/LR/blob/dqg13-test9-r26-candidate-transport-2026-12-23/A31_MCMC/colab/DQG13_A31_Test9_R26_Candidate_Recovery_and_Transport.ipynb). Select **Runtime → Run all**. This is a separate candidate-grid/transport replay; it does not repeat the completed Test 7 workflow. The mathematical bridge and exact results are in [the Test 9 execution record](A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.md).
 | A31_MCMC/source_archive/ | Source identities, checksums, numerical records and input manifests |
 | tests/ and A31_MCMC/tests/ | Repository and numerical regression tests |
 
