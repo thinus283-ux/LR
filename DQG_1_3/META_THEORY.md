@@ -394,20 +394,15 @@ The current Jordan-frame module evaluates the regular-branch scalaron response a
 
 The derivation and implementation boundary are documented in [the causal-response chapter](QUANTUM_THREAD_CAUSAL_RESPONSE.md) and [the gauge stress-energy chapter](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md).
 
-## 6. Canonical parameter and numerical record
+## 6. Four core theory inputs and derived numerical record
 
-| Quantity | Current DQG value |
-|---|---:|
-| Scalaron mass \(M_\chi\) | \(3.0\times10^{13}\) GeV |
-| Higgs-curvature coefficient \(\zeta\) | \(-245.330646335\) |
-| Hidden coupling \(g_D(M_\chi)\) | 0.5524739133 |
-| Common-scale ratio \(m_0/\Lambda_D\) | 6.35 |
-| Confinement scale \(\Lambda_D\) | 0.08619675593196852 GeV |
-| Canonical abundance \(\Omega_Dh^2\) | **0.1149967320** |
-| Common seven-channel \(K_{32}\) | \(2.2669148047\times10^3\) GeV\(^{-5}\) |
-| R26 event cross-section per \(m_0\) | 0.4406590133 cm\(^2\) g\(^{-1}\) |
+DQG 1.3.1 uses **four core global gravitational/dark-sector inputs** in the current canonical theory record. The same four inputs govern the one Jordan-frame gravitational system and the one confined \(SU(2)_D\) sector across cosmology and galaxy formation.
 
-There is one canonical abundance in the current cosmological configuration. It is fixed in the model input, not sampled as a free MCMC parameter. The accepted inference samples and original R3/R27 source records are preserved.
+| Four fundamental DQG inputs | Non-perturbative confinement result | Theory-derived outputs |
+|---|---|---|
+| Scalaron mass \(M_\chi=3.0\times10^{13}\,\mathrm{GeV}\); Higgs-curvature coefficient \(\zeta=-245.330646335\); hidden coupling \(g_D(M_\chi)=0.5524739133\); common confinement scale \(\Lambda_D=0.08619675593196852\,\mathrm{GeV}\). | \(m_0/\Lambda_D=6.35\), with the six A31 mass/quantum-number configurations and their degeneracies. These are common confined-sector spectrum results, not additional independently varied inputs. | Active seven-channel \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\); registered \(\sigma_{\rm event}/m_0=0.4406590133\,\mathrm{cm^2\,g^{-1}}\); source-derived \(\Omega_Dh^2=0.1149967320\). |
+
+The abundance is calculated by the DQG production source and A44 population evolution. Its numerical value is passed to downstream cosmological calculations as the evaluated output of that upstream theory calculation; it is not a fifth fundamental parameter or an independently selected dark-matter density input. The relative abundance-consistency residual is \(-9.7528456375\times10^{-8}\). The accepted inference samples and original R3/R27 source records remain preserved.
 
 ## 7. Observational results in their declared scopes
 
