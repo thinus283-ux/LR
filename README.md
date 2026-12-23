@@ -8,15 +8,13 @@ Dark Quantum Gravity is one theory defined by one parent action and one dynamica
 
 The six A31 entries are internal mass/quantum-number configurations of the one confined sector. Their unordered incoming collision combinations form the full 21-pair basis: six self-pairs and fifteen mixed pairs. A44 supplies seven reversible \(3\leftrightarrow2\) branches for its registered subset; the full 21-pair coupled collision programme supplies the elastic/inelastic redistribution and remains required. All configuration contributions enter one total dark-sector abundance and one common metric source. The **Quantum Thread** is the name for the causal retarded response of this same metric to the renormalised stress-energy and its CTP correlations; it is not an additional field, metric or force.
 
-## Start here
-
 ## Unified dark-sector picture
 
 ![One confined dark-matter sector evolving through reversible A44 population transfer toward the lightest stable ground-state relic and one late-time halo source](assets/unified-dark-sector-cascade.svg)
 
 The visual distinguishes three levels: one confined sector with six internal configurations; the 21 unordered collision pairs used by R27, with A44's seven number-changing branches as a separate subset; and one total gravitational source with \(G_{0^{++}}\) as the lightest stable relic candidate. The ball-mill image is an analogy for repeated collision-driven population and energy redistribution, not literal fragmentation. The collision history is mediated by the reversible A44 and symmetry-allowed coupled scattering terms; no one-body radiative drop is assumed.
 
-
+## Start here
 
 - **[Unified theory — META_THEORY.md](DQG_1_3/META_THEORY.md):** the canonical narrative, parent action, field equations, the unified confined-sector spectrum and its reaction channels, cosmological evolution, half-pipe multistream dynamics, Quantum Thread and evidence boundaries.
 - **[CTP/2PI derivation](DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md):** the real-time contour, response/noise kernels, Kadanoff–Baym equations, action-derived stress-energy and kinetic/Einstein–Boltzmann/halo handoffs.
