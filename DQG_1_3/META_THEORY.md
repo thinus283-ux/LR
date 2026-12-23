@@ -11,7 +11,7 @@ The A31 registry keeps six mass/quantum-number configurations as separate kineti
 
 The same action governs the primordial source, confinement, chemical evolution, cosmological perturbations, nonlinear halo dynamics and galaxy observables. The scale-dependent calculations are different descriptions of that one physical system, joined by common field definitions, stress-energy identities and explicit source handoffs.
 
-The explicit derivations tying these layers together are collected in [Mathematical Closure and Cross-Scale Derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md). That companion expands the action variation and Bianchi identities, the A44 reaction matrix and entropy law, the complete 21-pair scattering/threshold basis, the collision-invariant theorem, the CTP-to-kinetic projection, the metric/Einstein–Boltzmann system, the Vlasov limit and the King–Michie/SPARC construction. It supplements this canonical theory chapter; it does not replace or shorten any existing chapter or evidence record.
+The explicit derivations tying these layers together are collected in [Mathematical Closure and Cross-Scale Derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md). That companion expands the action variation and Bianchi identities, the A44 reaction matrix and entropy law, the complete 21-pair scattering/threshold basis, the collision-invariant theorem, the CTP-to-kinetic projection, the metric/Einstein–Boltzmann system, the Vlasov limit and the King–Michie/SPARC construction. The [Scale-by-Scale Cosmological and Gravitational Benchmarks](SCALE_BY_SCALE_COSMOLOGICAL_AND_GRAVITATIONAL_BENCHMARKS.md) chapter then projects the same four-input theory onto primordial tensors, BBN, CMB, BAO, matter growth, lensing and galaxy observables. Both chapters supplement this canonical theory; neither replaces or shortens any existing chapter or evidence record.
 
 The name **Quantum Thread** denotes the causal retarded response of the existing Jordan-frame metric to the renormalised stress-energy and its CTP correlations. It is not another matter field, a second metric, an additional force, or an extra spatial dimension.
 
@@ -237,7 +237,7 @@ with relative consistency residual
 
 The chemical relaxation rate crosses the Hubble rate near \(x=M_0/T_D\simeq22.21\). The common \(K_{32}\) is the normalisation of the reduced A44 moment network; it is not a replacement for the underlying momentum- and angle-dependent amplitudes.
 
-The accepted R3 v1/v2/v3 occupation arrays remain byte-for-byte preserved with their original checksums. Their run metadata retains the coefficient used when each array was generated. The current A44 moment solution and source runners use the common coefficient above; the saved q-dependent arrays are not silently relabelled as a fresh full-grid execution with that coefficient. The canonical abundance is not recomputed from raw historical diagnostic sums, and no accepted MCMC chain is restarted or modified.
+The accepted R3 v1/v2/v3 occupation arrays remain byte-for-byte preserved with their original checksums. Their run metadata retains the coefficient used when each array was generated. The current A44 moment solution and source runners use the common coefficient above; the saved q-dependent arrays are not silently relabelled as a fresh full-grid execution with that coefficient. The source-fed abundance is a calculated population output; the separate R3 v2 direct-moment and doubled-grid checks are tabulated in the scale-by-scale evidence chapter. No accepted MCMC chain is restarted or modified.
 
 
 
@@ -406,6 +406,8 @@ The abundance is calculated by the DQG production source and A44 population evol
 
 ## 7. Observational results in their declared scopes
 
+The common scale-by-scale observable definitions, PDG 2025 BBN comparison, Planck/DESI data conventions, retained numerical outputs and current physical-production boundaries are collected in [Scale-by-Scale Cosmological and Gravitational Benchmarks](SCALE_BY_SCALE_COSMOLOGICAL_AND_GRAVITATIONAL_BENCHMARKS.md). The corresponding machine-readable record is [SCALE_BY_SCALE_EVIDENCE_2026-12-23.json](OBSERVATIONAL_VALIDATION/SCALE_BY_SCALE_EVIDENCE_2026-12-23.json).
+
 ### 7.1 SPARC-175 matched-nuisance population result
 
 The 20 December 2026 DQG 1.3.1 King–Michie matched-nuisance execution evaluates the full **175-galaxy, 3,391-radius SPARC population** with the current canonical cosmology and the Revision 27 Chapter 9 scoring protocol. These are the fitted-population results from the recorded execution and its independently audited point predictions.
@@ -524,7 +526,7 @@ The mathematical sequence defined in this chapter remains one connected DQG theo
 
 ## Interacting kinetic, metric and multistream evolution
 
-The A31 scattering basis, differential six-state collision operator, Jordan-frame metric response, source-coupled Einstein–Boltzmann modes, live-baryon Vlasov–Poisson evolution and half-pipe stream cycle are developed in [Interacting Kinetic Gravity and Multistream Dynamics](INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md). This chapter uses the same parent action, canonical six-state registry, common A44 coefficient and fixed cosmological abundance as the equations above. It extends the single theory through cosmological observables, halo formation and SPARC galaxy dynamics.
+The A31 scattering basis, differential six-state collision operator, Jordan-frame metric response, source-coupled Einstein–Boltzmann modes, live-baryon Vlasov–Poisson evolution and half-pipe stream cycle are developed in [Interacting Kinetic Gravity and Multistream Dynamics](INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md). This chapter uses the same parent action, canonical six-state registry, common A44 coefficient and theory-derived cosmological abundance as the equations above. It extends the single theory through cosmological observables, halo formation and SPARC galaxy dynamics.
 
 
 
@@ -535,7 +537,7 @@ The same six-state kinetic source is connected to a transfer-seeded, expansion-a
 
 ## Covariant kinetic and gravitational closure
 
-The state-resolved covariant Boltzmann equations, the 21-pair elastic collision integral, A44 number-changing conservation identities, the ten-dimensional elastic invariant subspace, the CTP retarded stress response, the coupled Jordan-frame Einstein–Boltzmann hierarchy, mode-resolved kinetic handoff and Vlasov continuation are developed in [Covariant Kinetic and Gravity Closure](COVARIANT_KINETIC_AND_GRAVITY_CLOSURE.md). This is a direct continuation of the same DQG parent action and A31/A44 system. It uses the fixed canonical abundance and preserves the existing SPARC, MCMC, lattice and software-validation records.
+The state-resolved covariant Boltzmann equations, the 21-pair elastic collision integral, A44 number-changing conservation identities, the ten-dimensional elastic invariant subspace, the CTP retarded stress response, the coupled Jordan-frame Einstein–Boltzmann hierarchy, mode-resolved kinetic handoff and Vlasov continuation are developed in [Covariant Kinetic and Gravity Closure](COVARIANT_KINETIC_AND_GRAVITY_CLOSURE.md). This is a direct continuation of the same DQG parent action and A31/A44 system. It uses the theory-derived canonical abundance and preserves the existing SPARC, MCMC, lattice and software-validation records.
 
 
 ## SU(2) lattice evidence and physical scattering interface
