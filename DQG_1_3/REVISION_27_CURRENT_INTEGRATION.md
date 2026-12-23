@@ -23,7 +23,7 @@ The common parameters are \(M_\chi=3.0\times10^{13}\,\mathrm{GeV}\), \(\zeta=-24
 
 ## 2. Chemical evolution and canonical abundance
 
-The seven reversible A44 \(3\leftrightarrow2\) branches describe number-changing chemistry within the one dark-matter sector. Their implemented orientation is \(3G_0\leftrightarrow G_i+G_j\); inverse reactions carry the heavier paired channels back toward three lightest-state quanta. The common coefficient is
+The seven reversible A44 \(3\leftrightarrow2\) branches describe number-changing chemistry within the one dark-matter sector. Their registered product-pair index list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\), in the implemented orientation \(3G_0\leftrightarrow G_i+G_j\). The inverse orientation carries those pair-channel populations toward three lightest-state quanta. Indices 3 and 4 are not in this A44 branch list; their redistribution is not established by A44 alone and remains part of the full coupled two-body/multiparticle collision programme. The common coefficient is
 
 \[
 K_{32}=2.266914804704392\times10^3\ \mathrm{GeV}^{-5}.
@@ -45,7 +45,7 @@ The controlling implementation is [the A44 moment solver](../A31_MCMC/src/dqg_a4
 
 The three registered R3 occupation datasets have shapes:
 
-| Source | Shape \((a,\text{species},q)\) |
+| Source | Shape \((a,\text{configuration index},q)\) |
 |---|---:|
 | R3 v1 | \((419,6,2400)\) |
 | R3 v2 | \((459,6,2401)\) |
@@ -56,12 +56,25 @@ Their state ordering and degeneracies agree with the canonical six-state registr
 
 ## 4. Scattering and transport
 
-The R27 effective transport record contains 21 unordered pairs, two effective spin-independent Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s and 420 pair/variant/velocity entries. It includes momentum-transfer and viscosity moments, population-weighted collision matrices, ten collision invariants and 18/18 configured integration checks. The maximum \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
+The R27 effective transport record contains all 21 unordered incoming configuration-pair channels from the six internal configurations—six self-pairs and fifteen mixed pairs—two effective spin-independent Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s and 420 pair/variant/velocity entries. It includes momentum-transfer and viscosity moments, population-weighted collision matrices, ten collision invariants and 18/18 configured integration checks. The maximum \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
 
 These data are effective transport moments. Their angle-resolved microscopic amplitude inputs are indexed in the physical scattering records. The two supplied R26 differential grids have shape (21,64,48), and their metadata identifies them as spin-averaged Born-level scalar-Yukawa inputs. Their derived transport table spans the common measured invariant-energy domain and retains both viscosity conventions. Their checksums, array identities and data classification are indexed in the [21 December upload manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json), alongside the channel-resolved NBS and multiparticle input records.
 
 Test 8 provides the 39-channel L=0 symmetry basis in ten conserved JPC blocks and ten numerical unitarity controls. The A42 11/11 benchmark reproduces published 0++ Yukawa and two-Gaussian fit potentials. The physical NBS and multiparticle input records are indexed by channel block in the same 21-pair scattering sequence.
 
+
+
+
+**Pair-count and cascade interpretation.** The 21 entries are
+\[
+\mathcal P=\{(i,j):0\leq i\leq j\leq5\},\qquad
+|\mathcal P|=6(7)/2=21=6\ \text{self-pairs}+15\ \text{mixed pairs}.
+\]
+They are collision combinations among the six mass/quantum-number configurations of the one confined sector, not 21 separate dark-matter species or free amplitudes. The physical production programme retains all 21 channels; the effective transport table and the numerical Test 8 basis preflight do not replace the full source-matched differential amplitudes.
+
+The largest registered single-configuration mass is \(1.045189809746\) GeV, below \(2m_0=1.094698800336\) GeV. With no dark-photon or portal field in the sector action, the heavy-to-light route is collision-mediated rather than a one-body radiative decay. The A44 seven-branch product-pair list does not include configurations 3 or 4, so their redistribution cannot be inferred from A44 alone.
+
+The R3 array axis called “species” in the stored source schema is the six-entry configuration index. The \(x=M_0/T_D=150\) marker is the chemical-network endpoint, not the elastic kinetic-decoupling epoch. The preserved occupation arrays keep their original run coefficients and are not treated as a current-\(K_{32}\) full-grid replay. No small residual-fraction claim is used to retire the 21-pair physical collision gate.
 
 ## 5. R0–R5 execution record
 
