@@ -5,7 +5,7 @@
   "canonical_source_fed_abundance": {
     "Omega_D_h2": 0.114996732,
     "sampled": false,
-    "purpose": "single fixed cosmological abundance"
+    "purpose": "theory-derived source-fed population output supplied downstream as a consistency value; not an independently sampled cosmological density parameter"
   },
   "r3_diagnostics": {
     "role": "A44 effective kinetic-equilibrium diagnostics",
