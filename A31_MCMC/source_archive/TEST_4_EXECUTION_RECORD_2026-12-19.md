@@ -36,7 +36,7 @@ ZIP extraction: NO
 ## Verified in this execution
 
 - 420 transport rows.
-- 21 distinct unordered species pairs.
+- 21 distinct unordered configuration-pair channels: six self-pairs and fifteen mixed pairs within the one confined dark-matter sector.
 - Two effective Yukawa variants.
 - Ten relative-velocity nodes.
 - 420 unique pair × variant × velocity combinations.
