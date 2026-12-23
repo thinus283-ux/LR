@@ -28,7 +28,7 @@ The A31 Cobaya/CAMB bridge evaluates the spectrum-population moment equations at
 
 **Controlling files**
 - Model input: **config/dqg13_a31_current_abundance.yaml**
-- Six-state theory component: **src/dqg_six_species.py**
+- Confined-sector spectrum theory component: **src/dqg_six_species.py**
 - A44 moment solver: **src/dqg_a44_abundance_rate_solution.py**
 - A44 result: **source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json**
 - Accepted inference record: **../DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPATIBILITY.md**
@@ -39,20 +39,20 @@ The accepted spectrum-resolved Cobaya/CAMB record remains preserved with \(R-1=0
 
 | Module | Responsibility |
 |---|---|
-| src/dqg_six_species.py | Six-state Cobaya/CAMB theory component and A44 linkage |
+| src/dqg_six_species.py | Confined-sector spectrum-channel Cobaya/CAMB component and A44 linkage |
 | src/dqg_a44_abundance_rate_solution.py | Common A44 rate and spectrum-population moment solution |
 | src/dqg_a31_sources.py | R3 occupation source, canonical registry and R27 transport readers |
 | src/dqg_physical_transport.py | Transport moments derived from supplied differential-amplitude inputs |
 | src/dqg_collision_kernel.py | 21-pair, two-variant transport-rate and kinetic-boundary calculations |
 | src/dqg_collisional_kinetics.py | Collisional moment-evolution components |
 | src/dqg_jordan_metric_perturbations.py | Jordan-frame trace, scalaron response and metric constraints |
-| src/dqg_class_eb.py | Six-species CLASS hierarchy and observable extraction after the kinetic handoff |
+| src/dqg_class_eb.py | Spectrum-channel CLASS hierarchy and observable extraction after the kinetic handoff |
 | src/dqg_test7_controls.py | GR CLASS, six-state startup and R27 matrix controls |
 | src/dqg_coupled_channels.py | Symmetry-blocked 39-channel, ten-block \(L=0\) scattering basis and unitary \(S\)-matrix engine |
 
-## 3. Input registry and provenance
+## 3. Confined-sector spectrum-channel registry and provenance
 
-The six state slots use degeneracies \((1,1,5,1,5,5)\) and the masses in the common-scale ledger. R3 v1/v2/v3 occupation arrays retain their original byte identities, grid shapes, source metadata and checksums. Their stored arrays are not rescaled or relabelled. The current A44 moment solution and the source programs use the common \(K_{32}\); the saved q-dependent arrays retain the coefficient recorded for their original runs.
+The six registered spectrum-channel slots use degeneracies \((1,1,5,1,5,5)\) and the masses in the common-scale ledger. R3 v1/v2/v3 occupation arrays retain their original byte identities, grid shapes, source metadata and checksums. Their stored arrays are not rescaled or relabelled. The current A44 moment solution and the source programs use the common \(K_{32}\); the saved q-dependent arrays retain the coefficient recorded for their original runs.
 
 R27 contains effective transport moments for 21 unordered pairs, two effective Yukawa variants and ten relative-velocity nodes from 1 to 17,500 km/s. Its 420 pair/variant/velocity records, collision matrices and ten collision invariants are retained under their recorded source identity.
 
@@ -103,8 +103,8 @@ The A42 published-potential benchmark records **11/11 checks passed** for the \\
 
 | Evidence | Recorded result | Exact scope |
 |---|---|---|
-| R1–R2 spectrum | 27/27 passed | Six-state spectrum and threshold validation |
-| R3 v1 replay | 11/11 passed | Six-species kinetic-closure array construction and conservation checks |
+| R1–R2 spectrum | 27/27 passed | Confined-sector mass-spectrum and threshold validation |
+| R3 v1 replay | 11/11 passed | State-resolved kinetic-closure array construction and conservation checks |
 | R3 v2 / v3 replay | 16/16 passed for each | Portable numerical and thermodynamic replay checks |
 | Bridge preflight | PASS | Canonical abundance, six-state order and common-scale inputs |
 | Test 3 | 5 checks passed | R3 source and registry integrity |
