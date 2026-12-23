@@ -1,6 +1,6 @@
 # DQG 1.3.1 — A31 Unified Dark-Sector Cosmology and Solver Guide
 
-The A31 solver evolves one confined \(SU(2)_D\) dark-matter sector. Its registered mass eigenstates are represented by separate phase-space and reaction channels because their masses, degeneracies and thresholds differ; they are not six independent dark-matter sectors. The lightest registered \(G_{0^{++}}\) state is the stable relic candidate. The heavier channels participate in the reversible A44 population network and can feed back toward the lightest state through its inverse reactions. Their contributions are combined into one total dark-sector stress-energy and one canonical abundance. The canonical order, degeneracies and common-scale masses are specified by [the A31 registry and mass ledger](source_archive/R26_COMMON_SCALE_A31_LEDGER.json).
+The A31 solver evolves one confined \(SU(2)_D\) dark-matter sector. Its registered mass eigenstates are represented by separate phase-space and reaction channels because their masses, degeneracies and thresholds differ; they are not six independent dark-matter sectors or six separately adjustable relic candidates. The lightest registered \(G_{0^{++}}\) state is the stable relic candidate. The heavier channels participate in the reversible A44 population network and can feed population back toward the lightest state through the inverse reactions. Their masses belong to one common-scale spectrum governed by the shared gauge interaction and confinement scale. Their contributions are combined into one total dark-sector stress-energy and one canonical abundance. The canonical order, degeneracies and common-scale masses are specified by [the A31 registry and mass ledger](source_archive/R26_COMMON_SCALE_A31_LEDGER.json).
 
 The governing action and physical sequence are described in the [unified DQG theory](../DQG_1_3/META_THEORY.md). This guide records the numerical implementation and its inputs.
 
@@ -33,7 +33,7 @@ The A31 Cobaya/CAMB bridge evaluates the spectrum-population moment equations at
 - A44 result: **source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json**
 - Accepted inference record: **../DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPATIBILITY.md**
 
-The accepted six-state Cobaya/CAMB record remains preserved with \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. No new MCMC run is required for the source and theory documentation updates.
+The accepted spectrum-resolved Cobaya/CAMB record remains preserved with \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. No new MCMC run is required for the source and theory documentation updates.
 
 ## 2. Core numerical components
 
