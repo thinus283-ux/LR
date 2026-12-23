@@ -57,8 +57,8 @@ For an elastic reaction \(i(p_1)+j(p_2)\leftrightarrow k(p_3)+l(p_4)\), the inva
 \[
 \begin{aligned}
 C^{2\leftrightarrow2}_{i}(p_1)
-={}&\frac{1}{2E_1}
-\sum_{jkl}\frac{1}{S_{kl}}
+={}&
+\sum_{jkl}\frac{1}{S_{ijkl}}
 \int d\Pi_2\,d\Pi_3\,d\Pi_4\,
 (2\pi)^4\delta^{(4)}(p_1+p_2-p_3-p_4)\\
 &\times |\mathcal M_{ij\to kl}|^2
@@ -68,7 +68,7 @@ f_k f_l(1+f_i)(1+f_j)
 \big],
 \end{aligned}
 \]
-where \(d\Pi=d^3p/[(2\pi)^3 2E]\), the distributions in the integrand are evaluated at the corresponding momenta, and \(S_{kl}\) is the final-state symmetry factor. The amplitude, degeneracy, pair-order and identical-state conventions must be the same in the source archive, collision integral and transport moments. In the dilute Maxwell–Boltzmann limit the Bose factors reduce to unity.
+where \(d\Pi=d^3p/[(2\pi)^3 2E]\), the distributions in the integrand are evaluated at the corresponding momenta, and \(S_{ijkl}\) includes the declared identical-particle symmetry factors for this ordered channel convention. Because the left-hand side is the invariant streaming operator \(p^\mu\partial_\mu\), the invariant collision kernel has no additional external \(1/(2E_1)\) prefactor. In a local inertial frame, the corresponding coordinate-time collision source is \(C_i^{(t)}=C_i/E_1\). The amplitude, degeneracy, pair-order and identical-state conventions must be the same in the source archive, collision integral and transport moments. In the dilute Maxwell–Boltzmann limit the Bose factors reduce to unity.
 
 The \(3\leftrightarrow2\) term is formed from its five on-shell legs, the four-momentum delta function and the A44 channel amplitude. Its reaction-space stoichiometric matrix controls the number evolution. The common A44 coefficient is
 \[
