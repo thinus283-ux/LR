@@ -8,13 +8,13 @@
 
 **Technical source-and-response chapter:** [Gauge-invariant stress-energy and the Quantum Thread](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md) — the renormalised SU(2) trace, A31 composite-state stress-energy, finite-momentum gravitational form factors, causal metric susceptibility and non-perturbative correlation-control structure.
 
-DQG 1.3 is one four-dimensional theory with one parent action and one dynamical Jordan-frame metric. The Standard Model and one secluded pure \(SU(2)_D\) gauge sector participate in the same gravitational system. The curvature-squared term supplies the scalaron degree of freedom. The hidden gauge sector confines and produces six state-resolved glueball configurations. Their phase-space populations are tracked separately, but their stress-energy is summed once into one dark-sector source.
+DQG 1.3 is one four-dimensional theory with one parent action and one dynamical Jordan-frame metric. The Standard Model and one secluded pure \(SU(2)_D\) gauge sector participate in the same gravitational system. The curvature-squared term supplies the scalaron degree of freedom. The hidden gauge sector confines and produces one bound-state spectrum represented by six internal mass/quantum-number configurations. Their phase-space populations are tracked separately for kinetics, while their stress-energy is summed once into one dark-sector source. They are not six independent dark-matter sectors or six independent relic candidates.
 
 The DQG Quantum Thread describes the causal, reciprocal response of this same metric to the complete renormalised stress-energy. It is not an additional matter field, second metric or separate force.
 
 The organising structure is:
 
-**One parent action → one metric → one hidden gauge sector → six state-resolved populations → one summed dark-sector stress-energy → one cosmological and gravitational evolution.**
+**One parent action → one metric → one hidden gauge sector → six internal configurations → A44 chemistry plus the 21-pair collision basis → one summed dark-sector stress-energy → one cosmological and gravitational evolution.**
 
 ## 2. Parent action and gravitational sector
 
@@ -47,7 +47,7 @@ The FLRW background, scalar perturbations and weak-field limits are all obtained
 
 ## 3. One hidden sector and its six canonical configurations
 
-The six A31 configurations are confined, gauge-invariant states of one pure \(SU(2)_D\) sector. They are state-resolved populations, not six independent gauge theories.
+The six A31 configurations are confined, gauge-invariant mass/quantum-number channels of one pure \(SU(2)_D\) sector. They are state-resolved kinetic populations, not six independent gauge theories, six dark sectors or six separately sampled relic abundances.
 
 | Slot | Canonical configuration | Degeneracy | R26 common-scale mass (GeV) |
 |---:|---|---:|---:|
@@ -90,22 +90,35 @@ R0 is closed at its executed finite-band Hartree/quadratic-gauge truncation and 
 
 ### 4.2 Confinement, amplitudes, scattering and lattice matching
 
-The pure \(SU(2)_D\) gauge dynamics generate the confined spectrum. The six A31 configurations are represented with state-specific masses, degeneracies and phase-space populations. Pairwise scattering is organised over all 21 unordered pairs.
+The pure \(SU(2)_D\) gauge dynamics generate one confined spectrum. The six A31 configurations are represented with state-specific masses, degeneracies and phase-space populations. Pairwise scattering is organised over all 21 unordered configuration pairs: six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),i<j\). These are the two-body collision combinations of one sector's internal configurations, not 21 amplitudes treated as independent free functions or 21 dark-matter species.
 
 The amplitude and scattering layer includes channel amplitudes, partial waves, spin averages, propagator and vertex factors, screening prescriptions and transport integrals. The effective Yukawa transport moments are a distinct numerical product: they encode integrated transport information and are not angle-resolved amplitudes. Lattice evidence supplies nonperturbative matching data and uncertainties; it is not replaced by a hand-chosen fit.
 
 ### 4.3 Number-changing chemistry and elastic transport
 
-The A44 network describes the number-changing \(3\leftrightarrow2\) chemistry that establishes the species populations and the stored R3 source. The R3 v1/v2/v3 execution records, source programs, occupation arrays and associated validation records remain part of the DQG research evidence under their recorded meanings.
+The A44 network describes the registered number-changing \(3\leftrightarrow2\) chemistry that evolves configuration populations and supplies the stored R3 source. Its seven product-pair index branches are \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\) in canonical zero-based ordering; indices 3 and 4 are absent from this A44 subset. The R3 v1/v2/v3 execution records, source programs, occupation arrays and associated validation records remain part of the DQG research evidence under their recorded meanings.
 
 
 The common seven-channel A44 moment-network coefficient used by the six-state R3 source runners is \\(K_{32}=2.2669148047\\times10^3\\,\\mathrm{GeV}^{-5}\\), with the existing channel branching fractions preserved. The number/temperature moment solution agrees with the one canonical source-fed abundance \\(0.1149967320\\) to a relative consistency residual of \\(9.8\\times10^{-8}\\). The chemical relaxation eigenvalue crosses \\(\\Gamma_{\\rm chem}/H=1\\) near \\(x=M_0/T_D=22.21\\). The calculation changes the shared reaction coefficient; it does not rescale the final species densities or change the cosmological abundance. Its reproducible implementation and numerical record are \\`A31_MCMC/src/dqg_a44_abundance_rate_solution.py\\` and \\`A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json\\`. The preserved R3 occupation arrays and their hash manifests remain available in the source archive; the common coefficient and canonical state registry are used by the R3 source runners.
 
-The R27 A31 transport record contains 21 unordered pairs, two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, and 420 pair/variant/velocity entries. The transport archive stores momentum-transfer and viscosity moments and its closure record. The collision matrices and invariants remain attached to their own R27 source identity.
+The R27 A31 transport record contains 21 unordered configuration-pair channels (six self-pairs and fifteen mixed pairs), two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, and 420 pair/variant/velocity entries. The transport archive stores momentum-transfer and viscosity moments and its closure record. The collision matrices and invariants remain attached to their own R27 source identity.
 
 Chemical freeze-out and elastic kinetic decoupling are distinct physical events. The R3 \(x=M_0/T_D=150\) marker is the A44 chemical-network endpoint. It is not automatically the elastic kinetic-decoupling time. The R27 elastic rate determines that boundary.
 
 The R27 21-pair amplitudes describe the microscopic interaction history in the early kinetic era and determine when the elastic collision term becomes negligible. They are not applied as hard-sphere impacts in the late nonlinear halo stream cycle. After kinetic decoupling, the six phase-space distributions evolve collisionlessly under the common gravitational field. Halo-scale multistreaming then arises from gravitational sheet folding, turnaround and phase mixing: streams cross in position space while retaining their distinct velocities, and no binary momentum-transfer or bounce term is introduced into that late-time transport.
+
+
+
+The 21-pair requirement remains a full physical production gate. The A44 seven-branch list does not directly cover configuration indices 3 (\(P_{0^{-+}}\)) and 4 (\(U_{2^{-+}}\)); their population redistribution cannot be declared complete from the A44 moment result alone. The full symmetry-resolved \(2\leftrightarrow2\) collision network and any open multiparticle channels remain part of the physical amplitude programme.
+
+The largest registered mass is \(1.045189809746\) GeV, below \(2m_0=1.094698800336\) GeV. A single heavier configuration therefore cannot decay on shell into two \(G_{0^{++}}\) ground-state particles, and the parent action contains no dark-photon or portal field supplying an independent one-body radiative transition. The heavy-to-light picture is consequently a collision-mediated population history, not a spontaneous one-particle decay chain.
+
+The 21 unordered incoming configuration pairs are
+\[
+\mathcal P=\{(i,j):0\leq i\leq j\leq5\},\qquad
+|\mathcal P|=6(7)/2=21=6+15.
+\]
+A self-pair is a collision between two quanta in the same registered configuration; a mixed pair has two different configurations. Test 8 resolves this basis into 39 spin-coupled \(L=0\) channels across ten \(J^{PC}\) blocks. The effective R27 transport table and the single-channel \(G_{0^{++}}G_{0^{++}}\) lattice anchor remain distinct from the full physical, channel-resolved 21-pair amplitudes and the required multiparticle inputs. The collision gate is not retired by an assumed small late-time excited-configuration fraction.
 
 ### 4.4 Background and perturbation evolution
 
@@ -113,7 +126,7 @@ The six stored distributions \(f_i(q,a)\) determine the state-resolved backgroun
 
 For perturbations, the six momentum-dependent Boltzmann equations are coupled to the metric and visible-sector perturbations. During the collisional era, the linearised collision operator evolves with the monopole, dipole and higher angular moments. Its energy and momentum exchange sums must conserve the total dark-sector quantities, and its dissipative part must have the correct sign in the distribution-weighted inner product.
 
-During nonlinear structure formation, multistreaming means that several momentum populations occupy the same spatial region with different bulk velocities. Their trajectories interpenetrate without physical contact, merger or a bounce. All six species source one common gravitational potential, and every stream responds to that field. Multistreaming does not weaken gravity; it removes the single-velocity description of the local population.
+During nonlinear structure formation, multistreaming means that several momentum populations occupy the same spatial region with different bulk velocities. Their trajectories interpenetrate without physical contact, merger or a bounce. All six internal configuration channels source one common gravitational potential, and every stream responds to that field. Multistreaming does not weaken gravity; it removes the single-velocity description of the local population.
 
 An incoming branch carries coherent momentum and kinetic energy. Its orbit is analogous to a skateboarder travelling up a half-pipe. As the branch moves outward against the gravitational restoring acceleration, its radial speed decreases while its gravitational potential energy rises. At apocentre or turnaround, its radial velocity reaches zero; it then accelerates inward down the potential gradient and recovers kinetic energy. For a local static potential, the specific orbital energy is
 
