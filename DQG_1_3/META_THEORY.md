@@ -35,6 +35,8 @@ The name **Quantum Thread** denotes the causal retarded response of the existing
 \Downarrow\\
 \text{reversible A44 }3\leftrightarrow2\text{ transfer between ground and heavier channels}\\
 \Downarrow\\
+\text{full 21-pair elastic/inelastic collision network}\\
+\Downarrow\\
 \text{state-resolved phase-space components }f_i(q,a)\\
 \Downarrow\\
 \text{one summed dark stress-energy }T_D^{\mu\nu}\\
