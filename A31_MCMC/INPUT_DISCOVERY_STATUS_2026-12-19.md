@@ -17,13 +17,13 @@ The current YAML routes the derived dark-sector density and effective radiation 
 
 ## What is not yet in the production implementation
 
-The currently committed six-state bridge contains the six species labels, degeneracy factors, mass ratios and a common effective moment-shape calculation. It does not contain the physical six-species amplitude tables or species-resolved collision/scattering amplitudes.
+The currently committed bridge contains the six A31 mass/quantum-number configuration labels, degeneracy factors, mass ratios and a common effective moment-shape calculation for one confined sector. It does not contain the full physical 21-pair configuration-amplitude tables or configuration-channel-resolved collision/scattering amplitudes.
 
 The three R3 NPZ products identified by the earlier input audit are preserved as A44 effective kinetic-equilibrium diagnostic arrays, not the physical source-fed spectrum. The current bridge does not load or interpolate those arrays. Their direct moment sums are not averaged into the canonical abundance.
 
 The current YAML does not request a matter-power spectrum output or add a dedicated matter-power likelihood. It does not contain a PPN/solar-system calculation. Acoustic peak constraints enter through the CMB spectra likelihoods; a separate peak-extraction/test module is not currently committed.
 
-The extraction report contains a later R27 A31 Colab workflow that identifies the R27 species mass vector, tests the unmodified six-species distribution against the common density, and preserves files associated with amplitudes, elastic scattering, collision data, Yukawa interactions, transport, kernels, vertices and scattering. Those underlying Drive assets were not embedded in the PDF as full binary files.
+The extraction report contains a later R27 A31 Colab workflow that identifies the R27 configuration mass vector, tests the unmodified six-configuration distribution against the common density, and preserves files associated with amplitudes, elastic scattering, collision data, Yukawa interactions, transport, kernels, vertices and scattering. Those underlying Drive assets were not embedded in the PDF as full binary files.
 
 ## Permanent source archive path
 
