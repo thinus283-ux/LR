@@ -22,7 +22,7 @@ For all three files, the scale-factor and momentum grids are strictly increasing
 - Original R3 execution scripts and replay logs are retained in the source archive.
 - No occupation array is rescaled to force a match.
 - Diagnostic branch outputs are not averaged into the canonical abundance.
-- The single canonical abundance remains fixed at 0.1149967320.
+- The single canonical abundance is the theory-derived source output 0.1149967320; the R3 direct-moment replay and its doubled-grid check are recorded separately.
 
 ## A31 registry and scale
 
