@@ -1,5 +1,5 @@
 PYTHON ?= python
-TEST_MODULES = tests/test_theory_coherence.py tests/test_colab_physical_eb_run_all.py tests/test_scale_by_scale_evidence.py tests/test_dqg_coupled_channels.py tests/test_dqg_published_lattice_anchor.py tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py tests/test_dqg_test7_controls.py tests/test_dqg_a44_abundance_rate_solution.py tests/test_dqg_multistream_gravity.py tests/test_a42_su2_lattice_reproduction.py A31_MCMC/tests/test_supplied_2026_12_21.py A31_MCMC/tests/test_r26_yukawa_candidates.py tests/test_dqg_cosmological_multistream.py
+TEST_MODULES = tests/test_theory_coherence.py tests/test_colab_physical_eb_run_all.py tests/test_scale_by_scale_evidence.py tests/test_dqg_coupled_channels.py tests/test_dqg_published_lattice_anchor.py tests/test_dqg_physical_transport.py tests/test_dqg_collisional_kinetics.py tests/test_dqg_test7_controls.py tests/test_dqg_a44_abundance_rate_solution.py tests/test_dqg_multistream_gravity.py tests/test_a42_su2_lattice_reproduction.py A31_MCMC/tests/test_supplied_2026_12_21.py A31_MCMC/tests/test_r26_yukawa_candidates.py A31_MCMC/tests/test_dqg13_a31_test9_result.py tests/test_dqg_cosmological_multistream.py
 
 .PHONY: install-check-deps verify
 

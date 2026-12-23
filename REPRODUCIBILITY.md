@@ -64,3 +64,10 @@ Run `A31_MCMC/colab/DQG13_A31_Test_8_Coupled_Channel_Preflight.ipynb` with **Run
 
 
 The coupled-channel solver applies a conservative inelastic ceiling at (3m_{0^{++}}=1.642048200504) GeV. The threshold audit identifies 14 of 21 pair thresholds at or above this value; full unitary coverage for these pairs requires explicit (2\leftrightarrow3) channels. These inputs are a distinct physical closure requirement and are not populated by the archived ten-node (2\to2) transport moments.
+
+
+## Test 9 — R26 candidate recovery and 21-pair transport
+
+Open the [Test 9 Colab notebook](https://colab.research.google.com/github/thinus283-ux/LR/blob/dqg13-test9-r26-candidate-transport-2026-12-23/A31_MCMC/colab/DQG13_A31_Test9_R26_Candidate_Recovery_and_Transport.ipynb) and select **Runtime → Run all**. This is independent of the completed Test 7 Einstein–Boltzmann notebook. Test 9 rebuilds the two deterministic R26 candidate archives into its dedicated Drive output folder, verifies both recorded M² hashes, loads the rebuilt candidates through the maintained A31 structural reader, computes the 21-pair × 2-variant transport table on 128 common velocity nodes, compares angular quadrature orders 64 and 96, and inventories the ten configured HAL-QCD NBS input files.
+
+The recorded result is [DQG13_A31_TEST9_RESULT_2026-12-23.json](A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.json). The detailed equations, transport-moment conventions and numerical results are in [the R26 amplitude-to-transport bridge](DQG_1_3/R26_AMPLITUDE_TO_TRANSPORT_BRIDGE.md). All outputs are written to MyDrive/DQG13_A31_TEST9_CANDIDATE_RECOVERY/; original inputs, MCMC, canonical abundance and SPARC/R3/R27 records are preserved.

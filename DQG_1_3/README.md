@@ -14,12 +14,17 @@ The graphic is the quick visual guide to the unified-sector interpretation: one 
 
 - [CTP/2PI derivation and R0–R5 equations](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md): real-time quantum dynamics, Keldysh response/noise, 2PI stationarity, Kadanoff–Baym memory equations, stress-energy conservation and cross-scale handoffs.
 - [Mathematical closure and cross-scale derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md): exact action variations, A44 stoichiometry, 21-pair scattering, collision invariants, metric response, Einstein–Boltzmann hierarchy, Vlasov and King–Michie halo equations.
+- [R26 differential-amplitude to transport bridge](R26_AMPLITUDE_TO_TRANSPORT_BRIDGE.md): invariant pair kinematics, identical-pair convention, transport moments, common-domain construction and Test 9 results.
 - [Gauge stress-energy and Quantum Thread](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md): trace anomaly, composite-state stress-tensor form factors, causal metric response and conditional correlation estimates.
 - [Causal response formulation](QUANTUM_THREAD_CAUSAL_RESPONSE.md): the parent metric operator, CTP matter-response kernel, retarded susceptibility, Ward identities and the domain of linear response.
 - [R0–R5 execution register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md): recorded numerical results and the precise scope of each calculation.
 - [Current theory and execution register](REVISION_27_CURRENT_INTEGRATION.md): current source identities, abundance, MCMC, transport and physical execution record.
 
 The one canonical total dark-sector abundance is \(\Omega_Dh^2=0.1149967320\). The common A44 coefficient is \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\). The accepted inference record, original R3 arrays and R27 source records remain preserved.
+
+## Test 9 — R26 candidate recovery and 21-pair transport
+
+The Test 9 Colab run completed deterministic reconstruction of both R26 candidate grids, matched both \(M^2\) hashes, loaded both rebuilt copies through the maintained A31 reader, and generated the \(21\times2\times128\) candidate transport table. The order-64/order-96 quadrature differences were 0.84353% for \(\sigma_T\) and 0.85834% for the \(P_2\)-weighted \(\sigma_V\). The run record and exact source identities are linked in the [Test 9 evidence report](../A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.md). These are candidate-level transport outputs; the physical NBS and amplitude provenance gate remains separately recorded.
 
 ## Einstein–Boltzmann solver and physical production status
 

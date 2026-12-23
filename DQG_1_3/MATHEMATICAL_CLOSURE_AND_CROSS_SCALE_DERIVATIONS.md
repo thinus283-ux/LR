@@ -587,6 +587,55 @@ For incoming pair threshold \(W_{ij}=m_i+m_j\), the canonical 21-pair basis cont
 
 The 21-pair physical-amplitude programme remains a required input to the early collisional history and kinetic handoff. The 420-row, two-variant R27 table is an effective transport result; the 65-node \(G_{0^{++}}G_{0^{++}}\) lattice result is a single-channel benchmark. Neither substitutes for physical, source-matched differential amplitudes across the 21-pair basis and the selection-rule-allowed multiparticle channels.
 
+### 6.4 Differential-amplitude transport map and executed quadrature bridge
+
+For the elastic differential archives consumed by the A31 reader, define the spin-averaged pair grid \(\mathcal A_{ij}(s,\mu)=\overline{|\mathcal M_{ij}(s,\mu)|^2}\), with \(\mu=\cos\theta\). The invariant energy at relativistic relative speed \(v\) is
+
+\[
+s_{ij}(v)=m_i^2+m_j^2+
+\frac{2m_im_j}{\sqrt{1-(v/c)^2}}.
+\tag{6.7}
+\]
+
+The archive reader's elastic differential-cross-section convention is
+
+\[
+\frac{d\sigma_{ij}}{d\Omega}
+=\eta_{ij}\frac{\mathcal A_{ij}(s,\mu)}{64\pi^2s},
+\qquad
+\eta_{ij}=
+\begin{cases}
+1/2,&i=j\text{ and the archive has not already applied the identical-state factor},\\
+1,&\text{otherwise}.
+\end{cases}
+\tag{6.8}
+\]
+
+The momentum-transfer moment is
+
+\[
+\sigma_{T,ij}=2\pi\int_{-1}^{1}(1-\mu)\frac{d\sigma_{ij}}{d\Omega}\,d\mu.
+\tag{6.9}
+\]
+
+The A31 transport implementation's viscosity moment is
+
+\[
+\sigma_{V,ij}^{(P_2)}
+=2\pi\int_{-1}^{1}[1-P_2(\mu)]
+\frac{d\sigma_{ij}}{d\Omega}\,d\mu,
+\qquad P_2(\mu)=\frac{3\mu^2-1}{2}.
+\tag{6.10}
+\]
+
+Thus its saved \(\sigma_V\) convention is \(3/2\) times the alternative \((1-\mu^2)\)-weighted integral for the same differential cross-section. The convention must be retained when comparing tables; the two normalisations are related by an exact factor and do not represent different amplitudes.
+
+The pair-mean-mass-normalised table is \(\sigma_{T,V}/\bar m_{ij}\), with \(\bar m_{ij}=(m_i+m_j)/2\), converted to \(\mathrm{cm}^2/\mathrm g\). The two potential variants are evaluated only on the common invariant-energy support of all 21 pairs. For each requested velocity node, every pair must remain inside its archive's measured \(s\)-domain; extrapolation is not used.
+
+Test 9 executes this mapping on 128 velocity nodes and compares Gauss–Legendre angular quadrature orders 64 and 96. Its output shape is \(21\times2\times128\). The maximum relative differences are \(0.008435299871950581\) for \(\sigma_T\) and \(0.008583432898263752\) for \(\sigma_V^{(P_2)}\), both below 0.02. Both reconstructed \(M^2\) arrays match their recorded SHA-256 identities, and both rebuilt candidate archives pass the maintained structural reader. The exact run record, archive hashes and NBS inventory are in [Test 9](../A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.md) and [its machine-readable result](../A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.json); the full derivation and conventions are in [the R26 amplitude-to-transport bridge](R26_AMPLITUDE_TO_TRANSPORT_BRIDGE.md).
+
+The Test 9 R26 inputs remain Born-level scalar-Yukawa candidates. Therefore this execution establishes deterministic candidate reconstruction, archive admission and candidate transport integration. It does not establish physical lattice-matched amplitudes, the full physical collision history or interacting cosmological spectra. The ten expected NBS blocks were absent from the configured Test 9 Drive input directory during the run and are listed in the execution record.
+
 ---
 
 ## 7. General collision invariants and the exact operator scope

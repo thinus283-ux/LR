@@ -28,3 +28,13 @@ Existing accepted inference records are retained unchanged. No new MCMC chain is
 
 
 A companion numerical package is named `DQG13_R3_A31_Original_Data_Archive_2026-12-19.zip`. It contains the supplied R3 arrays, production notebook/source programs, A44 registry material, and the separately scoped Apex 6.89 matrix reference.
+
+
+## Test 9 — R26 candidate-grid and 21-pair transport record
+
+The 23 December 2026 Test 9 Colab run is indexed in:
+- [Machine-readable result](DQG13_A31_TEST9_RESULT_2026-12-23.json)
+- [Execution report](DQG13_A31_TEST9_RESULT_2026-12-23.md)
+- [One-click Colab notebook](../colab/DQG13_A31_Test9_R26_Candidate_Recovery_and_Transport.ipynb)
+
+The record contains both exact reconstructed M² hashes, archive and input hashes, the 21-pair × 2-variant × 128-node transport result, the order-64/order-96 quadrature comparison, and the ten-block configured NBS inventory. Candidate-level transport is preserved distinctly from lattice-matched physical-amplitude admission.
