@@ -84,12 +84,10 @@ def test_sparc_reduced_statistic_and_parameter_layers_are_consistent() -> None:
     record = evidence()["sparc_175"]
     assert record["galaxies"] == 175
     assert record["radii"] == 3391
-    dof = record["radii"] - record["nominal_reduced_data_statistic"] * 0
-    assert dof == 3391
-    recovered_chi2 = (
-        record["nominal_reduced_data_statistic"]
-        * 2516
-    )
+    dof = record["nominal_degrees_of_freedom"]
+    assert record["radii"] - dof == 875
+    assert dof == record["radii"] - 5 * record["galaxies"]
+    recovered_chi2 = record["nominal_reduced_data_statistic"] * dof
     assert abs(recovered_chi2 - record["current_DQG_data_chi2"]) < 1e-3
     assert record["matched_fit_effective_coordinates_per_galaxy"] == 5
     assert record["DQG_per_galaxy_microphysical_dark_sector_inputs"] == 0
