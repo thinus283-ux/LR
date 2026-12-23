@@ -6,7 +6,7 @@
 
 Dark Quantum Gravity is one theory defined by one parent action and one dynamical spacetime metric. The Standard Model and one secluded pure \(SU(2)_D\) gauge sector share that geometry. The \(R^2\) term already contains the scalaron degree of freedom. Confinement produces one unified dark-matter sector with a common bound-state mass spectrum. The lightest registered state, \(G_{0^{++}}\), is the stable relic candidate; the heavier mass eigenstates are higher-mass configurations of that same sector, not six independent kinds of dark matter.
 
-The spectrum channels are tracked separately only where their masses, degeneracies, quantum numbers and reaction kinematics matter. The reversible A44 \(3\leftrightarrow2\) network transfers population between the lightest state and selected heavier channels; its inverse reactions provide the heavy-to-light route back toward ground-state quanta. All components contribute to one total dark-sector abundance and one common metric source. The **Quantum Thread** is the name for the causal retarded response of this same metric to the renormalised stress-energy and its CTP correlations; it is not an additional field, metric or force.
+The six A31 entries are internal mass/quantum-number configurations of the one confined sector. Their unordered incoming collision combinations form the full 21-pair basis: six self-pairs and fifteen mixed pairs. A44 supplies seven reversible \(3\leftrightarrow2\) branches for its registered subset; the full 21-pair coupled collision programme supplies the elastic/inelastic redistribution and remains required. All configuration contributions enter one total dark-sector abundance and one common metric source. The **Quantum Thread** is the name for the causal retarded response of this same metric to the renormalised stress-energy and its CTP correlations; it is not an additional field, metric or force.
 
 ## Start here
 
@@ -14,7 +14,7 @@ The spectrum channels are tracked separately only where their masses, degeneraci
 
 ![One confined dark-matter sector evolving through reversible A44 population transfer toward the lightest stable ground-state relic and one late-time halo source](assets/unified-dark-sector-cascade.svg)
 
-The visual separates the **one-sector ontology** from the **internal spectrum channels** used in the kinetic calculation. The ball-mill image is an analogy for repeated collision-driven redistribution: the actual microscopic process is the reversible A44 reaction network, not literal fragmentation. During the collisional era both directions are retained; the late-time relic candidate is the lightest registered \(G_{0^{++}}\) state. The halo description then uses one collisionless distribution and one total gravitational source.
+The visual distinguishes three levels: one confined sector with six internal configurations; the 21 unordered collision pairs used by R27, with A44's seven number-changing branches as a separate subset; and one total gravitational source with \(G_{0^{++}}\) as the lightest stable relic candidate. The ball-mill image is an analogy for repeated collision-driven population and energy redistribution, not literal fragmentation. The collision history is mediated by the reversible A44 and symmetry-allowed coupled scattering terms; no one-body radiative drop is assumed.
 
 
 
@@ -38,7 +38,7 @@ The visual separates the **one-sector ontology** from the **internal spectrum ch
 \rightarrow \text{galaxy observables}.
 \]
 
-The registered mass eigenstates belong to one confined dark-matter sector and share one metric. Their stress-energy contributions are summed once into the total source. A44 tracks reversible population transfer between the ground state and selected heavier channels; elastic scattering controls the early collisional regime. After kinetic decoupling, the populated phase-space components evolve collisionlessly under the common gravitational field. Outgoing branches slow as they climb the potential, turn when their radial motion reverses, and accelerate inward. Their interpenetrating streams phase-mix without particle contact or a late-time bounce term.
+The registered mass eigenstates are internal configurations of one confined dark-matter sector and share one metric. The 21 unordered configuration-pair combinations govern the full elastic/inelastic collision basis, while A44 supplies its seven registered reversible \(3\leftrightarrow2\) branches. Their stress-energy contributions are summed once into the total source. The late halo evolution follows the common gravitational field after the kinetic handoff. After kinetic decoupling, the populated phase-space components evolve collisionlessly under the common gravitational field. Outgoing branches slow as they climb the potential, turn when their radial motion reverses, and accelerate inward. Their interpenetrating streams phase-mix without particle contact or a late-time bounce term.
 
 ## Canonical numerical record
 
