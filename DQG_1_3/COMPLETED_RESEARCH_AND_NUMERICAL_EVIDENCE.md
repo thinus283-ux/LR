@@ -141,6 +141,17 @@ The Test 8 engine covers all 21 unordered pairs in 39 spin-coupled \(L=0\) chann
 
 The 65-point single-channel \(0^{++}\) scalar lattice benchmark has maximum S-matrix unitarity residual \(4.440892098500626\times10^{-16}\). The A42 published-potential reproduction recorded **11/11 checks passed** for the \(0^{++}\) Yukawa and two-Gaussian fitted potentials. See the [machine-readable Test 8 result](../A31_MCMC/source_archive/DQG13_A31_COUPLED_CHANNEL_TEST8_RESULT_2026-12-21.json) and [upload manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json).
 
+## 6.1 Test 9 — R26 candidate recovery and 21-pair transport
+
+The 23 December Test 9 Colab execution records a PASS for the deterministic candidate-grid and transport bridge. The two R26 arrays have shape \((21,64,48)\) and reproduce their M² hashes exactly. Both rebuilt archives pass the maintained A31 structural reader. The transport table has shape \((21,2,128)\), covers the common velocity interval \(1.0\)–\(299479.3232799128\ \mathrm{km\,s^{-1}}\), and uses no extrapolation. Angular quadrature orders 64 and 96 differ by 0.84353% for \(\sigma_T\) and 0.85834% for the \(P_2\)-weighted \(\sigma_V\); both satisfy the 2% criterion.
+
+The configured Test 9 Drive directory contained zero of the ten expected NBS block archives during the run: five two-body-window and five multiparticle-first blocks. The two R26 files remain Born-level scalar-Yukawa candidates. The run therefore records a reproducible candidate transport result, not lattice-matched physical SU(2)\(_D\) amplitudes or full physical collision evolution.
+
+- [Test 9 execution report](../A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.md)
+- [Machine-readable Test 9 result](../A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.json)
+- [Amplitude-to-transport mathematical derivation](R26_AMPLITUDE_TO_TRANSPORT_BRIDGE.md)
+- [One-click Test 9 Colab](../A31_MCMC/colab/DQG13_A31_Test9_R26_Candidate_Recovery_and_Transport.ipynb)
+
 ## 7. 21 December A31 input integration and provenance
 
 The 21 December integration pass recorded the supplied R3 arrays, R26 candidate grids, A42 lattice anchor and diagnostic notebooks by source identity, file size, shape and checksum.
