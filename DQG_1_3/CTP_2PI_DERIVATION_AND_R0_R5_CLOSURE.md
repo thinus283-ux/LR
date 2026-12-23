@@ -4,7 +4,7 @@
 **One canonical abundance:** \(\Omega_D h^2=0.1149967320\)  
 **Purpose:** derive the real-time quantum source and response equations from the one DQG parent action, connect them to the six-state kinetic and gravitational equations, and register the numerical scope of each calculation.
 
-This chapter is part of the same DQG theory. It introduces no new field, metric, gauge sector, matter component or cosmological abundance. It makes explicit the mathematical relationships already used by the primordial, confinement, six-state kinetic, cosmological, halo and galaxy calculations.
+This chapter is part of the same DQG theory. It introduces no new field, metric, gauge sector, matter component or cosmological abundance. It makes explicit the mathematical relationships already used by the primordial, confinement, six-state kinetic, cosmological, halo and galaxy calculations. The complementary derivations across the parent-action trace, A44 reaction algebra, 21-pair collision basis, general collision invariants, Einstein–Boltzmann hierarchy and King–Michie halo limit are collected in [Mathematical Closure and Cross-Scale Derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md).
 
 A distinction is maintained throughout:
 
