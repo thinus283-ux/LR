@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RECORD = ROOT / "A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.json"
 NOTEBOOK = ROOT / "A31_MCMC/colab/DQG13_A31_Test9_R26_Candidate_Recovery_and_Transport.ipynb"
 
