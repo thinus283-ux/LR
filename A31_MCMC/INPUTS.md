@@ -14,13 +14,13 @@ The common seven-channel A44 coefficient is
 K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}.
 \]
 
-The A44 number/temperature moment system reproduces the single canonical abundance with relative consistency residual \\(-9.7528456375\\times10^{-8}\\). The calculation evolves the six species with the canonical A31 state order and unchanged A44 channel branching fractions.
+The A44 number/temperature moment system reproduces the single canonical abundance with relative consistency residual \\(-9.7528456375\\times10^{-8}\\). The calculation evolves the six internal A31 configurations of one confined dark-matter sector, using the canonical configuration order and unchanged A44 channel branching fractions.
 
 The Cobaya theory component evaluates the A44 number/temperature moment system at the configured \(K_{32}\), compares the runtime result with the archived A44 solution, and verifies the branching-fraction normalization and abundance residual. It exposes **K32_A44** and **A44_relative_abundance_residual** as derived outputs. The derived CAMB **omch2** input is the same canonical abundance \(0.1149967320\).
 
 ## Accepted inference
 
-The six-state Cobaya/CAMB MCMC is an accepted inference result:
+The spectrum-resolved Cobaya/CAMB MCMC for the one confined dark-matter sector is an accepted inference result:
 
 | Diagnostic | Value |
 |---|---:|
@@ -44,9 +44,9 @@ The accepted chain record and current A31 model configuration are joined to the 
 
 ## Cosmological component
 
-The six-state Cobaya component evaluates the aggregate A31 phase-space shape, its background equation of state, the associated \(\Delta N_{\rm eff}\) contribution and the free-streaming summary quantity. It routes **omch2** and **nnu** to CAMB. The A44 common rate is an explicit theory input and appears in the derived inference record.
+The A31 Cobaya component evaluates the six internal configuration channels of one confined sector through their aggregate phase-space shape, background equation of state, associated \(\Delta N_{\rm eff}\) contribution and free-streaming summary quantity. It routes **omch2** and **nnu** to CAMB. The A44 common rate is an explicit theory input and appears in the derived inference record.
 
-The R3 \(f_{\rm grid}(a,\mathrm{species},q)\) NPZ files and the A31 21-pair transport tables remain separately registered physical inputs. Their status and checksums are recorded in the source archive and execution records.
+The R3 \(f_{\rm grid}(a,\mathrm{species},q)\) NPZ schema retains its historical axis name \(\mathrm{species}\); that axis is the six-entry A31 configuration index within one sector. The A31 21-pair configuration-collision transport tables remain separately registered physical inputs. Their status and checksums are recorded in the source archive and execution records.
 
 ## Likelihoods
 
