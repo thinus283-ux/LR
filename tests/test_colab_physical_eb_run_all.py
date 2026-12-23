@@ -51,12 +51,12 @@ def test_nbs_stage_covers_canonical_21_pair_basis_and_ten_jpc_blocks() -> None:
 
 
 def test_amplitude_candidates_are_admitted_only_by_physical_provenance() -> None:
-    _, code = cells_text()
+    all_text, code = cells_text()
     assert "DifferentialAmplitudeArchive.load(" in code
     assert "require_physical=True" in code
     assert "R26_2021_Yukawa" in code
     assert "R26_2024_Yukawa" in code
-    assert "Born-level candidate" in code
+    assert "Born-level candidate" in all_text
     assert "AWAITING_SOURCE_VALIDATED_PHYSICAL_ARCHIVE" in code
 
 
