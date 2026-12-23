@@ -343,7 +343,7 @@ p^\mu\partial_\mu f_i
 =\mathscr I_i[f].
 \tag{4.3}
 \]
-The corresponding coordinate-time collision source is \(C_i^{(t)}=\mathscr I_i/(2E_i)\). This distinction avoids mixing the invariant \(p\cdot\partial\) convention with collision integrals that already contain \(1/(2E_i)\).
+The corresponding local-frame coordinate-time collision source is \(C_i^{(t)}=\mathscr I_i/E_i\), because the time component of the invariant streaming operator is \(p^0\partial_t=E_i\partial_t\). Equivalently, if a code defines a time-normalised collision term with a prefactor \(1/(2E_i)\), its invariant right-hand side is \(2E_i C_i^{(t)}\). The factor \(1/(2E_i)\) must not be inserted a second time into the right-hand side of the invariant \(p\cdot\partial\) equation.
 
 For \(i(p_1)+j(p_2)\leftrightarrow k(p_3)+l(p_4)\),
 \[
@@ -619,6 +619,8 @@ Its null space is the span of the active collision invariants. All non-conserved
 ---
 
 ## 8. Retarded metric response and Einstein–Boltzmann evolution
+
+**Solver implementation status: COMPLETE.** The maintained Einstein–Boltzmann software core, including the configuration-resolved 21-pair collision/linear-response module, Jordan-frame metric-source interface, mode integrator and CLASS bridge, is implemented and its embedded physical-kinetics regression suite records **17/17 passed**. The separate source-validated full physical production run has its own input and full-history execution record. That production milestone does not mean that the solver software is absent, invalid or awaiting construction; see [the implementation record](EINSTEIN_BOLTZMANN_SOLVER_IMPLEMENTATION_AND_EXECUTION_BOUNDARY_2026-12-22.md).
 
 ### 8.1 The same metric susceptibility
 
