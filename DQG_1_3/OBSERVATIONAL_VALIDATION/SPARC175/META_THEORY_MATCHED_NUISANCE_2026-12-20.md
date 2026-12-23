@@ -2,7 +2,7 @@
 
 **Execution date:** 20 December 2026  
 **Sample:** 175 galaxies; 3,391 measured radii  
-**Current fixed abundance:** `Omega_D h^2 = 0.1149967320`  
+**Theory-derived canonical abundance:** `Omega_D h^2 = 0.1149967320`  
 **Scoring basis:** Revision 27 Chapter 9 matched-nuisance data statistic
 
 ## Result against the Revision 27 DQG benchmark
@@ -29,7 +29,7 @@ The run applies the Revision 27 Chapter 9 nuisance treatment to the current DQG 
 - Distance rescales radii and the squared baryonic velocity components consistently; inclination corrects observed velocities and errors together.
 - The reported data chi-square excludes Gaussian prior penalties, as in Revision 27. The MAP objective separately includes them.
 
-The current run uses the single canonical DQG 1.3.1 abundance and the corresponding current background values for the baryon fraction, Lambda term and reference turnaround scale. No MCMC chain was run or modified.
+The current run uses the single theory-derived DQG 1.3.1 abundance and the corresponding current background values for the baryon fraction, Lambda term and reference turnaround scale. The abundance is the evaluated output of the upstream source-fed production and A44 population calculation, supplied to this catalogue calculation as the resulting theory state rather than as an independently varied density parameter. No MCMC chain was run or modified.
 
 ## Physical and numerical checks
 
