@@ -39,13 +39,13 @@ likelihood:
     use_abs_mag: false
 
 params:
-  # Current canonical DQG abundance derived and checked against the A44 common K32 solution.
-  # It is the single dark-sector abundance used by the six-state model and CAMB.
+  # Evaluated source-fed DQG abundance from the production/A44 population calculation.
+  # This downstream value is a theory-output consistency handoff, not a free sampled parameter.
   omega_D_kin:
     value: 0.1149967320
     latex: '\Omega_D h^2'
 
-  # The A31 model supplies this abundance to CAMB and records its A44 K32 input.
+  # CAMB receives this evaluated theory output through the derived dark-density interface.
   omch2:
     derived: true
     latex: '\Omega_D h^2'
