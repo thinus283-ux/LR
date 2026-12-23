@@ -46,7 +46,7 @@ The seven reversible A44 \(3\leftrightarrow2\) branches operate within the one c
 - Chemical relaxation crossing \(\Gamma_{\rm chem}/H=1\) near \(x=M_0/T_D=22.2102\).
 - BDF/Radau agreement of \(9.9\times10^{-10}\) in the source-fed A44 result recorded by DQG 1.2 Section 10.10.
 
-The current \(K_{32}\) above is the active seven-branch A44 abundance-consistent solve. The preserved R26 common-scale ledger separately retains its source-era \(K_{32}=7740.3669\,\mathrm{GeV}^{-5}\) interaction field; both records keep their own provenance and are not mixed in one reaction evaluation. The active coefficient is used inside the current reaction-rate calculation; the final configuration-density vector is not rescaled. The fixed abundance is not an MCMC sampled parameter. The implementation and machine-readable output are [the A44 moment solver](../A31_MCMC/src/dqg_a44_abundance_rate_solution.py) and [its 19 December result](../A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json).
+The current \(K_{32}\) above is the active seven-branch A44 abundance-consistent solve. The preserved R26 common-scale ledger separately retains its source-era \(K_{32}=7740.3669\,\mathrm{GeV}^{-5}\) interaction field; both records keep their own provenance and are not mixed in one reaction evaluation. The active coefficient is used inside the current reaction-rate calculation; the final configuration-density vector is not rescaled. The abundance is derived by the upstream source-fed A44 calculation and is not an independently sampled MCMC parameter. The implementation and machine-readable output are [the A44 moment solver](../A31_MCMC/src/dqg_a44_abundance_rate_solution.py) and [its 19 December result](../A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json).
 
 ## 3. Accepted inference and cosmological reference outputs
 
@@ -58,7 +58,7 @@ The accepted 9 December six-state Cobaya/CAMB chain remains the current DQG 1.3.
 | Recorded steps | 9,333 |
 | Accepted samples | 4,012 |
 | Acceptance fraction | 28.8% |
-| Fixed canonical abundance | 0.1149967320 |
+| Theory-derived canonical abundance | 0.1149967320 |
 
 See [the MCMC/A44 compatibility record](MCMC_ACCEPTANCE_AND_K32_COMPATIBILITY.md), [accepted-inference notebook](../notebooks/DQG_1_3_Accepted_Inference_Record.ipynb) and [source archive manifest](../A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json). The theory-documentation changes did not restart or modify this chain.
 
