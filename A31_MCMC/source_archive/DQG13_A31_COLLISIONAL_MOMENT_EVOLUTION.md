@@ -68,7 +68,7 @@ The 1–17,500 km/s R27 table is not extended by this module. Outside-domain eve
 
 ## 6. Preservation
 
-The fixed abundance remains
+The theory-derived canonical abundance remains
 
 \[
 \Omega_D h^2=0.1149967320.
