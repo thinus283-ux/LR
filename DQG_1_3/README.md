@@ -1,8 +1,8 @@
 # DQG 1.3.1 — unified theory guide
 
-This directory contains the canonical theory narrative and its supporting mathematical derivations and evidence records. It is one four-dimensional Jordan-frame theory: one parent action, one metric, the Standard Model, one secluded pure \(SU(2)_D\) gauge sector, six state-resolved glueball configurations and one summed dark-sector stress-energy source.
+This directory contains the canonical theory narrative and its supporting mathematical derivations and evidence records. It is one four-dimensional Jordan-frame theory: one parent action, one metric, the Standard Model and one secluded pure \(SU(2)_D\) dark-matter sector. Confinement gives that sector a registered bound-state mass spectrum whose lightest \(G_{0^{++}}\) state is the stable relic candidate. The heavier spectrum channels are tracked for their state-dependent kinematics and reversible A44 population transfer; they are not six independent dark-matter sectors.
 
-Start with [META_THEORY.md](META_THEORY.md). It defines the parent action and metric equation, the six-state distributions, A44 chemistry, the relativistic kinetic and Einstein–Boltzmann evolution, nonlinear multistream halo dynamics, observable connections and the current evidence status.
+Start with [META_THEORY.md](META_THEORY.md). It defines the parent action and metric equation, the common confined spectrum, the A44 population network, the relativistic kinetic and Einstein–Boltzmann evolution, nonlinear multistream halo dynamics, observable connections and the current evidence status.
 
 The supporting chapters have distinct technical roles within that same theory:
 
@@ -12,7 +12,7 @@ The supporting chapters have distinct technical roles within that same theory:
 - [R0–R5 execution register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md): recorded numerical results and the precise scope of each calculation.
 - [Current theory and execution register](REVISION_27_CURRENT_INTEGRATION.md): current source identities, abundance, MCMC, transport and physical execution record.
 
-The one canonical cosmological abundance is \(\Omega_Dh^2=0.1149967320\). The common A44 coefficient is \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\). The accepted inference record, original R3 arrays and R27 source records remain preserved.
+The one canonical total dark-sector abundance is \(\Omega_Dh^2=0.1149967320\). The common A44 coefficient is \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\). The accepted inference record, original R3 arrays and R27 source records remain preserved.
 
 ## Current execution boundary
 
