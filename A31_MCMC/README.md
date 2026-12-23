@@ -33,7 +33,7 @@ The seven reversible A44 \(3\leftrightarrow2\) branches operate within the one d
 K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}.
 \]
 
-The branching fractions retain their canonical values and sum to 0.9999999999999999. The coupled spectrum-population number/temperature moment solution gives relative abundance-consistency residual
+The branching fractions retain their canonical values and sum to 0.9999999999999999. The dated R26 common-scale ledger also preserves its own source-era interaction field (K_{32}=7740.3669,\mathrm{GeV}^{-5}); the current active seven-branch A44 solver instead uses the abundance-consistent (K_{32}=2.266914804704392\times10^3,\mathrm{GeV}^{-5}) reported above. Both source records remain intact, and only the active value is used in the current A44 moment equations. The coupled spectrum-population number/temperature moment solution gives relative abundance-consistency residual
 
 \[
 \epsilon_\Omega=-9.7528456375\times10^{-8}.
@@ -156,7 +156,7 @@ Use [the unified theory](../DQG_1_3/META_THEORY.md) for the physical equations a
 
 The [completed research and numerical evidence ledger](../DQG_1_3/COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md) is the detailed evidence index for the A31 solver within the one DQG 1.3.1 theory.
 
-The accepted six-state Cobaya/CAMB record remains R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. It uses the one fixed abundance 0.1149967320 and the common A44 coefficient 2.266914804704392e3 GeV^-5. The 29 November twelve-parameter cold-reference chain is retained as a historical comparison alongside the accepted six-state chain.
+The accepted configuration-resolved Cobaya/CAMB record for the one confined sector remains R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. It uses the one fixed abundance 0.1149967320 and the common A44 coefficient 2.266914804704392e3 GeV^-5. The 29 November twelve-parameter cold-reference chain is retained as a historical comparison alongside the accepted six-state chain.
 
 The validation record includes Bridge preflight; Test 3 (5 checks passed); Test 4 (9 checks passed); Test 5 background preflight; Test 6 (23/23 passed); Test 7 configured software/control PASS and embedded physical-kinetics package (17/17 passed); and Test 8 coupled-channel engine checks. The R27 transport result remains 18/18 configured checks passed with 21 pairs, two variants, ten velocity nodes and 420 pair/variant/velocity records. The A42 scalar lattice-potential benchmark remains 11/11 passed.
 
