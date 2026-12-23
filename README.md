@@ -4,9 +4,9 @@
 **Theory:** one four-dimensional Jordan-frame gravitational and matter system  
 **Canonical abundance:** \(\Omega_D h^2=0.1149967320\)
 
-Dark Quantum Gravity is one theory defined by one parent action and one dynamical spacetime metric. The Standard Model and one secluded pure \(SU(2)_D\) gauge sector share that geometry. The \(R^2\) term already contains the scalaron degree of freedom. Confinement of the hidden gauge sector supplies six state-resolved glueball configurations. Their distributions evolve separately, while their stress-energy is summed once into the common metric source.
+Dark Quantum Gravity is one theory defined by one parent action and one dynamical spacetime metric. The Standard Model and one secluded pure \(SU(2)_D\) gauge sector share that geometry. The \(R^2\) term already contains the scalaron degree of freedom. Confinement produces one unified dark-matter sector with a common bound-state mass spectrum. The lightest registered state, \(G_{0^{++}}\), is the stable relic candidate; the heavier mass eigenstates are higher-mass configurations of that same sector, not six independent kinds of dark matter.
 
-The same action and source definitions connect primordial quantum evolution, confinement, six-state chemistry, cosmological perturbations, nonlinear halo dynamics and galaxy observables. The **Quantum Thread** is the name for the causal retarded response of this same metric to the renormalised stress-energy and its CTP correlations; it is not an additional field, metric or force.
+The spectrum channels are tracked separately only where their masses, degeneracies, quantum numbers and reaction kinematics matter. The reversible A44 \(3\leftrightarrow2\) network transfers population between the lightest state and selected heavier channels; its inverse reactions provide the heavy-to-light route back toward ground-state quanta. All components contribute to one total dark-sector abundance and one common metric source. The **Quantum Thread** is the name for the causal retarded response of this same metric to the renormalised stress-energy and its CTP correlations; it is not an additional field, metric or force.
 
 ## Start here
 
@@ -21,16 +21,16 @@ The same action and source definitions connect primordial quantum evolution, con
 \[
 \text{parent action}
 \rightarrow SU(2)_D\text{ confinement}
-\rightarrow \text{six A31 configurations}
-\rightarrow 3\leftrightarrow2\text{ chemistry}
-\rightarrow f_i(q,a)
-\rightarrow T_D^{\mu\nu}=\sum_{i=1}^{6}T_i^{\mu\nu}
+\rightarrow \text{one dark-matter sector and its mass spectrum}
+\rightarrow \text{reversible A44 }3\leftrightarrow2\text{ population transfer}
+\rightarrow \text{state-resolved phase-space channels}
+\rightarrow \text{one summed dark-sector source}
 \rightarrow \text{metric and visible-sector evolution}
 \rightarrow \text{multistream halos}
 \rightarrow \text{galaxy observables}.
 \]
 
-All six configurations share one metric. Their stress-energy is added once. Elastic scattering controls the early collisional regime; after kinetic decoupling, the streams evolve collisionlessly under the common gravitational field. Outgoing branches slow as they climb the potential, turn when their radial motion reverses, and accelerate inward. Their interpenetrating streams phase-mix without particle contact or a late-time bounce term.
+The registered mass eigenstates belong to one confined dark-matter sector and share one metric. Their stress-energy contributions are summed once into the total source. A44 tracks reversible population transfer between the ground state and selected heavier channels; elastic scattering controls the early collisional regime. After kinetic decoupling, the populated phase-space components evolve collisionlessly under the common gravitational field. Outgoing branches slow as they climb the potential, turn when their radial motion reverses, and accelerate inward. Their interpenetrating streams phase-mix without particle contact or a late-time bounce term.
 
 ## Canonical numerical record
 
@@ -67,7 +67,7 @@ This is the 20 December 2026 matched-nuisance fitted-population result across 17
 ### Numerical and physical scope
 
 - **R0:** the H96/K24 finite-band scalaron–Higgs Hartree/quadratic-gauge CTP calculation passed its recorded conservation and convergence checks. It is closed at that stated truncation.
-- **A44:** seven reversible number-changing channels use the common \(K_{32}\); the six-species moment solution matches the canonical abundance to the recorded residual.
+- **A44:** seven reversible number-changing channels use the common \(K_{32}\); the coupled spectrum-population moment solution matches the canonical abundance to the recorded residual.
 - **R1–R2 spectrum:** 27/27 spectrum and threshold checks passed.
 - **R3 replays:** R3 v1 passed 11/11 checks; R3 v2 and R3 v3 portable numerical replays each passed 16/16 checks.
 - **R27 transport:** 21 unordered pairs, two effective Yukawa variants, 420 pair/variant/velocity records and 18/18 configured integration checks passed.
