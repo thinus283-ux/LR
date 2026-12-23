@@ -78,14 +78,15 @@ This is the 20 December 2026 matched-nuisance fitted-population result across 17
 - **Bridge / Tests 3–5:** bridge preflight passed; Test 3 passed 5 checks, Test 4 passed 9 checks and Test 5 background-source preflight passed.
 - **Test 6:** 23/23 linear-operator structural preflight checks passed, with zero review items.
 - **Test 7:** physical-kinetics software regression passed 17/17; configured GR/CLASS, source-integrity, archived matrix-propagation, R3-fed multistream, Jordan-trace and source-consistency controls passed.
+- **Test 7 Run All (23 December 2026):** the latest Colab run recorded 14 software tests passed, 3 skipped and 0 failed; Test 6 passed 23/23 and the R27 matrix propagator control passed. The physical amplitude gate remained closed, so no interacting DQG spectra are claimed from that run. See the [dated execution record](A31_MCMC/source_archive/DQG13_A31_TEST7_RUN_ALL_EXECUTION_2026-12-23.md).
 - **Test 8:** 39 coupled channels in ten JPC blocks; ten numerical unitarity controls and the free radial propagator passed.
 - **A42 scalar lattice benchmark:** 11/11 checks passed for the published 0++ Yukawa and two-Gaussian fitted potentials.
 
 
 
-**Einstein–Boltzmann solver implementation: COMPLETE.** The maintained solver core includes the configuration-resolved 21-pair collision and linear-response implementation, Jordan-frame metric-source interface, mode-time integrator and CLASS bridge; its embedded physical-kinetics regression suite records **17/17 passed**. The separate [Test 7 physical execution ledger](A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md) records the source-validated full-history production outputs and their physical-input scope. That separate production record does not mean the solver implementation is incomplete, invalid or awaiting construction.
+**Einstein–Boltzmann solver implementation: COMPLETE.** The maintained solver core includes the configuration-resolved 21-pair collision and linear-response implementation, Jordan-frame metric-source interface, mode-time integrator and CLASS bridge. The earlier archived embedded-package regression execution records **17/17 passed**; the 23 December Run All execution separately records **14 passed, 3 skipped and 0 failed**. Its physical-input admission and downstream execution scope are preserved in the [dated Run All record](A31_MCMC/source_archive/DQG13_A31_TEST7_RUN_ALL_EXECUTION_2026-12-23.md). The separate [Test 7 physical execution ledger](A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md) records the existing production-scope evidence.
 
-The main-branch GitHub Actions verification workflow, [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541), passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This workflow verifies repository code and archived research records; physical execution outputs are indexed in their corresponding run records.
+The main-branch GitHub Actions verification workflow, [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541), passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This workflow verifies repository code and archived research records; physical execution outputs are indexed in their corresponding run records. The latest main-branch verification, [workflow #685](https://github.com/thinus283-ux/LR/actions/runs/51363353967), also completed successfully on 23 December 2026.
 
 ## Repository map
 

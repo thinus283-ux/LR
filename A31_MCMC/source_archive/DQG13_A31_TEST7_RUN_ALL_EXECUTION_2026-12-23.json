@@ -1,0 +1,136 @@
+{
+  "schema": "DQG13_A31_TEST7_RUN_ALL_EXECUTION_V1",
+  "framework": "Dark Quantum Gravity 1.3.1",
+  "record_date": "2026-12-23",
+  "execution_type": "user-supplied Google Colab Runtime > Run all output",
+  "notebook_path": "A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb",
+  "notebook_solver_source_commit": "c4c233d36752ae89c069264a393e909cfe7e4d25",
+  "repository_main_head_at_documentation": "c9c5c4895c857416db4e8e448a55dd9e2926c709",
+  "embedded_package_sha256": "112e8dd4f860ae8144379654eaee3f8f638b9e20fb974d1875516bb5c6e860e6",
+  "software_regression": {
+    "command": "python -m pytest -q DQG13_A31_Test7_Closure_Pack/tests/test_physical_kinetics.py",
+    "passed": 14,
+    "skipped": 3,
+    "failed": 0,
+    "total_collected": 17,
+    "elapsed_seconds": 30.08,
+    "output": "14 passed, 3 skipped in 30.08s",
+    "skip_reasons_reported_in_console_output": false,
+    "result": "PASS_WITH_THREE_SKIPPED_TESTS"
+  },
+  "canonical_parameters": {
+    "Omega_D_h2": 0.114996732,
+    "abundance_modified": false
+  },
+  "base_source_inputs": {
+    "ready": true,
+    "r3_v2": {
+      "present": true,
+      "sha256": "06a743d8755744e19f71d5993ea8e65b370eb3e78508dedbd219822aa06ef3f3",
+      "f_grid_shape": [
+        459,
+        6,
+        2401
+      ]
+    },
+    "r27_transport": {
+      "present": true,
+      "sha256": "707919e8724a3cdcd943082f67c4dbff7cdc322a29c0fc6b92f3f31adf52416d",
+      "sigma_T_shape": [
+        21,
+        2,
+        10
+      ],
+      "sigma_V_shape": [
+        21,
+        2,
+        10
+      ],
+      "variants": [
+        "R26_2021_Yukawa",
+        "R26_2024_Yukawa"
+      ]
+    },
+    "r27_collision_matrices": {
+      "present": true,
+      "expected_sha256": "749f30a8ad8d4f46a56558f00af06d11734f324518bb75485bc4fe4b122e9a93"
+    },
+    "test6_result": {
+      "present": true,
+      "status": "PASS_LINEAR_KINETIC_OPERATOR_PREFLIGHT",
+      "passed": 23,
+      "review_items": 0
+    },
+    "test6_handoff": {
+      "present": true,
+      "checksum_verified": true
+    }
+  },
+  "independent_controls": {
+    "test6_handoff": "PASS_23_OF_23_ZERO_REVIEW_ITEMS",
+    "r27_matrix_propagator": "PASS_R27_ARCHIVE_COLLISION_PROPAGATOR_CONTROL",
+    "coupled_channel_basis": {
+      "status": "PASS_21_PAIR_39_CHANNEL_10_JPC_BLOCK_BASIS",
+      "unordered_pair_count": 21,
+      "s_wave_channel_count": 39,
+      "jpc_block_count": 10,
+      "synthetic_block_unitarity_controls": "PASS",
+      "free_radial_propagator_control": "PASS"
+    }
+  },
+  "coupled_channel_nbs_stage": {
+    "two_body_window_blocks_available": 5,
+    "two_body_window_blocks_solved": 0,
+    "multiparticle_first_blocks": [
+      "1-+",
+      "1++",
+      "3-+",
+      "3++",
+      "4-+"
+    ],
+    "physical_21_pair_differential_amplitudes_generated": false,
+    "spin_partial_wave_projection_complete": false
+  },
+  "physical_amplitude_admission": {
+    "production_ready": false,
+    "variants": {
+      "R26_2021_Yukawa": {
+        "candidate_file_found": true,
+        "admitted": false,
+        "rejection_reason": "Amplitude metadata must explicitly declare spin averaging"
+      },
+      "R26_2024_Yukawa": {
+        "candidate_file_found": true,
+        "admitted": false,
+        "rejection_reason": "Amplitude metadata must explicitly declare spin averaging"
+      }
+    }
+  },
+  "downstream_execution": {
+    "physical_collision_calculation_started": false,
+    "full_q_grid_collision_history_run": false,
+    "collisional_mode_time_evolution_run": false,
+    "bidirectional_visible_sector_feedback_run": false,
+    "class_handoff_run": false,
+    "tt_te_ee_spectra_produced": false,
+    "cmb_lensing_spectrum_produced": false,
+    "linear_matter_power_spectrum_produced": false,
+    "spectra_bundle_exported": false
+  },
+  "overall_status": "AWAITING_SOURCE_VALIDATED_PHYSICAL_21_PAIR_AMPLITUDES",
+  "preservation": {
+    "mcmc_executed": false,
+    "accepted_chain_modified": false,
+    "original_r3_arrays_modified": false,
+    "original_r27_archives_modified": false,
+    "canonical_abundance_adjusted": false,
+    "sparc_results_modified": false,
+    "github_write_operations_during_colab_run": false
+  },
+  "output_locations": {
+    "physical_preflight_json": "MyDrive/DQG13_A31_TEST7_PHYSICAL_OUTPUTS/DQG13_A31_TEST7_PHYSICAL_EXECUTION.json",
+    "nbs_input_specification": "MyDrive/DQG13_A31_COUPLED_CHANNEL_OUTPUTS/DQG13_A31_HALQCD_INPUT_SPECIFICATION.json",
+    "coupled_channel_result": "MyDrive/DQG13_A31_COUPLED_CHANNEL_OUTPUTS/DQG13_A31_COUPLED_CHANNEL_TEST8_RESULT.json"
+  },
+  "interpretation": "This run completed the embedded software regression, validated the maintained R3/R27/Test 6 source handoffs, passed the R27 matrix control, and generated the 21-pair/39-channel/10-block coupled-channel input specification. Both candidate amplitude files were found but were not admitted because their metadata did not explicitly declare spin averaging. The physical collision and CLASS stages therefore remained gated. The earlier archived 17/17 software regression run is a separate execution record and is not replaced by this 14-passed/3-skipped result."
+}

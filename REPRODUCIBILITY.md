@@ -43,9 +43,13 @@ The current A31 configuration is `A31_MCMC/config/dqg13_a31_current_abundance.ya
 2. Run Test 3 and Test 4 for the R3 source and R27 transport data structures.
 3. Run Test 5 for the aggregate six-state background source.
 4. Run Test 6 for common-scale conservation and structural collision/streaming operator checks.
-5. Run the single Test 7 notebook: `A31_MCMC/colab/DQG13_A31_Test_7.ipynb` with **Runtime → Run all**. It embeds the solver package, verifies the R3/R27/Test 6 inputs, runs the configured controls and lattice-grounded elastic benchmark, and writes a machine-readable report. The software/control suite is FULL PASS. The physical differential-amplitude, measured-coverage, full-grid collision and coupled metric-mode gates are reported independently and are not promoted to PASS without their required inputs and numerical checks.
+5. Run the maintained physical workflow: `A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb` with **Runtime → Run all**. It embeds the solver package, verifies the R3/R27/Test 6 inputs, builds the coupled-channel NBS input specification, applies the physical differential-amplitude admission gate, and runs the kinetic and CLASS handoffs only when their conditions pass. The source-integrity, software regression, independent controls and physical-production gates are recorded separately.
 
 The accepted inference archive is not modified by these read-only audits. The integrated theory guide is `DQG_1_3/META_THEORY.md`; the real-time derivation and execution map is `DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md`; the stage register is `DQG_1_3/EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md`.
+
+## Test 7 Run All — 23 December 2026
+
+The latest supplied Colab execution is preserved in [the dated Test 7 Run All record](A31_MCMC/source_archive/DQG13_A31_TEST7_RUN_ALL_EXECUTION_2026-12-23.md), with a [machine-readable JSON companion](A31_MCMC/source_archive/DQG13_A31_TEST7_RUN_ALL_EXECUTION_2026-12-23.json). That run records 14 regression tests passed, 3 skipped and 0 failed; Test 6 passed 23/23 and the R27 matrix propagator control passed. Both differential-amplitude candidates were located but not admitted because their metadata did not explicitly declare spin averaging. Consequently, the physical collision and CLASS stages did not start and no TT/TE/EE, CMB-lensing or matter-power spectra are attributed to that execution. The earlier archived 17/17 regression result remains a separate, preserved run.
 
 ## Numerical source archive
 
