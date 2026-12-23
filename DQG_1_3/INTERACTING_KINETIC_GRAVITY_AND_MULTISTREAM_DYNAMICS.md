@@ -1,6 +1,6 @@
 # DQG 1.3.1 — interacting kinetic gravity and multistream dynamics
 
-This chapter develops the scattering, kinetic, metric-response, cosmological and halo stages of the same four-dimensional DQG theory. It uses one Jordan-frame metric, one parent action, one pure SU(2)_D sector and the canonical six-state A31 registry. The cosmological normalization remains Omega_D h^2 = 0.1149967320 and the common A44 coefficient remains K32 = 2.266914804704392e3 GeV^-5.
+This chapter develops the scattering, kinetic, metric-response, cosmological and halo stages of the same four-dimensional DQG theory. It uses one Jordan-frame metric, one parent action and one pure SU(2)_D dark-matter sector. The six A31 entries are internal mass/quantum-number configurations of that one confined sector, not six independent dark-matter species or six independent relic abundances. The cosmological normalization remains Omega_D h^2 = 0.1149967320 and the common A44 coefficient remains K32 = 2.266914804704392e3 GeV^-5.
 
 ## 1. One parent action and one common metric
 
@@ -57,11 +57,11 @@ n_i=\frac{g_i}{2\pi^2a^3}\int q^2f_i\,dq,
 \quad
 P_i=\frac{g_i}{6\pi^2a^4}\int\frac{q^4}{\epsilon_i}f_i\,dq.
 \]
-The single dark source is rho_D=sum_i rho_i, P_D=sum_i P_i and T_D^{mu nu}=sum_i T_i^{mu nu}. The same species registry, degeneracies, masses, pair ordering and normalisation apply in the chemistry, scattering, perturbation and halo calculations.
+The single dark source is rho_D=sum_i rho_i, P_D=sum_i P_i and T_D^{mu nu}=sum_i T_i^{mu nu}. The same configuration registry, degeneracies, masses, pair ordering and normalisation apply in the chemistry, scattering, perturbation and halo calculations. The index i labels an internal configuration channel in one sector; the sum constructs one total dark-matter source.
 
 ## 3. Coupled-channel scattering and A31 amplitudes
 
-There are 21 unordered incoming pair labels P={(i,j):0<=i<=j<=5}. The pair basis is resolved into total angular momentum, parity and charge-conjugation blocks. Spin and polarisation projectors are applied before channel summation.
+There are 21 unordered incoming configuration-pair labels \(\mathcal P=\{(i,j):0\leq i\leq j\leq5\}\). Their count is \(6(7)/2=21\): six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),i<j\). A self-pair is a two-body collision whose partners occupy the same configuration; it is not an independent dark-matter species or a separate interaction theory. The pair basis is resolved into total angular momentum, parity and charge-conjugation blocks. Spin and polarisation projectors are applied before channel summation.
 
 For interpolating operators O_alpha, finite-volume correlation matrices are
 \[
@@ -94,18 +94,18 @@ where S_kl is the identical-final-state factor in the selected convention. The t
 \]
 Identical-boson amplitudes are symmetrised before the angular integral, and their identical-state factor is applied once.
 
-The supplied 65-node G_0++ ground-state lattice anchor carries the single-channel phase shift, elastic event cross-section and S-matrix arrays. Its maximum stored unitarity residual is 4.440892098500626e-16 and its K-symmetry residual is zero. It is the ground-state elastic lattice benchmark within that channel. The two R26 21-pair grids retain their supplied effective-Yukawa metadata and checksums; their role is the effective-potential transport calculation.
+The supplied 65-node G_0++ ground-state lattice anchor carries the single-channel phase shift, elastic event cross-section and S-matrix arrays. Its maximum stored unitarity residual is 4.440892098500626e-16 and its K-symmetry residual is zero. It is the ground-state elastic lattice benchmark within that channel, not a substitute for the remaining configuration-pair amplitudes. The two R26 21-pair grids retain their supplied effective-Yukawa metadata and checksums; their role is the effective-potential transport calculation, not physical lattice matching of all 21 pair channels.
 
 ## 4. A44 number-changing chemistry
 
-The seven reversible 3<->2 channels are represented by a stoichiometric matrix S_ia. For reaction a, the chemical affinity is A_a=sum_i nu_in mu_i - sum_i nu_out mu_i and
+The seven reversible A44 \(3\leftrightarrow2\) branches are represented by a stoichiometric matrix \(S_{ia}\). Their registered product-pair indices are \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\) in the canonical zero-based A31 ordering. The reverse orientation converts the corresponding pair-channel populations toward three lightest-state quanta. Indices 3 and 4 do not occur in this seven-branch A44 list, so their redistribution is not established by A44 alone. For reaction a, the chemical affinity is A_a=sum_i nu_in mu_i - sum_i nu_out mu_i and
 \[
 \dot n_i+3Hn_i=\sum_aS_{ia}\gamma_a,\qquad
 \nabla_\mu s_D^\mu=\sum_a\frac{\gamma_a A_a}{T_D}\geq0.
 \]
 The common A44 moment coefficient remains K32=2.266914804704392e3 GeV^-5. The source-fed abundance is Omega_D h^2=0.1149967320 with the recorded relative consistency residual -9.7528456375e-8. The canonical abundance remains fixed and is not rescaled by SPARC or by the effective transport tables.
 
-## 5. Relativistic six-state collision operator
+## 5. Relativistic configuration-resolved collision operator within one sector
 
 Each state obeys the invariant Boltzmann equation
 \[
@@ -123,7 +123,7 @@ C_i(p_i)=\frac{1}{2E_iS_{\rm in}}
 -f_if_j(1+f_k)(1+f_l)\Big],
 \end{aligned}
 \]
-where dPi_r=d^3p_r/[(2pi)^3 2E_r]. The channel sum includes the canonical degeneracies and identical-state factors. The collision moments satisfy
+where dPi_r=d^3p_r/[(2pi)^3 2E_r]. The channel sum includes the canonical degeneracies and identical-configuration factors exactly once. The complete elastic operator retains all 21 incoming configuration pairs; the physical coupled-channel calculation determines which transitions are allowed inside each conserved symmetry block. The collision moments satisfy
 \[
 \sum_i g_i\int d\Pi_i\,p_i^\nu C_i[f]=0
 \]
@@ -140,6 +140,16 @@ C_{i\ell}(q,k,\tau)=\frac{i^\ell}{2}
 \int_{-1}^{1}d\mu\,P_\ell(\mu)C_i[\delta f].
 \]
 The monopole and dipole provide energy and momentum transfer; higher multipoles provide angular redistribution and anisotropic stress. The same q/angle quadrature is used in the collision integral and its perturbation.
+
+
+
+### 5.1 Collision-mediated route to the lightest relic
+
+The six registered masses run from \(m_0=0.547349400168\) GeV to \(m_{\max}=1.045189809746\) GeV, while \(2m_0=1.094698800336\) GeV. A single heavier configuration therefore lies below the two-ground-state decay threshold. The sector action has no dark photon or portal field that supplies a one-body radiative transition. The heavy-to-light population history is consequently carried by the collision terms: the seven registered reversible A44 branches and the symmetry-/threshold-allowed \(2\leftrightarrow2\) coupled channels, with multiparticle channels included where open.
+
+The A44 branch list omits configuration indices 3 and 4. Their population transfer must not be inferred from the A44 moment solution alone. The 21-pair configuration collision basis remains required to calculate the early collisional evolution and kinetic handoff. The 21 pair labels are the interaction combinations of the six internal configurations of one dark sector, not a claim of 21 dark-matter species.
+
+The A44 chemical endpoint \(x=M_0/T_D=150\) is not the elastic kinetic-decoupling epoch. The saved R3 q-dependent arrays retain their source-run coefficients; they are not treated as a new full-grid execution using the current common \(K_{32}\). Consequently, neither the endpoint label nor a state-fraction estimate from a differently versioned array retires the physical 21-pair collision requirement.
 
 ## 6. Jordan-frame metric response and Quantum Thread
 
