@@ -2,7 +2,7 @@
 
 This note connects the existing A45–A49 analytic and finite-volume SU(2) work to the single DQG 1.3.1 kinetic and gravitational theory. It preserves the interpretation of each numerical record and defines the mathematical interface through which lattice observables enter the A31 collision operators.
 
-The six A31 entries are mass/quantum-number configurations within one confined \(SU(2)_D\) dark-matter sector. Their canonical registry, the common Jordan metric, the A44 chemistry, and the fixed abundance \(\Omega_Dh^2=0.1149967320\) remain the same throughout. The lattice calculations do not define six independent dark-matter sectors, a second hidden sector or a second set of relic parameters.
+The six A31 entries are mass/quantum-number configurations within one confined \(SU(2)_D\) dark-matter sector. Their canonical registry, the common Jordan metric, the A44 chemistry, and the theory-derived canonical abundance \(\Omega_Dh^2=0.1149967320\) remain the same throughout. The lattice calculations do not define six independent dark-matter sectors, a second hidden sector or a second set of relic parameters.
 
 ## 1. Amplitude and unitarity results
 
