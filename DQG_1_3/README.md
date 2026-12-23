@@ -14,6 +14,7 @@ The graphic is the quick visual guide to the unified-sector interpretation: one 
 
 - [CTP/2PI derivation and R0–R5 equations](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md): real-time quantum dynamics, Keldysh response/noise, 2PI stationarity, Kadanoff–Baym memory equations, stress-energy conservation and cross-scale handoffs.
 - [Mathematical closure and cross-scale derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md): exact action variations, A44 stoichiometry, 21-pair scattering, collision invariants, metric response, Einstein–Boltzmann hierarchy, Vlasov and King–Michie halo equations.
+- [R26 differential-amplitude to transport bridge](R26_AMPLITUDE_TO_TRANSPORT_BRIDGE.md): invariant pair kinematics, identical-pair convention, transport moments, common-domain construction and Test 9 results.
 - [Gauge stress-energy and Quantum Thread](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md): trace anomaly, composite-state stress-tensor form factors, causal metric response and conditional correlation estimates.
 - [Causal response formulation](QUANTUM_THREAD_CAUSAL_RESPONSE.md): the parent metric operator, CTP matter-response kernel, retarded susceptibility, Ward identities and the domain of linear response.
 - [R0–R5 execution register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md): recorded numerical results and the precise scope of each calculation.
