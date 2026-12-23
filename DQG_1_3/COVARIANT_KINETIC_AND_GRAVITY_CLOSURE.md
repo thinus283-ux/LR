@@ -58,7 +58,7 @@ For an elastic reaction \(i(p_1)+j(p_2)\leftrightarrow k(p_3)+l(p_4)\), the inva
 \begin{aligned}
 C^{2\leftrightarrow2}_{i}(p_1)
 ={}&
-\sum_{jkl}\frac{1}{S_{ijkl}}
+\sum_{jkl}\frac{1}{S_{kl}}
 \int d\Pi_2\,d\Pi_3\,d\Pi_4\,
 (2\pi)^4\delta^{(4)}(p_1+p_2-p_3-p_4)\\
 &\times |\mathcal M_{ij\to kl}|^2
