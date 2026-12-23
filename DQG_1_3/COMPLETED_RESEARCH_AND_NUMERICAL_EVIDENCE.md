@@ -10,7 +10,7 @@ This ledger restores the detailed evidence that was previously distributed acros
 
 DQG 1.3.1 is one four-dimensional Jordan-frame theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron carried by the \(R^2\) term. Confinement gives this single sector a registered mass spectrum. The lightest \(G_{0^{++}}\) state is the stable relic candidate; heavier mass eigenstates are tracked as reaction/kinetic channels of the same sector, not as independent dark-matter substances. Their separately represented phase-space contributions are summed once into the common dark-sector source.
 
-The physical sequence is: parent action and curvature dynamics; CTP/2PI evolution and renormalised stress-energy; \(SU(2)_D\) confinement and A31 scattering; A44 chemistry and six-state phase-space evolution; relativistic kinetic and Einstein–Boltzmann equations; nonlinear halo dynamics, turnaround and multistream phase mixing; cosmological, halo and galaxy observables.
+The physical sequence is: parent action and curvature dynamics; CTP/2PI evolution and renormalised stress-energy; \(SU(2)_D\) confinement and one common mass spectrum with six internal configurations; reversible A44 chemistry plus the complete 21-pair elastic/inelastic collision basis; relativistic kinetic and Einstein–Boltzmann equations; nonlinear halo dynamics, turnaround and multistream phase mixing; cosmological, halo and galaxy observables.
 
 The detailed equations are in [the canonical Meta-Theory](META_THEORY.md), [the CTP/2PI derivation](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md), [the gauge stress-energy and Quantum Thread chapter](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md) and [the causal response chapter](QUANTUM_THREAD_CAUSAL_RESPONSE.md). The half-pipe cycle is expressed through the orbital energy and radial equations: an outgoing bound stream climbs the gravitational potential and loses radial speed, reaches turnaround, then accelerates inward and recovers kinetic energy. Different orbital phases create multiple streams at the same location; their velocity dispersion supplies the coarse-grained momentum flux.
 
@@ -38,7 +38,7 @@ The canonical A31 ordering, degeneracies and common-scale masses are in [the R26
 | 5 | \(U_{2^{-+}}\), ground | 5 | 1.015802893693 |
 | 6 | \(T_{2^{++}}^*\), first excited | 5 | 1.045189809746 |
 
-The seven reversible A44 \(3\leftrightarrow2\) branches operate within the one confined dark-matter sector. Their implemented stoichiometry is \(3G_0\leftrightarrow G_i+G_j\); the inverse orientation carries the paired heavier channels back toward three lightest-state quanta. The canonical branching fractions sum to 0.9999999999999999. The common moment calculation records:
+The seven reversible A44 \(3\leftrightarrow2\) branches operate within the one confined dark-matter sector. Their implemented product-pair index list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\) in the canonical zero-based A31 ordering, with reaction orientation \(3G_0\leftrightarrow G_i+G_j\). The inverse orientation carries the corresponding pair-channel populations toward three lightest-state quanta. Indices 3 and 4 do not occur in this A44 subset, so their redistribution is not inferred from the A44 moment result alone. The canonical branching fractions sum to 0.9999999999999999. The common moment calculation records:
 
 - \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\).
 - An 81.3677751889% reduction from the previous common seven-channel coefficient.
@@ -95,9 +95,24 @@ The detailed evidence is in [the R0–R5 CTP/UV execution register](EXECUTION_RE
 
 ## 5. R27 transport and validation results
 
-The R27 A31 transport record retains 21 unordered species pairs (six self-pairs and fifteen mixed pairs), two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, population-weighted collision matrices of sizes \(72\times72\) and \(120\times120\), ten registered collision invariants, and **18/18 configured integration checks passed**. The maximum recorded \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
+The R27 A31 transport record retains 21 unordered configuration-pair channels from the six internal configurations—six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),i<j\)—two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, population-weighted collision matrices of sizes \(72\times72\) and \(120\times120\), ten registered collision invariants, and **18/18 configured integration checks passed**. These are collision-pair labels within one dark-matter sector, not independent dark-matter species or 21 free amplitudes. The maximum recorded \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
 
 The recorded R27 transport archive SHA-256 is **707919e8724a3cdcd943082f67c4dbff7cdc322a29c0fc6b92f3f31adf52416d**. The R27 input readers, transport moments and collision records retain their own source identities in the [A31 guide](../A31_MCMC/README.md) and source archive.
+
+
+
+### Physical interpretation of the six configurations and 21 collision pairs
+
+The six A31 entries are internal mass/quantum-number configurations of one confined \(SU(2)_D\) sector. The pair basis is
+\[
+\mathcal P=\{(i,j):0\leq i\leq j\leq5\},\qquad
+|\mathcal P|=21=6\ \text{self-pairs}+15\ \text{mixed pairs}.
+\]
+A self-pair is the ordinary collision of two quanta in the same configuration. It is not a separate dark-matter species. Test 8 resolves the 21 incoming pair channels into 39 spin-coupled \(L=0\) channels across ten conserved \(J^{PC}\) blocks.
+
+The common-scale maximum single-configuration mass is \(1.045189809746\) GeV, below \(2m_0=1.094698800336\) GeV. The action contains no dark-photon or portal field to provide a separate one-body radiative transition. The net heavy-to-light history is therefore collision-mediated rather than an assumed spontaneous single-particle decay.
+
+A44 provides the seven specified reversible \(3\leftrightarrow2\) branches, but its registered branch list omits configurations 3 and 4. Their population transfer is not established by A44 alone; it remains tied to the symmetry- and threshold-allowed two-body coupled-channel interactions and any open multiparticle channels. The full physical 21-pair amplitude and scattering programme therefore remains a required part of the early collisional history and kinetic handoff. It is not replaced by the 18/18 effective-transport checks, the single-channel \(G_{0^{++}}G_{0^{++}}\) lattice anchor, or a putative small residual abundance at the chemical endpoint.
 
 ## 6. Test 3–Test 8 validation record
 
