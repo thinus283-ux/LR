@@ -102,6 +102,12 @@ The current Test 7 records must be read by layer:
 
 The [Test 7 physical execution ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md) organises the physical inputs, full collision evolution, metric and visible-sector coupling, and observable execution record. The Run All notebook embeds the physical-kinetics software package; the GR/CLASS reference is indexed with its registered control configuration.
 
+## 6.1 Test 9 candidate-grid and transport execution
+
+Test 9 adds a separately executed R26-to-transport result to the same A31 sequence. Both \((21,64,48)\) candidate grids were deterministically rebuilt and matched their recorded M² hashes; both rebuilt copies passed the maintained A31 reader. The two-variant transport table has shape \((21,2,128)\), uses the common measured velocity interval without extrapolation, and passes the order-64/order-96 quadrature comparison at 0.84353% for \(\sigma_T\) and 0.85834% for \(P_2\)-weighted \(\sigma_V\).
+
+The run's configured Drive folder contained zero of the ten expected HAL-QCD NBS block files. Its candidate-only result is a completed reproducible input/transport bridge, while physical lattice amplitude admission and subsequent physical-history calculations remain separately governed by their source gates. The exact result is in [the Test 9 execution record](../A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.md) and [machine-readable report](../A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.json).
+
 ## 7. Observable and galaxy evidence
 
 The 20 December matched-nuisance King–Michie run covers 175 galaxies and 3,391 radii. It reports data χ²=8,983.7487, nominal reduced data statistic 3.5706474, pooled RMS 10.2767 km/s, pooled MAE 4.8303 km/s, median galaxy RMS 3.3600 km/s and mean galaxy RMS 5.0990 km/s. All 175 states passed physical-feasibility checks, and the 3,391-row prediction audit independently reproduces the reported data statistic, RMS and MAE.
