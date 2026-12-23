@@ -2,7 +2,7 @@
 
 **Execution date:** 20 December 2026  
 **Sample:** 175 galaxies; 3,391 measured radii  
-**Current fixed abundance:** `Omega_D h^2 = 0.1149967320`  
+**Theory-derived canonical abundance:** `Omega_D h^2 = 0.1149967320`  
 **Scoring basis:** Revision 27 Chapter 9 matched-nuisance data statistic
 
 ## Result against the Revision 27 DQG benchmark
@@ -29,7 +29,14 @@ The run applies the Revision 27 Chapter 9 nuisance treatment to the current DQG 
 - Distance rescales radii and the squared baryonic velocity components consistently; inclination corrects observed velocities and errors together.
 - The reported data chi-square excludes Gaussian prior penalties, as in Revision 27. The MAP objective separately includes them.
 
-The current run uses the single canonical DQG 1.3.1 abundance and the corresponding current background values for the baryon fraction, Lambda term and reference turnaround scale. No MCMC chain was run or modified.
+The current run uses the single theory-derived DQG 1.3.1 abundance and the corresponding current background values for the baryon fraction, Lambda term and reference turnaround scale. The abundance is calculated upstream by the production and A44 population-evolution chain; its numerical value is supplied to the SPARC calculation as the resulting theory state, not selected as an independent per-galaxy or cosmological fit parameter. No MCMC chain was run or modified.
+
+
+## Global microphysics and per-galaxy fitted coordinates
+
+The DQG confinement scale, six-configuration spectrum, interaction prescription and A44 normalization are shared global quantities. The matched King–Michie fit does, however, select a local equilibrium state for each galaxy: three King-state coordinates subject to one connected first-saddle equality leave two effective halo-state coordinates. Adding stellar \(M_*/L\), distance and inclination gives five effective fitted coordinates per galaxy, or 875 over the 175-galaxy sample.
+
+The recorded NFW flat-halo-prior comparison has two halo coordinates plus the same three observational nuisance coordinates, also five per galaxy and 875 total. Thus DQG has **zero additional per-galaxy microphysical dark-sector parameters**, not zero local equilibrium-state coordinates in this fitted catalogue calculation. The separate photometric predictor has zero galaxy-specific fitted state coordinates and 15 global ridge coefficients; its out-of-fold result is a distinct prediction score and is not the matched-fit \(\chi^2\) reported here.
 
 ## Physical and numerical checks
 
