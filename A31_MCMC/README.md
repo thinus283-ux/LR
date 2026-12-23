@@ -4,14 +4,9 @@ The A31 solver evolves one confined \(SU(2)_D\) dark-matter sector. Its register
 
 The governing action and physical sequence are described in the [unified DQG theory](../DQG_1_3/META_THEORY.md). This guide records the numerical implementation and its inputs.
 
+![Unified sector, six internal configurations, the full 21-pair collision basis and the lightest stable relic](../assets/unified-dark-sector-cascade.svg)
 
-![A31 common-scale spectrum and reversible heavy-to-light population transfer within one dark-matter sector](../assets/unified-dark-sector-cascade.svg)
-
-The diagram is a population-level overview. A31 keeps the registered mass/quantum-number channels explicit for collision kinematics and transport, while the cosmological abundance and gravitational source remain those of one unified dark-matter sector.
-
-
-
-
+The diagram is a population-level overview. A31 retains the six registered configuration channels for collision kinematics and transport; R27 uses all 21 unordered pair combinations, while the seven A44 branches provide the documented number-changing subset. The late-time gravitational source remains one summed dark-sector source.
 
 ### One-sector terminology and collision bookkeeping
 
