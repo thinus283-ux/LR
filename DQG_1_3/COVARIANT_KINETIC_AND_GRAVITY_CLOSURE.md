@@ -68,7 +68,7 @@ f_k f_l(1+f_i)(1+f_j)
 \big],
 \end{aligned}
 \]
-where \(d\Pi=d^3p/[(2\pi)^3 2E]\), the distributions in the integrand are evaluated at the corresponding momenta, and \(S_{ijkl}\) includes the declared identical-particle symmetry factors for this ordered channel convention. Because the left-hand side is the invariant streaming operator \(p^\mu\partial_\mu\), the invariant collision kernel has no additional external \(1/(2E_1)\) prefactor. In a local inertial frame, the corresponding coordinate-time collision source is \(C_i^{(t)}=C_i/E_1\). The amplitude, degeneracy, pair-order and identical-state conventions must be the same in the source archive, collision integral and transport moments. In the dilute Maxwell–Boltzmann limit the Bose factors reduce to unity.
+where \(d\Pi=d^3p/[(2\pi)^3 2E]\), the distributions in the integrand are evaluated at the corresponding momenta, and \(S_{kl}\) is the final-state identical-particle symmetry factor for this ordered channel convention. Because the left-hand side is the invariant streaming operator \(p^\mu\partial_\mu\), the invariant collision kernel has no additional external \(1/(2E_1)\) prefactor. In a local inertial frame, the corresponding coordinate-time collision source is \(C_i^{(t)}=C_i/E_1\). The amplitude, degeneracy, pair-order and identical-state conventions must be the same in the source archive, collision integral and transport moments. In the dilute Maxwell–Boltzmann limit the Bose factors reduce to unity.
 
 The \(3\leftrightarrow2\) term is formed from its five on-shell legs, the four-momentum delta function and the A44 channel amplitude. Its reaction-space stoichiometric matrix controls the number evolution. The common A44 coefficient is
 \[
@@ -87,11 +87,12 @@ The collision operator obeys detailed balance in equilibrium. Its exact four-mom
 \sum_i g_i\int dP_i\,p^\nu
 \left(C_i^{2\leftrightarrow2}+C_i^{3\leftrightarrow2}\right)=0.
 \]
-This identity is the kinetic statement of local energy-momentum conservation for internal dark-sector reactions. The six number moments here label the six internal A31 configurations; they are kinetic bookkeeping variables within one sector, not six independent sectors. Elastic collisions also conserve the number in each configuration channel:
+This identity is the kinetic statement of local energy-momentum conservation for internal dark-sector reactions. The six number moments label the six internal A31 configurations; they are kinetic bookkeeping variables within one sector, not six independent sectors. For the configuration-number-preserving elastic block used in the Test 6 \(N=6/N=10\) structural preflight, each configuration number is separately conserved. More generally, if coupled-channel transitions \((i,j)\leftrightarrow(k,l)\) are active, only the linear number charges orthogonal to every active reaction vector remain conserved. If \(\nu_{ir}=N_{ir}^{\rm out}-N_{ir}^{\rm in}\), the exact condition is
 \[
-g_i\int dP_i\,C_i^{2\leftrightarrow2}=0
-\quad (i=1,\ldots,6).
+\nu^T c=0,
+\qquad Q_c=\sum_i c_iN_i.
 \]
+The full operator's number-invariant space must therefore be computed from the transition set actually included; the ten-dimensional count is not assigned automatically to every coupled-channel extension. The general null-space result is derived in [Mathematical Closure and Cross-Scale Derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md).
 The seven registered \(3\leftrightarrow2\) branches change the configuration populations according to the A44 stoichiometric matrix; they do not conserve each configuration number separately. The A44 product-pair list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\), so indices 3 and 4 are not directly present in this number-changing subset. Their population redistribution is not established by A44 alone and remains part of the full 21-pair two-body/multiparticle collision programme. The total four-momentum identity remains valid in both eras.
 
 After chemical freeze-out, linearise the elastic collision operator around the state-resolved background:
@@ -104,7 +105,7 @@ With the detailed-balance weight in the phase-space inner product, the linearise
 \[
 \langle\chi,\mathsf L\chi\rangle\geq0.
 \]
-The coefficient-space collision generator is consequently negative semidefinite. Its null space contains six configuration-number modes, one common energy mode and three common momentum modes: ten collision invariants for a fully connected elastic mixture of the six internal configurations of the one sector. These are kinetic invariants of the state-resolved collision operator, not six independent dark-matter sectors. This is the invariant structure tested by the \(N=6\) and \(N=10\) moment representations. If number-changing reactions are active, the six configuration-number directions are replaced by the conserved reaction charges of the A44 chemical network; the ten-dimensional elastic null-space count is used only for the post-chemistry elastic operator.
+The coefficient-space collision generator is consequently negative semidefinite. For the configuration-number-preserving elastic block its null space contains six configuration-number modes, one common energy mode and three common momentum modes: the ten invariant directions tested by the \(N=6\) and \(N=10\) moment representations. These are kinetic invariants of that operator, not six independent dark-matter sectors. When off-diagonal elastic conversion or number-changing reactions are included, the configuration-number part of the null space is replaced by the conserved charges of the complete active reaction matrix. The full mode count is then obtained from that matrix, together with the common energy and momentum invariants.
 
 This distinction makes the background chemistry and perturbative elastic relaxation consistent without forcing them into one approximate rate law.
 
