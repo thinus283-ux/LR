@@ -21,6 +21,10 @@ The graphic is the quick visual guide to the unified-sector interpretation: one 
 
 The one canonical total dark-sector abundance is \(\Omega_Dh^2=0.1149967320\). The common A44 coefficient is \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\). The accepted inference record, original R3 arrays and R27 source records remain preserved.
 
+## Test 9 — R26 candidate recovery and 21-pair transport
+
+The Test 9 Colab run completed deterministic reconstruction of both R26 candidate grids, matched both \(M^2\) hashes, loaded both rebuilt copies through the maintained A31 reader, and generated the \(21\times2\times128\) candidate transport table. The order-64/order-96 quadrature differences were 0.84353% for \(\sigma_T\) and 0.85834% for the \(P_2\)-weighted \(\sigma_V\). The run record and exact source identities are linked in the [Test 9 evidence report](../A31_MCMC/source_archive/DQG13_A31_TEST9_RESULT_2026-12-23.md). These are candidate-level transport outputs; the physical NBS and amplitude provenance gate remains separately recorded.
+
 ## Einstein–Boltzmann solver and physical production status
 
 **The Einstein–Boltzmann solver implementation is COMPLETE.** The maintained solver includes the configuration-resolved 21-pair collision/linear-response module, the Jordan-frame metric-source interface, mode-time integration and CLASS bridge; the embedded physical-kinetics regression suite records **17/17 passed**. The configured GR/CLASS and archived matrix-propagation controls retain their recorded PASS scopes. The separate Test 7 physical execution ledger records the full-history physical production inputs, collision evolution and interacting-observable outputs under their own run status. This distinction describes the scope of a physical run; it does not mean the solver software is incomplete or invalid. See the [Test 7 physical execution ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md) and the [solver implementation record](EINSTEIN_BOLTZMANN_SOLVER_IMPLEMENTATION_AND_EXECUTION_BOUNDARY_2026-12-22.md).
