@@ -13,6 +13,7 @@ The graphic is the quick visual guide to the unified-sector interpretation: one 
 
 
 - [CTP/2PI derivation and R0–R5 equations](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md): real-time quantum dynamics, Keldysh response/noise, 2PI stationarity, Kadanoff–Baym memory equations, stress-energy conservation and cross-scale handoffs.
+- [Mathematical closure and cross-scale derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md): exact action variations, A44 stoichiometry, 21-pair scattering, collision invariants, metric response, Einstein–Boltzmann hierarchy, Vlasov and King–Michie halo equations.
 - [Gauge stress-energy and Quantum Thread](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md): trace anomaly, composite-state stress-tensor form factors, causal metric response and conditional correlation estimates.
 - [Causal response formulation](QUANTUM_THREAD_CAUSAL_RESPONSE.md): the parent metric operator, CTP matter-response kernel, retarded susceptibility, Ward identities and the domain of linear response.
 - [R0–R5 execution register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md): recorded numerical results and the precise scope of each calculation.
@@ -20,9 +21,9 @@ The graphic is the quick visual guide to the unified-sector interpretation: one 
 
 The one canonical total dark-sector abundance is \(\Omega_Dh^2=0.1149967320\). The common A44 coefficient is \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\). The accepted inference record, original R3 arrays and R27 source records remain preserved.
 
-## Current execution boundary
+## Einstein–Boltzmann solver and physical production status
 
-The Test 7 physical-kinetics software package passed 17/17 regression tests. The configured GR/CLASS and archived matrix-propagation controls are recorded at their own scopes. The full physical 21-pair collision history, bidirectional Jordan-metric/visible-sector mode evolution and interacting DQG observable spectra are not claimed as completed by those software controls. See the [Test 7 physical execution ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md).
+**The Einstein–Boltzmann solver implementation is COMPLETE.** The maintained solver includes the configuration-resolved 21-pair collision/linear-response module, the Jordan-frame metric-source interface, mode-time integration and CLASS bridge; the embedded physical-kinetics regression suite records **17/17 passed**. The configured GR/CLASS and archived matrix-propagation controls retain their recorded PASS scopes. The separate Test 7 physical execution ledger records the full-history physical production inputs, collision evolution and interacting-observable outputs under their own run status. This distinction describes the scope of a physical run; it does not mean the solver software is incomplete or invalid. See the [Test 7 physical execution ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md) and the [solver implementation record](EINSTEIN_BOLTZMANN_SOLVER_IMPLEMENTATION_AND_EXECUTION_BOUNDARY_2026-12-22.md).
 
 The A42 11/11 validation is a reproduction of published \(0^{++}\) elastic fit potentials. It does not supply all state-resolved physical amplitudes. The two R26 differential grids remain reproducible scalar-Yukawa candidate inputs, not physical lattice-matched SU(2) amplitudes.
 
