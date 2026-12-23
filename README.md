@@ -30,6 +30,7 @@ The visual distinguishes three levels: one confined sector with six internal con
 \rightarrow SU(2)_D\text{ confinement}
 \rightarrow \text{one dark-matter sector and its mass spectrum}
 \rightarrow \text{reversible A44 }3\leftrightarrow2\text{ population transfer}
+\rightarrow \text{full 21-pair coupled collision network}
 \rightarrow \text{state-resolved phase-space channels}
 \rightarrow \text{one summed dark-sector source}
 \rightarrow \text{metric and visible-sector evolution}
