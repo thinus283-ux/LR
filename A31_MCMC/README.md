@@ -1,6 +1,6 @@
-# DQG 1.3.1 — A31 Six-State Cosmology and Solver Guide
+# DQG 1.3.1 — A31 Unified Dark-Sector Cosmology and Solver Guide
 
-The A31 solver is the six-state cosmological component of one DQG 1.3.1 theory. Its six configurations belong to one pure \(SU(2)_D\) gauge sector and contribute to one summed dark-sector stress-energy source. Their canonical order, degeneracies and common-scale masses are specified by [the A31 registry and mass ledger](source_archive/R26_COMMON_SCALE_A31_LEDGER.json).
+The A31 solver evolves one confined \(SU(2)_D\) dark-matter sector. Its registered mass eigenstates are represented by separate phase-space and reaction channels because their masses, degeneracies and thresholds differ; they are not six independent dark-matter sectors. The lightest registered \(G_{0^{++}}\) state is the stable relic candidate. The heavier channels participate in the reversible A44 population network and can feed back toward the lightest state through its inverse reactions. Their contributions are combined into one total dark-sector stress-energy and one canonical abundance. The canonical order, degeneracies and common-scale masses are specified by [the A31 registry and mass ledger](source_archive/R26_COMMON_SCALE_A31_LEDGER.json).
 
 The governing action and physical sequence are described in the [unified DQG theory](../DQG_1_3/META_THEORY.md). This guide records the numerical implementation and its inputs.
 
@@ -12,19 +12,19 @@ The one canonical abundance is
 \boxed{\Omega_Dh^2=0.1149967320}.
 \]
 
-The seven reversible A44 \(3\leftrightarrow2\) channels use
+The seven reversible A44 \(3\leftrightarrow2\) channels operate within the one dark-matter sector. In the implemented stoichiometry they connect three lightest-state quanta with registered two-channel final states; the inverse reactions move population from those heavier channels back toward the lightest state. The common rate is
 
 \[
 K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}.
 \]
 
-The branching fractions retain their canonical values and sum to 0.9999999999999999. The six-species number/temperature moment solution gives relative abundance-consistency residual
+The branching fractions retain their canonical values and sum to 0.9999999999999999. The coupled spectrum-population number/temperature moment solution gives relative abundance-consistency residual
 
 \[
 \epsilon_\Omega=-9.7528456375\times10^{-8}.
 \]
 
-The A31 Cobaya/CAMB bridge evaluates the six-species moment equations at the common \(K_{32}\), checks the result against the A44 numerical record and exposes **K32_A44** and **A44_relative_abundance_residual** as derived outputs. CAMB receives the fixed canonical abundance; it is not sampled as a free MCMC parameter.
+The A31 Cobaya/CAMB bridge evaluates the spectrum-population moment equations at the common \(K_{32}\), checks the result against the A44 numerical record and exposes **K32_A44** and **A44_relative_abundance_residual** as derived outputs. CAMB receives the fixed canonical abundance; it is not sampled as a free MCMC parameter.
 
 **Controlling files**
 - Model input: **config/dqg13_a31_current_abundance.yaml**
@@ -40,7 +40,7 @@ The accepted six-state Cobaya/CAMB record remains preserved with \(R-1=0.019160\
 | Module | Responsibility |
 |---|---|
 | src/dqg_six_species.py | Six-state Cobaya/CAMB theory component and A44 linkage |
-| src/dqg_a44_abundance_rate_solution.py | Common A44 rate and six-species moment solution |
+| src/dqg_a44_abundance_rate_solution.py | Common A44 rate and spectrum-population moment solution |
 | src/dqg_a31_sources.py | R3 occupation source, canonical registry and R27 transport readers |
 | src/dqg_physical_transport.py | Transport moments derived from supplied differential-amplitude inputs |
 | src/dqg_collision_kernel.py | 21-pair, two-variant transport-rate and kinetic-boundary calculations |
