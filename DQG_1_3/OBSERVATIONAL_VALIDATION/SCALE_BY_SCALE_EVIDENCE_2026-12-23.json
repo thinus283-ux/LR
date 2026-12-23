@@ -1,0 +1,147 @@
+{
+  "schema": "dqg13_scale_by_scale_evidence_v1",
+  "record_date": "2026-12-23",
+  "theory": "Dark Quantum Gravity 1.3.1",
+  "theory_input_budget": {
+    "core_global_inputs": 4,
+    "inputs": {
+      "M_chi_GeV": 30000000000000,
+      "zeta": -245.330646335,
+      "gD_at_Mchi": 0.5524739133,
+      "LambdaD_GeV": 0.08619675593196852
+    },
+    "derived_or_nonperturbative_outputs_not_independent_inputs": {
+      "m0_over_LambdaD": 6.35,
+      "K32_GeV_minus5": 2266.914804704392,
+      "sigma_event_over_m0_cm2_g": 0.4406590133,
+      "Omega_D_h2": 0.114996732,
+      "spectrum_configurations": 6
+    }
+  },
+  "abundance": {
+    "canonical_source_fed_Omega_D_h2": 0.114996732,
+    "r3_v2_direct_native_q_grid_Omega_D_h2": 0.11499671216795486,
+    "r3_v2_direct_doubled_q_grid_Omega_D_h2": 0.11499671216795497,
+    "relative_native_vs_doubled_grid_difference": 9.654389275092091e-16,
+    "relative_native_vs_canonical_difference": 1.7245746726955907e-7,
+    "A44_relative_abundance_residual": -9.752845637517273e-8,
+    "occupation_array_rescaling_applied": false,
+    "accepted_mcmc_modified": false
+  },
+  "cmb_reference": {
+    "source": "DQG 1.3 Revision 27 CMB reference metrics",
+    "camb_version": "2.0.5",
+    "class_version": "3.4.3.0",
+    "multipoles": 2501,
+    "first_TT_acoustic_peak_ell": 220,
+    "rms_relative_difference_pct": {
+      "TT": 0.03372,
+      "EE": 0.03921,
+      "TE_normalized": 0.01713,
+      "C_phi_phi": 0.03638
+    },
+    "maximum_difference_each_listed_spectrum_pct": 0.109,
+    "sigma8": 0.800546,
+    "S8": 0.802656,
+    "matter_transfer_samples": 240,
+    "interpretation": "cold-reference CAMB/CLASS cross-solver parity; not the full physical 21-pair interacting DQG observable run"
+  },
+  "accepted_inference": {
+    "execution_date": "2026-12-09",
+    "R_minus_1": 0.01916,
+    "accepted_samples": 4012,
+    "recorded_steps": 9333,
+    "acceptance_fraction": 0.288,
+    "likelihood_blocks": [
+      "Planck 2018 low-ell TT/EE",
+      "Planck 2018 high-ell Plik TTTEEE lite",
+      "Planck 2018 lensing",
+      "DESI DR2 BAO",
+      "Pantheon+"
+    ],
+    "per_likelihood_chi2_serialized_in_this_record": false,
+    "chain_modified": false
+  },
+  "bbn": {
+    "repository_primat_outputs": {
+      "D_over_H": 0.000024655,
+      "Yp": 0.246933,
+      "Neff": 3.0439773
+    },
+    "pdg_2025_observational_reference": {
+      "D_over_H": 0.00002508,
+      "D_over_H_sigma": 2.9e-7,
+      "Yp": 0.245,
+      "Yp_sigma": 0.003
+    },
+    "observational_only_pulls": {
+      "D_over_H_sigma": -1.465517241379311,
+      "Yp_sigma": 0.6443333333333393
+    },
+    "relative_offsets_pct": {
+      "D_over_H": -1.694577352472093,
+      "Yp": 0.788979591836747
+    },
+    "note": "one-dimensional observational pulls only; full BBN likelihood requires nuclear-rate and joint abundance covariance"
+  },
+  "bao": {
+    "likelihood_configured": true,
+    "dataset": "DESI DR2 BAO",
+    "covariance_file_configured": true,
+    "pantheon_plus_configured": true,
+    "separated_chi2_reported_in_saved_summary": false
+  },
+  "physical_einstein_boltzmann": {
+    "solver_software_core": "COMPLETE",
+    "embedded_regression_tests": "17/17 passed",
+    "full_physical_21_pair_source_amplitude_fed_history": "not recorded as executed",
+    "full_interacting_TT_TE_EE_lensing_Pk": "not recorded as executed",
+    "gr_reference_control": "PASS at control scope"
+  },
+  "sparc_175": {
+    "galaxies": 175,
+    "radii": 3391,
+    "current_DQG_data_chi2": 8983.748747672114,
+    "nominal_reduced_data_statistic": 3.5706473559905065,
+    "pooled_RMS_km_s": 10.276688071462267,
+    "pooled_MAE_km_s": 4.8302565244120546,
+    "median_galaxy_RMS_km_s": 3.359967313792024,
+    "mean_galaxy_RMS_km_s": 5.09898385490587,
+    "physical_checks_passed": 175,
+    "optimizer_successful_terminations": 169,
+    "optimizer_feasible_iteration_limited": 6,
+    "recorded_NFW_comparator": {
+      "data_chi2": 10823.7,
+      "median_galaxy_RMS_km_s": 4.573,
+      "mean_galaxy_RMS_km_s": 5.98,
+      "pooled_RMS_km_s": 9.53,
+      "provenance": "Revision 27 matched-nuisance comparator; not freshly refit on 2026-12-20"
+    },
+    "recorded_simple_MOND_comparator": {
+      "data_chi2": 14960.56,
+      "median_galaxy_RMS_km_s": 6.291,
+      "mean_galaxy_RMS_km_s": 7.902,
+      "pooled_RMS_km_s": 11.355,
+      "provenance": "Revision 27 matched-nuisance comparator; not freshly refit on 2026-12-20"
+    },
+    "matched_fit_effective_coordinates_per_galaxy": 5,
+    "matched_fit_nuisance_and_equilibrium": "two equilibrium-state coordinates after one saddle equality plus three observational nuisance coordinates",
+    "DQG_per_galaxy_microphysical_dark_sector_inputs": 0,
+    "NFW_per_galaxy_halo_coordinates": 2
+  },
+  "scope_rules": [
+    "Do not interpret CAMB/CLASS parity as a residual against Planck observations.",
+    "Do not interpret the GR CLASS reference as an interacting DQG spectrum.",
+    "Do not claim the full physical 21-pair collisional Einstein-Boltzmann history or its TT/TE/EE, lensing and P(k) outputs until the source-validated production record exists.",
+    "Do not interpret five per-galaxy SPARC fit coordinates as five new global DQG theory inputs.",
+    "Do not count the source-derived Omega_D h2, the A44 K32 solution, the confinement ratio or the six-state spectrum as additional independently varied DQG core inputs.",
+    "Preserve the accepted MCMC chain, original R3 arrays, R27 records and all SPARC results."
+  ],
+  "references": {
+    "planck_2018_base_LCDM": "https://arxiv.org/abs/1807.06209",
+    "desi_dr2_bao": "https://doi.org/10.1103/tr6y-kpc6",
+    "pdg_2025_bbn": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf",
+    "sparc_database": "https://astroweb.cwru.edu/SPARC/",
+    "sparc_master_paper": "https://doi.org/10.3847/0004-6256/152/6/157"
+  }
+}
