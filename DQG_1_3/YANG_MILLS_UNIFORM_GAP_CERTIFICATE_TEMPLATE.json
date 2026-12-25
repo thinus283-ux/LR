@@ -1,0 +1,59 @@
+{
+  "schema": "dqg.yang_mills.uniform_gap_certificate.v1",
+  "title": "DQG Quantum Thread — Conditional Yang-Mills spectral-gap certificate",
+  "status": "TEMPLATE_ONLY",
+  "route": "path",
+  "uniformity": {
+    "wilson_sequence_id": "",
+    "uniform_over_all_volumes": false,
+    "uniform_over_all_coarse_configurations": false,
+    "uniform_over_boundary_geometry": false
+  },
+  "base_influence": {
+    "theta_zeta": null,
+    "max_local_influence": null,
+    "range_neighbour_count": null,
+    "finite_range_R_zeta": null,
+    "uniform_bound_record_sha256": ""
+  },
+  "path_estimate": {
+    "beta_W": null,
+    "k": null,
+    "s_star": null,
+    "q_star": null,
+    "posterior_range_R": null,
+    "path_radius_r_star": null,
+    "power_p": 6,
+    "h_b_minus_2": null,
+    "score_covariance_record_sha256": ""
+  },
+  "fibre_force": {
+    "sum_J_all_off_diagonal": null,
+    "sum_J_separated_links": null,
+    "uniform_force_record_sha256": ""
+  },
+  "h2_multiscale": {
+    "C_F": null,
+    "rho_X": null,
+    "R_D": null,
+    "n_prime": null,
+    "epsilon_sum_bound_S": null,
+    "A_star": null,
+    "omega_0": null,
+    "uniform_h2_record_sha256": ""
+  },
+  "continuum_matching": {
+    "matched_wilson_sequence_id": "",
+    "physical_block_length_ell_GeV_inverse": null,
+    "cube_alpha": null,
+    "uniform_cube_condition": false,
+    "uniform_block_condition": false,
+    "os_continuum_component_nontrivial": false,
+    "centered_positive_time_correlators": false,
+    "weak_spectral_measure_convergence": false,
+    "dense_gauge_invariant_operator_family": false,
+    "common_sequence_adapter_sha256": "",
+    "os_component_record_sha256": "",
+    "spectral_measure_convergence_record_sha256": ""
+  }
+}
