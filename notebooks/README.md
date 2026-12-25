@@ -5,7 +5,7 @@ All notebooks in this directory are DQG 1.3 research records. They cover the A31
 | Notebook | Purpose | Role |
 |---|---|---|
 | DQG13_A31_Test_1_Bridge_Preflight_Result.ipynb | Supplied bridge-preflight code and recorded output. | Preserved validation record |
-| ../A31_MCMC/colab/DQG13_A31_Test_3_R3_GitHub_Source_Integrity.ipynb | R3 source programs, A31 channel registry, common-scale ledger and fixed abundance. | Test 3 |
+| ../A31_MCMC/colab/DQG13_A31_Test_3_R3_GitHub_Source_Integrity.ipynb | R3 source programs, A31 internal-configuration registry, common-scale ledger and source-derived canonical abundance. | Test 3 |
 | ../A31_MCMC/colab/DQG13_A31_Test_4_R27_Transport_Integrity.ipynb | R27 21-pair, two-variant transport inputs, 420 rows and matrix metadata. | Test 4 |
 | ../A31_MCMC/colab/DQG13_A31_Test_5_EB_Background_Source_Preflight.ipynb | R3 v2 moments and aggregate A31 channel background source. | Test 5 |
 | ../A31_MCMC/colab/DQG13_A31_Test_6_EB_Perturbation_Operator_Preflight.ipynb | Common-scale conservation and structural collision/streaming checks. | Test 6; 23 passed |
