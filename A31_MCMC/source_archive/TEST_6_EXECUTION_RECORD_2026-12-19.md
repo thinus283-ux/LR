@@ -79,4 +79,4 @@ The generated NPZ/JSON output files were not attached to the repository update r
 
 Test 6 closes the scale-consistent background and linear kinetic-operator preflight. It does **not** implement the metric-gravity perturbation source, execute physical mode-time evolution, or run a full Einstein–Boltzmann hierarchy. The production source manifest therefore correctly remains `production_integration_complete: false`.
 
-No R3 or R27 source arrays, fixed abundance settings or accepted MCMC chains were modified. No new MCMC run was started.
+No R3 or R27 source arrays, source-derived abundance value or accepted MCMC chains were modified. No new MCMC run was started.
