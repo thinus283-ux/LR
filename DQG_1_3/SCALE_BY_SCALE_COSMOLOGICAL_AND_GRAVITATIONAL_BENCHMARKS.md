@@ -17,7 +17,7 @@ The DQG comparison is anchored to the same four global gravitational/dark-sector
 | Hidden gauge coupling \(g_D(M_\chi)\) | \(0.5524739133\) |
 | Common confinement scale \(\Lambda_D\) | \(0.08619675593196852\,\mathrm{GeV}\) |
 
-The common-scale ratio \(m_0/\Lambda_D=6.35\), the six A31 mass/quantum-number configurations, the seven-channel \(K_{32}\), the elastic cross-section and the relic abundance are not additional independently varied fundamental inputs. They are spectrum, interaction or evolution results of the same theory.
+The common-scale ratio \(m_0/\Lambda_D=6.35\), the registered A31 glueball spectrum, the seven-channel \(K_{32}\), the elastic cross-section and the relic abundance are not additional independently varied fundamental inputs. They are spectrum, interaction or evolution results of the same theory.
 
 ### 1.1 Theory-input comparison with the standard cosmological baseline
 
@@ -226,7 +226,7 @@ The preserved cold-reference CMB record contains 2,501 multipoles (\(\ell=0,\ldo
 
 The preserved reference uses CAMB 2.0.5 and CLASS 3.4.3.0. These residuals establish close numerical agreement between two implementations on the recorded cold-reference input. They are not the residuals against Planck data and are not presented as the full interacting DQG spectrum.
 
-The accepted six-state Cobaya/CAMB inference record remains intact with \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. Its likelihood configuration includes Planck low-\(\ell\) TT/EE, high-\(\ell\) TTTEEE and Planck lensing. The source-validated full-history physical 21-pair collisional hierarchy and its complete TT/TE/EE output sequence remain a distinct Test 7 production gate.
+The accepted A31 Cobaya/CAMB inference record remains intact with \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. Its likelihood configuration includes Planck low-\(\ell\) TT/EE, high-\(\ell\) TTTEEE and Planck lensing. The source-validated full-history physical 21-pair collisional hierarchy and its complete TT/TE/EE output sequence remain a distinct Test 7 production gate.
 
 **Reference:** [Planck 2018 Results VI — Cosmological Parameters](https://arxiv.org/abs/1807.06209) defines the standard six-parameter spatially flat \(\Lambda\)CDM baseline and reports the combined temperature, polarisation and lensing constraints.
 
@@ -256,7 +256,7 @@ The DESI DR2 publication reports BAO measurements from more than 14 million gala
 
 ## 7. Linear growth and the matter power spectrum
 
-The total matter transfer function is built from baryons, standard neutrinos and the summed six-configuration DQG stress-energy. With the primordial curvature spectrum \(\mathcal P_{\mathcal R}\),
+The total matter transfer function is built from baryons, standard neutrinos and the summed DQG sector stress-energy. With the primordial curvature spectrum \(\mathcal P_{\mathcal R}\),
 
 \[
 P_m(k,z)
@@ -290,7 +290,7 @@ The preserved cold-reference record contains 240 matter-transfer samples, with
 \sigma_8=0.800546,\qquad S_8=0.802656.
 \]
 
-These values are retained as the recorded reference branch. The 240-point table and summary do not constitute the complete source-fed six-state collisional \(P_m(k,z)\) run. A scale-resolved comparison with galaxy clustering, redshift-space distortions and weak-lensing surveys uses the source-selected transfer function and its covariance, not just a single \(\sigma_8\) value.
+These values are retained as the recorded reference branch. The 240-point table and summary do not constitute the complete source-fed channel-resolved collisional \(P_m(k,z)\) run. A scale-resolved comparison with galaxy clustering, redshift-space distortions and weak-lensing surveys uses the source-selected transfer function and its covariance, not just a single \(\sigma_8\) value.
 
 ## 8. Gravitational lensing
 
