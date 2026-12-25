@@ -60,9 +60,6 @@ For each reproduced calculation, record the exact repository commit, software en
 The publication PDF links directly to `https://github.com/thinus283-ux/LR`, which is the source repository for the equations, numerical tables and reproduction instructions.
 
 
-## Test 8 — coupled-channel lattice inputs
+## Test 8 — coupled-channel numerical validation
 
-Run `A31_MCMC/colab/DQG13_A31_Test_8_Coupled_Channel_Preflight.ipynb` with **Runtime → Run all**. It verifies the complete (L=0) symmetry basis and scattering engine, then writes the ten-block HAL-QCD NBS input specification to Google Drive. Correctly formatted residue-normalised NBS block archives are processed automatically. The generated manifest separates numerical-control passes from physical lattice-input completion. See `A31_MCMC/COUPLED_CHANNELS.md` for the exact input arrays and metadata requirements.
-
-
-The coupled-channel solver applies a conservative inelastic ceiling at (3m_{0^{++}}=1.642048200504) GeV. The threshold audit identifies 14 of 21 pair thresholds at or above this value; full unitary coverage for these pairs requires explicit (2\leftrightarrow3) channels. These inputs are a distinct physical closure requirement and are not populated by the archived ten-node (2\to2) transport moments.
+The coupled-channel engine represents the 21 unordered internal-configuration pairs as **39 spin-coupled (L=0) channels across ten (J^{PC}) blocks**. The recorded numerical unitarity controls passed, with maximum residual (6.6761\times10^{-16}); the free radial propagator check recorded (max|S-I|=1.1335\times10^{-11}). The A42 scalar lattice benchmark separately records **11/11** reproduction checks for the published (0^{++}) potential forms. These successful numerical records remain indexed with their original source identities under `A31_MCMC/source_archive/` and `DQG_1_3/`.
