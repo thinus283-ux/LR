@@ -321,10 +321,13 @@ The physical dark-sector density is the sum of the six configuration moments,
 }
 \tag{7.2}
 \]
-The same total density, together with the visible matter density, sources the common Newtonian potential in the subhorizon weak-field limit. At the kinetic-to-Vlasov matching surface, continuity of the full distribution,
+The same total density, together with the visible matter density, sources the common Newtonian potential in the subhorizon weak-field limit. At the kinetic-to-Vlasov matching surface, the physical momentum in the Boltzmann distribution is mapped to the comoving canonical momentum of the Vlasov distribution; continuity is imposed with the Jacobian d³q = a_kd³ d³p:
 \[
-f_i^{\rm Boltzmann}(a_{\rm kd},\mathbf x,\mathbf p)
-=f_i^{\rm Vlasov}(a_{\rm kd},\mathbf x,\mathbf p),
+f_i^{\rm Vlasov}(a_{\rm kd},\mathbf x,\mathbf q_i)
+=f_i^{\rm Boltzmann}
+\left(a_{\rm kd},\mathbf x,\mathbf p_i=\frac{\mathbf q_i}{a_{\rm kd}}\right),
+\qquad
+\mathbf q_i=a_{\rm kd}\mathbf p_i,
 \tag{7.3}
 \]
 implies continuity of every finite momentum moment for which the integrals converge. In particular, density, momentum density, pressure and anisotropic stress match without adding a new matter component or force. Subsequent shell crossing and phase mixing are the collisionless evolution of that same phase-space density in the common gravitational potential.
