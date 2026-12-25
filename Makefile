@@ -10,7 +10,7 @@ install-check-deps:
 
 verify:
 	$(PYTHON) tests/test_repository_integrity.py
-	$(PYTHON) -m compileall -q A31_MCMC
+	$(PYTHON) -m compileall -q A31_MCMC scripts tests
 	PYTHONPATH=A31_MCMC/src $(PYTHON) tests/test_dqg_einstein_boltzmann.py
 	PYTHONPATH=A31_MCMC/src $(PYTHON) -m pytest -q $(TEST_MODULES)
 	$(PYTHON) scripts/dqg_release.py verify
