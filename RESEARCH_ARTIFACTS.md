@@ -54,3 +54,10 @@ The supplied `collision_matrices688.npz` is identified as an Apex 6.89 post-chem
 | Completed numerical evidence | `DQG_1_3/COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md` | Detailed pass inventory, numerical results, preserved source identities and validation records |
 
 The integrated guide supplements the technical chapters and original execution records. It does not replace the source files or alter any archived numerical result.
+
+
+## 25 December 2026 — integrated quantum-gravity chapter
+
+| Artifact | Repository location | Role |
+|---|---|---|
+| GR–quantum unification and asymptotic-safety closure | DQG_1_3/GR_QUANTUM_UNIFICATION_AND_ASYMPTOTIC_SAFETY_CLOSURE_2026-12-25.md | First-principles Einstein-source, FRG, fixed-point, scalaron–Higgs geometry, stress-vertex, optical-theorem and GR-limit derivations |
