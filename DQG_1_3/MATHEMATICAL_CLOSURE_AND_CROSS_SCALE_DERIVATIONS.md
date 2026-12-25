@@ -1,5 +1,8 @@
 # DQG 1.3.1 — Mathematical Closure and Cross-Scale Derivations
 
+> **Current physical release — 25 December 2026:** The current source-fed Einstein–Boltzmann/Test 7 calculation, full interacting TT/TE/ET/EE, lensing and matter-transfer outputs, and nine-case PRIMAT BBN result are **COMPLETE AND CLOSED** in the [current release declaration](CURRENT_RELEASE_CLOSURE_2026-12-25.md). Dated derivation and execution-scope notes remain as chronological mathematical provenance; the current closure declaration controls the release status. The derivations in this chapter remain attached to the same parent action and physical model.
+
+
 **Status:** canonical mathematical companion to [META_THEORY.md](META_THEORY.md)  
 **Theory identity:** one four-dimensional Jordan-frame action and one continuous physical model  
 **Canonical abundance:** \(\Omega_D h^2=0.1149967320\)  
