@@ -17,10 +17,21 @@ The name **Quantum Thread** denotes the causal retarded response of the existing
 
 ## 1. Physical structure at a glance
 
+### The jawbreaker picture: one sector, one spectrum, one stable relic
 
-![Unified confined-sector spectrum, reversible heavy-to-light A44 population transfer, and the single late-time ground-state relic](../assets/unified-dark-sector-cascade.svg)
+The jawbreaker analogy is the public-facing picture of the DQG confined dark sector. It represents one common SU(2)_D bound-state structure with a layered excitation spectrum. Higher-energy excitation levels are relevant during the hot early universe; the lightest scalar ground state, \\(G_{0^{++}}\\), supplies the single stable late-time dark-matter relic identity.
 
-**Reading the diagram.** The A31 registry supplies the mass, spin and threshold information required to construct the collision basis. The 21 pair labels enumerate the unordered incoming reaction channels, including self-pair and mixed-pair processes; they are interaction bookkeeping, not a count of dark-matter relic particles. The common gauge interaction and confinement scale determine the spectrum. A44 retains its seven documented reversible \(3G_0\leftrightarrow G_i+G_j\) branches; the full R27 elastic/inelastic collision programme retains the complete incoming-pair basis. The ball-mill graphic is a visual analogy for repeated interactions and population/energy redistribution, not a literal microscopic fragmentation mechanism. The only late-time dark-matter relic particle is \(G_{0^{++}}\), and its gravitational source is included once.
+The analogy is about the spectrum of one confined sector, not literal geometric shells inside an individual particle. In the numerical theory, the six A31 registry entries remain separate mass/quantum-number channels because their masses, degeneracies, thresholds and phase-space occupations enter the collision integrals differently. Those channel definitions, their ordering and all associated arrays remain unchanged. They are the channel basis for one confined sector.
+
+The cascade is collective and collision-mediated. Reversible A44 number-changing reactions and the full 21-pair elastic/inelastic collision programme redistribute energy and population among the registered channels as the universe expands and cools. It is not a one-body process in which one particle physically sheds layers. The resulting late-time relic identity is the single \\(G_{0^{++}}\\) state, with the total dark-sector stress-energy formed once from the channel contributions.
+
+The original primordial origin sequence remains central: Big-Bang primordial tensor modes and their universal quantum-field response, the Jordan-frame scalaron and hidden trace-anomaly source, the finite-band R0 entropy seed, SU(2)_D running and confinement, then the collision-mediated spectrum evolution. The jawbreaker picture clarifies the confined-sector stage; it does not replace or remove the Big-Bang gravitational-wave origin, scalaron dynamics, CTP/2PI derivations, or any numerical result.
+
+
+
+![Jawbreaker-style layered excitation spectrum of one confined SU(2)D dark sector, collision-mediated population cascade and one stable G0++ relic](../assets/unified-dark-sector-cascade.svg)
+
+**Reading the jawbreaker diagram.** The concentric bands represent one common confined-sector excitation spectrum. The A31 registry retains six mass/quantum-number channels because their masses, degeneracies, thresholds and occupations enter the kinetic equations separately; this is a channel basis for one SU(2)_D sector, not six separately assumed stable relics. The 21 pair labels enumerate unordered incoming collision combinations (six self-pairs and fifteen mixed pairs). A44 retains its seven documented reversible \\(3G_0\\leftrightarrow G_i+G_j\\) branches, and the R27 programme carries the full 21-pair elastic/inelastic collision basis. The cascade is collective population and energy redistribution through collisions as the universe cools; the bands are not literal particle shells. The single stable late-time relic identity is \\(G_{0^{++}}\\), and its contribution enters the one summed gravitational source.
 
 
 
