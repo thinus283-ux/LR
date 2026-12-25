@@ -3,7 +3,7 @@
   "date": "2026-12-21",
   "abundance": {
     "Omega_D_h2": 0.114996732,
-    "origin": "DQG 1.2 source-fed A44 six-species effective kinetic solution",
+    "origin": "DQG source-fed A44 six-configuration effective kinetic solution",
     "current_A44_K32_GeV_minus5": 2266.914804704392,
     "BDF_Radau_agreement": 9.9e-10,
     "R3_Omega_i_sums_used": false
