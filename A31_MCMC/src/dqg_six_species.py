@@ -1,5 +1,10 @@
 """DQG 1.3.1 six-state Cobaya theory bridge.
 
+The six entries are internal mass/quantum-number configurations of one
+confined SU(2)_D sector, not six independent dark-matter sectors or six
+separately adjustable relic substances. They are tracked as separate kinetic
+channels and combined into one total dark-sector source and one abundance.
+
 The state order, degeneracies and common-scale masses are the Revision 27
 A31 registry. This module remains the recovered aggregate moment-shape
 bridge; it does not claim to load the physical R3 occupation NPZ arrays or
