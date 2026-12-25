@@ -1,6 +1,6 @@
 # DQG 1.3.1 — interacting kinetic gravity and multistream dynamics
 
-This chapter develops the scattering, kinetic, metric-response, cosmological and halo stages of the same four-dimensional DQG theory. It uses one Jordan-frame metric, one parent action and one pure SU(2)_D dark-matter sector. The six A31 entries are internal mass/quantum-number configurations of that one confined sector, not six independent dark-matter species or six independent relic abundances. The cosmological normalization remains Omega_D h^2 = 0.1149967320 and the common A44 coefficient remains K32 = 2.266914804704392e3 GeV^-5.
+This chapter develops the scattering, kinetic, metric-response, cosmological and halo stages of the same four-dimensional DQG theory. It uses one Jordan-frame metric, one parent action and one pure SU(2)_D dark-matter sector. The single late-time dark-matter relic particle is the lightest scalar glueball, \(G_{0^{++}}\). Heavier glueball levels are retained as excited-state reaction and scattering channels in the early-universe kinetic calculation, not as additional dark-matter relic particles. The cosmological normalization remains Omega_D h^2 = 0.1149967320 and the common A44 coefficient remains K32 = 2.266914804704392e3 GeV^-5.
 
 ## 1. One parent action and one common metric
 
@@ -12,7 +12,7 @@ S=\int d^4x\sqrt{-g}\left[
 -\frac14G^a_{D\,\mu\nu}G_D^{a\,\mu\nu}
 \right].
 \]
-The scalaron is the propagating scalar degree of freedom already carried by R^2. The hidden gauge theory is one pure SU(2)_D sector; its confined spectrum supplies six state-resolved configurations.
+The scalaron is the propagating scalar degree of freedom already carried by R^2. The hidden gauge theory is one pure SU(2)_D sector; its confined spectrum supplies the glueball relic and the excited-state channels required by the collision calculation.
 
 With X=H^\dagger H,
 \[
@@ -35,9 +35,9 @@ The local zeta RX variation is included on the curvature side exactly once. The 
 \nabla_\mu(T_D^{\mu\nu}+T_{\rm SM}^{\mu\nu}+T_{\chi,H}^{\mu\nu})=0.
 \]
 
-## 2. Canonical six-state phase space
+## 2. A31 glueball spectrum and relic phase space
 
-| State | Configuration | Degeneracy | Mass (GeV) |
+| Channel | Glueball level | Degeneracy | Mass (GeV) |
 |---:|---|---:|---:|
 | 1 | G_0++ ground | 1 | 0.547349400168 |
 | 2 | G_0++ first excited | 1 | 0.886818943111 |
@@ -145,9 +145,9 @@ The monopole and dipole provide energy and momentum transfer; higher multipoles 
 
 ### 5.1 Collision-mediated route to the lightest relic
 
-The six registered masses run from \(m_0=0.547349400168\) GeV to \(m_{\max}=1.045189809746\) GeV, while \(2m_0=1.094698800336\) GeV. A single heavier configuration therefore lies below the two-ground-state decay threshold. The sector action has no dark photon or portal field that supplies a one-body radiative transition. The heavy-to-light population history is consequently carried by the collision terms: the seven registered reversible A44 branches and the symmetry-/threshold-allowed \(2\leftrightarrow2\) coupled channels, with multiparticle channels included where open.
+The registered glueball masses run from \(m_0=0.547349400168\) GeV to \(m_{\max}=1.045189809746\) GeV, while \(2m_0=1.094698800336\) GeV. The heaviest registered excited-state channel lies below the two-ground-state decay threshold. The sector action has no dark photon or portal field that supplies a one-body radiative transition. The heavy-to-light population history is consequently carried by the collision terms: the seven registered reversible A44 branches and the symmetry-/threshold-allowed \(2\leftrightarrow2\) coupled channels, with multiparticle channels included where open.
 
-The A44 branch list omits configuration indices 3 and 4. Their population transfer must not be inferred from the A44 moment solution alone. The 21-pair configuration collision basis remains required to calculate the early collisional evolution and kinetic handoff. The 21 pair labels are the interaction combinations of the six internal configurations of one dark sector, not a claim of 21 dark-matter species.
+The A44 branch list covers its seven registered number-changing channels. Population transfer through the other excited-state channels is determined by the applicable symmetry- and threshold-allowed coupled-channel interactions and any open multiparticle channels, rather than by the A44 subset alone. The complete 21-pair collision basis remains required for the early collisional evolution and kinetic handoff. These pair labels enumerate interactions, not additional dark-matter relic particles.
 
 The A44 chemical endpoint \(x=M_0/T_D=150\) is not the elastic kinetic-decoupling epoch. The saved R3 q-dependent arrays retain their source-run coefficients; they are not treated as a new full-grid execution using the current common \(K_{32}\). Consequently, neither the endpoint label nor a state-fraction estimate from a differently versioned array retires the physical 21-pair collision requirement.
 
@@ -185,7 +185,7 @@ Thus metric perturbations act on all six distributions while their perturbed str
 
 ## 7. Einstein–Boltzmann observables
 
-The background uses the same six-state source and unchanged Lambda term. The mode hierarchy supplies transfer functions for visible species, hidden populations and metric potentials. The observable spectra are
+The background uses the same channel-resolved sector source and unchanged Lambda term. The mode hierarchy supplies transfer functions for visible species, hidden populations and metric potentials. The observable spectra are
 \[
 C_\ell^{XY}=4\pi\int d\ln k\,\mathcal P_{\mathcal R}(k)
 \Delta_\ell^X(k)\Delta_\ell^Y(k),
@@ -197,7 +197,7 @@ CMB temperature and polarisation, lensing and matter power use this common sourc
 \]
 with CMB, lensing, BAO and supernova contributions retained separately.
 
-The repository carries the 2,501-point CMB and lensing reference arrays and 240-point matter-transfer reference array under OBSERVATIONAL_VALIDATION/CMB/REFERENCE_DATA. The recorded GR/CLASS reference control has H0=67.4 km/s/Mpc, Omega_m=0.3023860649, sigma8=0.8013482205, lmax=1200 and P(k) cutoff 2 Mpc^-1. The reference/control spectra and interacting six-state spectra retain their respective calculation conventions.
+The repository carries the 2,501-point CMB and lensing reference arrays and 240-point matter-transfer reference array under OBSERVATIONAL_VALIDATION/CMB/REFERENCE_DATA. The recorded GR/CLASS reference control has H0=67.4 km/s/Mpc, Omega_m=0.3023860649, sigma8=0.8013482205, lmax=1200 and P(k) cutoff 2 Mpc^-1. The reference/control spectra and interacting DQG spectra retain their respective calculation conventions.
 
 ## 8. Live baryons, Vlasov–Poisson evolution and the half-pipe cycle
 
@@ -233,7 +233,7 @@ In a static spherical potential,
 \]
 An outward bound stream climbs the potential and loses radial speed. At turnaround its radial velocity is zero; the same gravitational field accelerates the stream inward and restores radial kinetic energy. In an evolving halo dE/dt=partial Phi/partial t. Multiple orbital phases occupy the same position with different velocities, producing shell crossing, folds and phase mixing. No late-time binary collision term is introduced.
 
-The halo diagnostics are measured from the Lagrangian phase-space sheets: fold fraction, turnaround fraction and radius, outbound and returning stream speeds, species-resolved kinetic energy and momentum, phase-mixing moments, halo density and total potential. The same six states and source normalization flow from the relativistic hierarchy into this post-decoupling regime.
+The halo diagnostics are measured from the Lagrangian phase-space sheets: fold fraction, turnaround fraction and radius, outbound and returning stream speeds, channel-resolved kinetic energy and momentum, phase-mixing moments, halo density and total potential. The same source normalization flows from the relativistic hierarchy into this post-decoupling regime.
 
 ## 9. SPARC-175 observables
 
@@ -258,7 +258,7 @@ The Revision 27 scorecard remains separately recorded: chi-square 10,196.50, poo
 &\text{Jordan-frame parent action and CTP response}\\
 &\to \text{one pure }SU(2)_D\text{ sector and six A31 states}\\
 &\to \text{confinement, coupled-channel scattering and A44 chemistry}\\
-&\to f_i(q,a),\ C_i[f]\text{ and summed six-state stress-energy}\\
+&\to f_i(q,a),\ C_i[f]\text{ and summed dark-sector stress-energy}\\
 &\to \text{Jordan metric, visible-sector response and Einstein--Boltzmann modes}\\
 &\to \text{source-selected transfer functions and observable spectra}\\
 &\to \text{post-decoupling Vlasov--Poisson multistream halo evolution}\\
@@ -271,7 +271,7 @@ Every stage uses the same action, state registry, abundance, collision conventio
 
 ## 11. Transfer-seeded live-baryon half-pipe execution
 
-The post-kinetic-decoupling evolution has a runnable transfer-seeded implementation in `A31_MCMC/colab/DQG13_A31_Cosmological_HalfPipe_Run.py`. It reads the six-state R3 occupation archive through the canonical A31 source loader, reads a selected linear matter-transfer mode, and requires the kinetic-decoupling scale factor as a distinct input. The seed is a real periodic cosine mode with `delta_mode = sqrt(2 P(k)/V)` and its growing-mode bulk velocity. The six dark-state populations are projected from their own R3 momentum distributions; live baryonic sheets are added as an independently tracked gravitating component. Both components source and respond to the same Poisson solve at every expansion step.
+The post-kinetic-decoupling evolution has a runnable transfer-seeded implementation in `A31_MCMC/colab/DQG13_A31_Cosmological_HalfPipe_Run.py`. It reads the R3 occupation archive through the canonical A31 source loader, reads a selected linear matter-transfer mode, and requires the kinetic-decoupling scale factor as a distinct input. The seed is a real periodic cosine mode with `delta_mode = sqrt(2 P(k)/V)` and its growing-mode bulk velocity. The dark-sector phase-space populations are projected from their registered R3 momentum distributions; live baryonic sheets are added as an independently tracked gravitating component. Both components source and respond to the same Poisson solve at every expansion step.
 
 The time coordinate is (N=\ln a). The comoving sheet equation is
 
@@ -282,7 +282,7 @@ The time coordinate is (N=\ln a). The comoving sheet equation is
 \nabla_x^2\Phi=\frac32\Omega_m(a)\,\delta.
 \]
 
-The recorded histories include the six-state kinetic moments, live-baryon and dark mass, one common density and potential field, phase-space folds, turnaround fraction, the one-dimensional comoving turnaround-axis extent, outbound and returning stream speeds, velocity dispersion, and total momentum diagnostics. Expansion work is retained in the energy bookkeeping; total energy is not imposed as a constant in the time-dependent cosmological potential. No post-decoupling binary collision term is added.
+The recorded histories include the channel-resolved kinetic moments, live-baryon and dark mass, one common density and potential field, phase-space folds, turnaround fraction, the one-dimensional comoving turnaround-axis extent, outbound and returning stream speeds, velocity dispersion, and total momentum diagnostics. Expansion work is retained in the energy bookkeeping; total energy is not imposed as a constant in the time-dependent cosmological potential. No post-decoupling binary collision term is added.
 
 The current solver is a plane-symmetric realization of the cosmological transfer mode. The axis turnaround extent is reported in Mpc and retains its one-dimensional geometric meaning. The seed transfer file, selected wavenumber, R3 SHA-256, kinetic-decoupling epoch, canonical abundance and complete numerical histories are written alongside the run outputs.
 
