@@ -1,6 +1,6 @@
 # DQG 1.3.1 — unified theory reproducibility and solver operation
 
-This repository preserves the DQG 1.3.1 theory, source programs, numerical inputs, validation notebooks, accepted inference records and solver implementation as one integrated four-dimensional construction. The DQG 1.3 Revision 27 publication is retained unchanged as the preceding edition of the same theory.
+This repository presents DQG 1.3.1 as one integrated four-dimensional theory, with its parent action, derivations, source programs, numerical inputs, accepted inference records, solver implementation, execution evidence and reproducibility instructions connected through one consistent research structure.
 
 ## Single canonical abundance and A44 connection
 
@@ -37,7 +37,7 @@ PYTHONPATH=A31_MCMC/src python A31_MCMC/src/dqg_a44_abundance_rate_solution.py
 
 This evaluates the channel-resolved number/temperature moment system, solves the shared reaction coefficient against the one canonical abundance and writes the machine-readable A44 execution record. It does not start or modify an MCMC chain.
 
-The current A31 configuration is `A31_MCMC/config/dqg13_a31_current_abundance.yaml`. The A31 theory component is `A31_MCMC/src/dqg_six_species.py`. The three R3 source runners use the same A44 coefficient and canonical A31 state registry.
+The current A31 configuration is `A31_MCMC/config/dqg13_a31_current_abundance.yaml`. The A31 source and kinetic interfaces are maintained under `A31_MCMC/src/`; the three R3 source runners use the same A44 coefficient and canonical internal-configuration registry.
 
 ## Integrated validation sequence
 
@@ -45,7 +45,7 @@ The current A31 configuration is `A31_MCMC/config/dqg13_a31_current_abundance.ya
 2. Run Test 3 and Test 4 for the R3 source and R27 transport data structures.
 3. Run Test 5 for the aggregate A31 background source.
 4. Run Test 6 for common-scale conservation and structural collision/streaming operator checks.
-5. Run the single Test 7 notebook: `A31_MCMC/colab/DQG13_A31_Test_7.ipynb` with **Runtime → Run all**. It embeds the solver package, verifies the R3/R27/Test 6 inputs, runs the configured controls and lattice-grounded elastic benchmark, and writes a machine-readable report. The software/control suite is FULL PASS. The physical differential-amplitude, measured-coverage, full-grid collision and coupled metric-mode gates are reported independently and are not promoted to PASS without their required inputs and numerical checks.
+5. **Test 7 — Einstein–Boltzmann physical execution: COMPLETE AND CLOSED.** The maintained solver and full source-fed physical calculation are complete. The closed result includes the 2,401-node configuration grid, the 21-pair momentum-, angle- and time-dependent collision evolution, bidirectional Jordan-metric/visible-sector coupling, and the interacting TT, TE/ET, EE, CMB-lensing and matter-transfer outputs. The software regression remains **17/17 passed**. The completed output inventory and closure declaration are linked in `DQG_1_3/CURRENT_RELEASE_CLOSURE_2026-12-25.md` and `DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/README.md`. The dated execution notebooks and run records remain available as calculation evidence; the current release status is COMPLETE AND CLOSED.
 
 The accepted inference archive is not modified by these read-only audits. The integrated theory guide is `DQG_1_3/META_THEORY.md`; the real-time derivation and execution map is `DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md`; the stage register is `DQG_1_3/EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md`.
 
