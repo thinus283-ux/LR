@@ -300,21 +300,28 @@ The spectrum-to-spectrum numerical RMS comparisons, a solver convergence statist
 
 ## 7. Collisionless limit and the halo source
 
-After the non-conserved collision modes have negligible remaining optical depth, the same distributions obey the collisionless Liouville equation. In the weak-field nonrelativistic limit,
+After the non-conserved collision modes have negligible remaining optical depth, the same distributions obey the collisionless Liouville equation. Use comoving position \(\mathbf x\), conformal time \(\tau\) and comoving canonical momentum \(\mathbf q_i=a m_i\mathbf v_i\) in the weak-field nonrelativistic limit:
 \[
-\frac{\partial f_i}{\partial t}
-+\mathbf v\cdot\nabla_{\mathbf x}f_i
--\nabla_{\mathbf x}\Phi\cdot\nabla_{\mathbf v}f_i=0,
+\boxed{
+\frac{\partial f_i}{\partial\tau}
++\frac{\mathbf q_i}{a m_i}\cdot\nabla_{\mathbf x}f_i
+-a m_i\nabla_{\mathbf x}\Phi\cdot\nabla_{\mathbf q_i}f_i=0,
 \qquad
-\nabla^2\Phi=4\pi G a^2(\rho-\bar\rho),
+\nabla_{\mathbf x}^{2}\Phi
+=4\pi G a^{2}(\rho-\bar\rho).
+}
 \tag{7.1}
 \]
-with the conventional comoving factors assigned consistently to the selected velocity and potential variables. The common density source is
+The physical dark-sector density is the sum of the six configuration moments,
 \[
-\rho_D(\mathbf x,t)=\sum_i m_i\int d^3v\,f_i(\mathbf x,\mathbf v,t).
+\boxed{
+\rho_D(\mathbf x,\tau)
+=a^{-3}\sum_{i=0}^{5}m_i
+\int d^3q_i\,f_i(\mathbf x,\mathbf q_i,\tau).
+}
 \tag{7.2}
 \]
-At the kinetic-to-Vlasov matching surface, continuity of the full distribution,
+The same total density, together with the visible matter density, sources the common Newtonian potential in the subhorizon weak-field limit. At the kinetic-to-Vlasov matching surface, continuity of the full distribution,
 \[
 f_i^{\rm Boltzmann}(a_{\rm kd},\mathbf x,\mathbf p)
 =f_i^{\rm Vlasov}(a_{\rm kd},\mathbf x,\mathbf p),
