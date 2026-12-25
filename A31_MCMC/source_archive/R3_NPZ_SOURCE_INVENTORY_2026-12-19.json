@@ -4,7 +4,7 @@
   "extraction_generated": "2026-12-19 06:10:35",
   "records": [
     {
-      "label": "R3 A31 six-species kinetic production",
+      "label": "R3 A31 one-particle six-configuration kinetic production",
       "drive_path": "DQG13_A31_FAST_RECOVERY_20261219_052314/source_files/DQG13_R3_Boltzmann_Production__DQG13_R3_A31_six_species_f_q_a__076ffed648.npz",
       "bytes": 41521600,
       "sha256": "10fb0f73d3758d59c1ce2542d5afb5d6a44c1075c49cd72f2d735a070169cbef",
