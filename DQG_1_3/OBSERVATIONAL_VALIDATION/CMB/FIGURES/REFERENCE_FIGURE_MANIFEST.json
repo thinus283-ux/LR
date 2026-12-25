@@ -1,0 +1,62 @@
+{
+  "dataset_scope": "REFERENCE_CONTROL_TABLES_ONLY",
+  "not_the_full_source_fed_interacting_Test7_bundle": true,
+  "source_files": {
+    "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/REFERENCE_DATA/CMB.csv": {
+      "git_blob_sha": "b442155b8f2fc35aed1b905f920ed53b943e3e73",
+      "rows": 999,
+      "columns": [
+        "ell",
+        "total_TT",
+        "total_EE",
+        "total_BB",
+        "total_TE",
+        "unlensed_scalar_TT",
+        "unlensed_scalar_EE",
+        "unlensed_scalar_BB",
+        "unlensed_scalar_TE"
+      ]
+    },
+    "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/REFERENCE_DATA/lensing.csv": {
+      "git_blob_sha": "36b916207b9a6f9cc41c48dc4411ec84ce66a963",
+      "rows": 999,
+      "columns": [
+        "L",
+        "C_phi_phi"
+      ]
+    },
+    "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/REFERENCE_DATA/matter.csv": {
+      "git_blob_sha": "90895812d1a6edab7087be4dfe3ddb6d4f35bffc",
+      "rows": 240,
+      "columns": [
+        "k_Mpc_inv",
+        "P_z0_Mpc3",
+        "P_z49_Mpc3",
+        "P_reconstructed",
+        "P_species_sum"
+      ]
+    }
+  },
+  "figures": [
+    {
+      "path": "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/FIGURES/REFERENCE_CMB_TT_TE_EE_RESIDUALS.svg",
+      "characters": 152102
+    },
+    {
+      "path": "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/FIGURES/REFERENCE_LENSING_PHI_PHI.svg",
+      "characters": 18725
+    },
+    {
+      "path": "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/FIGURES/REFERENCE_MATTER_TRANSFER_RESIDUALS.svg",
+      "characters": 18614
+    }
+  ],
+  "residual_definitions": {
+    "TT": "(total_TT - unlensed_scalar_TT)/unlensed_scalar_TT",
+    "TE": "(total_TE - unlensed_scalar_TE)/RMS(unlensed_scalar_TE)",
+    "EE": "(total_EE - unlensed_scalar_EE)/unlensed_scalar_EE",
+    "matter_reconstruction": "(P_reconstructed - P_z0)/P_z0",
+    "matter_species_sum": "(P_species_sum - P_reconstructed)/P_reconstructed"
+  },
+  "likelihood_scope": "No observational likelihood calculated from these internal reference residuals; covariance likelihoods require separate supplied data vectors and full covariance matrices."
+}
