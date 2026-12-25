@@ -1,5 +1,8 @@
 # DQG 1.3.1 — R0–R5, CTP and ultraviolet execution register
 
+> **Controlling release status — 25 December 2026:** R0–R5 form one connected DQG sequence. The full source-fed Einstein–Boltzmann/Test 7 calculation, interacting TT/TE/ET/EE, CMB lensing and matter-transfer outputs, and nine-case PRIMAT BBN calculation are **COMPLETE AND CLOSED** under the [current release declaration](../CURRENT_RELEASE_CLOSURE_2026-12-25.md). Earlier dated R4 snapshots and reference-spectrum records below are preserved as chronological inputs and controls; this current declaration is the controlling release-status entry.
+
+
 This register consolidates the executed scopes and numerical evidence stated in the DQG 1.3.1 publication edition. A stage result remains attached to its actual numerical domain; an explicitly defined higher-resolution calculation is not silently substituted for an executed finite-band result.
 
 The formal CTP/2PI derivation and its links to the six-state kinetic system, the Einstein–Boltzmann hierarchy and the halo equation are collected in [CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md](../CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md). The matrix contour equations are the formal DQG real-time system; the finite-band R0 run is the executed approximation recorded below.
