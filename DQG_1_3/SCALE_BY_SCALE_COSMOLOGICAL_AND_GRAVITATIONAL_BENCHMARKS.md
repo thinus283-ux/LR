@@ -351,7 +351,7 @@ The current 20 December 2026 DQG matched-nuisance execution covers 175 galaxies 
 | Mean galaxy RMS | 5.0989839 km/s |
 | Physical feasibility | 175/175 |
 
-The recorded NFW flat-halo-prior comparator has data \(\chi^2=10,823.70\), median galaxy RMS \(4.573\) km/s, mean galaxy RMS \(5.980\) km/s and pooled RMS \(9.530\) km/s. The NFW comparator retains the lower point-weighted pooled RMS. The NFW and MOND comparison columns are the earlier Revision 27 matched-nuisance records; the 20 December execution refreshes the DQG column. That provenance is retained.
+The recorded NFW flat-halo-prior comparator has data \(\chi^2=10,823.70\), median galaxy RMS \(4.573\) km/s, mean galaxy RMS \(5.980\) km/s and pooled RMS \(9.530\) km/s. The NFW comparator retains the lower point-weighted pooled RMS. The NFW and MOND comparison columns retain the previously recorded matched-nuisance comparator values; the 20 December execution refreshes the DQG column. All comparator values remain preserved.
 
 The matched empirical King–Michie fit uses five effective fitted coordinates per galaxy under its registered constraint and nuisance convention. The NFW fit likewise uses two halo coordinates and the same three observational nuisance coordinates. This local catalogue count is distinct from the theory-level budget: the DQG confinement spectrum and interaction law are global and introduce zero separately chosen per-galaxy microphysical dark-sector inputs. The four global DQG inputs are not multiplied by 175.
 
