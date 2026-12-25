@@ -27,10 +27,10 @@ def test_parent_field_equation_equals_action_derived_einstein_source() -> None:
     d_r = _covariant_derivative_operator(metric, hessian_r)
     d_x = _covariant_derivative_operator(metric, hessian_x)
 
-    mpl = 2.435e18
-    mchi = 3.0e13
-    zeta = -245.330646335
-    cosmological_constant = 1.1e-84
+    mpl = 2.435
+    mchi = 3.0
+    zeta = -0.245330646335
+    cosmological_constant = 0.11
     x_value = 0.13
 
     f_curvature = 1.0 + scalar_r / (3.0 * mchi**2)
@@ -113,9 +113,13 @@ def test_zero_higgs_curvature_coupling_retains_starobinsky_source() -> None:
     hessian_r = 0.5 * (hessian_r + hessian_r.T)
     d_r = _covariant_derivative_operator(metric, hessian_r)
 
-    mpl, mchi = 2.435e18, 3.0e13
-    curvature_source = -mpl**2 / (3.0 * mchi**2) * (
-        scalar_r * ricci - 0.25 * scalar_r**2 * metric + d_r
-    )
+    mpl, mchi = 2.435, 3.0
+    bracket = scalar_r * ricci - 0.25 * scalar_r**2 * metric + d_r
+    curvature_source = -mpl**2 / (3.0 * mchi**2) * bracket
+    trace_bracket = float(np.einsum("ab,ab->", np.linalg.inv(metric), bracket))
+    box_r = float(np.einsum("ab,ab->", np.linalg.inv(metric), hessian_r))
+
+    # In four dimensions the trace of
+    # R R_ab - (R^2/4)g_ab + D_ab[R] is exactly 3 Box(R).
+    assert np.isclose(trace_bracket, 3.0 * box_r, rtol=2e-14, atol=2e-14)
     assert np.isfinite(curvature_source).all()
-    assert np.linalg.norm(curvature_source) >= 0.0
