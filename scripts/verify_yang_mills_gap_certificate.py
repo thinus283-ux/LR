@@ -141,14 +141,7 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
             else:
                 scale_argument = 4.0 + math.log(eta_star / C_w) / math.log(q_w)
                 k_min = max(2, math.ceil(math.log2(scale_argument)))
-            K_b = B_w * eta / (1.0 - eta) if eta < 1.0 else math.inf
             theta_pi = 0.5 * (1.0 + theta)
-            c_D = -math.log(theta_pi) / R
-            M_p = 1.0 if p <= c_D else (p / c_D)**p * math.exp(-(p - c_D))
-            A_p = (s_star / (1.0 - theta_pi)) * theta_pi**(-2.0 * r_star / R) * M_p
-            S_p = 3.0 + 320.0 * (1.0 + 1.0 / (p - 4.0))
-            lhs = A_p * K_b**2 * S_p
-            rhs = (1.0 - h) / 3.0
             details.update({
                 "q_W": q_w,
                 "B_W": B_w,
@@ -156,18 +149,30 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
                 "eta_b": eta,
                 "eta_star": eta_star,
                 "k_min": k_min,
-                "K_b": K_b,
                 "m_star": m_star,
                 "theta_pi": theta_pi,
-                "A_p": A_p,
-                "S_p": S_p,
-                "H1_left_hand_side": lhs,
-                "H1_right_hand_side": rhs,
             })
             if kval < k_min or eta > eta_star:
                 conditions.append("selected path scale does not satisfy eta_b <= eta_star")
-            if lhs > rhs:
-                conditions.append("uniform score-covariance H1 inequality is not satisfied")
+            if eta >= 1.0:
+                conditions.append("eta_b must be below one before the logarithmic score bound is applied")
+            else:
+                K_b = B_w * eta / (1.0 - eta)
+                c_D = -math.log(theta_pi) / R
+                M_p = 1.0 if p <= c_D else (p / c_D)**p * math.exp(-(p - c_D))
+                A_p = (s_star / (1.0 - theta_pi)) * theta_pi**(-2.0 * r_star / R) * M_p
+                S_p = 3.0 + 320.0 * (1.0 + 1.0 / (p - 4.0))
+                lhs = A_p * K_b**2 * S_p
+                rhs = (1.0 - h) / 3.0
+                details.update({
+                    "K_b": K_b,
+                    "A_p": A_p,
+                    "S_p": S_p,
+                    "H1_left_hand_side": lhs,
+                    "H1_right_hand_side": rhs,
+                })
+                if lhs > rhs:
+                    conditions.append("uniform score-covariance H1 inequality is not satisfied")
 
         h2 = data.get("h2_multiscale") or {}
         C_F = number(h2, "C_F", missing, positive=True)
