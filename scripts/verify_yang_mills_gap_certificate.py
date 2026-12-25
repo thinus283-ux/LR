@@ -304,12 +304,59 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
     else:
         status = "CONDITIONAL_CONTINUUM_GAP_CERTIFICATE_PASS"
 
+    field_sections = {
+        "wilson_sequence_id": "uniformity",
+        "uniform_over_all_volumes": "uniformity",
+        "uniform_over_all_coarse_configurations": "uniformity",
+        "uniform_over_boundary_geometry": "uniformity",
+        "theta_zeta": "base_influence",
+        "max_local_influence": "base_influence",
+        "range_neighbour_count": "base_influence",
+        "finite_range_R_zeta": "base_influence",
+        "uniform_bound_record_sha256": "base_influence",
+        "beta_W": "path_estimate",
+        "k": "path_estimate",
+        "s_star": "path_estimate",
+        "q_star": "path_estimate",
+        "posterior_range_R": "path_estimate",
+        "path_radius_r_star": "path_estimate",
+        "power_p": "path_estimate",
+        "h_b_minus_2": "path_estimate",
+        "score_covariance_record_sha256": "path_estimate",
+        "sum_J_all_off_diagonal": "fibre_force",
+        "sum_J_separated_links": "fibre_force",
+        "uniform_force_record_sha256": "fibre_force",
+        "C_F": "h2_multiscale",
+        "rho_X": "h2_multiscale",
+        "R_D": "h2_multiscale",
+        "n_prime": "h2_multiscale",
+        "epsilon_sum_bound_S": "h2_multiscale",
+        "A_star": "h2_multiscale",
+        "omega_0": "h2_multiscale",
+        "uniform_h2_record_sha256": "h2_multiscale",
+        "matched_wilson_sequence_id": "continuum_matching",
+        "physical_block_length_ell_GeV_inverse": "continuum_matching",
+        "cube_alpha": "continuum_matching",
+        "uniform_cube_condition": "continuum_matching",
+        "uniform_block_condition": "continuum_matching",
+        "os_continuum_component_nontrivial": "continuum_matching",
+        "centered_positive_time_correlators": "continuum_matching",
+        "weak_spectral_measure_convergence": "continuum_matching",
+        "common_sequence_adapter_sha256": "continuum_matching",
+        "os_component_record_sha256": "continuum_matching",
+        "spectral_measure_convergence_record_sha256": "continuum_matching",
+    }
+    qualified_missing = sorted({
+        field if "." in field else f"{field_sections.get(field, 'input')}.{field}"
+        for field in missing
+    })
+
     return {
         "schema": "dqg.yang_mills.uniform_gap_certificate.result.v1",
         "status": status,
         "route": route,
         "wilson_sequence_id": sequence_id,
-        "missing_or_unverified_fields": sorted(set(missing)),
+        "missing_or_unverified_fields": qualified_missing,
         "conditions_to_resolve": conditions,
         "computed": details,
         "interpretation": (
