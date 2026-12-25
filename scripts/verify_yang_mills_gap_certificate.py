@@ -128,7 +128,7 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         if q_star is not None and q_star < 1.0:
             conditions.append("q_star must be at least one")
 
-        if None not in (beta, kval, s_star, q_star, R, r_star, p, h, theta):
+        if (None not in (beta, kval, s_star, q_star, R, r_star, p, h, theta) and 0.0 <= theta < 1.0 and s_star >= 1.0 and q_star >= 1.0 and R > 0.0 and r_star >= 0.0 and p > 4.0 and 0.0 <= h < 1.0):
             q_w = 4.0 * beta / (4.0 * beta + 1.0)
             B_w = 6.0 * beta
             C_w = 48.0 * (1.0 + 6.0 * beta)**2
@@ -206,12 +206,19 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
 
     elif route == "fibre_force":
         force = data.get("fibre_force") or {}
-        J_all = number(force, "sum_J_all_off_diagonal", missing)
-        J_far = number(force, "sum_J_separated_links", missing)
+        J_all_raw = force.get("sum_J_all_off_diagonal")
+        J_far_raw = force.get("sum_J_separated_links")
+        J_all = float(J_all_raw) if J_all_raw is not None else None
+        J_far = float(J_far_raw) if J_far_raw is not None else None
+        if J_all is None and J_far is None:
+            missing.append("fibre_force.sum_J_all_off_diagonal or sum_J_separated_links")
+        if any(value is not None and (not math.isfinite(value) or value < 0.0)
+               for value in (J_all, J_far)):
+            conditions.append("fibre-force covariance sums must be finite and nonnegative")
         require_hash(force, "uniform_force_record_sha256", missing)
-        if J_all is not None and J_far is not None:
-            passed_all = J_all <= FIBRE_FORCE_LIMIT
-            passed_far = J_far <= FIBRE_FORCE_LIMIT
+        if J_all is not None or J_far is not None:
+            passed_all = J_all is not None and J_all <= FIBRE_FORCE_LIMIT
+            passed_far = J_far is not None and J_far <= FIBRE_FORCE_LIMIT
             details.update({
                 "fibre_force_limit": FIBRE_FORCE_LIMIT,
                 "all_off_diagonal_sum": J_all,
@@ -219,7 +226,7 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
                 "force_route_pass": passed_all or passed_far,
             })
             if not (passed_all or passed_far):
-                conditions.append("neither uniform fibre-force covariance inequality reaches 2/(17 pi^2)")
+                conditions.append("neither supplied uniform fibre-force covariance inequality reaches 2/(17 pi^2)")
         h2 = data.get("h2_multiscale") or {}
         C_F = number(h2, "C_F", missing, positive=True)
         rho = number(h2, "rho_X", missing)
