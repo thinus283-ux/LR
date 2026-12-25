@@ -240,7 +240,7 @@ There is one canonical abundance throughout DQG 1.3. It is a fixed cosmological 
 
 | Stage | What it checks | Evidence status |
 |---|---|---|
-| Bridge preflight | Fixed abundance, six-state order, common-scale masses and background quantities | Recorded pass |
+| Bridge preflight | Source-derived canonical abundance, internal-configuration order, common-scale masses and background quantities | Recorded pass |
 | Test 3 | R3 execution-source and registry integrity | Recorded 5 checks passed |
 | Test 4 | R27 transport inputs, pair coverage and recorded matrix metadata | Recorded 9 checks passed |
 | Test 5 | R3 background moments and one aggregate six-state background source | Recorded background preflight pass |
