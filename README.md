@@ -42,6 +42,7 @@ All six configurations belong to the same particle and form its common excitatio
 - **[Unified theory — META_THEORY.md](DQG_1_3/META_THEORY.md):** the canonical narrative, parent action, field equations, the unified confined-sector spectrum and its reaction channels, cosmological evolution, half-pipe multistream dynamics, Quantum Thread and evidence boundaries.
 - **[CTP/2PI derivation](DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md):** the real-time contour, response/noise kernels, Kadanoff–Baym equations, action-derived stress-energy and kinetic/Einstein–Boltzmann/halo handoffs.
 - **[Mathematical closure and cross-scale derivations](DQG_1_3/MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md):** action variation and trace identities, A44 stoichiometric rank and entropy production, 21-pair threshold and unitarity structure, collision invariants, metric response, Einstein–Boltzmann hierarchy, Vlasov limit and King–Michie/SPARC equations.
+- **[Unified variational, kinetic and observable derivation](DQG_1_3/UNIFIED_VARIATIONAL_KINETIC_AND_OBSERVABLE_DERIVATION.md):** exact Einstein-source decomposition, the Higgs-curvature Bianchi exchange identity, collision-invariant moments, entropy production, mode-resolved hierarchy and covariance likelihood equations.
 - **[Scale-by-scale cosmological and gravitational benchmarks](DQG_1_3/SCALE_BY_SCALE_COSMOLOGICAL_AND_GRAVITATIONAL_BENCHMARKS.md):** one four-input theory carried from primordial tensor production and BBN through CMB, DESI BAO, growth, lensing and SPARC, with numerical evidence and likelihood equations.
 - **[Gauge stress-energy and causal response](DQG_1_3/GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md):** the SU(2) trace anomaly, composite-state stress-tensor form factors, causal metric susceptibility and conditional correlation estimates.
 - **[Current theory and execution register](DQG_1_3/REVISION_27_CURRENT_INTEGRATION.md):** the stage-by-stage source identities, numerical records and physical execution scope.
@@ -134,7 +135,7 @@ The main-branch GitHub Actions verification workflow, [#509](https://github.com/
 
 ## Reproducibility and preservation
 
-Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md), then follow the [A31 guide](A31_MCMC/README.md) for the numerical workflow. The [source archive manifest](A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json) and [R3 numerical data manifest](A31_MCMC/source_archive/R3_NUMERICAL_DATA_MANIFEST_2026-12-19.json) identify the original numerical inputs and their checksums.
+Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md), then follow the [A31 guide](A31_MCMC/README.md) for the numerical workflow. The unified read-only release audit is `python scripts/dqg_release.py verify`; optional A44 reproduction and CMB/matter plotting tools are indexed there. The [source archive manifest](A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json) and [R3 numerical data manifest](A31_MCMC/source_archive/R3_NUMERICAL_DATA_MANIFEST_2026-12-19.json) identify the original numerical inputs and their checksums.
 
 The original transport and execution records remain preserved as research evidence within the same DQG theory.
 
