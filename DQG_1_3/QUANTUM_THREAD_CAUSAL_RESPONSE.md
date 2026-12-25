@@ -145,7 +145,7 @@ The response calculation connects six components:
 2. renormalised CTP/2PI stress-response and statistical-noise kernels;
 3. six-state A31 stress-energy and the hidden-gauge trace contribution;
 4. the retarded inverse and causal support;
-5. linear metric-source projection into the six-species Einstein–Boltzmann hierarchy;
+5. linear metric-source projection into the six-configuration Einstein–Boltzmann hierarchy;
 6. nonlinear metric and phase-space evolution used for halo formation.
 
 The current Jordan-frame module evaluates the regular-branch scalaron response and Newtonian-gauge constraints in its declared quasistatic scope. The finite-band H96/K24 CTP calculations are executed at their recorded truncation. The complete frequency-dependent \(\Pi^R_{\rm CTP}\), \(\chi^R_{\rm DQG}\) and bidirectional physical Einstein–Boltzmann response have not yet been executed as one full numerical calculation. The theory equations define these interfaces; the numerical scope is recorded in the [Test 7 physical execution ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md).
