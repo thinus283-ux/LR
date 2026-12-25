@@ -46,7 +46,7 @@ def test_zero_gravity_streams_pass_through_without_bounce_or_merger():
     assert result.maximum_relative_total_energy_drift < 1e-13
 
 
-def test_one_common_gravity_field_acts_on_all_six_species():
+def test_one_common_gravity_field_acts_on_one_particles_six_configurations():
     x = np.linspace(0.0, 1.0, 256, endpoint=False) + 0.5 / 256
     perturbation = 0.25
     k = 2.0 * np.pi
@@ -148,7 +148,7 @@ def test_r3_stream_builder_preserves_species_distributions_and_mass_weights():
     assert np.isclose(np.sum(state.mass_weight), report["total_phase_space_mass_weight"])
     assert np.all(state.velocity_x ** 2 + state.transverse_speed_squared < 1.0)
     # The R3 distributions set their own dispersions; the code imposes no
-    # common-temperature relationship across the six species.
+    # common-temperature relationship across the six internal configurations.
     assert len(report["species_R3_mean_speed_squared"]) == 6
     assert len(report["species_R3_rms_speed_c"]) == 6
     assert report["species_R3_rms_speed_c"][5] < report["species_R3_rms_speed_c"][0]
