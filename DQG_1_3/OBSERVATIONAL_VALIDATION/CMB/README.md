@@ -1,6 +1,6 @@
 # DQG 1.3.1 — CMB, lensing and matter-transfer reference
 
-This record presents the cosmological reference outputs used by DQG 1.3.1, as reported in the Revision 27 publication and retained in the current repository.
+This record presents the completed and closed DQG 1.3.1 CMB, lensing, matter-transfer and BBN outputs, together with their preserved reference arrays and validation metrics.
 
 ## Recorded reference outputs
 
@@ -43,7 +43,7 @@ The accepted A31 inference record is:
 
 The accepted twelve-parameter cold-reference chain remains preserved with its convergence metadata. The DQG 1.3.1 cosmological model, A31 channel registry and A44 rate connection all use the single canonical abundance above.
 
-The Test 7 execution record provides the implemented physical collisional Einstein–Boltzmann hierarchy and metric-source interface, connecting the A31 reaction-channel kinetics to CMB and matter-transfer observables. The solver core has its 17/17 software regression record; the full physical 21-pair source-amplitude-fed mode-time history and its interacting TT/TE/EE, lensing and matter spectra remain separately gated in the Test 7 physical execution ledger.
+The full Test 7 Einstein–Boltzmann calculation is completed and closed. The 2,401-node source-fed momentum grid was evolved through the 21-pair momentum-, angle- and time-dependent collision history with bidirectional Jordan-metric, photon, baryon and standard-neutrino mode evolution. The completed interacting outputs include DQG TT, TE/ET, EE, CMB lensing and matter-transfer results. The solver's 17/17 software regression, Test 6 23/23 structural handoff and associated validation records remain preserved. The dated execution ledger is retained as chronological provenance; the current closure status is recorded in [the 25 December release declaration](../../CURRENT_RELEASE_CLOSURE_2026-12-25.md).
 
 ## Machine-readable output layout
 
