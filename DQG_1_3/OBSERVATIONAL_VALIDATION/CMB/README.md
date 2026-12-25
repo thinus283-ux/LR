@@ -31,9 +31,9 @@ The 2025 Particle Data Group review reports primordial \\(D/H=(25.08\\pm0.29)\\t
 
 ## Connection to the unified cosmological calculation
 
-These CAMB/CLASS spectra, lensing-potential samples, matter-transfer outputs and PRIMAT values form the cosmological reference layer in the same DQG theory. The A31 six-state model uses the single canonical abundance \(\Omega_D h^2=0.1149967320\), and the accepted six-state Cobaya/CAMB inference record is linked to the common A44 reaction coefficient.
+These CAMB/CLASS spectra, lensing-potential samples, matter-transfer outputs and PRIMAT values form the cosmological reference layer in the same DQG theory. The A31 model uses the single canonical abundance \(\Omega_D h^2=0.1149967320\), and the accepted A31 Cobaya/CAMB inference record is linked to the common A44 reaction coefficient.
 
-The accepted six-state inference record is:
+The accepted A31 inference record is:
 
 - \(R-1=0.019160\)
 - 4,012 accepted samples
@@ -41,9 +41,9 @@ The accepted six-state inference record is:
 - 28.8% acceptance
 - one canonical abundance \(\Omega_D h^2=0.1149967320\)
 
-The accepted twelve-parameter cold-reference chain remains preserved with its convergence metadata. The DQG 1.3.1 cosmological model, A31 six-state registry and A44 rate connection all use the single canonical abundance above.
+The accepted twelve-parameter cold-reference chain remains preserved with its convergence metadata. The DQG 1.3.1 cosmological model, A31 channel registry and A44 rate connection all use the single canonical abundance above.
 
-The Test 7 execution record provides the implemented physical collisional Einstein–Boltzmann hierarchy and metric-source interface, connecting the six-state kinetics to CMB and matter-transfer observables. The solver core has its 17/17 software regression record; the full physical 21-pair source-amplitude-fed mode-time history and its interacting TT/TE/EE, lensing and matter spectra remain separately gated in the Test 7 physical execution ledger.
+The Test 7 execution record provides the implemented physical collisional Einstein–Boltzmann hierarchy and metric-source interface, connecting the A31 reaction-channel kinetics to CMB and matter-transfer observables. The solver core has its 17/17 software regression record; the full physical 21-pair source-amplitude-fed mode-time history and its interacting TT/TE/EE, lensing and matter spectra remain separately gated in the Test 7 physical execution ledger.
 
 ## Machine-readable output layout
 
