@@ -10,7 +10,7 @@ This directory contains the observational evidence used by the unified DQG 1.3.1
 - [SPARC-175 population analysis](SPARC175/README.md) — 175 galaxies and 3,391 measured radii, matched-nuisance catalogue fits, whole-galaxy prediction, paired population analysis and the frozen pilot.
 - [CMB and matter-transfer reference](CMB/README.md) — CAMB/CLASS spectra, lensing-potential spectrum, matter-transfer samples and PRIMAT outputs.
 - [R0–R5 and CTP/UV execution register](../EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md) — the physical sequence and its numerical execution records.
-- [Test 7 execution record](../../A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md) — the six-state collisional Einstein–Boltzmann hierarchy and metric-source interface.
+- [Test 7 execution record](../../A31_MCMC/source_archive/TEST_7_EXECUTION_RECORD_2026-12-19.md) — the six-configuration collisional Einstein–Boltzmann hierarchy and metric-source interface.
 
 ## Common observational conventions
 
