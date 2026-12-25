@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This calculation resolves the six registered mass/quantum-number configurations inside one confined pure \(SU(2)_D\) dark-matter sector into symmetry-allowed two-body scattering channels and solves the coupled-channel interaction within each conserved \(J^{PC}\) block. These six entries are internal state/configuration channels of one sector, not six independent dark-matter sectors or six independently adjustable relic candidates. This is the next numerical stage between the current 21-pair transport-moment archive and the physical configuration-resolved collision operator.
+This calculation resolves the excited glueball reaction channels of one confined pure \(SU(2)_D\) dark-matter sector into symmetry-allowed two-body scattering channels and solves the coupled-channel interaction within each conserved \(J^{PC}\) block. The single stable dark-matter relic particle is G_0++; the other registered levels supply early-universe reaction/scattering channels rather than additional relic particles. This is the next numerical stage between the current 21-pair transport-moment archive and the physical channel-resolved collision operator.
 
-The canonical state/configuration labels, common-scale masses, intrinsic spins, parities and charge-conjugations are read from the A31 registry in \`dqg_coupled_channels.py\`. The six registry entries share one common gauge-sector origin and one total cosmological abundance, which remains
+The canonical state/configuration labels, common-scale masses, intrinsic spins, parities and charge-conjugations are read from the A31 registry in \`dqg_coupled_channels.py\`. The registered glueball levels share one common gauge-sector origin and one total cosmological abundance, which remains
 
 \[
 \Omega_D h^2=0.1149967320.
@@ -14,7 +14,7 @@ The coupled-channel calculation does not start or modify MCMC and does not alter
 
 ## 1. Symmetry-resolved basis
 
-For the six states
+For the registered glueball levels
 
 \[
 (G_{0^{++}},G_{0^{++}}^*,T_{2^{++}},P_{0^{-+}},
@@ -23,7 +23,7 @@ For the six states
 
 the registered spins are \((0,0,2,0,2,2)\), intrinsic parities are \((+,+,+,-,-,+)\), and all have \(C=+\).
 
-The 21 unordered configuration-pair channels are not 21 independent scalar amplitudes, 21 dark-matter species, or 21 free interaction models. Each pair can contribute to one or more spin-coupled partial-wave states. In the initial \(L=0\) basis, \(J=S\); identical integer-spin bosons obey the symmetric exchange condition
+The 21 unordered incoming reaction-channel pairs are not 21 independent scalar amplitudes, 21 dark-matter relic particles, or 21 free interaction models. Each pair can contribute to one or more spin-coupled partial-wave states. In the initial \(L=0\) basis, \(J=S\); identical integer-spin bosons obey the symmetric exchange condition
 
 \[
 (-1)^{L+S}=+1.
@@ -31,7 +31,7 @@ The 21 unordered configuration-pair channels are not 21 independent scalar ampli
 
 Applying these rules gives **39 spin-coupled channels in 10 independent \(J^{PC}\) blocks**, with every one of the 21 configuration-pair channels represented. Transitions between channels are allowed only inside a common conserved-symmetry block.
 
-This is the complete \(L=0\) basis for the six-configuration sector. Higher orbital angular momenta and tensor-induced \(L\)-mixing are an explicit subsequent extension.
+This is the complete \(L=0\) basis for the registered A31 glueball scattering channels. Higher orbital angular momenta and tensor-induced \(L\)-mixing are an explicit subsequent extension.
 
 ## 2.1 Multiparticle threshold audit
 
