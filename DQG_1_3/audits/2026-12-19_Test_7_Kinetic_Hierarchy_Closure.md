@@ -247,7 +247,9 @@ There is one canonical abundance throughout DQG 1.3. It is a fixed cosmological 
 | Test 6 | Common-scale conservation and structural collision/streaming identities at \(N=6\) and \(N=10\) | Recorded 23 checks passed; structural operator preflight |
 | Test 7 | GR Einstein–Boltzmann engine control, R27 matrix propagation and six-state physical hierarchy handoff | **GR/CLASS control and matrix propagation PASS; physical six-state hierarchy defined in Test 7** |
 
-The Test 7 execution record includes the GR/CLASS reference control and archived R27 matrix-propagation control. The maintained six-state source supplies quadrature entries for all six species, and repository regression tests verify the input vectors, state order and model interfaces. The physical hierarchy sequence is specified in the active Test 7 notebook.
+The Test 7 execution record includes the GR/CLASS reference control and archived R27 matrix-propagation control. The maintained six-configuration source supplies quadrature entries for the one dark-matter particle's internal excitation spectrum, and repository regression tests verify the input vectors, configuration order and model interfaces. The physical hierarchy sequence is specified in the active Test 7 notebook.
+
+
 
 The 20 December execution records the GR Einstein–Boltzmann engine control and R27 archived-matrix propagator as passed. The six-state CLASS configuration, physical q/angle/mode collision operator and Jordan-frame metric-source projection are specified in the active Test 7 hierarchy. The machine-readable acceptance contract is `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE`; it defines the mode-time evolution through horizon entry and elastic kinetic decoupling, the metric and visible-sector connection, conservation identities, and TT/TE/EE, lensing and linear matter-transfer convergence checks.
 
