@@ -2,6 +2,10 @@
 
 This directory is the reviewer entry point for the unified DQG 1.3.1 theory and its public numerical record. The earlier DQG 1.3 Revision 27 publication is retained unchanged as the preceding edition of the same theory.
 
+DQG's geometric framework is four-dimensional **General Relativity with the DQG source sector**. The standard Einstein tensor and common Jordan-frame metric remain the geometric framework; the scalaron and hidden-sector dynamics enter through the complete action-derived source. The equation-level GR presentation is available in [GENERAL_RELATIVITY_FORMULATION_AND_SOURCE_ACCOUNTING.md](../GENERAL_RELATIVITY_FORMULATION_AND_SOURCE_ACCOUNTING.md).
+
+The parameter-economy defence is also stated explicitly: DQG has four global gravitational/dark-sector inputs, while the conventional flat six-parameter \\(\\Lambda\\)CDM baseline has six. The separate local SPARC NFW fit-coordinate convention is recorded independently. See [PARAMETER_ECONOMY_AND_POOLED_SCORECARD.md](../PARAMETER_ECONOMY_AND_POOLED_SCORECARD.md).
+
 ## Governing release identity
 
 - Theory: **Dark Quantum Gravity 1.3.1 — Unified Four-Dimensional Meta-Theory**
