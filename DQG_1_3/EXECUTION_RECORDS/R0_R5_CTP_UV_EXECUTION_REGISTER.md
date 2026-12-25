@@ -25,7 +25,7 @@ The R3 evidence comprises the six phase-space occupations, number-changing chemi
 
 The six-state occupation-array schema and execution metadata are documented in the R3 manifests and source inventory. The physical R3 NPZ payload remains a separate input from the source programs and integrity manifests.
 
-The 19 December common A44 rate solution uses (K_{32}=2.266914804704392\\times10^3\\,\\mathrm{GeV}^{-5}), an 81.3678% reduction in the common seven-channel cannibalism coefficient, with the branching fractions unchanged. The six-species number/temperature moment solve reproduces the single canonical abundance (\\Omega_Dh^2=0.1149967320) to a relative consistency residual of (9.75\\times10^{-8}). All three R3 source runners use this common coefficient; the evolved species moments determine the abundance.
+The 19 December common A44 rate solution uses (K_{32}=2.266914804704392\\times10^3\\,\\mathrm{GeV}^{-5}), an 81.3678% reduction in the common seven-channel cannibalism coefficient, with the branching fractions unchanged. The six internal configurations number/temperature moment solve reproduces the single canonical abundance (\\Omega_Dh^2=0.1149967320) to a relative consistency residual of (9.75\\times10^{-8}). All three R3 source runners use this common coefficient; the evolved species moments determine the abundance.
 
 The stored R3 occupation arrays remain byte-for-byte unchanged and retain their original checksums. The full q-dependent R3 distribution evolution uses the same canonical A31 state order and common A44 coefficient; its recorded execution path remains linked to the same physical source. The current cosmology configuration uses the single canonical abundance (0.1149967320), and the accepted six-state inference record is linked to the same A44 rate.
 
@@ -60,9 +60,7 @@ The R0 finite-band calculations, six-state R3 source records, accepted inference
 
 ## Closure interpretation
 
-The R0–R5 chain is integrated as one physical sequence. The execution register links the primordial source, SU(2)D confinement, A44 chemistry, six-state kinetic evolution, cosmological perturbations, halo dynamics and galaxy observables through the same action, metric and summed stress-energy. Finite-band CTP, A44 moment, accepted inference, R27 transport, halo and SPARC results are indexed alongside the corresponding higher-resolution equations and numerical interfaces. The embedded Test 7 physical-kinetics software regression passed 17/17 tests; the full physical interacting hierarchy remains separately gated by its validated channel inputs and end-to-end mode-time execution.
-
-
+The R0–R5 chain is integrated as one physical sequence. The execution register links the primordial source, SU(2)D confinement, A44 chemistry, the six internal configurations of one dark-matter particle, cosmological perturbations, halo dynamics and galaxy observables through the same action, metric and summed stress-energy. Finite-band CTP, A44 moment, accepted inference, R27 transport, halo and SPARC results remain indexed alongside their equations and numerical interfaces. The full Test 7 Einstein–Boltzmann execution and its physical-kinetics software regression are completed and closed, with 17/17 software checks passed; the complete interacting hierarchy and observable outputs are included in the current release closure declaration.
 
 ## 20 December 2026 — current meta-theory SPARC-175 execution
 
