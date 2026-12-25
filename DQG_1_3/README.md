@@ -55,3 +55,7 @@ The one canonical total dark-sector abundance is \(\Omega_Dh^2=0.1149967320\). T
 The A42 11/11 validation is a reproduction of published \(0^{++}\) elastic fit potentials. It does not supply all state-resolved physical amplitudes. The two R26 differential grids remain reproducible scalar-Yukawa candidate inputs, not physical lattice-matched SU(2) amplitudes.
 
 The numbered Revision 27 documents are dated evidence within the history of this same theory. They are not a separate framework. The repository root [README](../README.md) provides the concise overview and reproduction entry point.
+
+## Unified equation-level derivation
+
+- [Unified variational, kinetic and observable derivation](UNIFIED_VARIATIONAL_KINETIC_AND_OBSERVABLE_DERIVATION.md): exact Einstein-source form, covariant exchange identity, collision moments, entropy production, Einstein–Boltzmann projections and likelihood equations.
