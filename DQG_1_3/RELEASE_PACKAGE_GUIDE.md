@@ -119,7 +119,7 @@ The Version 10 conditional proof route is available as a quantitative certificat
 - scripts/verify_yang_mills_gap_certificate.py — quantitative inequality evaluator.
 - tests/test_yang_mills_uniform_gap_certificate.py — regression coverage for the evaluator.
 
-The template is intentionally unfilled until uniform Wilson-volume, block/force and common-sequence evidence records are supplied. Its default result is TEMPLATE_READY_INPUTS_REQUIRED, not a physical certificate.
+The template is intentionally unfilled until uniform Wilson-volume, block/force and common-sequence evidence records are supplied. Its default result is TEMPLATE_READY_INPUTS_REQUIRED, not a physical certificate. For a completed certificate, each evidence_files entry resolves to a file relative to the certificate and the evaluator recomputes the file's SHA-256 before returning a conditional PASS.
 
 ### Published CMB reference/control figures
 
