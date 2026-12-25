@@ -76,3 +76,15 @@ python scripts/verify_yang_mills_gap_certificate.py \
 ~~~
 
 The evaluator computes the Version 10 path threshold, score bound, H1 inequality, alternative fibre-force threshold, H2 split, summable scale bound and physical gap lower bound. It checks that the uniform estimates and continuum records identify the same Wilson sequence. The committed template is intentionally unfilled and returns TEMPLATE_READY_INPUTS_REQUIRED; it does not represent a physical proof certificate. A conditional PASS is limited to the volume-uniform inputs and continuum component documented by the supplied source hashes and matching records.
+
+
+### Rebuild the committed reference/control figures
+
+The repository includes the CMB, lensing-potential and matter-transfer reference CSVs and their corresponding SVG figures. Rebuild the figure set from the exact CSV source files with:
+
+~~~bash
+python -m pip install matplotlib
+make plot-cmb-reference
+~~~
+
+The generator writes REFERENCE_CMB_TT_TE_EE_RESIDUALS.svg, REFERENCE_LENSING_PHI_PHI.svg, REFERENCE_MATTER_TRANSFER_RESIDUALS.svg and a source/output SHA-256 manifest beneath DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/FIGURES/. These are explicitly reference/control figures. Their total-to-unlensed and reconstruction residuals are internal comparisons, not observational likelihood residuals or a replacement for the closed source-fed Test 7 interacting spectra.
