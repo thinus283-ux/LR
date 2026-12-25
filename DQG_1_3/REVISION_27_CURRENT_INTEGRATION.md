@@ -8,7 +8,7 @@ This register is the evidence companion to [the unified theory](META_THEORY.md).
 
 ## 1. Governing physical structure
 
-The jawbreaker analogy is the conceptual picture for one confined SU(2)_D sector with a layered excitation spectrum. The outer bands represent higher-energy channels relevant in the hot early universe; the lightest scalar ground state \\(G_{0^{++}}\\) is the single stable late-time relic identity. The bands are not literal particle shells: the cosmological cascade is population-level redistribution through reversible A44 reactions and coupled scattering as the universe cools.
+The jawbreaker analogy is the conceptual picture for one confined SU(2)_D sector with a layered excitation spectrum. The outer bands represent higher-energy channels relevant in the hot early universe; the lightest scalar ground state \(G_{0^{++}}\) is the single stable late-time relic identity. The bands are not literal particle shells: the cosmological cascade is population-level redistribution through reversible A44 reactions and coupled scattering as the universe cools.
 
 The six A31 entries remain distinct mass/quantum-number channels in the numerical kinetic basis. Their registry masses, degeneracies, thresholds, phase-space arrays, channel ordering and checks remain as recorded. They describe one sector's spectrum and collision kinematics. The 21 unordered pair combinations, seven reversible A44 branches, common K32 and one summed dark-sector source are retained exactly.
 
