@@ -5,7 +5,7 @@
 **Canonical abundance:** \(\Omega_D h^2=0.1149967320\)  
 **Common A44 coefficient:** \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\)
 
-This chapter strengthens the derivations connecting the existing DQG 1.3.1 action, confined-sector spectrum, collision network, quantum response, cosmological perturbations and halo observables. It is an extension of the canonical theory, not a replacement for its parent action, existing chapters, source records or numerical results. Every result below uses the same metric, one pure \(SU(2)_D\) sector, the six internal A31 configurations, the complete 21-pair collision basis, the seven registered A44 branches and the one summed dark-sector stress-energy.
+This chapter strengthens the derivations connecting the existing DQG 1.3.1 action, confined-sector spectrum, collision network, quantum response, cosmological perturbations and halo observables. It is an extension of the canonical theory, not a replacement for its parent action, existing chapters, source records or numerical results. Every result below uses the same metric, one pure \(SU(2)_D\) sector, the single \(G_{0^{++}}\) dark-matter relic particle, the excited-state reaction channels required by the complete 21-pair collision basis, the seven registered A44 branches and the one summed dark-sector stress-energy.
 
 The distinction between a mathematical identity, a numerical control and a physical production result is maintained throughout. An equation can define the production calculation without implying that its physical inputs have already been produced.
 
@@ -15,7 +15,7 @@ The distinction between a mathematical identity, a numerical control and a physi
 
 Use signature \((-+++)\), natural units \(c=\hbar=k_B=1\), reduced Planck mass \(M_{\rm Pl}\), and the Jordan-frame metric \(g_{\mu\nu}\). Spacetime indices are Greek; hidden adjoint indices are \(a,b,c=1,2,3\); the A31 configuration index is \(i=0,\ldots,5\).
 
-The six A31 labels identify six mass/quantum-number configurations within one confined dark-matter sector. They are not six independent sectors or six independently adjustable relic abundances. A state index is retained wherever masses, degeneracies, thresholds, reaction amplitudes or kinetic occupations differ. The gravitational source is formed once by summing the corresponding stress-energy contributions.
+The A31 labels distinguish the \(G_{0^{++}}\) dark-matter relic from the excited glueball reaction and scattering channels required by the confined-sector kinetics. These channels are not additional late-time dark-matter relic particles or separately adjustable abundances. A channel index is retained wherever masses, degeneracies, thresholds, reaction amplitudes or kinetic occupations differ. The gravitational source is formed once by summing the corresponding stress-energy contributions.
 
 The common-scale registry is
 
@@ -262,7 +262,7 @@ C_{AB}(t)
 +\text{multi-particle contributions},
 \tag{3.2}
 \]
-where \(Z_A^{(n)}=\langle0|\mathcal O_A|n\rangle\). The finite-volume energies, variational eigenvectors and scale matching supply the common-scale spectrum ledger. The six A31 entries are configurations in this one spectrum.
+where \(Z_A^{(n)}=\langle0|\mathcal O_A|n\rangle\). The finite-volume energies, variational eigenvectors and scale matching supply the common-scale spectrum ledger. The A31 entries record the ground-state relic and excited glueball channels in this one spectrum.
 
 The gravitational response of composite configurations is encoded in transition form factors
 \[
@@ -969,7 +969,7 @@ The 20 December scorecard remains the recorded result: 175 galaxies, 3,391 radii
 The theory's cross-scale structure can be expressed as a sequence of exact identities and controlled projections:
 
 1. The parent-action variation gives the Jordan metric equation (2.1), trace equation (2.2), full scalar fluctuation (2.4) and Bianchi exchange identity (2.6).
-2. The renormalised \(SU(2)_D\) theory supplies one gauge-invariant spectrum and the composite stress tensor; the common-scale registry fixes the six internal configurations.
+2. The renormalised \(SU(2)_D\) theory supplies one gauge-invariant spectrum and the composite stress tensor; the common-scale registry fixes the glueball spectrum and its reaction-channel data.
 3. The CTP/2PI stationary functional supplies the causal stress source, self-energies, response/noise kernels and collision amplitudes.
 4. The mass-shell/Wigner projection gives the covariant kinetic equations; exact collision moments produce the stress-energy identity (4.7).
 5. The A44 number-changing subset is governed by the exact matrix \(S\), rate system and entropy production (5.1)–(5.8).
