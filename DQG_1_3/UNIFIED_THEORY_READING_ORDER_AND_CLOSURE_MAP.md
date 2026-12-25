@@ -303,3 +303,14 @@ For the complete theory, read the documents in this order:
 11. [YANG_MILLS_QUANTUM_THREAD_V10_QUANTITATIVE_PROOF_FRONTIER.md](YANG_MILLS_QUANTUM_THREAD_V10_QUANTITATIVE_PROOF_FRONTIER.md) — quantitative Yang–Mills continuum proof frontier.
 
 The chapters are not separate frameworks. They are successive mathematical descriptions and numerical evaluations of one DQG 1.3.1 parent theory, joined by the same metric, stress-energy, state ordering, source conservation and calculated abundance.
+
+
+## 14. Unified derivation, reproducibility and release tooling
+
+The equation-level derivation that joins the variational, quantum, kinetic, cosmological and halo descriptions is [UNIFIED_VARIATIONAL_KINETIC_AND_OBSERVABLE_DERIVATION.md](UNIFIED_VARIATIONAL_KINETIC_AND_OBSERVABLE_DERIVATION.md). It gives the exact Einstein-source decomposition and Bianchi exchange identity, the full collision moment and entropy structure, the six-configuration perturbation hierarchy, the line-of-sight spectra, the matter-transfer projection and the covariance-likelihood equations.
+
+For the pure-gauge mathematical contribution, continue from [YANG_MILLS_QUANTUM_THREAD_V10_QUANTITATIVE_PROOF_FRONTIER.md](YANG_MILLS_QUANTUM_THREAD_V10_QUANTITATIVE_PROOF_FRONTIER.md) to [YANG_MILLS_UNIFORM_ESTIMATES_AND_CONTINUUM_MATCHING.md](YANG_MILLS_UNIFORM_ESTIMATES_AND_CONTINUUM_MATCHING.md). The companion [uniform-gap certificate template](YANG_MILLS_UNIFORM_GAP_CERTIFICATE_TEMPLATE.json) and [certificate evaluator](../scripts/verify_yang_mills_gap_certificate.py) calculate the path, fibre-force, H2 and common-sequence inequalities from declared uniform inputs.
+
+The complete research-release map and reproducibility commands are in [RELEASE_PACKAGE_GUIDE.md](RELEASE_PACKAGE_GUIDE.md). The read-only repository and archive audit is python scripts/dqg_release.py verify; explicit A44 reproduction is python scripts/dqg_release.py reproduce a44. The CMB reference/control figures and their source manifest are indexed in [the CMB output chapter](OBSERVATIONAL_VALIDATION/CMB/README.md). The separate source-fed Test 7 plotting and covariance-likelihood workflow is documented in [REPRODUCIBILITY.md](../REPRODUCIBILITY.md).
+
+These are navigational and computational entry points into the same DQG 1.3.1 construction. The 25 December 2026 current-release declaration remains the controlling numerical-status record, while the original successful arrays, chains, notebook runs, SPARC outputs, checksums and PASS records remain preserved.
