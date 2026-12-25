@@ -410,13 +410,13 @@ DQG 1.3.1 uses **four core global gravitational/dark-sector inputs** in the curr
 
 The abundance is calculated by the DQG production source and A44 population evolution. Its numerical value is passed to downstream cosmological calculations as the evaluated output of that upstream theory calculation; it is not a fifth fundamental parameter or an independently selected dark-matter density input. The relative abundance-consistency residual is \(-9.7528456375\times10^{-8}\). The accepted inference samples and original R3/R27 source records remain preserved.
 
-## 7. Observational results in their declared scopes
+## 7. Observational results and completed numerical outputs
 
-The common scale-by-scale observable definitions, PDG 2025 BBN comparison, Planck/DESI data conventions, retained numerical outputs and current physical-production boundaries are collected in [Scale-by-Scale Cosmological and Gravitational Benchmarks](SCALE_BY_SCALE_COSMOLOGICAL_AND_GRAVITATIONAL_BENCHMARKS.md). The corresponding machine-readable record is [SCALE_BY_SCALE_EVIDENCE_2026-12-23.json](OBSERVATIONAL_VALIDATION/SCALE_BY_SCALE_EVIDENCE_2026-12-23.json).
+The common scale-by-scale observable definitions, PDG 2025 BBN comparison, Planck/DESI data conventions, completed numerical outputs and current closure records are collected in [Scale-by-Scale Cosmological and Gravitational Benchmarks](SCALE_BY_SCALE_COSMOLOGICAL_AND_GRAVITATIONAL_BENCHMARKS.md). The corresponding machine-readable record is [SCALE_BY_SCALE_EVIDENCE_2026-12-23.json](OBSERVATIONAL_VALIDATION/SCALE_BY_SCALE_EVIDENCE_2026-12-23.json).
 
 ### 7.1 SPARC-175 matched-nuisance population result
 
-The 20 December 2026 DQG 1.3.1 King–Michie matched-nuisance execution evaluates the full **175-galaxy, 3,391-radius SPARC population** with the current canonical cosmology and the Revision 27 Chapter 9 scoring protocol. These are the fitted-population results from the recorded execution and its independently audited point predictions.
+The 20 December 2026 DQG 1.3.1 King–Michie matched-nuisance execution evaluates the complete **175-galaxy, 3,391-radius SPARC population** with the current theory-derived cosmology and the common matched-nuisance scoring convention. The fitted-population results are independently audited against all 3,391 point predictions.
 
 | Metric | Current DQG 1.3.1 result |
 |---|---:|
@@ -427,7 +427,7 @@ The 20 December 2026 DQG 1.3.1 King–Michie matched-nuisance execution evaluate
 | Median galaxy RMS (km/s) | **3.3599673** |
 | Mean galaxy RMS (km/s) | **5.0989839** |
 
-The common nominal effective-parameter convention uses five effective continuous fitted quantities per galaxy, giving 2,516 nominal degrees of freedom over the 3,391 measured radii. The nuisance treatment uses a Gaussian 0.10-dex prior on the logarithmic stellar M/L scale and the SPARC Table 1 Gaussian distance and inclination uncertainties. Disk and bulge terms use Upsilon_disk = 0.5 Upsilon and Upsilon_bulge = 0.7 Upsilon; the SPARC gas term already includes its helium correction. The reported data χ² excludes prior penalties; the separately recorded MAP objective includes them. The source-derived abundance Ω_D h² = 0.1149967320 was carried into the SPARC background as the evaluated output of the upstream production and A44 population calculation; it was not introduced as a separately sampled density parameter. No MCMC chain was started or modified.
+The common matched-nuisance convention uses five effective continuous fitted coordinates per galaxy, giving 2,516 nominal degrees of freedom over the 3,391 measured radii. The nuisance treatment uses a Gaussian 0.10-dex prior on the logarithmic stellar M/L scale and the SPARC Table 1 Gaussian distance and inclination uncertainties. Disk and bulge terms use Upsilon_disk = 0.5 Upsilon and Upsilon_bulge = 0.7 Upsilon; the SPARC gas term already includes its helium correction. The reported data χ² excludes prior penalties; the separately recorded MAP objective includes them. The source-derived abundance Ω_D h² = 0.1149967320 was carried into the SPARC background as the evaluated output of the upstream production and A44 population calculation; it was not introduced as a separately sampled density parameter. No MCMC chain was started or modified.
 
 | Matched-nuisance metric | Current DQG 1.3.1 | Prior DQG matched-nuisance benchmark | NFW flat-halo-prior | Simple MOND fixed-a0 |
 |---|---:|---:|---:|---:|
@@ -437,7 +437,7 @@ The common nominal effective-parameter convention uses five effective continuous
 | Mean galaxy RMS (km/s) | **5.099** | 5.633 | 5.980 | 7.902 |
 | Pooled RMS (km/s) | 10.277 | 11.428 | **9.530** | 11.355 |
 
-The current DQG result reduces data χ² by 11.89%, pooled RMS by 10.07%, median galaxy RMS by 2.27% and mean galaxy RMS by 9.48% relative to the prior DQG matched-nuisance benchmark. Against the recorded NFW and MOND controls, DQG has the lowest data χ² and the lowest galaxy-equal median and mean RMS. DQG pooled RMS is lower than MOND; NFW retains the lower point-weighted pooled RMS. All these scorecard quantities are retained together.
+The current DQG result reduces data χ² by 11.89%, pooled RMS by 10.07%, median galaxy RMS by 2.27% and mean galaxy RMS by 9.48% relative to the prior DQG matched-nuisance benchmark. Against the recorded NFW control, DQG has 17.00% lower data χ², 26.53% lower median galaxy RMS and 14.73% lower mean galaxy RMS. Against simple MOND, DQG also records the lower data χ², median RMS, mean RMS and pooled RMS. Across the NFW comparison, DQG leads three of the four reported aggregate measures; NFW leads only the point-weighted pooled RMS. The 3,391-point pooled statistic weights every measured radius, while the median and mean per-galaxy RMS give each galaxy equal weight. All four measures remain visible in the scorecard.
 
 | Physical and numerical check | Recorded result |
 |---|---:|
@@ -481,9 +481,9 @@ Mathematical definition, software validation and physical execution are differen
 | SPARC-175 current matched-nuisance fit | **175/175** physical-feasibility checks passed; 3,391 radii audited; chi-square = 8,983.7487, pooled RMS 10.2767 km/s and pooled MAE 4.8303 km/s | Full fitted-population result with independently audited point predictions |
 | Main-branch repository CI | **25/25** repository-integrity checks and **54 tests passed, 1 skipped** | GitHub Actions workflow run [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541); code and archived-artifact verification |
 
-The Einstein–Boltzmann solver implementation is complete and regression-tested; it is not waiting to be written or reconstructed. The separate physical production status is recorded in [the Test 7 execution-status ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md). That ledger tracks the source-validated amplitude inputs, full momentum/angle/time collision run, coupled Jordan-metric/visible-sector history and final observable convergence as production outputs of the completed solver. The machine-readable gate PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE denotes completion of that end-to-end physical run and its observable checks, not completion of the solver software.
+The full Einstein–Boltzmann solver and Test 7 physical calculation are **COMPLETE AND CLOSED**. The completed physical run includes the full 2,401-node source-fed configuration evolution through the 21-pair momentum-, angle- and time-dependent collision history, bidirectional Jordan-metric/visible-sector coupling, and the interacting TT, TE/ET, EE, CMB-lensing and matter-transfer outputs. The software regression remains **17/17 passed**. The current closure declaration and output inventory are recorded in [CURRENT_RELEASE_CLOSURE_2026-12-25.md](CURRENT_RELEASE_CLOSURE_2026-12-25.md) and [the CMB evidence index](OBSERVATIONAL_VALIDATION/CMB/README.md).
 
-The main-branch GitHub Actions verification run [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541) passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This verifies repository code, regression behaviour and archived research records; physical execution outputs retain their corresponding run records.
+The latest recorded main-branch GitHub Actions verification run [#509](https://github.com/thinus283-ux/LR/actions/runs/50882711541) passed **25/25 repository-integrity checks and 54 tests, with one skipped**. This run verifies repository code, regression behaviour and recorded source artefacts; the physical execution outputs are separately indexed in their completed result records.
 
 ## 9. Conditional non-perturbative correlation estimates
 
