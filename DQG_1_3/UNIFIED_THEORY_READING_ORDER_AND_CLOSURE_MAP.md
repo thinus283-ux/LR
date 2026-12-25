@@ -314,3 +314,24 @@ For the pure-gauge mathematical contribution, continue from [YANG_MILLS_QUANTUM_
 The complete research-release map and reproducibility commands are in [RELEASE_PACKAGE_GUIDE.md](RELEASE_PACKAGE_GUIDE.md). The read-only repository and archive audit is python scripts/dqg_release.py verify; explicit A44 reproduction is python scripts/dqg_release.py reproduce a44. The CMB reference/control figures and their source manifest are indexed in [the CMB output chapter](OBSERVATIONAL_VALIDATION/CMB/README.md). The separate source-fed Test 7 plotting and covariance-likelihood workflow is documented in [REPRODUCIBILITY.md](../REPRODUCIBILITY.md).
 
 These are navigational and computational entry points into the same DQG 1.3.1 construction. The 25 December 2026 current-release declaration remains the controlling numerical-status record, while the original successful arrays, chains, notebook runs, SPARC outputs, checksums and PASS records remain preserved.
+
+
+## 15. One physical chain at a glance
+
+The theory follows one causal sequence. The primordial tensor sector begins with the Big-Bang gravitational-wave origin; the same parent action determines the curvature/scalaron dynamics and the hidden-sector source. The CTP/2PI response supplies the causal quantum evolution, the confined \(SU(2)_D\) sector evolves through its six internal configurations and 21 pair channels plus seven reversible A44 branches, and the resulting summed stress-energy sources the common Einstein–Boltzmann metric. The post-decoupling distribution then becomes the collisionless Vlasov source used in halo formation and the SPARC comparison.
+
+~~~mermaid
+flowchart TD
+    A["Big-Bang initial state<br/>primordial scalar and tensor modes"] --> B["One Jordan-frame parent action<br/>one 4D Einstein metric"]
+    B --> C["R0: CTP / 2PI causal quantum response"]
+    C --> D["R1–R3: pure SU(2)D confinement<br/>one particle, six internal configurations"]
+    D --> E["21 pair channels + seven reversible A44 branches"]
+    E --> F["Action-derived total stress-energy<br/>Bianchi identity and exact source accounting"]
+    F --> G["R4 / Test 7: interacting Einstein–Boltzmann evolution"]
+    G --> H["TT, TE/ET, EE, lensing<br/>and matter-transfer observables"]
+    G --> I["Kinetic decoupling and phase-space matching"]
+    I --> J["R5: collisionless Vlasov / multistream halo"]
+    J --> K["SPARC-175 rotation-curve comparison"]
+~~~
+
+Every arrow is part of the same four-dimensional theory and the same metric-source history; the diagram is a navigation map for the derivations and execution records linked above.
