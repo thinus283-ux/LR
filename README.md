@@ -22,6 +22,7 @@ All six configurations belong to the same particle and form its common excitatio
 
 - **[One-sector jawbreaker excitation cascade](DQG_1_3/ONE_SECTOR_JAWBREAKER_EXCITATION_CASCADE.md):** the conceptual map from the primordial Big-Bang origin through SU(2)_D confinement and collision-mediated cooling to the single stable G_{0++} relic.
 - **[General Relativity formulation and source accounting](DQG_1_3/GENERAL_RELATIVITY_FORMULATION_AND_SOURCE_ACCOUNTING.md):** the Einstein-source form of the parent equations, the Bianchi conservation identity, the scalaron source contribution and the retained GR vacuum branch.
+- **[Parameter economy and pooled-scorecard interpretation](DQG_1_3/PARAMETER_ECONOMY_AND_POOLED_SCORECARD.md):** the four-input DQG versus six-parameter flat-ΛCDM theory budget and its distinction from the local SPARC NFW fit count.
 - **[Unified theory — META_THEORY.md](DQG_1_3/META_THEORY.md):** the canonical narrative, parent action, field equations, the unified confined-sector spectrum and its reaction channels, cosmological evolution, half-pipe multistream dynamics, Quantum Thread and evidence boundaries.
 - **[CTP/2PI derivation](DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md):** the real-time contour, response/noise kernels, Kadanoff–Baym equations, action-derived stress-energy and kinetic/Einstein–Boltzmann/halo handoffs.
 - **[Mathematical closure and cross-scale derivations](DQG_1_3/MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md):** action variation and trace identities, A44 stoichiometric rank and entropy production, 21-pair threshold and unitarity structure, collision invariants, metric response, Einstein–Boltzmann hierarchy, Vlasov limit and King–Michie/SPARC equations.
@@ -56,6 +57,12 @@ DQG 1.3.1 has **four core global gravitational/dark-sector inputs**. These are s
 | Scalaron mass \(M_\chi=3.0\times10^{13}\,\mathrm{GeV}\); Higgs-curvature coefficient \(\zeta=-245.330646335\); hidden coupling \(g_D(M_\chi)=0.5524739133\); common confinement scale \(\Lambda_D=0.08619675593196852\,\mathrm{GeV}\). | \(m_0/\Lambda_D=6.35\) and the registered A31 glueball spectrum. The ratio and spectrum are fixed by the common confined-sector dynamics; they are not extra independently varied global parameters. | \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\); \(\sigma_{\rm event}/m_0=0.4406590133\,\mathrm{cm^2\,g^{-1}}\); \(\Omega_Dh^2=0.1149967320\). These are outputs of the interaction and production/chemistry calculations. |
 
 The relic abundance is derived by the DQG production and A44 spectrum-population calculation. Its downstream use in the cosmological solver is a handoff of the evaluated theory result, not a fifth free parameter. The recorded abundance-consistency residual is \(-9.7528456375\times10^{-8}\). The accepted spectrum-resolved MCMC record remains preserved: \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction.
+
+## Parameter-economy context for pooled comparisons
+
+DQG has **four global gravitational/dark-sector inputs**. The conventional flat six-parameter \\(\\Lambda\\)CDM baseline has six, giving that baseline two additional independently adjustable global coordinates. This larger parameter budget provides more freedom when optimising a pooled fit, so a lower pooled statistic should be interpreted together with the model's parameter count rather than as a standalone measure of model economy. DQG's \\(\\Omega_Dh^2=0.1149967320\\) is calculated by the production and A44 population evolution and is not an extra independently selected input.
+
+The galaxy-level SPARC scorecard is a separate comparison: its documented matched-nuisance protocol records five effective fitted coordinates per galaxy for both DQG and the NFW flat-halo-prior comparator. The global four-versus-six cosmological parameter comparison should therefore not be mixed with the local DQG-versus-NFW fit-coordinate count. The full distinction and the pooled-scorecard interpretation are set out in [Parameter economy and pooled-scorecard interpretation](DQG_1_3/PARAMETER_ECONOMY_AND_POOLED_SCORECARD.md).
 
 ## Results and evidence status
 
