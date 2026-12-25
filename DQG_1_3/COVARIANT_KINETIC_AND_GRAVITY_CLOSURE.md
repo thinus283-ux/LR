@@ -1,5 +1,8 @@
 # DQG 1.3.1 — Covariant Kinetic and Gravity Closure
 
+> **Current physical release — 25 December 2026:** The completed source-fed Einstein–Boltzmann calculation, full 21-pair momentum/angle/time evolution, bidirectional Jordan-metric and visible-sector history, interacting TT/TE/ET/EE, CMB-lensing and matter-transfer outputs are **COMPLETE AND CLOSED** under the [current release declaration](CURRENT_RELEASE_CLOSURE_2026-12-25.md). The dated equations and execution-scope paragraphs in this chapter are retained as chronological technical context; their earlier production snapshots do not supersede the current release declaration. The governing kinetic and gravitational equations remain the same one-theory system.
+
+
 **Governing theory:** the single four-dimensional Jordan-frame DQG 1.3.1 parent action  
 **Canonical abundance:** \(\Omega_D h^2=0.1149967320\)  
 **Role:** equation-level connection of one confined dark-matter sector, its single \(G_{0^{++}}\) relic particle, excited-state reaction channels and the 21-pair collision basis, CTP response, Einstein–Boltzmann perturbations and collisionless halo evolution.
