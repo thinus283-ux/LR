@@ -85,7 +85,7 @@ The run recorded `AWAITING_R27_VELOCITY_DOMAIN_COMPLETION`. Its post-endpoint op
 
 The shared CLASS parameter builder contained the unsupported key `P_k_ini_type`. The key has been removed so CLASS uses its built-in primordial-spectrum default. The six-configuration startup regression test now asserts that the unsupported key is absent.
 
-The fixed abundance, original R3 occupation array, both R27 potential variants and accepted MCMC records remain unchanged. No MCMC run was started.
+The source-derived canonical abundance, original R3 occupation array, both R27 potential variants and accepted MCMC records remain unchanged. No MCMC run was started.
 
 
 ## 21 December 2026 — consolidated one-click Colab recording
