@@ -68,7 +68,7 @@ The committed figures below are generated only from the three CSV files in REFER
 - [Matter-transfer reference spectra and reconstruction residuals](FIGURES/REFERENCE_MATTER_TRANSFER_RESIDUALS.svg)
 - [Figure source and residual manifest](FIGURES/REFERENCE_FIGURE_MANIFEST.json)
 
-Rebuild these figures from the committed source tables with make plot-cmb-reference (requires Matplotlib), or run python scripts/plot_cmb_reference_tables.py from the repository root. The generator records source-file and figure SHA-256 hashes. To plot the full interacting Test 7 data, use the separate source-fed bundle workflow in [REPRODUCIBILITY.md](../../../../REPRODUCIBILITY.md).
+Rebuild these figures from the committed source tables with make plot-cmb-reference (requires Matplotlib), or run python scripts/plot_cmb_reference_tables.py from the repository root. The generator records source-file and figure SHA-256 hashes. To plot the full interacting Test 7 data, use the separate source-fed bundle workflow in [REPRODUCIBILITY.md](../../../REPRODUCIBILITY.md).
 
 ## Reproduction and interpretation
 
