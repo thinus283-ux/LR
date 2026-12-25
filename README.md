@@ -4,7 +4,7 @@
 **Theory:** one four-dimensional Jordan-frame gravitational and matter system  
 **Canonical abundance:** \(\Omega_D h^2=0.1149967320\)
 
-All six internal configurations belong to the same dark-matter particle.
+DQG begins in the Big-Bang primordial era. The scalaron sector of the four-dimensional (R+R^2) Jordan-frame action drives the primordial expansion and reheating history; primordial tensor modes and their quantum response seed the subsequent cosmological evolution. The finite-band R0 CTP calculation connects that origin to SU(2)(_D) confinement and the production of one dark-matter particle with six internal mass/quantum-number configurations forming its layered excitation spectrum. As the universe cools, the completed A44 and 21-pair collision evolution carries the population toward the lightest stable (G_{0^{++}}) form. Its abundance is calculated by the DQG production and population equations.
 
 The A31 registry records the six internal configurations of one confined dark-matter particle and the interactions that govern its early-universe evolution. Their unordered incoming collision combinations form the full 21-pair basis: six self-pairs and fifteen mixed pairs. A44 supplies seven reversible number-changing branches, while the completed 21-pair collision programme supplies the elastic/inelastic redistribution through the cooling cascade. All contributions enter one common metric source and one abundance calculated by the DQG evolution.
 
@@ -67,7 +67,7 @@ The current matched-nuisance King–Michie calculation covers **175 SPARC galaxi
 | Median galaxy RMS | 3.3600 km/s |
 | Mean galaxy RMS | 5.0990 km/s |
 
-This is the 20 December 2026 matched-nuisance fitted-population result across 175 galaxies and 3,391 radii. All 175 galaxy states passed the declared physical-feasibility checks; the 3,391-row audit reproduces the data χ², pooled RMS and pooled MAE. The NFW control retains the lower point-weighted pooled RMS; DQG has lower data χ² and lower galaxy-equal median and mean RMS than the recorded NFW and simple-MOND comparisons. The accepted MCMC and canonical abundance were not changed. See the [SPARC execution report](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) and [full SPARC scorecard](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/README.md).
+This is the 20 December 2026 matched-nuisance fitted-population result across 175 galaxies and 3,391 radii. All 175 galaxy states passed the declared physical-feasibility checks; the 3,391-row audit reproduces the data χ², pooled RMS and pooled MAE. DQG records the lower data χ² and lower galaxy-equal median and mean RMS than both NFW and simple MOND. NFW retains the lower point-weighted pooled RMS; the full four-metric comparison is shown in the SPARC scorecard. The accepted MCMC and canonical abundance were not changed. See the [SPARC execution report](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) and [full SPARC scorecard](DQG_1_3/OBSERVATIONAL_VALIDATION/SPARC175/README.md).
 
 ### Numerical and physical scope
 
