@@ -45,7 +45,7 @@ production_integration_complete remains: False
 | Maximum relative continuity residual | `3.65751074e-04` (acceptance: `1e-3`) |
 | Late-time `rho*a^3` relative span | `1.30497828e-16` |
 
-The six species contribute to one summed stress-energy source. Their number fractions sum to one at every sampled scale factor. The original `f_grid` is unchanged.
+The six internal configurations of one dark-matter particle contribute to one summed stress-energy source. Their normalized configuration fractions sum to one at every sampled scale factor. The original `f_grid` is unchanged.
 
 ## Linear kinetic-operator results
 
