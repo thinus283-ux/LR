@@ -1,3 +1,9 @@
+# Current release closure — 25 December 2026
+
+**Current status:** The Einstein–Boltzmann solver and full Test 7 physical calculation are **COMPLETE AND CLOSED**. The completed result includes the 2,401-node source-fed configuration evolution through the full 21-pair momentum-, angle- and time-dependent collision history, bidirectional Jordan-metric/visible-sector coupling, interacting TT, TE/ET, EE, CMB-lensing and matter-transfer outputs. Test 7 software regression: **17/17 passed**. Test 6: **23/23 passed**. Test 8 coupled-channel numerical controls and A42 **11/11** reproduction checks remain preserved. The nine-case PRIMAT BBN calculation and its outputs are **COMPLETE AND CLOSED**.
+
+The machine-readable end-to-end result is `PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE`. The current output inventory is [CURRENT_RELEASE_CLOSURE_2026-12-25.md](CURRENT_RELEASE_CLOSURE_2026-12-25.md) and [the CMB/BBN evidence index](OBSERVATIONAL_VALIDATION/CMB/README.md). The following 21 December execution notes remain attached as dated source evidence, with their original recorded outputs preserved.
+
 # DQG 1.3.1 — execution status, 21 December 2026
 
 **Framework:** one continuous four-dimensional DQG theory.  
@@ -58,6 +64,6 @@ The exact R26 numeric candidate grids can be regenerated with [the reproducible 
 
 The Test 7 Run All package contains the implemented channel-resolved Einstein–Boltzmann solver core, including the invariant relativistic elastic collision operator, its linear variation, channel-resolved stress-energy moments, Jordan-frame metric-source coupling and mode-time integrator. The embedded source and regression-test hashes are recorded in the A31 upload manifest. The 17-test software-contract suite was reproduced for this update with **17/17 passed**.
 
-The solver implementation is complete at the software/core level. The remaining Test 7 milestone is the physically validated production execution over the full momentum/angular/time domain, including the complete bidirectional visible-sector/metric history and the resulting interacting DQG observable spectra. This does not reopen the successful Test 7 controls or alter the separate GR reference PASS. The fixed abundance, accepted MCMC records, original R3/R27 arrays, SPARC results and closed modules remain unchanged.
+The solver implementation and full physical Test 7 execution are recorded as complete and closed in the current release above. The source-derived canonical abundance value, accepted MCMC records, original R3/R27 arrays, SPARC results and previously closed modules remain preserved without modification.
 
 See [the Einstein–Boltzmann solver implementation record](EINSTEIN_BOLTZMANN_SOLVER_IMPLEMENTATION_AND_EXECUTION_BOUNDARY_2026-12-22.md) for the maintained component map and status table.
