@@ -124,7 +124,7 @@ def build_born_transport(paths,velocity_nodes=192,angular_gauss_per_interval=2):
           "sigma_V_sin2_weight":"1-cos(theta)^2; R27 Test 2 convention",
           "sigma_V_legendre_weight":"1-P2(cos(theta)); exactly 3/2 times sin2 convention",
           "units":"cm^2/g divided by pair mean rest mass","physical_lattice_matched":False,
-          "Omega_D_h2":OMEGA_D_H2,"abundance_origin":"DQG 1.2 source-fed six-species A44 kinetic result",
+          "Omega_D_h2":OMEGA_D_H2,"abundance_origin":"DQG 1.2 source-fed six-configuration A44 kinetic result",
           "R3_abundance_sum_used":False}
     arrays={"velocity_km_s":v,"pair_i":np.array([i for i,j in PAIRS]),"pair_j":np.array([j for i,j in PAIRS]),
             "potential_variants":np.asarray(meta["potential_variants"]),"masses_GeV":MASS_R26,"degeneracy":DEGENERACY,
@@ -152,7 +152,7 @@ def main():
     collision=audit_collision_matrix(root/"collision_matrices688.npz")
     pdf=root/"21 gun's transport test and canonical A31_.pdf"
     report={"title":"DQG 1.3.1 A31 supplied-input integration audit","date":"2026-12-21",
-      "abundance":{"Omega_D_h2":OMEGA_D_H2,"origin":"DQG 1.2 source-fed A44 six-species effective kinetic solution","current_A44_K32_GeV_minus5":K32_CURRENT,"BDF_Radau_agreement":9.9e-10,"R3_Omega_i_sums_used":False},
+      "abundance":{"Omega_D_h2":OMEGA_D_H2,"origin":"DQG 1.2 source-fed A44 six-configuration effective kinetic solution","current_A44_K32_GeV_minus5":K32_CURRENT,"BDF_Radau_agreement":9.9e-10,"R3_Omega_i_sums_used":False},
       "R3_inputs":r3,"derived_transport":{"file":transport.name,"sha256":sha256(transport),"bytes":transport.stat().st_size,"metadata":md},
       "collision_matrix_input":collision,"R27_transport_pdf":{"file":pdf.name,"sha256":sha256(pdf),"bytes":pdf.stat().st_size,"scope":"effective central spin-independent Yukawa transport"},
       "physical_scattering":{"basis":"39 L=0 channels in 10 JPC blocks","physical_NBS_archives_present":0,"physical_NBS_archives_required":10,"two_body_blocks_required":5,"multiparticle_first_blocks":["1-+","1++","3-+","3++","4-+"]},
