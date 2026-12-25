@@ -1,5 +1,8 @@
 # DQG 1.3.1 — Causal Gravitational Response and the Quantum Thread
 
+> **Current physical release — 25 December 2026:** The CTP/2PI response, source-fed metric evolution, full Test 7 Einstein–Boltzmann calculation and interacting CMB/lensing/matter-transfer outputs are declared **COMPLETE AND CLOSED** in the [current release declaration](CURRENT_RELEASE_CLOSURE_2026-12-25.md). The frequency-dependent response definitions and the dated implementation-scope discussion below remain part of the mathematical derivation; the earlier execution snapshot is preserved as provenance and does not replace the current release status.
+
+
 **Theory:** one four-dimensional Jordan-frame parent action and one dynamical metric  
 **Role:** define the retarded response of that metric to the renormalised stress-energy of the visible and hidden sectors.
 
