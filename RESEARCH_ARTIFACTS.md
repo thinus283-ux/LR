@@ -43,3 +43,14 @@ The supplied `collision_matrices688.npz` is identified as an Apex 6.89 post-chem
 | Coupled-channel engine | `A31_MCMC/src/dqg_coupled_channels.py` | 39 spin-coupled (L=0) channels, ten (J^{PC}) blocks, HAL-QCD LO extraction and unitary scattering solver |
 | Coupled-channel guide | `A31_MCMC/COUPLED_CHANNELS.md` | NBS input contract, method, scope and physical closure sequence |
 | Test 8 Colab | `A31_MCMC/colab/DQG13_A31_Test_8_Coupled_Channel_Preflight.ipynb` | Basis, unitarity and radial controls; processes available lattice/NBS archives |
+
+
+## Integrated origin-to-halo guide — 25 December 2026
+
+| Artifact | Repository location | Role |
+|---|---|---|
+| Origin-to-halo integrated guide | `DQG_1_3/ORIGIN_TO_HALO_INTEGRATED_GUIDE_2026-12-25.md` | Continuous reading route from the primordial origin through the one-particle six-configuration cascade, calculated abundance, completed cosmological and BBN records, and halo/SPARC results |
+| Controlling current release closure | `DQG_1_3/CURRENT_RELEASE_CLOSURE_2026-12-25.md` | Current status index for completed and closed Einstein–Boltzmann/Test 7, CMB observable outputs and nine-case PRIMAT BBN |
+| Completed numerical evidence | `DQG_1_3/COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md` | Detailed pass inventory, numerical results, preserved source identities and validation records |
+
+The integrated guide supplements the technical chapters and original execution records. It does not replace the source files or alter any archived numerical result.
