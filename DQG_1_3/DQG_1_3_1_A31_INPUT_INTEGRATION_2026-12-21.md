@@ -2,11 +2,11 @@
 
 **Date:** 21 December 2026  
 **Framework:** Dark Quantum Gravity 1.3.1 — one four-dimensional Jordan-frame theory  
-**Purpose:** record the uploaded input files, their integration, preserved numerical conventions and current execution interfaces. The A31 registry contains six internal mass/quantum-number configuration channels of one confined dark-matter sector; the historical NPZ and source-code term “species” refers to this configuration index, not six independent dark-matter sectors.
+**Purpose:** record the uploaded input files, their integration, preserved numerical conventions and current execution interfaces. The A31 registry preserves the ground-state dark-matter relic and the excited glueball reaction channels used in the kinetic calculation. The historical NPZ and source-code term “species” is retained as a source-schema/API label; it does not define additional dark-matter relic particles.
 
 ## 1. Cosmological abundance provenance
 
-The DQG 1.3.1 cosmological branch carries the DQG 1.2-derived source-fed result for the six internal configurations of the one dark-matter sector
+The DQG 1.3.1 cosmological branch carries the DQG 1.2-derived source-fed result for the source-fed excited-state reaction network leading to the one dark-matter relic
 
 [
 \boxed{\Omega_D h^2=0.1149967320}.
@@ -26,7 +26,7 @@ No abundance is calculated from the raw `Omega_i_h2_today` fields in the supplie
 
 ## 2. Supplied R3 archives
 
-The three uploaded source archives were read and checksum-verified. Each contains six configuration-indexed occupation channels with finite, nonnegative values. The stored axis name is retained for exact source compatibility.
+The three uploaded source archives were read and checksum-verified. Each contains state-resolved occupation data with finite, nonnegative values. The stored array axis and original source metadata are retained for exact source compatibility.
 
 | Source | Occupation shape |
 |---|---:|
@@ -40,7 +40,7 @@ Their recorded R3 mass vector maps to the R26 common-scale A31 ledger with the c
 m_{0,\mathrm{R26}}/m_{0,\mathrm{R3}}=1.0946663982106.
 ]
 
-The six-state order and degeneracies ((1,1,5,1,5,5)) match. These original arrays remain unchanged. Their metadata records the earlier (K_{32}=12166.635105\;\mathrm{GeV}^{-5}) used when those arrays were generated. The current R3 source runners carry the updated A44 coefficient, but the supplied saved q-dependent arrays do not represent a re-execution with that current coefficient. Their recorded moments are retained as the outputs of their respective runs.
+The recorded channel ordering and degeneracies match the canonical A31 source registry. These original arrays remain unchanged. Their metadata records the earlier (K_{32}=12166.635105\;\mathrm{GeV}^{-5}) used when those arrays were generated. The current R3 source runners carry the updated A44 coefficient, but the supplied saved q-dependent arrays do not represent a re-execution with that current coefficient. Their recorded moments are retained as the outputs of their respective runs.
 
 ## 3. Differential-amplitude integration
 
@@ -81,7 +81,7 @@ The executable sequence is:
 
 1. Re-run the q-dependent R3 production with the current A44 common (K_{32}), preserving the supplied R3 files as original source records.
 2. Populate the ten physical A31 scattering blocks from residue-normalised NBS and allowed multiparticle correlator data; then perform stability, higher-partial-wave and finite-volume checks.
-3. Project the resulting spin-resolved amplitudes into the full 21-pair collision operator for the six internal configurations of the one sector and validate collision invariants, detailed balance, velocity coverage and stress-energy conservation.
+3. Project the resulting spin-resolved amplitudes into the full 21-pair collision operator for the registered excited-state reaction channels of the one sector and validate collision invariants, detailed balance, velocity coverage and stress-energy conservation.
 4. Execute the coupled configuration-resolved Einstein–Boltzmann hierarchy with the full 21-pair collision source and Jordan-frame metric projection through horizon entry and elastic kinetic decoupling; produce source-selected transfer functions and observables.
 5. Seed the nonlinear six-configuration and baryon calculation from those transfer functions; carry out resolution, phase, stationarity and observable comparisons.
 
