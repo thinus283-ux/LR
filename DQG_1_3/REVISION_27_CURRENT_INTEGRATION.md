@@ -39,7 +39,7 @@ The existing channel branching fractions are preserved, with a sum of 0.99999999
 
 The chemical relaxation crossing \(\Gamma_{\rm chem}/H=1\) occurs near \(x=M_0/T_D\simeq22.21\). The coefficient is part of the reaction-rate system; the final species-density vector is not rescaled.
 
-The controlling implementation is [the A44 moment solver](../A31_MCMC/src/dqg_a44_abundance_rate_solution.py), with its machine-readable result in [A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json](../A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json). The accepted six-state Cobaya/CAMB model uses the same abundance and exposes the common coefficient and consistency residual as derived outputs.
+The controlling implementation is [the A44 moment solver](../A31_MCMC/src/dqg_a44_abundance_rate_solution.py), with its machine-readable result in [A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json](../A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json). The accepted A31 Cobaya/CAMB model uses the same abundance and exposes the common coefficient and consistency residual as derived outputs.
 
 ## 3. Confined-sector spectrum-channel phase-space source and preservation
 
@@ -51,12 +51,12 @@ The three registered R3 occupation datasets have shapes:
 | R3 v2 | \((459,6,2401)\) |
 | R3 v3 moment-projected | \((2099,6,1201)\) |
 
-Their state ordering and degeneracies agree with the canonical six-state registry. Their original byte identities and run metadata remain preserved in the [R3 manifests](../A31_MCMC/source_archive/README.md). The saved q-dependent arrays retain the reaction coefficient recorded for the runs that generated them. The current A44 moment solution and source runners use the current common K32; the stored arrays retain their own original run coefficient and source metadata. The accepted inference samples, canonical abundance, original R3 arrays and R27 source records are preserved. The accepted 9 December six-state chain contains R-1=0.019160, 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. No MCMC was started by the 21 December integration.
+Their state ordering and degeneracies agree with the canonical A31 registry. Their original byte identities and run metadata remain preserved in the [R3 manifests](../A31_MCMC/source_archive/README.md). The saved q-dependent arrays retain the reaction coefficient recorded for the runs that generated them. The current A44 moment solution and source runners use the current common K32; the stored arrays retain their own original run coefficient and source metadata. The accepted inference samples, canonical abundance, original R3 arrays and R27 source records are preserved. The accepted 9 December A31 chain contains R-1=0.019160, 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. No MCMC was started by the 21 December integration.
 
 
 ## 4. Scattering and transport
 
-The R27 effective transport record contains all 21 unordered incoming configuration-pair channels from the six internal configurations—six self-pairs and fifteen mixed pairs—two effective spin-independent Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s and 420 pair/variant/velocity entries. It includes momentum-transfer and viscosity moments, population-weighted collision matrices, ten collision invariants and 18/18 configured integration checks. The maximum \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
+The R27 effective transport record contains all 21 unordered incoming incoming collision-pair channels from the registered collision channels—six self-pairs and fifteen mixed pairs—two effective spin-independent Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s and 420 pair/variant/velocity entries. It includes momentum-transfer and viscosity moments, population-weighted collision matrices, ten collision invariants and 18/18 configured integration checks. The maximum \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
 
 These data are effective transport moments. Their angle-resolved microscopic amplitude inputs are indexed in the physical scattering records. The two supplied R26 differential grids have shape (21,64,48), and their metadata identifies them as spin-averaged Born-level scalar-Yukawa inputs. Their derived transport table spans the common measured invariant-energy domain and retains both viscosity conventions. Their checksums, array identities and data classification are indexed in the [21 December upload manifest](../A31_MCMC/source_archive/DQG13_A31_UPLOAD_MANIFEST_2026-12-21.json), alongside the channel-resolved NBS and multiparticle input records.
 
@@ -84,7 +84,7 @@ The R3 array axis called “species” in the stored source schema is the six-en
 
 | R1–R2 — confinement and spectrum | Common-scale A31 mass/quantum-number registry and 27/27 spectrum/threshold checks | Results retained at the stated spectrum and threshold scope |
 | R3 — chemistry and distributions | Common A44 moment solution; one abundance with relative residual \(9.75\times10^{-8}\); original v1/v2/v3 arrays and checksums | Current moment solution is recorded; stored q-dependent arrays remain attached to their original run coefficients |
-| R4 — cosmology and perturbations | Accepted six-state inference, cold-reference CMB/lensing/transfer and PRIMAT outputs; Test 5 background preflight; Test 6 23/23 structural checks; Test 7 software and control records | The end-to-end physical collisional six-state mode-time evolution and metric/visible-sector coupling are indexed in the Test 7 production record |
+| R4 — cosmology and perturbations | Accepted A31 inference, cold-reference CMB/lensing/transfer and PRIMAT outputs; Test 5 background preflight; Test 6 23/23 structural checks; Test 7 software and control records | The end-to-end physical collisional A31 mode-time evolution and metric/visible-sector coupling are indexed in the Test 7 production record |
 
 | R5 — halos and galaxies | Pressure-matched inner equilibrium, Eddington initialisation, live halo evolution, SPARC-175 matched-nuisance fit, whole-galaxy prediction records and one-halo lensing profiles | Each halo and observational result retains its declared source, prediction and data domain |
 
@@ -128,7 +128,7 @@ The detailed R0–R5 and A31 evidence is consolidated in the [completed research
 - R1–R2: 27/27 spectrum and threshold checks.
 - R3 v1: 11/11 portable replay checks; R3 v2 and v3: 16/16 checks each.
 - A44: K32 = 2.266914804704392e3 GeV^-5, canonical abundance 0.1149967320 and relative moment residual -9.7528456375e-8.
-- Accepted six-state inference: R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance; the separate 29 November cold-reference chain remains indexed.
+- Accepted A31 inference: R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance; the separate 29 November cold-reference chain remains indexed.
 - R27: 21 pairs, two variants, ten velocity nodes, 420 records, 72x72 and 120x120 matrices, ten invariants and 18/18 configured checks.
 - Test 3: 5 checks; Test 4: 9 checks; Test 6: 23/23; Test 7 embedded package: 17/17; A42 scalar-lattice benchmark: 11/11.
 - Test 8: 39 coupled channels in ten JPC blocks, ten numerical unitarity controls and a passing free radial propagator.
