@@ -60,7 +60,7 @@ def require_hash(section: dict[str, Any], key: str, missing: list[str]) -> str |
     return value
 
 
-def evaluate(data: dict[str, Any]) -> dict[str, Any]:
+def evaluate(data: dict[str, Any], evidence_root: Path | None = None) -> dict[str, Any]:
     missing: list[str] = []
     conditions: list[str] = []
     details: dict[str, Any] = {}
@@ -273,6 +273,8 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
     require_hash(continuum, "common_sequence_adapter_sha256", missing)
     require_hash(continuum, "os_component_record_sha256", missing)
     require_hash(continuum, "spectral_measure_convergence_record_sha256", missing)
+    if route == "cube":
+        require_hash(continuum, "uniform_cube_record_sha256", missing)
 
     if route == "cube":
         alpha = number(continuum, "cube_alpha", missing, positive=True)
@@ -296,6 +298,63 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         "generated gauge-invariant physical sector"
         if dense else "selected nontrivial continuum cyclic component"
     )
+
+    # Check that each claimed source hash points to the actual evidence bytes.
+    # The paths are relative to the certificate file, allowing a release bundle
+    # to be moved without changing its internal evidence layout.
+    evidence_map = data.get("evidence_files") or {}
+    if route == "path":
+        evidence_fields = [
+            ("base_influence", "uniform_bound_record_sha256"),
+            ("path_estimate", "score_covariance_record_sha256"),
+            ("h2_multiscale", "uniform_h2_record_sha256"),
+            ("continuum_matching", "common_sequence_adapter_sha256"),
+            ("continuum_matching", "os_component_record_sha256"),
+            ("continuum_matching", "spectral_measure_convergence_record_sha256"),
+        ]
+    elif route == "fibre_force":
+        evidence_fields = [
+            ("fibre_force", "uniform_force_record_sha256"),
+            ("h2_multiscale", "uniform_h2_record_sha256"),
+            ("continuum_matching", "common_sequence_adapter_sha256"),
+            ("continuum_matching", "os_component_record_sha256"),
+            ("continuum_matching", "spectral_measure_convergence_record_sha256"),
+        ]
+    elif route == "cube":
+        evidence_fields = [
+            ("continuum_matching", "uniform_cube_record_sha256"),
+            ("continuum_matching", "common_sequence_adapter_sha256"),
+            ("continuum_matching", "os_component_record_sha256"),
+            ("continuum_matching", "spectral_measure_convergence_record_sha256"),
+        ]
+    else:
+        evidence_fields = []
+
+    root = (evidence_root or Path.cwd()).resolve()
+    verified_evidence: dict[str, Any] = {}
+    for section_name, hash_key in evidence_fields:
+        record_key = f"{section_name}.{hash_key}"
+        expected_hash = (data.get(section_name) or {}).get(hash_key)
+        relative_path = evidence_map.get(record_key)
+        if not isinstance(relative_path, str) or not relative_path.strip():
+            missing.append(f"evidence_files.{record_key}")
+            continue
+        evidence_path = Path(relative_path)
+        if not evidence_path.is_absolute():
+            evidence_path = root / evidence_path
+        evidence_path = evidence_path.resolve()
+        if not evidence_path.is_file():
+            missing.append(f"evidence_files.{record_key}.file")
+            continue
+        actual_hash = digest(evidence_path)
+        verified_evidence[record_key] = {
+            "path": str(evidence_path),
+            "sha256": actual_hash,
+        }
+        if isinstance(expected_hash, str) and len(expected_hash) == 64 and actual_hash != expected_hash:
+            conditions.append(f"evidence hash mismatch for {record_key}")
+
+    details["verified_evidence_files"] = verified_evidence
 
     if missing:
         status = "TEMPLATE_READY_INPUTS_REQUIRED"
@@ -380,7 +439,7 @@ def main() -> int:
     if not args.certificate.is_file():
         parser.error(f"certificate not found: {args.certificate}")
     data = json.loads(args.certificate.read_text(encoding="utf-8"))
-    report = evaluate(data)
+    report = evaluate(data, args.certificate.resolve().parent)
     report["input_sha256"] = digest(args.certificate)
     report_text = json.dumps(report, indent=2, sort_keys=True, allow_nan=False)
     if args.out:
