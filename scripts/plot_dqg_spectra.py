@@ -30,6 +30,7 @@ SPECTRA = {
     "LENSING": "Cl_phi_phi",
     "LENSING_PP": "Cl_phi_phi",
     "CL_PHI_PHI": "Cl_phi_phi",
+    "C_PHI_PHI": "Cl_phi_phi",
 }
 
 
