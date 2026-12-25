@@ -99,7 +99,7 @@ def safe_covariance_chi2(
         raise ValueError(f"{label}: covariance shape does not match the data vector.")
     if not np.isfinite(covariance).all() or not np.isfinite(model).all() or not np.isfinite(data).all():
         raise ValueError(f"{label}: non-finite likelihood input.")
-    scale = max(float(np.max(np.abs(covariance))), 1.0)
+    scale = max(float(np.max(np.abs(covariance))), np.finfo(float).tiny)
     asymmetry = float(np.max(np.abs(covariance - covariance.T))) / scale
     if asymmetry > 1e-10:
         raise ValueError(f"{label}: covariance asymmetry {asymmetry:.3e} exceeds 1e-10.")
@@ -137,6 +137,8 @@ def load_cmb_likelihood(path: Path, model: dict[str, np.ndarray]) -> dict[str, A
         covariance = np.asarray(archive["covariance"], dtype=float)
     if not order or len(set(order)) != len(order):
         raise ValueError(f"{path}: spectrum_order must contain unique spectrum labels.")
+    if ell.size < 3 or not np.isfinite(ell).all() or np.any(np.diff(ell) <= 0):
+        raise ValueError(f"{path}: ell must be finite and strictly increasing.")
     pieces = []
     for item in order:
         label = item.upper().replace("C_ELL_", "")
@@ -165,6 +167,8 @@ def load_matter_likelihood(path: Path, model: dict[str, np.ndarray]) -> dict[str
         kval = np.asarray(archive["k_Mpc_inv"], dtype=float).reshape(-1)
         data = np.asarray(archive["data_vector"], dtype=float).reshape(-1)
         covariance = np.asarray(archive["covariance"], dtype=float)
+    if kval.size < 3 or not np.isfinite(kval).all() or np.any(np.diff(kval) <= 0):
+        raise ValueError(f"{path}: k_Mpc_inv must be finite and strictly increasing.")
     if kval.min() < model["k_Mpc^-1"][0] or kval.max() > model["k_Mpc^-1"][-1]:
         raise ValueError(f"{path}: likelihood k grid extends beyond the model support.")
     vector = np.interp(kval, model["k_Mpc^-1"], model["Pk_linear_Mpc3"])
