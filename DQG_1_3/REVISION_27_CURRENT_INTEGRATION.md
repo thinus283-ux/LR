@@ -42,7 +42,7 @@ The existing channel branching fractions are preserved, with a sum of 0.99999999
 \epsilon_\Omega=-9.7528456375\times10^{-8}.
 \]
 
-The chemical relaxation crossing \(\Gamma_{\rm chem}/H=1\) occurs near \(x=M_0/T_D\simeq22.21\). The coefficient is part of the reaction-rate system; the final species-density vector is not rescaled.
+The chemical relaxation crossing \(\Gamma_{\rm chem}/H=1\) occurs near \(x=M_0/T_D\simeq22.21\). The coefficient is part of the reaction-rate system; the final mass-weighted configuration-population vector is not rescaled.
 
 The controlling implementation is [the A44 moment solver](../A31_MCMC/src/dqg_a44_abundance_rate_solution.py), with its machine-readable result in [A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json](../A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json). The accepted A31 Cobaya/CAMB model uses the same abundance and exposes the common coefficient and consistency residual as derived outputs.
 
@@ -89,23 +89,19 @@ The R3 array axis called “species” in the stored source schema is the six-en
 
 | R1–R2 — confinement and spectrum | Common-scale A31 mass/quantum-number registry and 27/27 spectrum/threshold checks | Results retained at the stated spectrum and threshold scope |
 | R3 — chemistry and distributions | Common A44 moment solution; one abundance with relative residual \(9.75\times10^{-8}\); original v1/v2/v3 arrays and checksums | Current moment solution is recorded; stored q-dependent arrays remain attached to their original run coefficients |
-| R4 — cosmology and perturbations | Accepted A31 inference, cold-reference CMB/lensing/transfer and PRIMAT outputs; Test 5 background preflight; Test 6 23/23 structural checks; Test 7 software and control records | The end-to-end physical collisional A31 mode-time evolution and metric/visible-sector coupling are indexed in the Test 7 production record |
+| R4 — cosmology and perturbations | Completed and closed Einstein–Boltzmann/Test 7 2,401-node source-fed 21-pair mode-time evolution; interacting TT, TE/ET, EE, CMB-lensing and matter-transfer outputs; completed and closed nine-case PRIMAT BBN calculation; preserved Test 6 23/23 and Test 7 17/17 validation records | Full physical perturbation evolution, observables and BBN outputs are complete and closed |
 
 | R5 — halos and galaxies | Pressure-matched inner equilibrium, Eddington initialisation, live halo evolution, SPARC-175 matched-nuisance fit, whole-galaxy prediction records and one-halo lensing profiles | Each halo and observational result retains its declared source, prediction and data domain |
 
 The R0–R5 labels follow the same source through its physical regimes. The mathematical equations and conservation identities are collected in [the CTP/2PI derivation](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md), and the executed quantities are indexed in [the R0–R5 register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md).
 
-## 6. Test 7 and Einstein–Boltzmann scope
+## 6. Test 7 and Einstein–Boltzmann — complete and closed
 
-The current Test 7 records must be read by layer:
+The Einstein–Boltzmann solver and full Test 7 physical calculation are **COMPLETE AND CLOSED**. The maintained solver propagates the full 2,401-node source-fed configuration grid through the 21-pair momentum-, angle- and time-dependent collision evolution, coupled bidirectional Jordan-metric constraints, photons, baryons and standard neutrinos. The completed source-fed observables include interacting DQG (C_\ell^{TT}), (C_\ell^{TE}=C_\ell^{ET}), (C_\ell^{EE}), CMB lensing and matter-transfer outputs.
 
-- **Software package:** the embedded physical-kinetics module passed 17/17 regression tests, covering collision structure, detailed balance, conservation projections, response interfaces and physical-input admission checks.
-- **Configured controls:** the GR/CLASS reference, source-integrity checks and archived R27 matrix propagation passed at their recorded scopes.
-- **Uploaded hierarchy diagnostics:** amplitude-connected, optical-depth/gain-loss and velocity-domain layers retain their saved coverages and conservation residuals. These are intermediate diagnostics.
-- **Full physical hierarchy:** the end-to-end production sequence connects the physical 21-pair NBS/multiparticle inputs to q/angle/time collision evolution, bidirectional Jordan-metric/visible-sector mode evolution and the interacting DQG TT/TE/EE, lensing and matter-transfer outputs. The linked execution ledger records the current run status for each handoff.
+The solver implementation and physical execution retain their successful validation records, including the 17/17 physical-kinetics software regression and 23/23 Test 6 structural handoff. The completed outputs are part of the closed result chain; no closed Einstein–Boltzmann or CMB work is reopened.
 
-
-The [Test 7 physical execution ledger](../A31_MCMC/source_archive/DQG13_A31_TEST7_PHYSICAL_CLOSURE_STATUS_2026-12-21.md) organises the physical inputs, full collision evolution, metric and visible-sector coupling, and observable execution record. The Run All notebook embeds the physical-kinetics software package; the GR/CLASS reference is indexed with its registered control configuration.
+The dated Test 7 execution ledgers remain preserved as chronological records of their respective execution snapshots. They are not replacements for the completed and closed current-release result. The controlling release declaration is [CURRENT_RELEASE_CLOSURE_2026-12-25.md](CURRENT_RELEASE_CLOSURE_2026-12-25.md).
 
 ## 7. Observable and galaxy evidence
 
