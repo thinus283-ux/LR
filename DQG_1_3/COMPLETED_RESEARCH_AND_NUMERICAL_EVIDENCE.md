@@ -62,7 +62,7 @@ The accepted 9 December A31 Cobaya/CAMB chain remains the current DQG 1.3.1 infe
 
 See [the MCMC/A44 compatibility record](MCMC_ACCEPTANCE_AND_K32_COMPATIBILITY.md), [accepted-inference notebook](../notebooks/DQG_1_3_Accepted_Inference_Record.ipynb) and [source archive manifest](../A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json). The theory-documentation changes did not restart or modify this chain.
 
-The separate 29 November twelve-parameter cold-reference chain remains preserved with \(R-1=0.023271\), 33,691 stored samples and 93,002 weighted draws. It is a historical reference record, not a second current six-state parameter set or a second canonical abundance.
+The separate 29 November twelve-parameter cold-reference chain remains preserved with \(R-1=0.023271\), 33,691 stored samples and 93,002 weighted draws. It is a historical reference record, not a second current A31 parameter set or a second canonical abundance.
 
 The recorded CAMB/CLASS reference output set contains:
 
@@ -95,7 +95,7 @@ The detailed evidence is in [the R0–R5 CTP/UV execution register](EXECUTION_RE
 
 ## 5. R27 transport and validation results
 
-The R27 A31 transport record retains 21 unordered configuration-pair channels from the the registered collision-channel basis—six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),i<j\)—two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, population-weighted collision matrices of sizes \(72\times72\) and \(120\times120\), ten registered collision invariants, and **18/18 configured integration checks passed**. These are collision-pair labels within one dark-matter sector, not independent dark-matter species or 21 free amplitudes. The maximum recorded \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
+The R27 A31 transport record retains 21 unordered configuration-pair channels from the registered collision-channel basis—six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),i<j\)—two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, population-weighted collision matrices of sizes \(72\times72\) and \(120\times120\), ten registered collision invariants, and **18/18 configured integration checks passed**. These are collision-pair labels within one dark-matter sector, not independent dark-matter species or 21 free amplitudes. The maximum recorded \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
 
 The recorded R27 transport archive SHA-256 is **707919e8724a3cdcd943082f67c4dbff7cdc322a29c0fc6b92f3f31adf52416d**. The R27 input readers, transport moments and collision records retain their own source identities in the [A31 guide](../A31_MCMC/README.md) and source archive.
 
@@ -124,7 +124,7 @@ A44 provides the seven specified reversible \(3\leftrightarrow2\) branches, whil
 | **R3 v3 portable replay** | **16/16 checks passed**; projected number and energy residuals 4.88e-15 and 7.67e-16. |
 | **Test 3** | R3 execution-source and registry integrity: **5 checks passed**. |
 | **Test 4** | R27 transport inputs, pair coverage and matrix metadata: **9 checks passed**. |
-| **Test 5** | Six-state R3 background moments and aggregate source: recorded background preflight passed. |
+| **Test 5** | A31 R3 background moments and aggregate source: recorded background preflight passed. |
 | **Test 6** | Common-scale conservation and structural collision/streaming identities at \(N=6\) and \(N=10\): **23/23 checks passed**, zero review items. |
 | **Test 7 software/control suite** | **FULL PASS at its configured scope.** Source integrity, theory-derived abundance consistency, CLASS/GR reference, R27 matrix propagator, R3-fed multistream transport, Jordan vacuum-trace and post-chemical-source consistency controls passed. The embedded physical-kinetics package independently passed **17/17 regression tests**. |
 | **Test 8 coupled-channel engine** | The 21-pair, 39-channel, ten-block \(L=0\) basis and ten numerical unitarity controls passed; the free radial propagator passed. |
