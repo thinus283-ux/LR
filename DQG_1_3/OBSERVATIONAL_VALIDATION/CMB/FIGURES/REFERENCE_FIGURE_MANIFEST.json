@@ -40,15 +40,15 @@
   "figures": [
     {
       "path": "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/FIGURES/REFERENCE_CMB_TT_TE_EE_RESIDUALS.svg",
-      "characters": 152102
+      "characters": 153287
     },
     {
       "path": "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/FIGURES/REFERENCE_LENSING_PHI_PHI.svg",
-      "characters": 18725
+      "characters": 18697
     },
     {
       "path": "DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/FIGURES/REFERENCE_MATTER_TRANSFER_RESIDUALS.svg",
-      "characters": 18614
+      "characters": 25838
     }
   ],
   "residual_definitions": {
