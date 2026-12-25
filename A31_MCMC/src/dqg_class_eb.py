@@ -204,7 +204,7 @@ def evaluate_jordan_trace_on_class_transfer_snapshots(source,transfer_snapshots,
 
 def run_class_einstein_boltzmann(source,decoupling,output_directory,lmax=2500,
         p_k_max=10.0,momentum_bins=1200,ncdm_lmax=25):
-    """Run six separate full-q NCDM hierarchies plus visible-sector CLASS evolution."""
+    """Run six configuration-resolved full-q NCDM hierarchies plus visible-sector CLASS evolution."""
     if not decoupling.collisionless_hierarchy_justified:
         raise RuntimeError("R27 transport-derived kinetic and horizon conditions do not permit the collisionless hierarchy")
     if abs(decoupling.canonical_Omega_D_h2-CANONICAL_OMEGA_D_H2)>1e-14:
@@ -256,7 +256,7 @@ def run_class_einstein_boltzmann(source,decoupling,output_directory,lmax=2500,
                 if m: species.add(int(m.group(1)))
             if not {"phi","psi"}.issubset(names): raise RuntimeError("CLASS metric potentials were not returned")
             keys_by_mode.append(names)
-        if species!=set(range(6)): raise RuntimeError(f"Expected all six species in hierarchy, found {sorted(species)}")
+        if species!=set(range(6)): raise RuntimeError(f"Expected all six configurations in hierarchy, found {sorted(species)}")
         snapshots=[]
         for z in (0.,1.,10.,50.,100.,1090.,3400.):
             tr=cosmo.get_transfer(z,output_format="class",mode="scalar")
