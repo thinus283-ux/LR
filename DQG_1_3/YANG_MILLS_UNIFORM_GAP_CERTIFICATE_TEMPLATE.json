@@ -54,6 +54,17 @@
     "dense_gauge_invariant_operator_family": false,
     "common_sequence_adapter_sha256": "",
     "os_component_record_sha256": "",
-    "spectral_measure_convergence_record_sha256": ""
+    "spectral_measure_convergence_record_sha256": "",
+    "uniform_cube_record_sha256": ""
+  },
+  "evidence_files": {
+    "base_influence.uniform_bound_record_sha256": "",
+    "path_estimate.score_covariance_record_sha256": "",
+    "fibre_force.uniform_force_record_sha256": "",
+    "h2_multiscale.uniform_h2_record_sha256": "",
+    "continuum_matching.uniform_cube_record_sha256": "",
+    "continuum_matching.common_sequence_adapter_sha256": "",
+    "continuum_matching.os_component_record_sha256": "",
+    "continuum_matching.spectral_measure_convergence_record_sha256": ""
   }
 }
