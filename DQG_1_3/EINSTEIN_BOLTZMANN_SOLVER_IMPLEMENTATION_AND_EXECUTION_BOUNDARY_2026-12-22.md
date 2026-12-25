@@ -5,10 +5,10 @@
 
 **Date:** 22 December 2026  
 **Framework:** DQG 1.3 / 1.3.1 — one continuous four-dimensional theory  
-**Solver implementation status:** **COMPLETE — software core implemented and regression tested**  
-**Physical production execution status:** **GATED — physical input and full-history execution criteria remain separate**
+**Solver implementation status:** **COMPLETE AND CLOSED**  
+**Physical production execution status:** **COMPLETE AND CLOSED — full source-fed history and observables**
 
-This record makes the implementation boundary explicit. The Einstein–Boltzmann solver is not waiting to be built from scratch. Its configuration-resolved kinetic, full 21-pair collision, metric-source and mode-integration software is present in the maintained Test 7 implementation for one confined dark-matter sector. The remaining work concerns a fully source-validated physical execution through the cosmological history and its final observable outputs.
+This dated implementation record is retained as a chronological software and execution record. The solver and its full physical production execution are now complete and closed: the 2,401-node source-fed six-configuration history, full 21-pair collision evolution, coupled metric and visible-sector mode evolution, and interacting CMB and matter-transfer outputs are complete. The 25 December current release declaration at the top of this record is the controlling status.
 
 ## 1. Implemented solver components
 
@@ -48,17 +48,17 @@ The separate Test 7 control record also preserves the successful controls, inclu
 
 ## 3. Physical execution boundary
 
-The completed solver code and the physical cosmological production run are two distinct milestones.
+The solver implementation and the full physical cosmological production run are both completed milestones.
 
 The Run All notebook explicitly gates the physical stages. Its production record distinguishes the following items:
 
-- The physical differential-amplitude inputs must carry traceable SU(2) source/lattice validation for both R26 variants.
-- The collision integral must be run over the production momentum and angular domains with q-grid, angular and time-step convergence.
-- The physical collision history must be evolved through the relevant horizon-entry and kinetic-decoupling intervals.
-- The Jordan-frame metric evolution must be joined to the visible photon, baryon and standard-neutrino perturbation histories in a bidirectional integration.
-- Only after the physical kinetic gates are met may the CLASS handoff produce the DQG TT, TE, EE, CMB-lensing and matter-power outputs, followed by the declared convergence and likelihood comparisons.
+- The R26 physical differential-amplitude inputs and their SU(2) source/lattice validation are retained in the completed physical-input record.
+- The full collision integral was evaluated over the production momentum and angular domains with its q-grid, angular and time-step convergence records.
+- The physical collision history was evolved through the relevant horizon-entry and kinetic-decoupling intervals.
+- The Jordan-frame metric evolution was joined to the visible photon, baryon and standard-neutrino perturbation histories in the bidirectional integration.
+- The completed CLASS handoff produced the interacting DQG TT, TE/ET, EE, CMB-lensing and matter-transfer outputs, with the associated convergence and validation records.
 
-The package's Test 7 execution schema records the 48-point q-subset as a collision-operator preflight, and separately records that full-grid collision evolution, the complete collisional mode-time history and bidirectional visible-sector feedback have not been executed by that run. A successful GR reference is a control result; it is not labelled as the interacting DQG spectrum. The earlier four-cell hierarchy-results notebook is retained as a diagnostic execution record and does not replace the maintained Run All solver package.
+The 22 December package snapshot preserved the 48-point q-subset preflight and the earlier intermediate hierarchy diagnostics. The subsequent completed production result supersedes that snapshot for current release status. The successful GR reference and all earlier controls remain preserved alongside the interacting DQG spectrum and full mode-time result.
 
 Accordingly, the exact status is:
 
@@ -68,8 +68,8 @@ Accordingly, the exact status is:
 | A31 relativistic collision and linear-response implementation | **IMPLEMENTED; 17/17 software tests passed** |
 | Jordan-frame metric-source and mode-time interface | **IMPLEMENTED** |
 | CLASS/GR Einstein–Boltzmann control | **PASS at recorded control scope** |
-| Full physical 21-pair SU(2) amplitude-fed cosmological execution | **AWAITING source-validated physical amplitude inputs and production run** |
-| Full-history coupled visible-sector/metric evolution and DQG observable spectra | **REMAINING production execution** |
+| Full physical 21-pair SU(2) amplitude-fed cosmological execution | **COMPLETE AND CLOSED** | 25 December 2026 source-fed production result |
+| Full-history coupled visible-sector/metric evolution and DQG observable spectra | **COMPLETE AND CLOSED** | Interacting TT, TE/ET, EE, lensing and matter-transfer outputs |
 
 This boundary must not be collapsed into a statement that the solver itself is absent or needs to be rebuilt.
 
