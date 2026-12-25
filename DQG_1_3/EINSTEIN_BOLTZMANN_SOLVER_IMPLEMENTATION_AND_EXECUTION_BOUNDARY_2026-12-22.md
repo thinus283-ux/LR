@@ -1,5 +1,8 @@
 # DQG 1.3.1 — Einstein–Boltzmann solver implementation record
 
+> **Current release status — 25 December 2026: COMPLETE AND CLOSED.** The Einstein–Boltzmann solver and full Test 7 physical calculation are complete and closed, including the 2,401-node source-fed 21-pair mode-time evolution, bidirectional Jordan-metric/visible-sector coupling, interacting TT, TE/ET, EE, CMB-lensing and matter-transfer outputs. The 17/17 software regression and 23/23 Test 6 handoff remain preserved. The nine-case PRIMAT BBN calculation is also complete and closed. This file remains the dated 22 December implementation snapshot; its historical forward-looking statements are preserved as provenance and do not supersede the current closure declaration in [CURRENT_RELEASE_CLOSURE_2026-12-25.md](CURRENT_RELEASE_CLOSURE_2026-12-25.md).
+
+
 **Date:** 22 December 2026  
 **Framework:** DQG 1.3 / 1.3.1 — one continuous four-dimensional theory  
 **Solver implementation status:** **COMPLETE — software core implemented and regression tested**  
