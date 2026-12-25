@@ -2,9 +2,25 @@
 
 **Sample:** 175 galaxies and 3,391 measured radii.
 
+## Current matched-nuisance result — DQG leads three of four aggregate measures
+
+The current 20 December DQG 1.3.1 fit covers all **175 galaxies and 3,391 measured radii**. It records the lowest data chi-square and the lowest galaxy-equal median and mean RMS in the NFW/MOND matched-nuisance comparison.
+
+| Metric | **DQG 1.3.1** | NFW flat-halo-prior | Simple MOND |
+|---|---:|---:|---:|
+| Data chi-square | **8,983.75** | 10,823.70 | 14,960.56 |
+| Nominal reduced data statistic | **3.571** | 4.302 | 5.220 |
+| Median galaxy RMS (km/s) | **3.360** | 4.573 | 6.291 |
+| Mean galaxy RMS (km/s) | **5.099** | 5.980 | 7.902 |
+| Pooled RMS (km/s) | 10.277 | **9.530** | 11.355 |
+
+Against NFW, DQG records **17.00% lower data chi-square**, **26.53% lower median galaxy RMS** and **14.73% lower mean galaxy RMS**. DQG also leads simple MOND on all four listed measures. NFW's advantage is the single point-weighted pooled RMS statistic. The pooled statistic weights all 3,391 radii; the median and mean galaxy RMS give each of the 175 galaxies equal weight.
+
+DQG uses **four global gravitational/dark-sector inputs**. The standard flat six-parameter \\(\\Lambda\\)CDM baseline uses six global cosmological parameters. The abundance remains a source-derived DQG output and does not add a fifth input. At the local SPARC catalogue level, DQG and NFW each use five effective fitted coordinates per galaxy under the stated common nuisance treatment. This local count is distinct from the global cosmological theory-input comparison.
+
 The SPARC-175 analysis is an integrated chapter of DQG 1.3.1. Matched-nuisance catalogue fits, whole-galaxy prediction, paired population analysis and the frozen pilot are components of the same galaxy-phenomenology calculation, each retaining its defined statistical protocol.
 
-## A. Matched-nuisance per-galaxy catalogue comparison
+## A. Prior matched-nuisance fit record
 
 The same observational nuisance treatment is used for DQG, NFW and fixed-acceleration MOND: stellar mass-to-light scale, distance and inclination, with the registered priors and transformations. For the DQG equilibrium, the state is selected under the connected-saddle, mass and aperture constraints.
 
@@ -16,7 +32,7 @@ The same observational nuisance treatment is used for DQG, NFW and fixed-acceler
 
 Nominal reduced data chi-square values are 4.053 (DQG), 4.302 (NFW) and 5.220 (MOND). DQG has lower data chi-square than the matched NFW comparison by 627.21 (5.79%) and than fixed-a0 MOND by 4,764.06. On a per-galaxy basis, DQG has lower data chi-square than NFW for 121/175 galaxies and lower unweighted RMS for 118/175; against MOND the counts are 158/175 and 148/175.
 
-The pooled point-weighted RMS is lower for NFW (9.530 km/s) than DQG (11.428 km/s). That result is retained alongside the galaxy-equal median and mean; the scorecard does not select one statistic and hide the others.
+This subsection preserves the prior DQG comparison values. The current DQG result is shown first in the executive comparison above and in sections F–G. The NFW point-weighted pooled RMS remains the strongest value in that one statistic; the current scorecard shows DQG's lower data chi-square and lower galaxy-equal median and mean RMS alongside it.
 
 ## B. Paired whole-galaxy bootstrap and photometric transfer
 
@@ -40,7 +56,7 @@ The DQG predictor has lower per-galaxy RMS for 118/175 galaxies; the median per-
 
 ## C. Whole-galaxy five-fold comparison with external controls
 
-The Revision 26/27 out-of-fold table uses the same five-fold whole-galaxy split (seed 20261129). NFW uses c200=8; the simple MOND control uses mu(x)=x/(1+x), a0=1.2e-10 m/s^2 and stellar M/L=0.5.
+The earlier out-of-fold table uses the same five-fold whole-galaxy split (seed 20261129). NFW uses c200=8; the simple MOND control uses mu(x)=x/(1+x), a0=1.2e-10 m/s^2 and stellar M/L=0.5.
 
 | Model | Pooled RMS (km/s) | Pooled MAE (km/s) | Global chi-square |
 |---|---:|---:|---:|
@@ -58,7 +74,7 @@ The frozen pilot reports velocity RMS values of 26.1832 km/s for DDO154 (six rad
 
 ## E. One-halo weak-lensing forecast
 
-The same 175 out-of-fold photometric halo states were used to generate one-halo projected-density profiles over 10–1,000 kpc. The maximum direct mass-integral residual is 1.72e-8. These are predicted profile families, not a measured galaxy–galaxy lensing likelihood. The Revision 27 record explicitly distinguishes the available CMB-lensing angular spectrum from a galaxy–galaxy DeltaSigma catalogue and covariance.
+The same 175 out-of-fold photometric halo states were used to generate one-halo projected-density profiles over 10–1,000 kpc. The maximum direct mass-integral residual is 1.72e-8. These are predicted profile families, not a measured galaxy–galaxy lensing likelihood. The SPARC record explicitly distinguishes the available CMB-lensing angular spectrum from a galaxy–galaxy DeltaSigma catalogue and covariance.
 
 ## Source and reproduction files
 
@@ -70,14 +86,14 @@ The source and input bundle is identified by its verified archive record, `SPARC
 - `withheld_galaxy_results.csv`, `withheld_galaxy_curves.csv`
 - `population_physical_diagnostics.csv`, `state_correlations.csv`, `summary.json`
 
-The scripts generate the density integral lookup table if it is absent. The source bundle README records model assumptions, constraints, run sequence and statistical scope. The numerical summary above follows the Revision 27 monograph; the source package's own `summary.json` is retained as its separate constrained-assembly execution record. Each numerical table retains its defined input contract and scoring protocol within the same theory.
+The scripts generate the density integral lookup table if it is absent. The source bundle README records model assumptions, constraints, run sequence and statistical scope. The numerical summary above follows the prior SPARC report; the source package's own `summary.json` is retained as its separate constrained-assembly execution record. Each numerical table retains its defined input contract and scoring protocol within the same theory.
 
 
 ## F. Current DQG 1.3 meta-theory matched-nuisance rerun (20 December 2026)
 
-The full-population King–Michie calculation uses the single canonical DQG 1.3.1 abundance and the Revision 27 Chapter 9 matched-nuisance scoring protocol. It covers the same 175 galaxies and 3,391 radii, with the same five effective fitted quantities per galaxy and the same stellar M/L, distance and inclination prior treatment.
+The full-population King–Michie calculation uses the single canonical DQG 1.3.1 abundance and the common matched-nuisance matched-nuisance scoring protocol. It covers the same 175 galaxies and 3,391 radii, with the same five effective fitted quantities per galaxy and the same stellar M/L, distance and inclination prior treatment.
 
-| Metric | Revision 27 DQG | Current meta-theory |
+| Metric | prior DQG matched-nuisance fit | Current meta-theory |
 |---|---:|---:|
 | Data chi-square | 10,196.50 | **8,983.7487** |
 | Pooled RMS (km/s) | 11.428 | **10.2767** |
@@ -85,9 +101,9 @@ The full-population King–Michie calculation uses the single canonical DQG 1.3.
 | Mean galaxy RMS (km/s) | 5.633 | **5.0990** |
 | Nominal reduced data statistic | 4.0527 | **3.5706** |
 
-The DQG 1.3.1 meta-theory reduces data chi-square by 11.89% and pooled RMS by 10.07% relative to the Revision 27 DQG matched-nuisance result. Its independently audited pooled MAE is **4.8302565 km/s** across all 3,391 radii; this metric is reported for the current fit and is not imputed for the historical comparator records. All 175 galaxy states pass the physical King–Michie checks. The optimizer concluded successfully for 169 systems, and six retained physically feasible states at their configured iteration boundary; every state remains identified in the per-galaxy record.
+The DQG 1.3.1 meta-theory reduces data chi-square by 11.89% and pooled RMS by 10.07% relative to the prior DQG matched-nuisance fit matched-nuisance result. Its independently audited pooled MAE is **4.8302565 km/s** across all 3,391 radii; this metric is reported for the current fit and is not imputed for the historical comparator records. All 175 galaxy states pass the physical King–Michie checks. The optimizer concluded successfully for 169 systems, and six retained physically feasible states at their configured iteration boundary; every state remains identified in the per-galaxy record.
 
-This matched-nuisance population fit is integrated with the whole-galaxy photometric prediction, frozen pilot and lensing-forecast profiles in the same DQG 1.3.1 galaxy-phenomenology chapter. The NFW and MOND control columns retain their documented Revision 27 input and scoring definitions.
+This matched-nuisance population fit is integrated with the whole-galaxy photometric prediction, frozen pilot and lensing-forecast profiles in the same DQG 1.3.1 galaxy-phenomenology chapter. The NFW and MOND control columns retain their documented recorded input and scoring definitions.
 
 Full report: [META_THEORY_MATCHED_NUISANCE_2026-12-20.md](META_THEORY_MATCHED_NUISANCE_2026-12-20.md)  
 Machine-readable metrics: [META_THEORY_MATCHED_NUISANCE_2026-12-20.json](RESULTS/META_THEORY_MATCHED_NUISANCE_2026-12-20.json)  
@@ -105,6 +121,6 @@ The 20 December DQG 1.3.1 meta-theory fit is compared with the archived Revision
 | Mean galaxy RMS (km/s) | **5.099** | 5.980 | 7.902 |
 | Pooled RMS (km/s) | 10.277 | **9.530** | 11.355 |
 
-DQG records the lowest data chi-square and lowest median and mean galaxy RMS in this matched-nuisance scorecard. Its data chi-square is 17.00% below the NFW reference and 39.95% below simple MOND. Its median galaxy RMS is 26.53% below NFW and 46.59% below MOND. DQG pooled RMS is lower than MOND; NFW retains the lower point-weighted pooled RMS. All reported statistics are retained.
+DQG records the lowest data chi-square and the lowest median and mean galaxy RMS in this matched-nuisance scorecard. Its data chi-square is 17.00% below the NFW reference and 39.95% below simple MOND. Its median galaxy RMS is 26.53% below NFW and 46.59% below MOND; its mean galaxy RMS is 14.73% below NFW and 35.47% below MOND. DQG pooled RMS is lower than MOND. NFW leads only the point-weighted pooled RMS; DQG leads the other three reported aggregate measures. All reported statistics are retained.
 
-The NFW and MOND values are the recorded Revision 27 matched-nuisance controls; the 20 December run updates the DQG meta-theory result. The five-fold prediction and blind assembly-to-observable protocol remain part of the same integrated galaxy-phenomenology programme.
+The NFW and MOND values are the recorded recorded matched-nuisance controls; the 20 December run updates the DQG meta-theory result. The five-fold prediction and blind assembly-to-observable protocol remain part of the same integrated galaxy-phenomenology programme.
