@@ -51,7 +51,7 @@ The six coupled kinetic equations are
 +C_i^{3\leftrightarrow2}[f].
 \quad}
 \]
-The elastic term contains the 21 unordered A31 configuration-pair channels—six self-pairs and fifteen mixed pairs—and the relevant Bose symmetry factors. The number-changing term is the seven-branch A44 \(3\leftrightarrow2\) network. Both are collision operators of the same secluded gauge sector; neither is an additional fluid or an independent dark-matter component.
+The elastic term contains the complete 21-pair A31 reaction-channel basis—six self-pairs and fifteen mixed pairs—and the relevant Bose symmetry factors. The number-changing term is the seven-branch A44 \(3\leftrightarrow2\) network. Both are collision operators of the same secluded gauge sector; neither is an additional fluid or an independent dark-matter component.
 
 For an elastic reaction \(i(p_1)+j(p_2)\leftrightarrow k(p_3)+l(p_4)\), the invariant collision integral has the form
 \[
@@ -164,7 +164,7 @@ Expanding
 F_i(\mu)=\sum_{\ell=0}^{\infty}
 (-i)^\ell(2\ell+1)F_{i\ell}P_\ell(\mu)
 \]
-gives the six coupled multipole hierarchies. The streaming term transfers power between adjacent multipoles; the collision term damps only the non-conserved combinations and leaves its exact invariant subspace undamped. The metric potentials are sourced by the summed density, momentum, pressure and anisotropic-stress moments of all six states, together with the Standard Model species and the action-derived curvature response.
+gives the coupled multipole hierarchies for the registered A31 reaction channels. The streaming term transfers power between adjacent multipoles; the collision term damps only the non-conserved combinations and leaves its exact invariant subspace undamped. The metric potentials are sourced by the summed density, momentum, pressure and anisotropic-stress moments of the A31 sector, together with the Standard Model species and the action-derived curvature response.
 
 The Einstein equations are the metric variation of the same Jordan-frame parent action already given in the canonical theory chapter. The scalar constraint, momentum constraint, pressure evolution and traceless spatial equation are advanced with the kinetic hierarchy and retarded source. Solving the matter hierarchy on a prescribed metric and adding its stress only after the evolution would omit the feedback represented by \(\mathcal K_R\); the production system therefore uses a common time integration and verifies the constraint and Ward identities along the trajectory.
 
@@ -232,7 +232,7 @@ The source and regression records in the repository remain the numerical authori
 
 - The R3 v2 source replay: 16/16 numerical and thermodynamic checks passed; the native occupation grid has shape \((459,6,2401)\). The recorded direct moment abundance is \(0.11499671216795486\), and the doubled-grid value is \(0.11499671216795497\), a relative difference of \(9.65\times10^{-16}\). The canonical cosmological abundance setting remains \(0.1149967320\); no occupation-array rescaling was applied.
 - The R27 effective central-Yukawa transport calculation: 21 unordered pairs, two named potential variants and ten tabulated velocities (420 rows). Its scalar transport references and radial refinement checks are recorded in DQG_R27_A31_EFFECTIVE_TRANSPORT_REFERENCE_RESULT_2026-12-21.json. It is an effective-potential transport result, not a 21-channel SU(2) lattice extraction.
-- The 65-point \(G_{0^{++}}\) scalar lattice anchor is a single-channel elastic input. Its exact single-channel unitarity checks remain distinct from the full six-state coupled-channel amplitude problem.
+- The 65-point \(G_{0^{++}}\) scalar lattice anchor is a single-channel elastic input. Its exact single-channel unitarity checks remain distinct from the full A31 coupled-channel amplitude problem.
 - The A42 finite-volume SU(2) pilot archives preserve their measured correlator data and analysis outputs. Their variational composite observables and five-point estimates remain lattice pilot evidence, not asymptotic scattering amplitudes or physical 21-pair differential kernels.
 - The existing Test 7 software regressions, GR Einstein–Boltzmann control, accepted inference chains and SPARC-175 result records remain separate preserved results. Their statuses and values are not modified by this chapter.
 
@@ -240,11 +240,11 @@ The source-fed R3-to-R27 bridge workflow evaluates both effective transport vari
 
 ## 10. Unified closure statement
 
-The mathematical chain is now expressed through one parent-action source, one covariant six-state kinetic equation, collision integrals with explicit conservation laws, one CTP retarded metric response, one coupled Einstein–Boltzmann hierarchy, a mode-resolved kinetic handoff and one collisionless Vlasov continuation. The same six A31 configurations, degeneracies, mass ordering and canonical abundance appear in every stage.
+The mathematical chain is now expressed through one parent-action source, one covariant A31 kinetic equation, collision integrals with explicit conservation laws, one CTP retarded metric response, one coupled Einstein–Boltzmann hierarchy, a mode-resolved kinetic handoff and one collisionless Vlasov continuation. The same A31 mass spectrum, degeneracies, reaction-channel ordering and canonical abundance appear in every stage.
 
 A physical full-history TT/TE/EE and lensing calculation requires the traceable physical SU(2) differential amplitudes and their complete source-fed collision history. The supplied effective Yukawa table and the single-channel \(G_{0^{++}}\) lattice anchor remain usable within their documented roles, but do not mathematically define the other twenty physical pair amplitudes. The chapter therefore completes the governing equation interfaces without substituting proxy data for a physical lattice result. All previously completed mathematical derivations, numerical checks, MCMC passes, SPARC fits and closed modules remain intact.
 
 
 ## 22 December 2026 — implemented solver cross-reference
 
-The six-state Einstein–Boltzmann software implementation is present in the maintained Test 7 Run All package and the associated CLASS, Jordan-metric and R27 source modules. Its software-contract suite records 17/17 passing tests. The physical-input and full-history production gates are tracked separately from implementation status. See [the solver implementation record](EINSTEIN_BOLTZMANN_SOLVER_IMPLEMENTATION_AND_EXECUTION_BOUNDARY_2026-12-22.md) for the precise component map and completed-versus-production boundary.
+The A31 Einstein–Boltzmann software implementation is present in the maintained Test 7 Run All package and the associated CLASS, Jordan-metric and R27 source modules. Its software-contract suite records 17/17 passing tests. The physical-input and full-history production gates are tracked separately from implementation status. See [the solver implementation record](EINSTEIN_BOLTZMANN_SOLVER_IMPLEMENTATION_AND_EXECUTION_BOUNDARY_2026-12-22.md) for the precise component map and completed-versus-production boundary.
