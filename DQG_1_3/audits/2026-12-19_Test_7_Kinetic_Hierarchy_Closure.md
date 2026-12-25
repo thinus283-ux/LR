@@ -136,7 +136,7 @@ An incoming branch carries coherent momentum and kinetic energy. Its orbit is an
 \\frac{d\\mathcal E}{dt}=0.
 \\]
 
-At the turning point only the radial velocity is zero; tangential motion can remain. The orbit returns only when it is bound, so the calculation allows unbound branches to escape. In the self-consistent case the potential changes as the six-species density evolves, and
+At the turning point only the radial velocity is zero; tangential motion can remain. The orbit returns only when it is bound, so the calculation allows unbound branches to escape. In the self-consistent case the potential changes as the configuration-resolved dark-sector density evolves, and
 
 \\[
 \\frac{d\\mathcal E}{dt}=\\frac{\\partial\\Phi}{\\partial t}.
