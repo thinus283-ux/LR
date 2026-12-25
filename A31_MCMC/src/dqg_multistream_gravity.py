@@ -351,7 +351,7 @@ def evolve_multistream_gravity(
     A kick-drift-kick (leapfrog) integrator is used.  Stream labels and mass
     weights are fixed, so streams pass through one another without merging or
     binary collisions.  The common gravitational field is recalculated from
-    the sum of all six species at every force evaluation.
+    the combined six-configuration population at every force evaluation.
     """
     state = initial_state.validated()
     if not np.isfinite(time_step) or time_step <= 0 or int(steps) < 1:
@@ -540,7 +540,7 @@ def build_r3_multistream_sheet(
     degeneracy = np.asarray(source.degeneracy, dtype=float)
     normalization = float(source.canonical_normalization())
     if f.shape != (6, q.size) or np.any(~np.isfinite(f)) or np.any(f < 0):
-        raise ValueError("R3 returned an invalid six-species occupation distribution")
+        raise ValueError("R3 returned an invalid six-configuration occupation distribution")
     if masses.shape != (6,) or degeneracy.shape != (6,) or normalization <= 0:
         raise ValueError("R3 species registry or common normalization is invalid")
 
@@ -656,7 +656,7 @@ def build_r3_multistream_sheet(
         "occupation_arrays_modified": False,
         "common_temperature_imposed": False,
         "binary_collision_terms_used": False,
-        "gravity_source": "one summed six-species density field",
+        "gravity_source": "one summed six-configuration density field",
         "initial_coherent_bulk_velocity_recorded": True,
         "lagrangian_sheet_coordinate_recorded": True,
     }
