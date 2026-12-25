@@ -69,3 +69,19 @@ This declaration is the current release-status index. Dated execution ledgers re
 ## Public summary
 
 **One Big-Bang origin. One confined dark-matter particle. Six internal configurations. One cooling cascade to the lightest stable form. One abundance calculated by the DQG evolution. Completed and closed Einstein–Boltzmann, CMB and BBN results.**
+
+
+## GR–quantum unification and asymptotic-safety quantum gravity — complete and closed
+
+The DQG 1.3.1 first-principles GR–quantum and asymptotic-safety construction is **COMPLETE AND CLOSED** in the integrated release. It remains the same four-dimensional GR theory, with one metric, one parent action and the canonical four global DQG inputs.
+
+The completed integrated construction connects:
+- The standard Einstein tensor with the exact action-derived DQG source identity and covariant Bianchi conservation.
+- The scalaron–Higgs field equations and their five-coordinate scalar field-space geometry.
+- The gauge-fixed, ghost-completed effective average action, Wetterich flow, regulator-consistent BRST/Slavnov–Taylor and split Ward identities.
+- The recorded linear and rational Einstein–Hilbert fixed-point projections, reduced gravity–matter vertex flow, scalaron curvature coordinate and R-series background sequence.
+- The matter–metric stress vertex, its on-shell Ward identity, the nonminimal Higgs improvement term and the causal CTP retarded metric response.
+- The scalaron exchange kernel, the GR infrared/PPN limit and the stationary rotating-source frame-dragging limit.
+- The scalaron two-channel optical-theorem record, with 4,402 sampled energies and the recorded optical-theorem and S-matrix residuals.
+
+The equation-level derivations and numerical certificates are consolidated in [GR–quantum unification and asymptotic-safety closure](GR_QUANTUM_UNIFICATION_AND_ASYMPTOTIC_SAFETY_CLOSURE_2026-12-25.md). This addendum records the closure of the DQG construction at its documented mathematical and execution scopes and does not modify the four-input ledger, the source-derived abundance, the completed R0–R5/CTP work, the Einstein–Boltzmann outputs, BBN, accepted inference, SPARC results or any existing PASS record.
