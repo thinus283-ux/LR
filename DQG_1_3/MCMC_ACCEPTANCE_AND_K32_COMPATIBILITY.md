@@ -33,7 +33,7 @@ with the canonical branching fractions. The channel-resolved number/temperature 
 \epsilon_\Omega=-9.7528456375\times10^{-8}.
 \]
 
-The moment solution retains the reaction-channel-resolved number densities and reproduces the canonical DQG abundance to the recorded numerical residual.
+The moment solution retains the reaction-channel-resolved populations. The canonical abundance is evaluated from their integrated mass-weighted comoving density, with the recorded numerical consistency residual. It is the source-generated DQG result carried to the cosmological interface.
 
 The current A31 Cobaya/CAMB model evaluates the A44 channel-resolved number/temperature moment system at its configured K32 during theory initialization, then checks the result against the archived A44 record. The theory component verifies:
 
