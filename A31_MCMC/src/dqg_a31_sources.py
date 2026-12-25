@@ -111,7 +111,7 @@ class A31OccupationSource:
 
             labels = tuple(_species_label(entry) for entry in raw_species)
             if any(label is None for label in labels) or len(set(labels)) != 6:
-                raise ValueError("R3 species metadata must contain six distinct readable labels")
+                raise ValueError("R3 configuration metadata must contain six distinct readable labels")
 
             def _species_key(label):
                 return re.sub(r"[^a-z0-9]+", "", str(label).strip().lower())
