@@ -8,6 +8,10 @@ DQG begins in the Big-Bang primordial era. The scalaron sector of the four-dimen
 
 The A31 registry records the six internal configurations of one confined dark-matter particle and the interactions that govern its early-universe evolution. Their unordered incoming collision combinations form the full 21-pair basis: six self-pairs and fifteen mixed pairs. A44 supplies seven reversible number-changing branches, while the completed 21-pair collision programme supplies the elastic/inelastic redistribution through the cooling cascade. All contributions enter one common metric source and one abundance calculated by the DQG evolution.
 
+## General-relativistic foundation
+
+DQG 1.3.1 is formulated within four-dimensional General Relativity: the standard Einstein tensor and common Jordan-frame metric remain the geometric framework. The scalaron and hidden-sector contributions enter through the complete action-derived stress-energy source in the Einstein equations. The exact Einstein-source rearrangement, Bianchi identity and GR-compatible limit are set out in the [General Relativity formulation and source-accounting note](DQG_1_3/GENERAL_RELATIVITY_FORMULATION_AND_SOURCE_ACCOUNTING.md).
+
 ## Unified dark-sector picture
 
 ![One confined dark-matter sector evolving through reversible A44 population transfer toward the lightest stable ground-state relic and one late-time halo source](assets/unified-dark-sector-cascade.svg)
@@ -17,6 +21,7 @@ All six configurations belong to the same particle and form its common excitatio
 ## Start here
 
 - **[One-sector jawbreaker excitation cascade](DQG_1_3/ONE_SECTOR_JAWBREAKER_EXCITATION_CASCADE.md):** the conceptual map from the primordial Big-Bang origin through SU(2)_D confinement and collision-mediated cooling to the single stable G_{0++} relic.
+- **[General Relativity formulation and source accounting](DQG_1_3/GENERAL_RELATIVITY_FORMULATION_AND_SOURCE_ACCOUNTING.md):** the Einstein-source form of the parent equations, the Bianchi conservation identity, the scalaron source contribution and the retained GR vacuum branch.
 - **[Unified theory — META_THEORY.md](DQG_1_3/META_THEORY.md):** the canonical narrative, parent action, field equations, the unified confined-sector spectrum and its reaction channels, cosmological evolution, half-pipe multistream dynamics, Quantum Thread and evidence boundaries.
 - **[CTP/2PI derivation](DQG_1_3/CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md):** the real-time contour, response/noise kernels, Kadanoff–Baym equations, action-derived stress-energy and kinetic/Einstein–Boltzmann/halo handoffs.
 - **[Mathematical closure and cross-scale derivations](DQG_1_3/MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md):** action variation and trace identities, A44 stoichiometric rank and entropy production, 21-pair threshold and unitarity structure, collision invariants, metric response, Einstein–Boltzmann hierarchy, Vlasov limit and King–Michie/SPARC equations.
