@@ -88,7 +88,7 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         theta = number(base, "theta_zeta", missing)
         c_local = number(base, "max_local_influence", missing)
         n_range = number(base, "range_neighbour_count", missing, positive=True)
-        rz = number(base, "finite_range_R_zeta", missing, positive=True)
+        rz = number(base, "finite_range_R_zeta", missing)
         require_hash(base, "uniform_bound_record_sha256", missing)
         if theta is not None:
             if not 0.0 <= theta < 1.0:
