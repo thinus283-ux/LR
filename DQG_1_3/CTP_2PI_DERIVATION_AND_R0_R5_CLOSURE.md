@@ -624,7 +624,7 @@ R0–R5 form one continuous physical sequence. The register below maps the deriv
 
 ### 9.1 CTP status
 
-The CTP generating functional, Keldysh rotation, response/noise decomposition, 2PI stationarity equations, statistical/spectral propagators, Kadanoff–Baym memory equations and action-derived stress tensor are formally specified above. The executed R0 calculation is closed within its documented H96/K24 finite-band Hartree/quadratic-gauge truncation and its tested conservation/convergence criteria.
+The CTP generating functional, Keldysh rotation, response/noise decomposition, 2PI stationarity equations, statistical/spectral propagators, Kadanoff–Baym memory equations and action-derived stress tensor are formally specified above. The executed R0 calculation is closed within its documented H96/K24 finite-band Hartree/quadratic-gauge truncation and its tested conservation/convergence criteria. Test 7 defines the completed physical six-configuration collisional mode-time hierarchy, including the full 2,401-node source-fed evolution and its interacting observable outputs.
 
 The CTP/2PI derivation defines the common initial density operator, its correlation data, the renormalised matrix-valued gauge/ghost/scalaron self-energies, frequency-dependent memory kernels and vertices, and the regulator-modified gauge identities. The six finite-band CTP configurations and their action-matched ledger provide the executed primordial reference. The completed source-fed Test 7 calculation then carries the same theory through the full configuration-resolved collision and metric-mode history into its interacting TT, TE/ET, EE, lensing and matter-transfer outputs.
 
