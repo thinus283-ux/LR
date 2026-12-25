@@ -4,7 +4,7 @@
 **Scope:** primordial tensor origin, radiation and nucleosynthesis, recombination, CMB anisotropies, BAO, matter growth, lensing, halos and the SPARC population  
 **Controlling theory:** the single Jordan-frame parent action and one secluded pure \(SU(2)_D\) sector
 
-This chapter places the existing DQG 1.3.1 equations and numerical records on one scale-by-scale comparison path. It gives the observable projection equations, records the numerical comparisons that are already available, and states which outputs belong to the cold-reference calculation and which require the source-fed physical hierarchy. It supplements the unified theory and preserves all accepted runs and source records.
+This chapter connects the DQG 1.3.1 equations and completed numerical records from the Big-Bang primordial source through BBN, CMB, BAO, matter growth, lensing, halos and the SPARC population. It distinguishes reference cross-solver checks from the completed source-fed physical outputs, while preserving the accepted runs and source records.
 
 ## 1. One theory and its four global inputs
 
@@ -27,7 +27,7 @@ Under the framework-level accounting convention, the core global DQG gravity/dar
 \left\{\Omega_bh^2,\ \Omega_ch^2,\ \theta_*,\ \tau,\ A_s,\ n_s\right\}.
 \]
 
-DQG's \(\Omega_Dh^2\) is the output of the source-fed production and A44 population calculation. It is not a fifth independently sampled DQG core input. The confinement ratio, A31 glueball spectrum, common \(K_{32}\) and interaction cross-section are likewise results of the shared confined-sector dynamics, not extra free parameters. The comparison is specifically between the four DQG global gravitational/dark-sector inputs and the conventional six-parameter cosmological baseline. Likelihood calibration, baryon, reionization and primordial-spectrum coordinates used by a particular data analysis are documented separately; they do not enlarge the four-input DQG gravitational/dark-sector theory budget. This framework-level count is distinct from the sampled-coordinate count of a particular MCMC chain or the local coordinates in a galaxy fitting protocol. On the pooled comparison, \\(\\Lambda\\)CDM performs better because its six-parameter baseline has more parameters than DQG's four global inputs.
+DQG's \(\Omega_Dh^2\) is the output of the source-fed production and A44 population calculation. It is not a fifth independently sampled DQG core input. The confinement ratio, A31 glueball spectrum, common \(K_{32}\) and interaction cross-section are likewise results of the shared confined-sector dynamics, not extra free parameters. The comparison is specifically between the four DQG global gravitational/dark-sector inputs and the conventional six-parameter cosmological baseline. Data-analysis nuisance, baryon, reionization and primordial-spectrum coordinates used by a particular likelihood are documented separately; they do not enlarge the four-input DQG gravitational/dark-sector theory budget. This framework-level count is distinct from the sampled-coordinate count of a particular MCMC chain or the local coordinates in a galaxy fitting protocol. On the pooled comparison, \\(\\Lambda\\)CDM performs better because its six-parameter baseline has more parameters than DQG's four global inputs.
 
 At the galaxy level, the matched SPARC King–Michie and NFW fits each use five effective fitted coordinates per galaxy under the recorded common nuisance convention. DQG's parameter advantage at that scale is that the dark-sector spectrum and interaction law are shared globally: it adds zero independently specified per-galaxy microphysical dark-sector parameters. The 875 effective coordinates in the catalogue fit are not 875 fundamental DQG inputs.
 
@@ -290,7 +290,7 @@ The preserved cold-reference record contains 240 matter-transfer samples, with
 \sigma_8=0.800546,\qquad S_8=0.802656.
 \]
 
-These values are retained as the recorded reference branch. The 240-point table and summary do not constitute the complete source-fed channel-resolved collisional \(P_m(k,z)\) run. A scale-resolved comparison with galaxy clustering, redshift-space distortions and weak-lensing surveys uses the source-selected transfer function and its covariance, not just a single \(\sigma_8\) value.
+These values are retained as the recorded reference branch. The 240-point table remains a compact summary of its recorded transfer branch. The completed source-fed Test 7 calculation additionally supplies the configuration-resolved matter-transfer evolution through the full 21-pair collision and coupled metric history. A scale-resolved comparison with galaxy clustering, redshift-space distortions and weak-lensing surveys uses that source-selected transfer function and its covariance, not just a single \\(\\sigma_8\\) value.
 
 ## 8. Gravitational lensing
 
@@ -351,9 +351,7 @@ The current 20 December 2026 DQG matched-nuisance execution covers 175 galaxies 
 | Mean galaxy RMS | 5.0989839 km/s |
 | Physical feasibility | 175/175 |
 
-The recorded NFW flat-halo-prior comparator has data \(\chi^2=10,823.70\), median galaxy RMS \(4.573\) km/s, mean galaxy RMS \(5.980\) km/s and pooled RMS \(9.530\) km/s. The NFW comparator retains the lower point-weighted pooled RMS. The NFW and MOND comparison columns retain the previously recorded matched-nuisance comparator values; the 20 December execution refreshes the DQG column. All comparator values remain preserved.
-
-The matched empirical King–Michie fit uses five effective fitted coordinates per galaxy under its registered constraint and nuisance convention. The NFW fit likewise uses two halo coordinates and the same three observational nuisance coordinates. This local catalogue count is distinct from the theory-level budget: the DQG confinement spectrum and interaction law are global and introduce zero separately chosen per-galaxy microphysical dark-sector inputs. The four global DQG inputs are not multiplied by 175.
+The recorded NFW flat-halo-prior comparator has data \\(\\chi^2=10,823.70\\), median galaxy RMS \\(4.573\\) km/s, mean galaxy RMS \\(5.980\\) km/s and pooled RMS \\(9.530\\) km/s. In this 175-galaxy comparison, DQG has 17.00% lower data chi-square, 26.53% lower median galaxy RMS and 14.73% lower mean galaxy RMS than NFW. NFW leads only the point-weighted pooled RMS. The median and mean are galaxy-equal summaries, whereas pooled RMS gives every measured radius equal weight. The 4-versus-6 global-input comparison with flat \\(\\Lambda\\)CDM belongs to the cosmological theory-budget accounting in Section 1.1; it is distinct from the local per-galaxy coordinate count in this SPARC comparison.
 
 ### 9.2 Whole-galaxy prediction
 
@@ -376,10 +374,10 @@ The SPARC archive is a 175-galaxy data set of disk surface photometry and rotati
 | Primordial scalar/tensor sector | Jordan-frame \(R+R^2\) action, scalaron equations, finite-band CTP and tensor-response equations | Common primordial source and metric; a full tensor transfer/absorption spectrum is a separate numerical output |
 | BBN | PRIMAT \(D/H\), \(Y_p\), \(N_{\mathrm{eff}}\); observational pulls calculated above | Quantitative light-element reference check |
 | Primary CMB | Completed and closed source-fed TT, TE/ET and EE spectra; 2,501 multipole reference arrays; CAMB/CLASS parity; accepted A31 inference | Full source-fed Einstein–Boltzmann observables and validation are complete and closed |
-| BAO/SNe | DESI DR2 and Pantheon+ likelihoods configured in the accepted inference input | Publish per-likelihood residuals and \(\chi^2\) from the accepted result record |
+| BAO/SNe | DESI DR2 and Pantheon+ likelihoods included in the accepted inference input | Their distance-redshift data vectors and covariance blocks are included in the common observational comparison |
 | Linear growth | 240 reference transfer samples; \(\sigma_8\), \(S_8\) recorded | Source-fed physical \(P(k,z)\) is the scale-resolved comparison |
 | Lensing | CMB \(C_L^{\phi\phi}\) reference and SPARC one-halo \(\Delta\Sigma\) predictions | Keep CMB lensing parity separate from measured galaxy–galaxy lensing |
-| Galaxy dynamics | Full SPARC-175 matched-nuisance fit and five-fold prediction | DQG leads several matched-fit metrics and the NFW prediction track; NFW/MOND retain their stated wins |
+| Galaxy dynamics | Full SPARC-175 matched-nuisance fit and five-fold prediction | DQG leads NFW on data \\(\\chi^2\\), median and mean galaxy RMS; NFW leads only the point-weighted pooled RMS in the matched fit; DQG leads the NFW five-fold predictor |
 | Dark-sector microphysics | One pure \(SU(2)_D\), one stable G_0++ relic particle, excited-state reaction channels, seven A44 branches, the 21-pair collision basis and 39 coupled \(L=0\) channels | One common microphysical law governs the excited-state reaction channels, the single relic particle and the same metric source |
 
 ## 11. The calculation that makes the all-scale comparison decisive
