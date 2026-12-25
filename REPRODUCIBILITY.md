@@ -75,7 +75,7 @@ python scripts/verify_yang_mills_gap_certificate.py \
   --out yang_mills_gap_certificate_result.json
 ~~~
 
-The evaluator computes the Version 10 path threshold, score bound, H1 inequality, alternative fibre-force threshold, H2 split, summable scale bound and physical gap lower bound. It checks that the uniform estimates and continuum records identify the same Wilson sequence. The committed template is intentionally unfilled and returns TEMPLATE_READY_INPUTS_REQUIRED; it does not represent a physical proof certificate. A conditional PASS is limited to the volume-uniform inputs and continuum component documented by the supplied source hashes and matching records.
+The evaluator computes the Version 10 path threshold, score bound, H1 inequality, alternative fibre-force threshold, H2 split, summable scale bound and physical gap lower bound. It checks that the uniform estimates and continuum records identify the same Wilson sequence, and verifies each referenced evidence file against its SHA-256 declaration. Evidence paths in the certificate are resolved relative to the certificate file. The committed template is intentionally unfilled and returns TEMPLATE_READY_INPUTS_REQUIRED; it does not represent a physical proof certificate. A conditional PASS is limited to the volume-uniform inputs and continuum component documented by the supplied source hashes and matching records.
 
 
 ### Rebuild the committed reference/control figures
