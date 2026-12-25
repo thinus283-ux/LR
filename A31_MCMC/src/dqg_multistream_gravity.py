@@ -1,7 +1,7 @@
 """Collisionless six-state multistream transport in a common gravitational field.
 
 This is a plane-symmetric Vlasov-Poisson / phase-space sheet calculation.
-Species-labelled streams interpenetrate.  Their weights are conserved; no
+Configuration-labelled streams interpenetrate.  Their weights are conserved; no
 binary collision, hard-sphere bounce, merger, or pairwise momentum exchange is
 applied.  All streams source one common Poisson field and respond to it.
 
@@ -26,7 +26,7 @@ from dqg_a31_sources import (
 
 @dataclass(frozen=True)
 class MultistreamSheetState:
-    """Weighted six-species phase-space sheets in a periodic 1D geometry."""
+    """Weighted six-configuration phase-space sheets in a periodic 1D geometry."""
 
     position: np.ndarray
     velocity_x: np.ndarray
@@ -68,7 +68,7 @@ class MultistreamSheetState:
         if np.any(vt2 < 0) or np.any(w <= 0):
             raise ValueError("Transverse speed squared must be nonnegative and mass weights positive")
         if np.any((species < 0) | (species >= 6)):
-            raise ValueError("Species indices must refer to the six canonical A31 states")
+            raise ValueError("Configuration indices must refer to the six canonical A31 configurations")
         if not np.isfinite(self.box_length) or self.box_length <= 0:
             raise ValueError("Periodic box length must be finite and positive")
         if np.any(x < 0) or np.any(x >= self.box_length):
@@ -82,7 +82,7 @@ class MultistreamSheetState:
 
 @dataclass(frozen=True)
 class GravityField:
-    """One gravitational field sourced by the sum of all six species."""
+    """One gravitational field sourced by the combined six-configuration population."""
 
     acceleration: np.ndarray
     potential: np.ndarray
@@ -182,7 +182,7 @@ def solve_periodic_self_gravity(
     grid_size: int = 128,
     poisson_coupling: float = 1.0,
 ) -> GravityField:
-    """Solve the 1D periodic Poisson equation for the total six-state density.
+    """Solve the 1D periodic Poisson equation for the total six-configuration density.
 
     Uses d²Phi/dx² = poisson_coupling * delta_rho/rho_bar, with zero-mean
     potential.  The acceleration is -dPhi/dx.  A common density source is
@@ -229,7 +229,7 @@ def solve_periodic_self_gravity(
 def common_gravity_stress_energy(
     state: MultistreamSheetState,
 ) -> dict:
-    """Return one summed six-species nonrelativistic stress-energy tensor.
+    """Return one summed configuration-resolved nonrelativistic stress-energy tensor.
 
     The source is assembled once from every stream.  In units where c=1,
     T00 includes rest-mass plus kinetic energy, T0x is momentum density, and
