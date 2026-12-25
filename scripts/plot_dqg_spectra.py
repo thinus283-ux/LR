@@ -126,7 +126,11 @@ def load_cmb_likelihood(path: Path, model: dict[str, np.ndarray]) -> dict[str, A
         if missing:
             raise ValueError(f"{path}: missing likelihood arrays {sorted(missing)}")
         ell = np.asarray(archive["ell"], dtype=float).reshape(-1)
-        order = [str(x) for x in np.asarray(archive["spectrum_order"]).reshape(-1)]
+        raw_order = np.asarray(archive["spectrum_order"]).reshape(-1)
+        order = [
+            x.decode("utf-8") if isinstance(x, (bytes, np.bytes_)) else str(x)
+            for x in raw_order
+        ]
         data = np.asarray(archive["data_vector"], dtype=float).reshape(-1)
         covariance = np.asarray(archive["covariance"], dtype=float)
     if not order or len(set(order)) != len(order):
