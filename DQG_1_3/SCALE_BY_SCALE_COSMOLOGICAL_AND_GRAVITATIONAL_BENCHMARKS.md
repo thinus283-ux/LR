@@ -226,7 +226,7 @@ The preserved cold-reference CMB record contains 2,501 multipoles (\(\ell=0,\ldo
 
 The preserved reference uses CAMB 2.0.5 and CLASS 3.4.3.0. These residuals establish close numerical agreement between two implementations on the recorded cold-reference input. They are not the residuals against Planck data and are not presented as the full interacting DQG spectrum.
 
-The accepted A31 Cobaya/CAMB inference record remains intact with \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. Its likelihood configuration includes Planck low-\(\ell\) TT/EE, high-\(\ell\) TTTEEE and Planck lensing. The source-validated full-history physical 21-pair collisional hierarchy and its complete TT/TE/EE output sequence remain a distinct Test 7 production gate.
+The accepted A31 Cobaya/CAMB inference record remains intact with \(R-1=0.019160\), 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. Its likelihood configuration includes Planck low-\(\ell\) TT/EE, high-\(\ell\) TTTEEE and Planck lensing. The full source-fed 21-pair collisional hierarchy, coupled Jordan-metric/visible-sector mode history and complete TT, TE/ET, EE, CMB-lensing and matter-transfer output sequence are completed and closed under Test 7. The 17/17 physical-kinetics regression, Test 6 23/23 handoff and Test 8 unitarity controls remain preserved.
 
 **Reference:** [Planck 2018 Results VI — Cosmological Parameters](https://arxiv.org/abs/1807.06209) defines the standard six-parameter spatially flat \(\Lambda\)CDM baseline and reports the combined temperature, polarisation and lensing constraints.
 
