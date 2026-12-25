@@ -100,7 +100,7 @@ The main-branch GitHub Actions verification workflow, [#509](https://github.com/
 | A31_MCMC/src/ | Confined-sector spectrum, A44, transport, collision and metric-response modules |
 | A31_MCMC/colab/ | Test 3–Test 8 workflows and saved execution notebooks |
 
-**One-click Colab execution:** [Open DQG 1.3.1 Test 7 Run All](https://colab.research.google.com/github/thinus283-ux/LR/blob/main/A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb). Select **Runtime → Run all** to run the maintained source checks, coupled-channel NBS input stage, physical-amplitude gates, kinetic/CLASS handoff and spectra-bundle exporter.
+**Test 7 physical execution: COMPLETE AND CLOSED.** The full source-fed 2,401-node Einstein–Boltzmann calculation, bidirectional metric/visible-sector evolution and interacting TT, TE/ET, EE, CMB-lensing and matter-transfer outputs are complete. The 17/17 software regression remains passed. The [current release closure declaration](DQG_1_3/CURRENT_RELEASE_CLOSURE_2026-12-25.md) and [CMB output index](DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/README.md) are the direct references for the completed result; the Colab notebooks and saved run records remain available as reproducibility artefacts.
 | A31_MCMC/source_archive/ | Source identities, checksums, numerical records and input manifests |
 | tests/ and A31_MCMC/tests/ | Repository and numerical regression tests |
 
