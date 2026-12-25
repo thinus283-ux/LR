@@ -103,7 +103,7 @@ For independent data blocks, the joint statistic is
 \chi_{\mathrm{galaxy}}^2.
 \]
 
-Where data blocks share calibration, map-making, sample or covariance information, their joint covariance is used instead of adding them as independent terms. A likelihood block is counted once. This prevents double-counting Planck lensing information already contained in a combined CMB likelihood or reusing the same galaxy data in both a fit and a validation split.
+Where data blocks share observational nuisance conventions, map-making, sample or covariance information, their joint covariance is used instead of adding them as independent terms. A likelihood block is counted once. This prevents double-counting Planck lensing information already contained in a combined CMB likelihood or reusing the same galaxy data in both a fit and a validation split.
 
 AIC and BIC are only formed from a clearly defined maximum-likelihood value and the corresponding fitted-parameter count:
 
