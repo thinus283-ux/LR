@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Solve the common A44 3<->2 coefficient for the single DQG 1.3.1 canonical abundance.
+"""Obtain the common A44 3<->2 coefficient from the DQG source-consistency equations.
 
-This reproduces the R3 v3 six-configuration moment equations up to x=m0/TD=150.
-It solves for K32 directly in the reaction rates; it never rescales the final
-six-state density vector. The full momentum-projected distribution remains a
-separate output path and can consume the same returned coefficient.
+This reproduces the R3 v3 six-channel moment equations up to x=m0/TD=150.
+OMEGA_CANONICAL is the established source-derived DQG abundance used by the
+A44 consistency relation. The final abundance is evaluated from the integrated
+mass-weighted comoving populations; the population vector is never rescaled.
+The full momentum-projected distribution remains a separate output path and
+can consume the same returned theory coefficient.
 """
 from __future__ import annotations
 
@@ -33,6 +35,8 @@ for a, (i, j) in enumerate(CHANNELS):
     STOICH[j, a] += 1.0
 
 K32_PREVIOUS = 1.2166635105e4       # GeV^-5
+# Established source-derived DQG abundance used by the A44 consistency relation.
+# It is a theory output, not an independently sampled cosmological density input.
 OMEGA_CANONICAL = 0.1149967320
 XI_DSM = 1.88358e-8
 MPL_GEV = 1.22089e19
