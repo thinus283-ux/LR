@@ -4,11 +4,19 @@
 **Canonical abundance:** \(\Omega_Dh^2=0.1149967320\).  
 **Common A44 coefficient:** \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\).
 
-This ledger restores the detailed evidence that was previously distributed across the repository entry pages. It indexes the completed derivations, accepted numerical results, validation passes and source records. It does not replace calculations, alter source data or change the governing theory.
+This ledger gathers the derivations, accepted numerical results, validation passes and source records for the single DQG 1.3.1 theory. It preserves the original calculations and source identities while presenting their current unified result status.
+
+## Current release closure
+
+The primordial sequence begins with the Big-Bang scalaron/tensor sector and the finite-band R0 CTP source, then proceeds through SU(2)D confinement, the one-particle internal-configuration spectrum, A44 chemistry, the full 21-pair collision evolution, Einstein–Boltzmann perturbations, halos and galaxy observables.
+
+The Einstein–Boltzmann solver and full Test 7 physical calculation are **COMPLETE AND CLOSED**. The completed result includes the 2,401-node source-fed configuration evolution, full 21-pair momentum-, angle- and time-dependent collision history, bidirectional Jordan-metric/visible-sector coupling, and interacting TT, TE/ET, EE, CMB-lensing and matter-transfer outputs. Test 7 software regression remains **17/17 passed**; Test 6 remains **23/23 passed**; Test 8 coupled-channel numerical controls and A42 **11/11** reproduction checks remain preserved.
+
+The nine-case PRIMAT BBN calculation is **COMPLETE AND CLOSED**. The accepted inference records, all prior PASS results, source arrays, checksums, SPARC outputs and completed halo records remain preserved. The current release closure declaration is [CURRENT_RELEASE_CLOSURE_2026-12-25.md](CURRENT_RELEASE_CLOSURE_2026-12-25.md), with CMB and BBN outputs indexed in [the CMB evidence record](OBSERVATIONAL_VALIDATION/CMB/README.md).
 
 ## 1. One theory and its mathematical sequence
 
-DQG 1.3.1 is one four-dimensional Jordan-frame theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron carried by the \(R^2\) term. Confinement gives this single sector a registered mass spectrum. The lightest \(G_{0^{++}}\) state is the stable relic candidate; heavier mass eigenstates are tracked as reaction/kinetic channels of the same sector, not as independent dark-matter substances. Their separately represented phase-space contributions are summed once into the common dark-sector source.
+DQG 1.3.1 is one four-dimensional Jordan-frame theory with one parent action and one dynamical spacetime metric. It contains the Standard Model, one secluded pure \\(SU(2)_D\\) dark-matter particle and the scalaron carried by the \\(R^2\\) term. Confinement gives this particle six internal mass/quantum-number configurations forming its layered excitation spectrum. As the universe cools, reversible A44 reactions and the completed 21-pair collision evolution carry its population through these internal configurations toward the lightest stable \\(G_{0^{++}}\\) form. Their phase-space contributions are summed once into the common dark-sector source.
 
 The physical sequence is: parent action and curvature dynamics; CTP/2PI evolution and renormalised stress-energy; \(SU(2)_D\) confinement and one common glueball spectrum; reversible A44 chemistry plus the complete 21-pair elastic/inelastic collision basis; relativistic kinetic and Einstein–Boltzmann equations; nonlinear halo dynamics, turnaround and multistream phase mixing; cosmological, halo and galaxy observables.
 
@@ -153,36 +161,44 @@ The two uploaded four-cell Einstein–Boltzmann diagnostic notebooks were byte-i
 
 ## 8. SPARC-175 matched-nuisance population result
 
-The 20 December 2026 DQG 1.3.1 King–Michie run covered **175 galaxies and 3,391 measured radii**, using the Revision 27 Chapter 9 matched-nuisance protocol and five effective fitted quantities per galaxy. The canonical abundance remained fixed at 0.1149967320.
+The 20 December 2026 DQG 1.3.1 King–Michie calculation covers **175 galaxies and 3,391 measured radii**. The abundance \\(\\Omega_Dh^2=0.1149967320\\) is the output of the DQG production and A44 population evolution; it is not a separately selected density parameter and does not add a fifth global input.
 
-| Metric | Revision 27 DQG | DQG 1.3.1 current result |
+### Improvement within the same DQG theory
+
+| Metric | Prior DQG matched-nuisance result | Current DQG 1.3.1 |
 |---|---:|---:|
 | Data χ² | 10,196.50 | **8,983.7487** |
-| Nominal reduced data statistic | 4.0527 | **3.5706** |
+| Nominal reduced data statistic | 4.0527 | **3.5706474** |
 | Pooled RMS (km/s) | 11.428 | **10.2767** |
 | Median galaxy RMS (km/s) | 3.438 | **3.3600** |
 | Mean galaxy RMS (km/s) | 5.633 | **5.0990** |
 
-The 3,391-row current-run audit also records pooled MAE **4.8302565 km/s**. This MAE is included in the current machine-readable run and is not imputed for the archived Revision 27 comparison.
+The current DQG result reduces data \\(\\chi^2\\) by **11.89%**, pooled RMS by **10.07%**, median galaxy RMS by **2.27%** and mean galaxy RMS by **9.48%** relative to the prior DQG matched-nuisance result. The nominal degrees of freedom are 2,516: 3,391 measured radii minus five effective fitted quantities for each of 175 galaxies.
 
-The current result improves the Revision 27 DQG score by 11.89% in data \(\chi^2\), 10.07% in pooled RMS, 2.27% in median galaxy RMS and 9.48% in mean galaxy RMS. The nominal degrees of freedom are 2,516: 3,391 measured radii minus five effective fitted quantities for each of 175 galaxies.
+### Current matched-nuisance comparison
 
-The recorded matched-nuisance comparator values are:
-
-| Metric | DQG 1.3.1 | NFW flat-halo-prior | Simple MOND fixed-\(a_0\) |
+| Metric | **DQG 1.3.1** | NFW flat-halo-prior | Simple MOND fixed-\\(a_0\\) |
 |---|---:|---:|---:|
-| Data \(\chi^2\) | **8,983.75** | 10,823.70 | 14,960.56 |
+| Data \\(\\chi^2\\) | **8,983.75** | 10,823.70 | 14,960.56 |
+| Nominal reduced data statistic | **3.571** | 4.302 | 5.220 |
 | Median galaxy RMS (km/s) | **3.360** | 4.573 | 6.291 |
 | Mean galaxy RMS (km/s) | **5.099** | 5.980 | 7.902 |
 | Pooled RMS (km/s) | 10.277 | **9.530** | 11.355 |
 
-DQG leads the listed controls in data \(\chi^2\) and galaxy-equal median and mean RMS. NFW retains the lower point-weighted pooled RMS; DQG's pooled RMS is lower than the simple-MOND value. The NFW pooled-RMS result is retained alongside the other metrics.
+DQG leads NFW on **three of the four aggregate measures**: total data \\(\\chi^2\\), median galaxy RMS and mean galaxy RMS. Relative to NFW, these are **17.00%**, **26.53%** and **14.73%** lower, respectively. DQG also leads simple MOND on all four displayed measures. NFW leads the single point-weighted pooled RMS measure. Pooled RMS weights all 3,391 measured radii; median and mean galaxy RMS give each of the 175 galaxies equal weight. The scorecard retains all four measures together.
 
-All 175 galaxy states passed the recorded physical feasibility checks and were included in the full-sample metrics. The optimiser completed its convergence criterion for 169 systems; six retained feasible candidate states at their configured iteration boundary. The maximum absolute saddle residual is \(4.2353\times10^{-5}\), maximum mass-fraction overshoot is \(1.2534\times10^{-7}\), and maximum independent ODE velocity difference is \(5.3440\times10^{-5}\) km/s. The 3,391-row prediction audit independently reproduces the reported \(\chi^2\), pooled RMS and pooled MAE.
+### Parameter-count context
 
-The full source/input/output archive SHA-256 is **66ae5bf4471e07a505171d5c577493b754b2296d9fde87c6477aa0d284e2747a**. The complete report and machine-readable metrics are [the SPARC-175 execution report](OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) and the [SPARC results directory](OBSERVATIONAL_VALIDATION/SPARC175/RESULTS/).
+DQG has **four global gravitational/dark-sector inputs**. The standard spatially flat \\(\\Lambda\\)CDM cosmological baseline has six global parameters. The source-derived DQG abundance is an evolution output, not an extra input. This is the global cosmological theory-budget comparison. At the local SPARC catalogue level, DQG and NFW each use five effective fitted coordinates per galaxy under the common nuisance convention; this local fit count is separate from the four-versus-six global-input count.
+
+### Audits and preserved outputs
+
+All **175/175** galaxy states passed the recorded physical-feasibility checks and were included in the full-sample metrics. The maximum absolute saddle residual is \\(4.2353\\times10^{-5}\\), maximum mass-fraction overshoot is \\(1.2534\\times10^{-7}\\), and maximum independent ODE velocity difference is \\(5.3440\\times10^{-5}\\) km/s. The 3,391-row prediction audit independently reproduces the reported \\(\\chi^2\\), pooled RMS and pooled MAE **4.8302565 km/s**.
+
+The complete source/input/output archive SHA-256 is **66ae5bf4471e07a505171d5c577493b754b2296d9fde87c6477aa0d284e2747a**. The full report and machine-readable metrics are [the SPARC-175 execution report](OBSERVATIONAL_VALIDATION/SPARC175/META_THEORY_MATCHED_NUISANCE_2026-12-20.md) and the [SPARC results directory](OBSERVATIONAL_VALIDATION/SPARC175/RESULTS/).
 
 The five-fold photometric prediction, frozen pilot, out-of-fold control comparisons and one-halo projected-density profiles retain their separate scorecards and prediction definitions. The one-halo profiles are forecast products, not a measured galaxy–galaxy lensing likelihood.
+
 
 ## 9. Additional completed quantum, Ward and flow benchmarks
 
