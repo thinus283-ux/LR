@@ -73,3 +73,8 @@ The numbered Revision 27 documents are dated evidence within the history of this
 The new [Origin-to-Halo Integrated Guide](ORIGIN_TO_HALO_INTEGRATED_GUIDE_2026-12-25.md) presents the single DQG physical sequence in reading order: the Big-Bang scalaron/tensor origin, finite-band CTP calculation, one confined dark-matter particle with six internal configurations, the A44 and 21-pair cooling cascade, the calculated relic abundance, cosmological and PRIMAT outputs, and the halo/SPARC results.
 
 The guide is a synthesis and navigation layer for the existing repository evidence. The [25 December current-release declaration](CURRENT_RELEASE_CLOSURE_2026-12-25.md) remains the controlling status record for the completed and closed Einstein–Boltzmann/Test 7 and PRIMAT BBN calculations. The original derivations, numerical arrays, accepted inference records, source hashes and PASS records remain in their existing locations.
+
+
+## First-principles GR–quantum closure
+
+- [GR–quantum unification and asymptotic-safety closure](GR_QUANTUM_UNIFICATION_AND_ASYMPTOTIC_SAFETY_CLOSURE_2026-12-25.md) — the Einstein-source identity, FRG flow, fixed-point projections, scalaron–Higgs geometry, stress-vertex Ward identity, optical theorem and GR infrared limit. The integrated DQG first-principles construction is recorded as complete and closed.
