@@ -12,7 +12,7 @@ The six A31 entries are internal mass/quantum-number configurations of the one c
 
 ![One confined dark-matter sector evolving through reversible A44 population transfer toward the lightest stable ground-state relic and one late-time halo source](assets/unified-dark-sector-cascade.svg)
 
-The visual distinguishes three levels: one confined sector with six internal configurations; the 21 unordered collision pairs used by R27, with A44's seven number-changing branches as a separate subset; and one total gravitational source with \(G_{0^{++}}\) as the lightest stable relic candidate. The ball-mill image is an analogy for repeated collision-driven population and energy redistribution, not literal fragmentation. The collision history is mediated by the reversible A44 and symmetry-allowed coupled scattering terms; no one-body radiative drop is assumed.
+The visual distinguishes three levels: one confined sector with six internal configurations; the 21 unordered collision pairs used by R27, with A44's seven number-changing branches as a separate subset; and one total gravitational source with \(G_{0^{++}}\) as the lightest stable relic candidate. The six configurations are mass/quantum-number channels within that one confined sector, not six independent dark-matter sectors or six separately adjustable relic substances. The ball-mill image is an analogy for repeated collision-driven population and energy redistribution, not literal fragmentation. The collision history is mediated by the reversible A44 and symmetry-allowed coupled scattering terms; no one-body radiative drop is assumed.
 
 ## Start here
 
