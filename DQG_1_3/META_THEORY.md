@@ -243,7 +243,7 @@ The accepted R3 v1/v2/v3 occupation arrays remain byte-for-byte preserved with t
 
 ### 4.4.1 Collision-mediated heavy-to-light population transfer
 
-The phrase “cascade to the lightest relic” describes the net population history of one confined sector. It does not introduce a one-body emission process. The parent action contains no dark-photon field or portal interaction that would provide an independent radiative transition. The six registered masses satisfy
+The phrase “cascade to the lightest relic” describes the net population history of one confined sector. It does not introduce a one-body emission process. The parent action contains no dark-photon field or portal interaction that would provide an independent radiative transition. The registered glueball masses satisfy
 \[
 2m_0=1.094698800336\ {\rm GeV},\qquad
 \max_i m_i=1.045189809746\ {\rm GeV}<2m_0,
@@ -400,7 +400,7 @@ DQG 1.3.1 uses **four core global gravitational/dark-sector inputs** in the curr
 
 | Four fundamental DQG inputs | Non-perturbative confinement result | Theory-derived outputs |
 |---|---|---|
-| Scalaron mass \(M_\chi=3.0\times10^{13}\,\mathrm{GeV}\); Higgs-curvature coefficient \(\zeta=-245.330646335\); hidden coupling \(g_D(M_\chi)=0.5524739133\); common confinement scale \(\Lambda_D=0.08619675593196852\,\mathrm{GeV}\). | \(m_0/\Lambda_D=6.35\), with the six A31 mass/quantum-number configurations and their degeneracies. These are common confined-sector spectrum results, not additional independently varied inputs. | Active seven-channel \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\); registered \(\sigma_{\rm event}/m_0=0.4406590133\,\mathrm{cm^2\,g^{-1}}\); source-derived \(\Omega_Dh^2=0.1149967320\). |
+| Scalaron mass \(M_\chi=3.0\times10^{13}\,\mathrm{GeV}\); Higgs-curvature coefficient \(\zeta=-245.330646335\); hidden coupling \(g_D(M_\chi)=0.5524739133\); common confinement scale \(\Lambda_D=0.08619675593196852\,\mathrm{GeV}\). | \(m_0/\Lambda_D=6.35\), with the A31 glueball spectrum and its degeneracies. These are common confined-sector spectrum results, not additional independently varied inputs. | Active seven-channel \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\); registered \(\sigma_{\rm event}/m_0=0.4406590133\,\mathrm{cm^2\,g^{-1}}\); source-derived \(\Omega_Dh^2=0.1149967320\). |
 
 The abundance is calculated by the DQG production source and A44 population evolution. Its numerical value is passed to downstream cosmological calculations as the evaluated output of that upstream theory calculation; it is not a fifth fundamental parameter or an independently selected dark-matter density input. The relative abundance-consistency residual is \(-9.7528456375\times10^{-8}\). The accepted inference samples and original R3/R27 source records remain preserved.
 
@@ -463,11 +463,11 @@ Mathematical definition, software validation and physical execution are differen
 |---|---|---|
 | Parent action and Jordan-frame variation | One parent action, metric equation, scalaron trace equation and nonminimal Higgs-curvature term are defined consistently | Common four-dimensional mathematical system |
 | R0 primordial CTP | H96/K24 finite-band Hartree/quadratic-gauge calculation; 95th-percentile normalised continuity residual 3.5026e-5; action-energy ledger error 2.59e-12; gauge-exchange residual 2.05e-6; resolution/cutoff variation below 2% | Six finite-band CTP configurations and their recorded convergence checks |
-| R1–R2 confinement and spectrum | **27/27** spectrum and threshold checks passed | Six-state registry and common-scale spectrum |
-| A44 chemistry | Seven reversible channels; common K32 = 2.266914804704392e3 GeV^-5; abundance consistency residual -9.7528456375e-8 | Six-state moment solution derives Omega_D h^2 = 0.1149967320 |
+| R1–R2 confinement and spectrum | **27/27** spectrum and threshold checks passed | A31 spectral-channel registry and common-scale spectrum |
+| A44 chemistry | Seven reversible channels; common K32 = 2.266914804704392e3 GeV^-5; abundance consistency residual -9.7528456375e-8 | A31 moment solution derives Omega_D h^2 = 0.1149967320 |
 | R3 portable numerical replays | R3 v1: **11/11** checks passed; R3 v2: **16/16** checks passed; R3 v3: **16/16** checks passed | Three preserved R3 numerical replay records; v2/v3 residuals and source identities are recorded in the evidence ledger |
 | R27 effective transport | **18/18** configured integration checks passed; 21 unordered pairs, two potential variants, ten velocity nodes and 420 pair/variant/velocity records | Effective transport moments and common-basis validation |
-| Bridge and Tests 3–5 | Bridge preflight passed; Test 3 **5 checks passed**; Test 4 **9 checks passed**; Test 5 six-state background-source preflight passed | Abundance, registry, transport-input and background-source validation |
+| Bridge and Tests 3–5 | Bridge preflight passed; Test 3 **5 checks passed**; Test 4 **9 checks passed**; Test 5 A31 background-source preflight passed | Abundance, registry, transport-input and background-source validation |
 | Test 6 | **23/23** linear-operator structural preflight checks passed, zero review items | Structural collision/streaming and conservation identities at N=6 and N=10 |
 | Einstein–Boltzmann solver implementation | **COMPLETE**; configuration-resolved 21-pair collision/linear-response, Jordan metric-source, mode-time and CLASS interfaces implemented; embedded regression **17/17 passed** | Solver software implementation and regression validation |
 | Test 8 coupled-channel engine | 21 unordered pairs represented by 39 L=0 channels in ten JPC blocks; ten numerical unitarity controls passed with maximum residual 6.6761e-16; free radial propagator max|S-I| = 1.1335e-11 | Coupled-channel engine and numerical unitarity validation |
@@ -502,7 +502,7 @@ The software and evidence are organised in the same physical order:
 1. Parent-action and bridge preflight.
 2. Test 3 — R3 source and registry integrity.
 3. Test 4 — R27 transport integrity.
-4. Test 5 — six-state background-source preflight.
+4. Test 5 — A31 background-source preflight.
 5. Test 6 — linear kinetic-operator structural preflight.
 6. Test 7 — completed Einstein–Boltzmann solver implementation, its 17/17 software regression and the separately recorded source-validated physical production sequence.
 7. Test 8 — coupled-channel scattering-engine preflight.
@@ -519,20 +519,20 @@ The Revision 27 dated record remains an earlier entry in the continuous research
 
 The detailed numerical outcomes are recorded in the [completed research and numerical evidence ledger](COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md). It is the evidence companion to this canonical theory chapter and restores the values and pass records that should remain visible next to the unified equations.
 
-The ledger includes the R0 H96/K24 CTP convergence checks; R1–R2 spectrum and threshold checks; the A44 common-rate and abundance result; preserved R3 source-array identities; accepted six-state inference; CMB, lensing, matter-transfer and PRIMAT references; R5 halo quantities; R27 transport checks; Test 3–Test 8 records; quantum/Ward benchmarks; and the SPARC-175 matched-nuisance results. Each result remains identified by its actual numerical scope and its original source record.
+The ledger includes the R0 H96/K24 CTP convergence checks; R1–R2 spectrum and threshold checks; the A44 common-rate and abundance result; preserved R3 source-array identities; accepted A31 inference; CMB, lensing, matter-transfer and PRIMAT references; R5 halo quantities; R27 transport checks; Test 3–Test 8 records; quantum/Ward benchmarks; and the SPARC-175 matched-nuisance results. Each result remains identified by its actual numerical scope and its original source record.
 
 The mathematical sequence defined in this chapter remains one connected DQG theory. The evidence ledger preserves completed work without changing the parent action, canonical abundance, accepted inference or numerical source data.
 
 
 ## Interacting kinetic, metric and multistream evolution
 
-The A31 scattering basis, differential six-state collision operator, Jordan-frame metric response, source-coupled Einstein–Boltzmann modes, live-baryon Vlasov–Poisson evolution and half-pipe stream cycle are developed in [Interacting Kinetic Gravity and Multistream Dynamics](INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md). This chapter uses the same parent action, canonical six-state registry, common A44 coefficient and theory-derived cosmological abundance as the equations above. It extends the single theory through cosmological observables, halo formation and SPARC galaxy dynamics.
+The A31 scattering basis, differential channel-resolved collision operator, Jordan-frame metric response, source-coupled Einstein–Boltzmann modes, live-baryon Vlasov–Poisson evolution and half-pipe stream cycle are developed in [Interacting Kinetic Gravity and Multistream Dynamics](INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md). This chapter uses the same parent action, canonical A31 spectral-channel registry, common A44 coefficient and theory-derived cosmological abundance as the equations above. It extends the single theory through cosmological observables, halo formation and SPARC galaxy dynamics.
 
 
 
 ## Transfer-seeded continuation into halo formation
 
-The same six-state kinetic source is connected to a transfer-seeded, expansion-aware, live-baryon half-pipe evolution in `A31_MCMC/colab/DQG13_A31_Cosmological_HalfPipe_Run.py`. The evolution uses (N=\ln a), a source-selected matter-transfer mode and an explicitly supplied elastic kinetic-decoupling scale factor. The six-state dark streams and baryonic sheet are advanced in one common gravitational field. Fold fraction, turnaround, outbound and returning speeds, velocity dispersion, halo density and total potential are recorded by the driver; the accompanying regression test is part of `make verify`.
+The same A31 kinetic source is connected to a transfer-seeded, expansion-aware, live-baryon half-pipe evolution in `A31_MCMC/colab/DQG13_A31_Cosmological_HalfPipe_Run.py`. The evolution uses (N=\ln a), a source-selected matter-transfer mode and an explicitly supplied elastic kinetic-decoupling scale factor. The A31 dark-sector streams and baryonic sheet are advanced in one common gravitational field. Fold fraction, turnaround, outbound and returning speeds, velocity dispersion, halo density and total potential are recorded by the driver; the accompanying regression test is part of `make verify`.
 
 
 ## Covariant kinetic and gravitational closure
