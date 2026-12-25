@@ -63,3 +63,16 @@ The publication PDF links directly to `https://github.com/thinus283-ux/LR`, whic
 ## Test 8 — coupled-channel numerical validation
 
 The coupled-channel engine represents the 21 unordered internal-configuration pairs as **39 spin-coupled (L=0) channels across ten (J^{PC}) blocks**. The recorded numerical unitarity controls passed, with maximum residual (6.6761\times10^{-16}); the free radial propagator check recorded (max|S-I|=1.1335\times10^{-11}). The A42 scalar lattice benchmark separately records **11/11** reproduction checks for the published (0^{++}) potential forms. These successful numerical records remain indexed with their original source identities under `A31_MCMC/source_archive/` and `DQG_1_3/`.
+
+
+## Conditional Yang–Mills uniform-gap certificate
+
+The Version 10 path-smoothing, fibre-force, H2 and common-sequence conditions have a machine-readable input template at DQG_1_3/YANG_MILLS_UNIFORM_GAP_CERTIFICATE_TEMPLATE.json. Evaluate a completed certificate with:
+
+~~~bash
+python scripts/verify_yang_mills_gap_certificate.py \
+  --certificate /path/to/filled_uniform_gap_certificate.json \
+  --out yang_mills_gap_certificate_result.json
+~~~
+
+The evaluator computes the Version 10 path threshold, score bound, H1 inequality, alternative fibre-force threshold, H2 split, summable scale bound and physical gap lower bound. It checks that the uniform estimates and continuum records identify the same Wilson sequence. The committed template is intentionally unfilled and returns TEMPLATE_READY_INPUTS_REQUIRED; it does not represent a physical proof certificate. A conditional PASS is limited to the volume-uniform inputs and continuum component documented by the supplied source hashes and matching records.
