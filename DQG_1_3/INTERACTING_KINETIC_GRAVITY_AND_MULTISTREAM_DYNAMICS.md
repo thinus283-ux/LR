@@ -256,7 +256,7 @@ The Revision 27 scorecard remains separately recorded: chi-square 10,196.50, poo
 \[
 \begin{aligned}
 &\text{Jordan-frame parent action and CTP response}\\
-&\to \text{one pure }SU(2)_D\text{ sector and six A31 states}\\
+&\to \text{one pure }SU(2)_D\text{ sector and the G_{0^{++}} relic and its excited-state reaction channels}\\
 &\to \text{confinement, coupled-channel scattering and A44 chemistry}\\
 &\to f_i(q,a),\ C_i[f]\text{ and summed dark-sector stress-energy}\\
 &\to \text{Jordan metric, visible-sector response and Einstein--Boltzmann modes}\\
