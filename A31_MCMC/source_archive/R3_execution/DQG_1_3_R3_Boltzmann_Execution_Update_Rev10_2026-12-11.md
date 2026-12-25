@@ -25,11 +25,11 @@ The A44 seven-channel operational network is retained. Its branch fractions sum 
 
 | Branch | Numerical closure | Grid shape (a, species, q) | Checks |
 |---|---|---:|---:|
-| v1 | A44 six-species chemical evolution with common kinetic temperature / Maxwell–Boltzmann moments | (419, 6, 2400) | 11/11 |
+| v1 | A44 six-configuration chemical evolution with common kinetic temperature / Maxwell–Boltzmann moments | (419, 6, 2400) | 11/11 |
 | v2 | Independent visible-sector entropy evolution, A44 chemical evolution and phase-space reconstruction | (459, 6, 2401) | 16/16 |
 | v3 | A44 seven-channel moment-projected momentum reconstruction | (2099, 6, 1201) | 16/16 |
 
-The output NPZ files were reopened and checked for the expected three-dimensional shape, six-species axis, finite nonnegative occupation values, and strictly increasing scale-factor and momentum grids.
+The output NPZ files were reopened and checked for the expected three-dimensional shape, six-configuration axis, finite nonnegative occupation values, and strictly increasing scale-factor and momentum grids.
 
 ### v1
 
@@ -47,13 +47,13 @@ The v3 source describes this as an effective momentum projection of the A44 inte
 
 ## 3. Relic composition
 
-The six component relic-budget CSV files are preserved. The species-resolved outputs remain branch diagnostics, not fitted composition targets and not additional cosmological density parameters.
+The six component relic-budget CSV files are preserved. The configuration-resolved outputs remain branch diagnostics, not fitted composition targets and not additional cosmological density parameters.
 
 ## 4. Supplemental elastic kinetic diagnostics
 
 Two post-chemistry calculations are retained separately:
 
-- The Apex 6.89 elastic Galerkin calculation uses a classical dilute six-species mixture and a common isotropic event-cross-section comparator. It preserves six number invariants, total energy and three momentum components. Its collision-matrix quadrature difference is (6.88\times10^{-15}). The calculation is retained as a post-chemistry elastic diagnostic, not as the R3 source-fed spectrum or a physical mixed-channel relativistic transfer calculation.
+- The Apex 6.89 elastic Galerkin calculation uses a classical dilute six-configuration mixture and a common isotropic event-cross-section comparator. It preserves six number invariants, total energy and three momentum components. Its collision-matrix quadrature difference is (6.88\times10^{-15}). The calculation is retained as a post-chemistry elastic diagnostic, not as the R3 source-fed spectrum or a physical mixed-channel relativistic transfer calculation.
 - The Apex 6.87 post-chemistry BGK response calculation has conservation residual (1.62\times10^{-16}), exact streaming antisymmetry, ballistic integral error (1.76\times10^{-10}), and BDF/Radau differences below (1.2\times10^{-8}). It remains a conditional Newtonian post-chemistry response diagnostic.
 
 ## 5. Integration and preservation
@@ -72,4 +72,4 @@ The companion reproducibility archive contains:
 - The combined machine-readable execution summary and canonical A31/A44 registry.
 - Original source PDFs and checksums for the delivered files.
 
-**Release statement:** This record preserves the three supplied R3 six-species execution branches and supplemental elastic diagnostics with their original declared scopes. DQG 1.3 uses one canonical source-fed cosmological abundance throughout.
+**Release statement:** This record preserves the three supplied R3 six-configuration execution branches and supplemental elastic diagnostics with their original declared scopes. DQG 1.3 uses one canonical source-fed cosmological abundance throughout.
