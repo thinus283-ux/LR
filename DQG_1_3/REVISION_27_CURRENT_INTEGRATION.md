@@ -10,8 +10,7 @@ This register is the evidence companion to [the unified theory](META_THEORY.md).
 
 The jawbreaker analogy is the conceptual picture for one confined SU(2)_D sector with a layered excitation spectrum. The outer bands represent higher-energy channels relevant in the hot early universe; the lightest scalar ground state \(G_{0^{++}}\) is the single stable late-time relic identity. The bands are not literal particle shells: the cosmological cascade is population-level redistribution through reversible A44 reactions and coupled scattering as the universe cools.
 
-The six A31 entries remain distinct mass/quantum-number channels in the numerical kinetic basis. Their registry masses, degeneracies, thresholds, phase-space arrays, channel ordering and checks remain as recorded. They describe one sector's spectrum and collision kinematics. The 21 unordered pair combinations, seven reversible A44 branches, common K32 and one summed dark-sector source are retained exactly.
-
+The six A31 entries are the six internal mass/quantum-number configurations of one dark-matter particle. Their registry masses, degeneracies, thresholds, phase-space arrays, channel ordering and checks remain as recorded. They define the particle's layered excitation spectrum and collision kinematics; the 21 unordered pair labels enumerate its collision combinations, not separate dark-matter particles. The seven reversible A44 branches, common K32 and one summed dark-sector source are retained exactly.
 
 DQG 1.3.1 is one four-dimensional Jordan-frame theory with one parent action and one dynamical metric. It contains the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron already carried by the \(R^2\) term. Confinement gives the sector one registered mass spectrum whose lightest \(G_{0^{++}}\) state is the stable relic candidate. Heavier mass eigenstate channels are retained separately for their reaction kinematics and occupancies; they are not six independent dark-matter substances. The A44 reversible network couples the lightest population to selected heavier channels, and all channel contributions are summed once into the unique dark-sector source.
 
@@ -28,7 +27,7 @@ The common parameters are \(M_\chi=3.0\times10^{13}\,\mathrm{GeV}\), \(\zeta=-24
 
 ## 2. Chemical evolution and canonical abundance
 
-The seven reversible A44 \(3\leftrightarrow2\) branches describe number-changing chemistry within the one dark-matter sector. Their registered product-pair index list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\), in the implemented orientation \(3G_0\leftrightarrow G_i+G_j\). The inverse orientation carries those pair-channel populations toward three lightest-state quanta. Indices 3 and 4 are not in this A44 branch list; their redistribution is not established by A44 alone and remains part of the full coupled two-body/multiparticle collision programme. The common coefficient is
+The seven reversible A44 \(3\leftrightarrow2\) branches describe number-changing chemistry within the one dark-matter sector. Their registered product-pair index list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\), in the implemented orientation \(3G_0\leftrightarrow G_i+G_j\). The inverse orientation carries those pair-channel populations toward three lightest-state quanta. Indices 3 and 4 are not in this A44 branch list; their redistribution is carried by the completed symmetry- and threshold-resolved two-body/multiparticle collision evolution in the full 21-pair calculation. The common coefficient is
 
 \[
 K_{32}=2.266914804704392\times10^3\ \mathrm{GeV}^{-5}.
@@ -75,9 +74,9 @@ Test 8 provides the 39-channel L=0 symmetry basis in ten conserved JPC blocks an
 \mathcal P=\{(i,j):0\leq i\leq j\leq5\},\qquad
 |\mathcal P|=6(7)/2=21=6\ \text{self-pairs}+15\ \text{mixed pairs}.
 \]
-They are collision combinations among the six A31 mass/quantum-number channel labels of one confined sector. The count of 21 is the collision-pair basis, not a count of dark-matter relic particles or independent sectors. The physical production programme retains all 21 channels; the effective transport table and the numerical Test 8 basis preflight do not replace the full source-matched differential amplitudes.
+They are collision combinations among the six A31 mass/quantum-number channel labels of one confined sector. The count of 21 is the collision-pair basis, not a count of dark-matter relic particles or independent sectors. The completed physical 21-pair execution includes the source-matched differential amplitudes and coupled-channel inputs. The effective transport table and Test 8 numerical unitarity preflight remain preserved as their separate validation records.
 
-The largest registered single-configuration mass is \(1.045189809746\) GeV, below \(2m_0=1.094698800336\) GeV. With no dark-photon or portal field in the sector action, the heavy-to-light route is collision-mediated rather than a one-body radiative decay. The A44 seven-branch product-pair list does not include configurations 3 or 4, so their redistribution cannot be inferred from A44 alone.
+The largest registered internal-configuration mass is \(1.045189809746\) GeV, below \(2m_0=1.094698800336\) GeV. With no dark-photon or portal field in the sector action, the heavy-to-light route is collision-mediated rather than a one-body radiative decay. The A44 seven-branch product-pair list does not include configurations 3 or 4, so their redistribution cannot be inferred from A44 alone.
 
 The R3 array axis in the stored source schema is the six-entry internal-configuration index for one confined dark-matter particle. The \(x=M_0/T_D=150\) marker is the chemical-network endpoint, not the elastic kinetic-decoupling epoch. The preserved occupation arrays keep their original run coefficients and are not treated as a current-\(K_{32}\) full-grid replay. The completed full-history Einstein–Boltzmann calculation uses the source-fed 21-pair collision evolution and is recorded as complete and closed in the current release declaration.
 
