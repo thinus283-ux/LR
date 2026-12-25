@@ -18,6 +18,13 @@ Against NFW, DQG records **17.00% lower data chi-square**, **26.53% lower median
 
 DQG uses **four global gravitational/dark-sector inputs**. The standard flat six-parameter \\(\\Lambda\\)CDM baseline uses six global cosmological parameters. The abundance remains a source-derived DQG output and does not add a fifth input. At the local SPARC catalogue level, DQG and NFW each use five effective fitted coordinates per galaxy under the stated common nuisance treatment. This local count is distinct from the global cosmological theory-input comparison.
 
+
+### Parameter-budget defence and correct comparison level
+
+The four-versus-six input argument applies to the **global cosmological theory comparison**: DQG uses four core gravitational/dark-sector inputs, while the conventional flat \\(\\Lambda\\)CDM baseline uses six global parameters. Thus the standard CDM baseline has two additional adjustable global coordinates and a correspondingly larger parameter budget when its pooled cosmological fit is evaluated. That extra freedom belongs in the interpretation of any pooled CDM-versus-DQG performance comparison; the pooled value alone is not a measure of performance per global theory input. The DQG abundance remains a calculated output, not an added free parameter.
+
+The SPARC NFW column above is a distinct **galaxy-level halo comparison**, not the six-parameter cosmological \\(\\Lambda\\)CDM model. Under the recorded matched-nuisance SPARC protocol, DQG and NFW each use five effective fitted coordinates per galaxy. Its pooled-RMS difference should therefore be read with the declared point-weighted statistic and the galaxy-equal median/mean statistics together, while the four-versus-six defence is kept attached to the global cosmological comparison. See [Parameter economy and pooled-scorecard interpretation](../../PARAMETER_ECONOMY_AND_POOLED_SCORECARD.md).
+
 The SPARC-175 analysis is an integrated chapter of DQG 1.3.1. Matched-nuisance catalogue fits, whole-galaxy prediction, paired population analysis and the frozen pilot are components of the same galaxy-phenomenology calculation, each retaining its defined statistical protocol.
 
 ## A. Prior matched-nuisance fit record
