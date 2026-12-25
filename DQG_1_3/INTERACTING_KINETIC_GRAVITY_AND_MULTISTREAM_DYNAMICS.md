@@ -98,12 +98,13 @@ The supplied 65-node G_0++ ground-state lattice anchor carries the single-channe
 
 ## 4. A44 number-changing chemistry
 
-The seven reversible A44 \(3\leftrightarrow2\) branches are represented by a stoichiometric matrix \(S_{ia}\). Their registered product-pair indices are \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\) in the canonical zero-based A31 ordering. The reverse orientation converts the corresponding pair-channel populations toward three lightest-state quanta. Indices 3 and 4 do not occur in this seven-branch A44 list, so their redistribution is not established by A44 alone. For reaction a, the chemical affinity is A_a=sum_i nu_in mu_i - sum_i nu_out mu_i and
-\[
-\dot n_i+3Hn_i=\sum_aS_{ia}\gamma_a,\qquad
-\nabla_\mu s_D^\mu=\sum_a\frac{\gamma_a A_a}{T_D}\geq0.
-\]
+The seven reversible A44 \\(3\\leftrightarrow2\\) branches are represented by a stoichiometric matrix \\(S_{ia}\\). Their registered product-pair indices are \\((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\\) in the canonical zero-based A31 ordering. The reverse orientation transfers the corresponding internal-configuration populations toward the lightest-state form. Configurations 3 and 4 do not occur in this seven-branch A44 subset; their redistribution is included in the completed full 21-pair two-body/multiparticle collision evolution. For reaction a, the chemical affinity is A_a=sum_i nu_in mu_i - sum_i nu_out mu_i and
+\\[
+\\dot n_i+3Hn_i=\\sum_aS_{ia}\\gamma_a,\\qquad
+\\nabla_\\mu s_D^\\mu=\\sum_a\\frac{\\gamma_a A_a}{T_D}\\geq0.
+\\]
 The common A44 moment coefficient remains K32=2.266914804704392e3 GeV^-5. The source-fed abundance is Omega_D h^2=0.1149967320 with the recorded relative consistency residual -9.7528456375e-8. The canonical abundance is the source-derived population output and is not rescaled by SPARC or by the effective transport tables.
+
 
 ## 5. Relativistic configuration-resolved collision operator within one sector
 
