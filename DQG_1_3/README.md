@@ -59,3 +59,10 @@ The numbered Revision 27 documents are dated evidence within the history of this
 ## Unified equation-level derivation
 
 - [Unified variational, kinetic and observable derivation](UNIFIED_VARIATIONAL_KINETIC_AND_OBSERVABLE_DERIVATION.md): exact Einstein-source form, covariant exchange identity, collision moments, entropy production, Einstein–Boltzmann projections and likelihood equations.
+
+## Yang–Mills conditional continuum route
+
+- [Version 10 quantitative proof frontier](YANG_MILLS_QUANTUM_THREAD_V10_QUANTITATIVE_PROOF_FRONTIER.md)
+- [Uniform estimates and continuum matching addendum](YANG_MILLS_UNIFORM_ESTIMATES_AND_CONTINUUM_MATCHING.md)
+- [Machine-readable certificate template](YANG_MILLS_UNIFORM_GAP_CERTIFICATE_TEMPLATE.json)
+- Evaluator: [verify_yang_mills_gap_certificate.py](../scripts/verify_yang_mills_gap_certificate.py)
