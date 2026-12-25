@@ -28,6 +28,8 @@ SPECTRA = {
     "PHIPHI": "Cl_phi_phi",
     "PHI_PHI": "Cl_phi_phi",
     "LENSING": "Cl_phi_phi",
+    "LENSING_PP": "Cl_phi_phi",
+    "CL_PHI_PHI": "Cl_phi_phi",
 }
 
 
@@ -331,6 +333,14 @@ def main() -> int:
                 )
             },
             "bundle_sha256": file_sha256(args.bundle),
+            "comparison_inputs": {
+                "reference_cmb_sha256": file_sha256(args.reference_cmb) if args.reference_cmb else None,
+                "reference_matter_sha256": file_sha256(args.reference_matter) if args.reference_matter else None,
+                "baseline_cmb_sha256": file_sha256(args.baseline_cmb) if args.baseline_cmb else None,
+                "baseline_matter_sha256": file_sha256(args.baseline_matter) if args.baseline_matter else None,
+                "cmb_likelihood_sha256": file_sha256(args.cmb_likelihood) if args.cmb_likelihood else None,
+                "matter_likelihood_sha256": file_sha256(args.matter_likelihood) if args.matter_likelihood else None,
+            },
             "variants": {},
             "likelihood_note": (
                 "No likelihood is calculated without a supplied observed data vector and its full covariance."
@@ -355,8 +365,13 @@ def main() -> int:
                 cmb_like = load_cmb_likelihood(args.cmb_likelihood, model_cmb)
                 baseline_vector = None
                 if baseline_cmb is not None:
-                    order = [str(x) for x in np.load(args.cmb_likelihood, allow_pickle=False)["spectrum_order"]]
-                    ell = np.asarray(np.load(args.cmb_likelihood, allow_pickle=False)["ell"], dtype=float)
+                    with np.load(args.cmb_likelihood, allow_pickle=False) as likelihood_archive:
+                        raw_order = np.asarray(likelihood_archive["spectrum_order"]).reshape(-1)
+                        order = [
+                            x.decode("utf-8") if isinstance(x, (bytes, np.bytes_)) else str(x)
+                            for x in raw_order
+                        ]
+                        ell = np.asarray(likelihood_archive["ell"], dtype=float).reshape(-1)
                     baseline_parts = []
                     for item in order:
                         key = SPECTRA[item.upper().replace("C_ELL_", "")]
