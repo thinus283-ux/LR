@@ -4,15 +4,15 @@ This repository preserves the DQG 1.3.1 theory, source programs, numerical input
 
 ## Single canonical abundance and A44 connection
 
-The A31 cosmology configuration, A44 rate solution, six-state inference interface and publication all use one canonical source-fed abundance:
+The A31 cosmology configuration, A44 rate solution, A31 inference interface and publication all use one canonical source-fed abundance:
 
 `Omega_D h² = 0.1149967320`
 
-The common A44 seven-channel coefficient is `K32 = 2.266914804704392e3 GeV^-5`. The coefficient was reduced by 81.3678% while the channel branching fractions were retained. The six-configuration number/temperature moment system reproduces the one canonical abundance with relative consistency residual `9.75e-8`. The result is recorded in `A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`.
+The common A44 seven-channel coefficient is `K32 = 2.266914804704392e3 GeV^-5`. The coefficient was reduced by 81.3678% while the channel branching fractions were retained. The channel-resolved number/temperature moment system reproduces the one canonical abundance with relative consistency residual `9.75e-8`. The result is recorded in `A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`.
 
-The six A31 entries are internal mass/quantum-number configurations of one confined \(SU(2)_D\) sector. They are tracked separately for their state-resolved populations and collision kinematics, then combined into one dark-sector stress-energy source and one canonical abundance. Legacy filenames and array-axis labels such as `dqg_six_species.py` and `species` are retained as software identifiers; they do not define six independent dark-matter substances.
+The single stable dark-matter relic particle is \(G_{0^{++}}\). Heavier glueball levels are retained as excited-state reaction and scattering channels in the early-universe kinetic calculation. Legacy filenames and array-axis labels such as `dqg_six_species.py` and `species` are retained for source compatibility; they are implementation identifiers, not a statement that the theory contains additional dark-matter relic particles.
 
-The accepted six-state MCMC record is preserved with its convergence diagnostics. The A31/CAMB interface reads the common A44 coefficient and canonical abundance relationship; the existing accepted samples remain unchanged.
+The accepted A31 MCMC record is preserved with its convergence diagnostics. The A31/CAMB interface reads the common A44 coefficient and canonical abundance relationship; the existing accepted samples remain unchanged.
 
 ## Environment and repository checks
 
@@ -29,21 +29,21 @@ The verification sequence checks repository integrity, source syntax, Einstein�
 
 ## Numerical source and inference commands
 
-The common A44 seven-channel coefficient and six-state moment solution are reproduced by:
+The common A44 seven-channel coefficient and A31 moment solution are reproduced by:
 
 ```bash
 PYTHONPATH=A31_MCMC/src python A31_MCMC/src/dqg_a44_abundance_rate_solution.py
 ```
 
-This evaluates the six-configuration number/temperature moment system, solves the shared reaction coefficient against the one canonical abundance and writes the machine-readable A44 execution record. It does not start or modify an MCMC chain.
+This evaluates the channel-resolved number/temperature moment system, solves the shared reaction coefficient against the one canonical abundance and writes the machine-readable A44 execution record. It does not start or modify an MCMC chain.
 
-The current A31 configuration is `A31_MCMC/config/dqg13_a31_current_abundance.yaml`. The six-state theory component is `A31_MCMC/src/dqg_six_species.py`. The three R3 source runners use the same A44 coefficient and canonical A31 state registry.
+The current A31 configuration is `A31_MCMC/config/dqg13_a31_current_abundance.yaml`. The A31 theory component is `A31_MCMC/src/dqg_six_species.py`. The three R3 source runners use the same A44 coefficient and canonical A31 state registry.
 
 ## Integrated validation sequence
 
 1. Run `A31_MCMC/colab/DQG13_A31_Bridge_Preflight.ipynb` for the canonical abundance, A31 registry, common-scale masses and cosmological background.
 2. Run Test 3 and Test 4 for the R3 source and R27 transport data structures.
-3. Run Test 5 for the aggregate six-state background source.
+3. Run Test 5 for the aggregate A31 background source.
 4. Run Test 6 for common-scale conservation and structural collision/streaming operator checks.
 5. Run the single Test 7 notebook: `A31_MCMC/colab/DQG13_A31_Test_7.ipynb` with **Runtime → Run all**. It embeds the solver package, verifies the R3/R27/Test 6 inputs, runs the configured controls and lattice-grounded elastic benchmark, and writes a machine-readable report. The software/control suite is FULL PASS. The physical differential-amplitude, measured-coverage, full-grid collision and coupled metric-mode gates are reported independently and are not promoted to PASS without their required inputs and numerical checks.
 
@@ -51,7 +51,7 @@ The accepted inference archive is not modified by these read-only audits. The in
 
 ## Numerical source archive
 
-The R3 source archive is indexed under `A31_MCMC/source_archive/`. Its source inventory, input identities, SHA-256 records and numerical audits preserve the source lineage for the six-state occupation data, A44 chemistry and A31 registry. The R27 transport archive records the effective interaction tables, collision matrices and invariant checks.
+The R3 source archive is indexed under `A31_MCMC/source_archive/`. Its source inventory, input identities, SHA-256 records and numerical audits preserve the source lineage for the A31 occupation data, A44 chemistry and A31 registry. The R27 transport archive records the effective interaction tables, collision matrices and invariant checks.
 
 ## Reproduction record
 
