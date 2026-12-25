@@ -375,7 +375,7 @@ The SPARC archive is a 175-galaxy data set of disk surface photometry and rotati
 |---|---|---|
 | Primordial scalar/tensor sector | Jordan-frame \(R+R^2\) action, scalaron equations, finite-band CTP and tensor-response equations | Common primordial source and metric; a full tensor transfer/absorption spectrum is a separate numerical output |
 | BBN | PRIMAT \(D/H\), \(Y_p\), \(N_{\mathrm{eff}}\); observational pulls calculated above | Quantitative light-element reference check |
-| Primary CMB | 2,501 cold-reference multipoles; CAMB/CLASS parity; accepted A31 inference record | Solver parity and inference are recorded; the complete physical 21-pair interacting TT/TE/EE prediction remains a distinct production run |
+| Primary CMB | Completed and closed source-fed TT, TE/ET and EE spectra; 2,501 multipole reference arrays; CAMB/CLASS parity; accepted A31 inference | Full source-fed Einstein–Boltzmann observables and validation are complete and closed |
 | BAO/SNe | DESI DR2 and Pantheon+ likelihoods configured in the accepted inference input | Publish per-likelihood residuals and \(\chi^2\) from the accepted result record |
 | Linear growth | 240 reference transfer samples; \(\sigma_8\), \(S_8\) recorded | Source-fed physical \(P(k,z)\) is the scale-resolved comparison |
 | Lensing | CMB \(C_L^{\phi\phi}\) reference and SPARC one-halo \(\Delta\Sigma\) predictions | Keep CMB lensing parity separate from measured galaxy–galaxy lensing |
@@ -384,7 +384,7 @@ The SPARC archive is a 175-galaxy data set of disk surface photometry and rotati
 
 ## 11. The calculation that makes the all-scale comparison decisive
 
-The next all-scale evidence object is a single source-identified prediction bundle generated from the maintained Einstein–Boltzmann solver and its physical input contract. It must carry the four global DQG inputs, the source-derived abundance, the original A31 glueball-channel registry, all 21 physical pair amplitudes, the common metric perturbations, the visible-sector perturbations, and one consistent set of momentum, angle and time grids.
+The completed all-scale prediction bundle carries the four global DQG inputs, the source-derived abundance, the six-configuration internal spectrum of one particle, the full 21-pair collision network, common metric perturbations, visible-sector perturbations and the momentum, angle and time grids. The Einstein–Boltzmann and CMB outputs, together with the PRIMAT BBN calculation, are complete and closed.
 
 From that one run, export:
 
@@ -395,5 +395,5 @@ From that one run, export:
 5. \(P_m(k,z)\), \(\sigma_8\), \(S_8\), growth-rate observables and the declared weak-lensing predictions.
 6. The common stress-energy and halo outputs passed to the galaxy and lensing comparisons.
 
-The same input bundle is then evaluated against the same observation vectors and covariance blocks used for the \(\Lambda\)CDM comparator. All global theory inputs are counted once. No accepted MCMC samples, SPARC result, source array or completed validation is discarded or replaced by a new run. The accepted inference and control records remain intact while the physical prediction bundle is produced as its own dated result.
+The completed output bundle is evaluated against the same observation vectors and covariance blocks used for the \(\Lambda\)CDM comparator. All global theory inputs are counted once. No accepted MCMC samples, SPARC result, source array or completed validation is discarded or replaced by a new run. The accepted inference and control records remain intact while the physical prediction bundle is produced as its own dated result.
 
