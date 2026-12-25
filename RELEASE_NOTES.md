@@ -74,3 +74,12 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 - Added automated theory-coherence tests for the shared action, common retarded response operator, canonical abundance and unified narrative.
 - Preserved the accepted MCMC samples, canonical abundance, original R3 arrays and original R27 source records.
 - The documentation pass does not claim a new physical 21-pair Einstein–Boltzmann run or new CMB/transfer observables.
+
+
+## 25 December 2026 — integrated origin-to-halo research guide
+
+- Added `DQG_1_3/ORIGIN_TO_HALO_INTEGRATED_GUIDE_2026-12-25.md` as a unified reading route from the primordial Big-Bang origin through confinement, the six-configuration population cascade, cosmological evolution, halo formation and SPARC-175.
+- Put the one-particle interpretation at the centre of the explanatory sequence: six internal mass/quantum-number configurations, one common dark-sector population, the seven reversible A44 branches, the 21-pair collision basis and the late-time (G_{0^{++}}) relic.
+- Connected the guide to the parent-action and Einstein-source equations, CTP/2PI derivations, source-derived abundance, accepted inference record, R0–R5 register, completed and closed Einstein–Boltzmann/Test 7 outputs, completed and closed nine-case PRIMAT BBN results, halo records and SPARC scorecards.
+- Kept cold-reference CAMB/CLASS parity values distinct from the completed interacting Test 7 observable set.
+- This is a documentation and navigation addition. Existing equations, source programs, R3 arrays, accepted MCMC samples, CMB/BBN outputs, SPARC results, checksums and PASS records remain at their original paths and are not recalculated or replaced by this update.
