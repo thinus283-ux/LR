@@ -1,6 +1,8 @@
 # DQG 1.3.1 — A31 Unified Dark-Sector Cosmology and Solver Guide
 
-The A31 solver evolves one confined \(SU(2)_D\) dark-matter sector whose single stable dark-matter particle is the lightest scalar glueball, \(D\equiv G_{0^{++}}\). Heavier glueball levels are retained as excited-state reaction and scattering channels in the early-universe kinetic calculation; they are not additional dark-matter relic species or independently adjustable dark components. Their state-resolved contributions enter the reversible A44 chemistry and the collision operator, and are combined into one total dark-sector stress-energy and one canonical abundance. The common-scale spectrum and channel ordering are recorded in [the A31 registry and mass ledger](source_archive/R26_COMMON_SCALE_A31_LEDGER.json).
+The A31 solver evolves one confined \\(SU(2)_D\\) dark-matter structure with one common bound-state spectrum. Its six registered mass/quantum-number entries are the layered spectrum channels required by the kinetic equations; they are not six individual dark-matter particles or six separate relic components. The lightest scalar glueball, \\(D\\equiv G_{0^{++}}\\), is the stable ground-state relic identity. The higher levels enter the early-universe A44 reaction and scattering dynamics, and their state-resolved contributions combine into one total dark-sector stress-energy and one source-derived abundance.
+
+The common-scale spectrum and channel ordering are recorded in [the A31 registry and mass ledger](source_archive/R26_COMMON_SCALE_A31_LEDGER.json).
 
 The governing action and physical sequence are described in the [unified DQG theory](../DQG_1_3/META_THEORY.md). The detailed equation-level bridges are collected in [Mathematical Closure and Cross-Scale Derivations](../DQG_1_3/MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md). This guide records the numerical implementation and its inputs.
 
@@ -33,7 +35,7 @@ The seven reversible A44 \(3\leftrightarrow2\) branches operate within the one d
 K_{32}=2.266914804704392\times10^3\;\mathrm{GeV}^{-5}.
 \]
 
-The branching fractions retain their canonical values and sum to 0.9999999999999999. The dated R26 common-scale ledger also preserves its source-era interaction field \(K_{32}=7740.3669\,\mathrm{GeV}^{-5}\); the current active seven-branch A44 solver instead uses the abundance-consistent \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\) reported above. Both source records remain intact, and only the active value is used in the current A44 moment equations. The coupled spectrum-population number/temperature moment solution gives relative abundance-consistency residual
+The branching fractions retain their canonical values and sum to 0.9999999999999999. The dated R26 common-scale ledger also preserves its source-era interaction field \(K_{32}=7740.3669\,\mathrm{GeV}^{-5}\); the current active seven-branch A44 solver uses the A44 rate-consistency solution \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\) reported above. Both source records remain intact, and only the active value is used in the current A44 moment equations. The coupled spectrum-population number/temperature moment solution gives relative abundance-consistency residual
 
 \[
 \epsilon_\Omega=-9.7528456375\times10^{-8}.
