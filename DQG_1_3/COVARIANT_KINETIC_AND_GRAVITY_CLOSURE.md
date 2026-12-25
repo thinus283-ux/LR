@@ -2,9 +2,9 @@
 
 **Governing theory:** the single four-dimensional Jordan-frame DQG 1.3.1 parent action  
 **Canonical abundance:** \(\Omega_D h^2=0.1149967320\)  
-**Role:** equation-level connection of one confined dark-matter sector, its six internal mass/quantum-number configurations and 21 collision-pair channels, CTP response, Einstein–Boltzmann perturbations and collisionless halo evolution.
+**Role:** equation-level connection of one confined dark-matter sector, its single \(G_{0^{++}}\) relic particle, excited-state reaction channels and the 21-pair collision basis, CTP response, Einstein–Boltzmann perturbations and collisionless halo evolution.
 
-This chapter describes one confined pure \(SU(2)_D\) dark-matter sector. The six A31 entries are its internal mass/quantum-number configurations and separate kinetic channels; they are not six independently sourced dark sectors or six independent relic abundances. It introduces no extra field, metric, spatial dimension, matter sector, force or abundance. The parent action, A44 chemistry, 21 unordered configuration-pair collision basis, common Jordan metric and SPARC observable definitions remain those already specified in META_THEORY.md and INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md.
+This chapter describes one confined pure \(SU(2)_D\) dark-matter sector with one stable relic particle, \(G_{0^{++}}\). Heavier glueball levels are retained as excited-state reaction and scattering channels in the kinetic and collision equations; they are not additional late-time dark-matter relic particles or separately sourced dark components. It introduces no extra field, metric, spatial dimension, matter sector, force or abundance. The parent action, A44 chemistry, 21-pair collision basis, common Jordan metric and SPARC observable definitions remain those already specified in META_THEORY.md and INTERACTING_KINETIC_GRAVITY_AND_MULTISTREAM_DYNAMICS.md.
 
 ## 1. Covariant source and phase-space variables
 
@@ -18,7 +18,7 @@ dP_i=\frac{d^3p}{(2\pi)^3\,\sqrt{-g}\,p^0},
 \]
 with the degeneracy \(g_i\) included in state sums once.
 
-The total dark distribution is not a new species. It is the ordered collection \(\{f_i\}_{i=1}^6\), and its stress-energy is the single sum
+The early-time sector distribution is represented by the \(G_{0^{++}}\) relic and the excited-state reaction channels required by the collision system; their stress-energy is combined into one total source
 \[
 T_D^{\mu\nu}(x)
 =\sum_{i=1}^{6}g_i\int dP_i\,p^\mu p^\nu f_i(x,p).
@@ -32,7 +32,7 @@ In a homogeneous isotropic background, with comoving momentum magnitude \(q\), c
 P_D(a)=\sum_i\frac{g_i}{6\pi^2a^4}
 \int_0^\infty dq\,\frac{q^4}{\epsilon_i}f_i(q,a).
 \]
-These are the background moments used by the common metric. State-resolved moments are retained for evolution and diagnostics; their sum is taken once when constructing the gravitational source.
+These are the background moments used by the common metric. Channel-resolved moments are retained for early-time kinetic evolution and diagnostics; their sum is taken once when constructing the gravitational source.
 
 ## 2. One covariant kinetic equation
 
@@ -87,7 +87,7 @@ The collision operator obeys detailed balance in equilibrium. Its exact four-mom
 \sum_i g_i\int dP_i\,p^\nu
 \left(C_i^{2\leftrightarrow2}+C_i^{3\leftrightarrow2}\right)=0.
 \]
-This identity is the kinetic statement of local energy-momentum conservation for internal dark-sector reactions. The six number moments label the six internal A31 configurations; they are kinetic bookkeeping variables within one sector, not six independent sectors. For the configuration-number-preserving elastic block used in the Test 6 \(N=6/N=10\) structural preflight, each configuration number is separately conserved. More generally, if coupled-channel transitions \((i,j)\leftrightarrow(k,l)\) are active, only the linear number charges orthogonal to every active reaction vector remain conserved. If \(\nu_{ir}=N_{ir}^{\rm out}-N_{ir}^{\rm in}\), the exact condition is
+This identity is the kinetic statement of local energy-momentum conservation for internal dark-sector reactions. The number moments track the registered reaction channels; they are kinetic bookkeeping variables within one sector, not additional dark-matter relic particles. For the configuration-number-preserving elastic block used in the Test 6 \(N=6/N=10\) structural preflight, each configuration number is separately conserved. More generally, if coupled-channel transitions \((i,j)\leftrightarrow(k,l)\) are active, only the linear number charges orthogonal to every active reaction vector remain conserved. If \(\nu_{ir}=N_{ir}^{\rm out}-N_{ir}^{\rm in}\), the exact condition is
 \[
 \nu^T c=0,
 \qquad Q_c=\sum_i c_iN_i.
@@ -106,7 +106,7 @@ With the detailed-balance weight in the phase-space inner product, the linearise
 \[
 \langle\chi,\mathsf L\chi\rangle\geq0.
 \]
-The coefficient-space collision generator is consequently negative semidefinite. For the configuration-number-preserving elastic block its null space contains six configuration-number modes, one common energy mode and three common momentum modes: the ten invariant directions tested by the \(N=6\) and \(N=10\) moment representations. These are kinetic invariants of that operator, not six independent dark-matter sectors. When off-diagonal elastic conversion or number-changing reactions are included, the configuration-number part of the null space is replaced by the conserved charges of the complete active reaction matrix. The full mode count is then obtained from that matrix, together with the common energy and momentum invariants.
+The coefficient-space collision generator is consequently negative semidefinite. For the configuration-number-preserving elastic block its null space contains six configuration-number modes, one common energy mode and three common momentum modes: the ten invariant directions tested by the \(N=6\) and \(N=10\) moment representations. These are kinetic invariants of that operator, not independent dark-matter relic components. When off-diagonal elastic conversion or number-changing reactions are included, the configuration-number part of the null space is replaced by the conserved charges of the complete active reaction matrix. The full mode count is then obtained from that matrix, together with the common energy and momentum invariants.
 
 This distinction makes the background chemistry and perturbative elastic relaxation consistent without forcing them into one approximate rate law.
 
