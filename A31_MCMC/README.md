@@ -1,6 +1,6 @@
 # DQG 1.3.1 — A31 Unified Dark-Sector Cosmology and Solver Guide
 
-The A31 solver evolves one confined \\(SU(2)_D\\) dark-matter particle with six internal mass/quantum-number configurations forming its layered bound-state spectrum. As the universe cools, reversible A44 reactions and the coupled 21-pair collision network carry the population through these internal configurations toward the lightest stable \\(D\\equiv G_{0^{++}}\\) form. These are six internal configurations of one particle, not six separate dark-matter particles. Their contributions combine into one total dark-sector stress-energy and one abundance calculated by the DQG source and population evolution.
+The A31 solver evolves one confined \\(SU(2)_D\\) dark-matter particle with six internal mass/quantum-number configurations forming its layered bound-state spectrum. As the universe cools, reversible A44 reactions and the completed 21-pair collision network carry the population through these configurations toward the lightest stable \\(D\\equiv G_{0^{++}}\\) form. All six configurations belong to the same particle. Their contributions combine into one total dark-sector stress-energy and one abundance calculated by the DQG source and population evolution.
 
 The common-scale spectrum and channel ordering are recorded in [the A31 registry and mass ledger](source_archive/R26_COMMON_SCALE_A31_LEDGER.json).
 
