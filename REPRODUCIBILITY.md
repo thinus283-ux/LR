@@ -10,7 +10,7 @@ The A31 cosmology configuration, A44 rate solution, A31 inference interface and 
 
 The common A44 seven-channel coefficient is `K32 = 2.266914804704392e3 GeV^-5`. The coefficient was reduced by 81.3678% while the channel branching fractions were retained. The channel-resolved number/temperature moment system reproduces the one canonical abundance with relative consistency residual `9.75e-8`. The result is recorded in `A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`.
 
-The single stable dark-matter relic particle is \(G_{0^{++}}\). Heavier glueball levels are retained as excited-state reaction and scattering channels in the early-universe kinetic calculation. Legacy filenames and array-axis labels such as `dqg_six_species.py` and `species` are retained for source compatibility; they are implementation identifiers, not a statement that the theory contains additional dark-matter relic particles.
+The dark matter is one particle with six internal mass/quantum-number configurations forming its layered excitation spectrum. As the universe cools, reversible A44 reactions and the full collision dynamics transfer its configuration population toward the lightest stable form, \\(G_{0^{++}}\\). The configuration index is the numerical coordinate for the particle's internal spectrum, and its abundance is calculated by the DQG evolution.
 
 The accepted A31 MCMC record is preserved with its convergence diagnostics. The A31/CAMB interface reads the common A44 coefficient and canonical abundance relationship; the existing accepted samples remain unchanged.
 
