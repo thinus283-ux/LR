@@ -39,7 +39,7 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 
 - Updated the common seven-channel A44 (3\leftrightarrow2) coefficient to `2.266914804704392e3 GeV^-5`, an 81.3678% reduction from its previous value.
 - Preserved the original channel branching fractions and applied the coefficient consistently across the six-state R3 source runners.
-- The six-species number/temperature moment solver reproduces the one canonical abundance `Omega_D h² = 0.1149967320` with relative residual `9.75e-8`.
+- The six-configuration number/temperature moment solver reproduces the one canonical abundance `Omega_D h² = 0.1149967320` with relative residual `9.75e-8`.
 - The six-state occupation arrays, source identity and numerical checks remain preserved; the A44 update is integrated through the common reaction coefficient and the same canonical state registry.
 - Both accepted MCMC records and their convergence summaries are preserved unchanged.
 - Added a current integrated status and source-manifest checks for rate, abundance, script hashes and byte sizes.
