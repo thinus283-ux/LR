@@ -2,7 +2,7 @@
 
 **Governing theory:** Dark Quantum Gravity 1.3.1 — one four-dimensional Jordan-frame theory  
 **Canonical cosmological abundance:** \(\Omega_D h^2=0.1149967320\)  
-**Role in the theory:** action-derived connection between the secluded \(SU(2)_D\) quantum dynamics, the six A31 configurations, the complete renormalised stress-energy and the response of the common Jordan-frame metric.
+**Role in the theory:** action-derived connection between the secluded \(SU(2)_D\) quantum dynamics, the single \(G_{0^{++}}\) dark-matter relic and its excited-state reaction channels, the complete renormalised stress-energy and the response of the common Jordan-frame metric.
 
 This chapter makes explicit how the hidden gauge sector sources the geometry already defined by the DQG parent action. It joins the trace anomaly, composite-state stress-energy, real-time correlation functions and the retarded Quantum Thread response into one calculation chain. It introduces no additional field, metric, matter sector, independent force or cosmological abundance.
 
@@ -19,7 +19,7 @@ T_{D\,\mu\nu}(x)
 
 The complete source in the metric equation is obtained from the variation of the complete renormalised matter effective action, together with the gravitational and nonminimal-coupling terms fixed by the parent action. The \(\zeta R H^\dagger H\) contribution is included once, using the chosen source-side or effective-gravity convention. The same contribution is never counted on both sides.
 
-The six A31 configurations are gauge-invariant confined states of this one sector. Their populations are state-resolved, while their stress-energy contributes once to the common source:
+ The A31 glueball spectrum contains the stable \(G_{0^{++}}\) relic and excited-state reaction channels. Their populations are resolved in the kinetic calculation, while their stress-energy contributes once to the common source:
 
 \[
 T_D^{\mu\nu}=\sum_{i=1}^{6}T_i^{\mu\nu},
@@ -29,7 +29,7 @@ T_D^{\mu\nu}=\sum_{i=1}^{6}T_i^{\mu\nu},
 P_D=\sum_{i=1}^{6}P_i.
 \]
 
-The canonical A31 degeneracies enter the state sums exactly once. The distributions, polarisation sums and stress-tensor matrix elements must use the same state normalisation and registry ordering. This construction preserves the one-sector, six-configuration ontology and prevents duplicate counting of the hidden gauge energy.
+The canonical A31 degeneracies enter the state sums exactly once. The distributions, polarisation sums and stress-tensor matrix elements must use the same state normalisation and registry ordering. This construction preserves the one-relic interpretation and prevents duplicate counting of the hidden gauge energy.
 
 ## 2. The quantum trace anomaly as the scalar source channel
 
@@ -95,7 +95,7 @@ No second scalar field or separately adjustable dark-energy component is introdu
 
 ## 3. Composite A31 stress-energy at finite momentum
 
-The six A31 configurations are composite gauge-invariant states. Their masses and populations determine the background contribution, while their stress-tensor matrix elements determine how the composite states respond to a spatially varying gravitational source.
+The A31 glueball spectrum is composed of gauge-invariant bound states. Their masses and populations determine the background contribution, while their stress-tensor matrix elements determine how the composite states respond to a spatially varying gravitational source.
 
 For a stable spin-zero state, with \(P=(p'+p)/2\) and \(q=p'-p\), the conserved total stress-tensor matrix element has the decomposition
 
@@ -339,7 +339,7 @@ The integrated source and response structure is:
 
 1. The single pure \(SU(2)_D\) action determines the renormalised gauge-field stress tensor and its Ward identities.
 2. The trace anomaly supplies the gauge-invariant quantum trace of that same stress tensor.
-3. The six A31 configurations supply state-resolved composite stress-energy, with finite-momentum form factors defined using the correct spin and normalisation.
+3. The A31 glueball channels supply channel-resolved composite stress-energy, with finite-momentum form factors defined using the correct spin and normalisation.
 4. The six contributions are summed once to obtain \(T_D^{\mu\nu}\).
 5. CTP/2PI correlations and collision evolution determine the causal history of the source.
 6. The retarded Quantum Thread susceptibility maps the complete source into the response of the existing Jordan-frame metric.
