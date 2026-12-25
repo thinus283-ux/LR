@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Solve the common A44 3<->2 coefficient for the single DQG 1.3.1 canonical abundance.
 
-This reproduces the R3 v3 six-species moment equations up to x=m0/TD=150.
+This reproduces the R3 v3 six-configuration moment equations up to x=m0/TD=150.
 It solves for K32 directly in the reaction rates; it never rescales the final
 six-state density vector. The full momentum-projected distribution remains a
 separate output path and can consume the same returned coefficient.
