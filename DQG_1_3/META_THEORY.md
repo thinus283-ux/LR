@@ -5,9 +5,9 @@
 **Author:** Thinus Pieterse  
 **Canonical cosmological abundance:** \(\Omega_D h^2=0.1149967320\)
 
-DQG is one theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron already carried by the \(R^2\) term. Confinement gives this single sector a common bound-state mass spectrum. Its lightest registered state, \(G_{0^{++}}\), is the stable relic candidate; the heavier registered mass eigenstates are higher-mass configurations of the same confined sector, not independent dark-matter sectors or unrelated fundamental particles.
+DQG is one theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron already carried by the \(R^2\) term. Confinement produces a common glueball spectrum. The single dark-matter relic particle is the lightest scalar glueball, \(D\equiv G_{0^{++}}\). Heavier glueball levels appear as excited-state reaction and scattering channels in the early-universe kinetic calculation; they are not additional dark-matter relic particles or independently sourced dark components. Their interaction contributions are included in the one sector stress-energy and one canonical abundance.
 
-The A31 registry keeps six mass/quantum-number configurations as separate kinetic channels because their masses, degeneracies, thresholds and occupations enter the collision integrals differently. They are internal configurations of the one confined sector, not six independent dark-matter candidates. The A44 network couples the ground-state population to selected configuration-pair channels through seven reversible \(3\leftrightarrow2\) branches. The elastic collision programme separately retains all 21 unordered configuration pairs—six self-pairs and fifteen mixed pairs. Every channel contribution is summed once into one total dark-sector stress-energy and the one canonical abundance of the theory, \(\Omega_D h^2=0.1149967320\). This abundance is calculated by the source-fed population evolution and the A44 moment system.
+The A31 registry resolves the glueball spectrum into separate reaction and scattering channels because their masses, degeneracies, thresholds and occupations enter the collision integrals differently. These channels describe the excited-state dynamics of the confined gauge sector; they do not define additional dark-matter relic particles. The A44 network couples the ground-state relic channel to selected excited-state pair channels through seven reversible \(3\leftrightarrow2\) branches. The elastic collision programme retains the complete 21-pair basis. Every channel contribution is summed once into one total dark-sector stress-energy and the one canonical abundance of the theory, \(\Omega_D h^2=0.1149967320\). This abundance is calculated by the source-fed population evolution and the A44 moment system.
 
 The same action governs the primordial source, confinement, chemical evolution, cosmological perturbations, nonlinear halo dynamics and galaxy observables. The scale-dependent calculations are different descriptions of that one physical system, joined by common field definitions, stress-energy identities and explicit source handoffs.
 
@@ -20,7 +20,7 @@ The name **Quantum Thread** denotes the causal retarded response of the existing
 
 ![Unified confined-sector spectrum, reversible heavy-to-light A44 population transfer, and the single late-time ground-state relic](../assets/unified-dark-sector-cascade.svg)
 
-**Reading the diagram.** The six registry entries are mass/quantum-number configurations inside one confined sector. The 21 pair labels are the unordered collision combinations of those configurations: six self-pairs and fifteen mixed pairs. Neither count represents independent dark-matter sectors or independently adjustable relic abundances. The common gauge interaction and confinement scale determine the spectrum. A44 retains its seven documented reversible \(3G_0\leftrightarrow G_i+G_j\) branches; the full R27 elastic/inelastic collision programme retains all 21 incoming configuration-pair channels. The ball-mill graphic is a visual analogy for repeated interactions and population/energy redistribution, not a literal microscopic fragmentation mechanism. The late-time halo is represented by one summed source.
+**Reading the diagram.** The A31 registry supplies the mass, spin and threshold information required to construct the collision basis. The 21 pair labels enumerate the unordered incoming reaction channels, including self-pair and mixed-pair processes; they are interaction bookkeeping, not a count of dark-matter relic particles. The common gauge interaction and confinement scale determine the spectrum. A44 retains its seven documented reversible \(3G_0\leftrightarrow G_i+G_j\) branches; the full R27 elastic/inelastic collision programme retains the complete incoming-pair basis. The ball-mill graphic is a visual analogy for repeated interactions and population/energy redistribution, not a literal microscopic fragmentation mechanism. The only late-time dark-matter relic particle is \(G_{0^{++}}\), and its gravitational source is included once.
 
 
 
@@ -37,7 +37,7 @@ The name **Quantum Thread** denotes the causal retarded response of the existing
 \Downarrow\\
 \text{full 21-pair elastic/inelastic collision network}\\
 \Downarrow\\
-\text{state-resolved phase-space components }f_i(q,a)\\
+\text{excited-state reaction channels and the }G_{0^{++}}\text{ relic distribution}\\
 \Downarrow\\
 \text{one summed dark stress-energy }T_D^{\mu\nu}\\
 \Downarrow\\
@@ -252,12 +252,12 @@ so a single heavier configuration cannot decay on shell into two \(G_{0^{++}}\) 
 
 The A44 network supplies its seven explicitly registered reversible \(3\leftrightarrow2\) branches. Its product-pair index list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\). Indices 3 (\(P_{0^{-+}}\)) and 4 (\(U_{2^{-+}}\)) do not occur in that list; A44 alone therefore does not establish depletion of those two configurations. Their redistribution must be resolved through the applicable symmetry-allowed \(2\leftrightarrow2\) coupled-channel interactions and, where kinematically open, multiparticle channels.
 
-For the six internal configurations, the complete unordered incoming-pair basis is
+For the registered reaction channels, the complete unordered incoming-pair basis is
 \[
 \mathcal P=\{(i,j):0\leq i\leq j\leq5\},\qquad
 |\mathcal P|=21=6\ {\rm self\!-\!pairs}+15\ {\rm mixed\ pairs}.
 \]
-The 21-pair requirement is not a count of independent dark-matter species. It is the collision-channel basis needed to compute early-era transport, inelastic redistribution, mode-dependent relaxation and the elastic kinetic-decoupling history. It remains a physical production requirement even if a later abundance calculation finds a small residual occupation in some heavier configuration. The 39 spin-coupled \(L=0\) channels in ten \(J^{PC}\) blocks are the symmetry-resolved expansion of this pair basis.
+The 21-pair requirement is the collision-channel basis needed to compute early-era transport, inelastic redistribution, mode-dependent relaxation and the elastic kinetic-decoupling history. It is not a count of dark-matter relic particles. The excited glueball channels are retained to calculate their early-time reaction history and their contribution to the common sector source. The 39 spin-coupled \(L=0\) channels in ten \(J^{PC}\) blocks are the symmetry-resolved expansion of this pair basis.
 
 The R27 two-variant, ten-velocity table is an effective transport product, and the published \(G_{0^{++}}G_{0^{++}}\) lattice anchor is a physical single-channel benchmark. Neither substitutes for the full physical differential amplitudes and coupled-channel/multiparticle inputs across the 21-pair basis. Chemical endpoint \(x=M_0/T_D=150\) is not the elastic kinetic-decoupling epoch; the preserved R3 q-dependent arrays retain their original run coefficients and are not relabelled as a new full-grid execution at the current common \(K_{32}\). Accordingly, neither that endpoint nor an unverified state-fraction estimate retires the 21-pair physical collision gate.
 
@@ -282,7 +282,7 @@ d\Pi_i=\frac{d^3p_i}{(2\pi)^3\,2E_i},
 
 with the declared channel and identical-state factors. Total four-momentum is conserved by the hidden-sector collisions; total particle number need not be conserved because of \(3\leftrightarrow2\) chemistry.
 
-The linearised Boltzmann hierarchy for the registered spectrum channels evolves together with the Jordan-frame metric, scalaron response and visible-sector perturbations. The monopole and dipole collision moments must satisfy the energy- and momentum-transfer identities. Modes entering the horizon while collisions remain effective must be evolved through that collisional interval. A collisionless CLASS handoff is made only when the elastic rate is negligible for the modes being transferred.
+The linearised Boltzmann hierarchy for the excited-state reaction channels and the (G_{0^{++}}) relic evolves together with the Jordan-frame metric, scalaron response and visible-sector perturbations. The monopole and dipole collision moments must satisfy the energy- and momentum-transfer identities. Modes entering the horizon while collisions remain effective must be evolved through that collisional interval. A collisionless CLASS handoff is made only when the elastic rate is negligible for the modes being transferred.
 
 The accepted spectrum-resolved Cobaya/CAMB inference record uses the canonical abundance and its recorded likelihood configuration. It contains R-1=0.019160, 4,012 accepted samples, 9,333 recorded steps and a 28.8% acceptance fraction. This accepted chain is preserved. The archived cold-reference CMB, lensing, matter-transfer and PRIMAT outputs retain their registered solver configurations and data conventions. The full interacting spectrum-channel hierarchy and its observable spectra are tracked through the Test 7 physical execution record in the same calculation sequence.
 
