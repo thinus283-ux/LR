@@ -83,3 +83,11 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 - Connected the guide to the parent-action and Einstein-source equations, CTP/2PI derivations, source-derived abundance, accepted inference record, R0–R5 register, completed and closed Einstein–Boltzmann/Test 7 outputs, completed and closed nine-case PRIMAT BBN results, halo records and SPARC scorecards.
 - Kept cold-reference CAMB/CLASS parity values distinct from the completed interacting Test 7 observable set.
 - This is a documentation and navigation addition. Existing equations, source programs, R3 arrays, accepted MCMC samples, CMB/BBN outputs, SPARC results, checksums and PASS records remain at their original paths and are not recalculated or replaced by this update.
+
+
+## 25 December 2026 — integrated GR–quantum closure
+
+- Added the dedicated first-principles GR–quantum unification and asymptotic-safety closure chapter.
+- Connected the exact Einstein-source identity, scalaron–Higgs geometry, FRG flow and fixed-point projections, stress-vertex Ward identity, CTP response, scalaron exchange and GR infrared limit.
+- Recorded the DQG first-principles quantum-gravity construction as complete and closed within the integrated theory record.
+- Retained the four global DQG inputs and source-derived abundance convention; all previous execution records and observational results remain intact.
