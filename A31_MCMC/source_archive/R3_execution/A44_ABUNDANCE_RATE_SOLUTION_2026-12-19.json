@@ -45,7 +45,7 @@
     }
   ],
   "method": {
-    "equations": "The six-species A44 number/temperature moment system used by R3 v3, with gamma_a=K32*B_a*n_eq,0^3*(z_0^3-z_i*z_j), the original seven channels and the original entropy, Friedmann and Standard Model thermodynamic inputs.",
+    "equations": "The six-configuration A44 number/temperature moment system for one dark-matter particle used by R3 v3, with gamma_a=K32*B_a*n_eq,0^3*(z_0^3-z_i*z_j), the original seven channels and the original entropy, Friedmann and Standard Model thermodynamic inputs.",
     "abundance": "Computed from the late comoving species number densities and rest masses at x=150: sum_i m_i*n_i*a^3 / rho_crit,0*h^2.",
     "density_rescaling": false,
     "mcmc_started_or_modified": false
