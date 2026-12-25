@@ -25,7 +25,7 @@ def test_primary_documents_present_one_coherent_theory():
     assert "one parent action" in meta.lower()
     assert "one dynamical spacetime metric" in meta.lower()
     assert "one pure" in meta.lower()
-    assert "six state-resolved" in meta.lower()
+    assert "six internal mass/quantum-number configurations" in meta.lower()
     assert "0.1149967320" in meta
     assert "one canonical abundance" in meta.lower()
     assert "PASS_FULL_EINSTEIN_BOLTZMANN_CLOSURE" in meta
