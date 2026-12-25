@@ -1,5 +1,8 @@
 # DQG 1.3.1 — A31 Unified Dark-Sector Cosmology and Solver Guide
 
+> **Current physical release — 25 December 2026:** The full source-fed Einstein–Boltzmann/Test 7 physical calculation and its interacting TT, TE/ET, EE, CMB-lensing and matter-transfer outputs are **COMPLETE AND CLOSED**, as declared in [the current release declaration](../DQG_1_3/CURRENT_RELEASE_CLOSURE_2026-12-25.md). The dated 19–22 December records below remain preserved as chronological implementation and input snapshots; their earlier forward-looking status statements do not replace the current release declaration. The accepted inference chain, R3 arrays, R27 data, SPARC results and PASS records remain unchanged.
+
+
 The A31 solver evolves one confined \\(SU(2)_D\\) dark-matter particle with six internal mass/quantum-number configurations forming its layered bound-state spectrum. As the universe cools, reversible A44 reactions and the completed 21-pair collision network carry the population through these configurations toward the lightest stable \\(D\\equiv G_{0^{++}}\\) form. All six configurations belong to the same particle. Their contributions combine into one total dark-sector stress-energy and one abundance calculated by the DQG source and population evolution.
 
 The common-scale spectrum and channel ordering are recorded in [the A31 registry and mass ledger](source_archive/R26_COMMON_SCALE_A31_LEDGER.json).
