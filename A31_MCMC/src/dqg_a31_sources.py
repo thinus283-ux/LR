@@ -65,7 +65,7 @@ class A31OccupationSource:
         if np.any(np.diff(a)<=0) or np.any(np.diff(q)<=0) or np.any(f<0) or not np.isclose(a[-1],1,rtol=0,atol=1e-12):
             raise ValueError("R3-v2 source requires increasing grids, nonnegative f and a_today=1")
         if not np.isclose(canonical_Omega_D_h2,CANONICAL_OMEGA_D_H2,rtol=0,atol=1e-14):
-            raise ValueError("Only the canonical fixed abundance is accepted")
+            raise ValueError("Only the source-derived canonical abundance is accepted")
         if not meta: raise ValueError("R3-v2 metadata_json is required")
         if len(meta.get("masses_GeV",[]))!=6 or not np.allclose(np.asarray(meta["masses_GeV"],float)*COMMON_SCALE_R26,MASSES_R26_GEV,rtol=0,atol=3e-9):
             raise ValueError("R3 mass vector does not map to the R26 common-scale ledger")
