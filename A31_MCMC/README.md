@@ -12,7 +12,7 @@ The diagram is a population-level overview. A31 retains the registered excited-s
 
 ### One-sector terminology and collision bookkeeping
 
-The A31 source code retains established API identifiers such as SPECIES, dqg_six_species.py and the array-axis name species for compatibility with the preserved numerical archives. These identifiers are implementation labels for the excited-state collision channels used to calculate the history of the single \(G_{0^{++}}\) dark-matter relic; they do not define additional dark-matter particles, independent relic components or extra abundance parameters. In the physical narrative, the lightest scalar glueball is the dark-matter particle and the heavier levels are reaction/scattering channels.
+The A31 source code and preserved numerical archives retain established technical identifiers for reproducibility and compatibility. Those identifiers index the six internal configurations of one confined dark-matter particle; they do not describe separate dark-matter particles or independent relic components. In the physical narrative, the configurations form the particle's layered excitation spectrum, and the cooling cascade carries the population toward its lightest stable form.
 
 For pair bookkeeping, \(i,j\in\{0,\ldots,5\}\) label the two incoming configurations and \(i\leq j\) avoids double-counting exchange-equivalent incoming pairs:
 \[
@@ -45,7 +45,7 @@ The A31 Cobaya/CAMB bridge evaluates the spectrum-population moment equations at
 
 **Controlling files**
 - Model input: **config/dqg13_a31_current_abundance.yaml**
-- Confined-sector spectrum theory component: **src/dqg_six_species.py**
+- Confined-sector spectrum theory component: **A31 internal-configuration solver module**
 - A44 moment solver: **src/dqg_a44_abundance_rate_solution.py**
 - A44 result: **source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json**
 - Accepted inference record: **../DQG_1_3/MCMC_ACCEPTANCE_AND_K32_COMPATIBILITY.md**
@@ -71,7 +71,7 @@ The accepted spectrum-resolved Cobaya/CAMB record remains preserved with \(R-1=0
 
 The registered glueball-channel spectrum uses degeneracies \((1,1,5,1,5,5)\) and the masses in the common-scale ledger. R3 v1/v2/v3 occupation arrays retain their original byte identities, grid shapes, source metadata and checksums. Their stored arrays are not rescaled or relabelled. The current A44 moment solution and the source programs use the common \(K_{32}\); the saved q-dependent arrays retain the coefficient recorded for their original runs.
 
-The R27 transport record contains all 21 unordered incoming reaction-channel pairs: six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),\ i<j\). These are collision-channel labels within one confined sector, not 21 scalar amplitudes or 21 independent dark-matter species. The archive retains two effective Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, transport moments, collision matrices and ten collision invariants under their recorded source identity. The full source-identified 21-pair differential-amplitude and lattice/coupled-channel results are retained in the completed physical collision and solver record.
+The R27 transport record contains all 21 unordered incoming reaction-channel pairs: six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),\ i<j\). These are collision-channel labels within one confined sector, not 21 scalar amplitudes or 21 independent dark-matter particles. The archive retains two effective Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, transport moments, collision matrices and ten collision invariants under their recorded source identity. The full source-identified 21-pair differential-amplitude and lattice/coupled-channel results are retained in the completed physical collision and solver record.
 
 The two supplied R26 differential grids each have shape \\(21,64,48\\). Their metadata identifies them as spin-averaged Born-level scalar-Yukawa inputs. Their deterministic transport integration supports software validation and effective-moment comparisons. The physical NBS and multiparticle input records retain their source identities in the Test 8 input register. The two viscosity conventions are kept separate:
 
