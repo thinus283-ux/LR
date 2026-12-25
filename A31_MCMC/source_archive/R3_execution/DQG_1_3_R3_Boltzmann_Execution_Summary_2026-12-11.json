@@ -1,5 +1,5 @@
 {
-  "release": "Dark Quantum Gravity 1.3 - R3 six-species execution update",
+  "release": "Dark Quantum Gravity 1.3 - R3 one-particle configuration evolution",
   "execution_date": "2026-12-11",
   "runtime": "Local reproducibility execution of the supplied R3 v1, v2, and v3 Colab source cells; output roots changed only to /mnt/data/dqg_final_run and species display labels normalized to the corrected A31 mapping. Numeric rates, masses, degeneracies, channel indices and evolution equations were not changed.",
   "fixed_parent_action_inputs": {
@@ -366,7 +366,7 @@
     ]
   },
   "supplemental_postchemistry_BGK_response": {
-    "scope": "conditional six-species post-chemistry Newtonian response, common conserving BGK, smooth visible/radiation perturbations; not physical transfer",
+    "scope": "conditional post-chemistry Newtonian response across the particle's six internal configurations, common conserving BGK, smooth visible/radiation perturbations; not physical transfer",
     "conservation_residual": 1.6237452192275487e-16,
     "streaming_antisymmetry": 0,
     "ballistic_error": 1.7612167280134372e-10,
