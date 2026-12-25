@@ -7,7 +7,7 @@
 
 - DQG 1.2-derived abundance: \(\Omega_D h^2=0.1149967320\); DQG 1.2 records BDF/Radau agreement \(9.9\times10^{-10}\).
 - Current A44 common reaction coefficient: \(K_{32}=2.266914804704392\times10^3\,\mathrm{GeV}^{-5}\); moment-solution relative consistency residual \(-9.7528456375\times10^{-8}\).
-- Three supplied R3 arrays were read, checksummed and checked for six-state shape, finite nonnegative occupations, degeneracy ordering and R3/R26 common-scale mapping. Original arrays were not modified.
+- Three supplied R3 arrays were read, checksummed and checked for A31 occupation-array shape, finite nonnegative occupations, degeneracy ordering and R3/R26 common-scale mapping. Original arrays were not modified.
 - Both supplied R26 differential-amplitude arrays were validated and integrated into 21-pair, two-variant transport moments over 192 velocity nodes in their common measured invariant-energy domain. The generated archive carries both viscosity conventions separately.
 - The supplied collision_matrices688.npz archive was identified and retained as its Apex 6.89 elastic-mixture reference identity.
 - The 43-page R27 transport-test record was reviewed; its stated effective central-Yukawa scope and numerical scalar-reference/convergence output were recorded.
@@ -56,7 +56,7 @@ The exact R26 numeric candidate grids can be regenerated with [the reproducible 
 
 ## 22 December 2026 — Einstein–Boltzmann solver implementation clarification
 
-The Test 7 Run All package contains the implemented six-state Einstein–Boltzmann solver core, including the invariant relativistic elastic collision operator, its linear variation, six-state stress-energy moments, Jordan-frame metric-source coupling and mode-time integrator. The embedded source and regression-test hashes are recorded in the A31 upload manifest. The 17-test software-contract suite was reproduced for this update with **17/17 passed**.
+The Test 7 Run All package contains the implemented channel-resolved Einstein–Boltzmann solver core, including the invariant relativistic elastic collision operator, its linear variation, channel-resolved stress-energy moments, Jordan-frame metric-source coupling and mode-time integrator. The embedded source and regression-test hashes are recorded in the A31 upload manifest. The 17-test software-contract suite was reproduced for this update with **17/17 passed**.
 
 The solver implementation is complete at the software/core level. The remaining Test 7 milestone is the physically validated production execution over the full momentum/angular/time domain, including the complete bidirectional visible-sector/metric history and the resulting interacting DQG observable spectra. This does not reopen the successful Test 7 controls or alter the separate GR reference PASS. The fixed abundance, accepted MCMC records, original R3/R27 arrays, SPARC results and closed modules remain unchanged.
 
