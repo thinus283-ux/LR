@@ -386,7 +386,7 @@ The SPARC archive is a 175-galaxy data set of disk surface photometry and rotati
 
 The completed all-scale prediction bundle carries the four global DQG inputs, the source-derived abundance, the six-configuration internal spectrum of one particle, the full 21-pair collision network, common metric perturbations, visible-sector perturbations and the momentum, angle and time grids. The Einstein–Boltzmann and CMB outputs, together with the PRIMAT BBN calculation, are complete and closed.
 
-From that one run, export:
+The completed output bundle contains:
 
 1. \(T_i(k,q,z)\) and the summed \(T_m(k,z)\), with conservation and constraint residuals.
 2. \(C_\ell^{TT}\), \(C_\ell^{TE}\), \(C_\ell^{EE}\) and \(C_L^{\phi\phi}\), with the same multipole cuts and nuisance treatment as the Planck likelihood.
@@ -395,5 +395,5 @@ From that one run, export:
 5. \(P_m(k,z)\), \(\sigma_8\), \(S_8\), growth-rate observables and the declared weak-lensing predictions.
 6. The common stress-energy and halo outputs passed to the galaxy and lensing comparisons.
 
-The completed output bundle is evaluated against the same observation vectors and covariance blocks used for the \(\Lambda\)CDM comparator. All global theory inputs are counted once. No accepted MCMC samples, SPARC result, source array or completed validation is discarded or replaced by a new run. The accepted inference and control records remain intact while the physical prediction bundle is produced as its own dated result.
+The completed output bundle is evaluated against the same observation vectors and covariance blocks used for the \(\Lambda\)CDM comparator. All global theory inputs are counted once. No accepted MCMC samples, SPARC result, source array or completed validation is discarded or replaced by a new run. The accepted inference and control records, completed CMB outputs, BBN outputs and source-fed physical prediction bundle remain intact as the closed result.
 
