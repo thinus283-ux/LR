@@ -1,6 +1,6 @@
 # DQG 1.3.1 — unified theory guide
 
-This directory contains the canonical theory narrative and its supporting mathematical derivations and evidence records. It is one four-dimensional Jordan-frame theory: one parent action, one metric, the Standard Model and one secluded pure \(SU(2)_D\) dark-matter sector. Confinement gives that sector one registered bound-state spectrum with six internal mass/quantum-number configurations; its lightest \(G_{0^{++}}\) state is the stable relic candidate. The seven A44 branches cover their documented number-changing subset, while the full 21 unordered configuration-pair channels (six self-pairs and fifteen mixed pairs) remain in the elastic/inelastic collision programme. These are internal channels of one sector, not six independent dark-matter sectors.
+This directory contains the canonical theory narrative and its supporting mathematical derivations and evidence records. It is one four-dimensional Jordan-frame theory: one parent action, one metric, the Standard Model and one secluded pure \(SU(2)_D\) dark-matter sector. Its single stable dark-matter particle is the lightest scalar glueball, \(D\equiv G_{0^{++}}\). Heavier glueball levels enter the early-universe reaction and scattering calculation as excited-state channels, not as additional dark-matter relic species. The seven A44 branches and the full 21-pair collision basis describe the interactions used to calculate the population history and the common gravitational source.
 
 Start with [META_THEORY.md](META_THEORY.md). It defines the parent action and metric equation, the common confined spectrum, the A44 population network, the relativistic kinetic and Einstein–Boltzmann evolution, nonlinear multistream halo dynamics, observable connections and the current evidence status.
 
@@ -9,7 +9,7 @@ The supporting chapters have distinct technical roles within that same theory:
 
 ![Unified dark-sector cascade: one confined sector, reversible A44 chemistry, one stable ground-state relic](../assets/unified-dark-sector-cascade.svg)
 
-The graphic is the quick visual guide to the unified-sector interpretation: one common spectrum, six internal configurations, the complete 21-pair collision basis, the seven-branch A44 chemistry subset and one summed late-time gravitational source.
+The graphic is the quick visual guide to the unified-sector interpretation: one stable \(G_{0^{++}}\) dark-matter particle, the excited glueball reaction channels, the complete 21-pair collision basis, the seven-branch A44 chemistry subset and one summed late-time gravitational source.
 
 
 - [CTP/2PI derivation and R0–R5 equations](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md): real-time quantum dynamics, Keldysh response/noise, 2PI stationarity, Kadanoff–Baym memory equations, stress-energy conservation and cross-scale handoffs.
