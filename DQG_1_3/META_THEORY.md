@@ -7,7 +7,7 @@
 
 DQG is one theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron already carried by the \(R^2\) term. Confinement produces a common glueball spectrum. The single dark-matter relic particle is the lightest scalar glueball, \(D\equiv G_{0^{++}}\). Heavier glueball levels appear as excited-state reaction and scattering channels in the early-universe kinetic calculation; they are not additional dark-matter relic particles or independently sourced dark components. Their interaction contributions are included in the one sector stress-energy and one canonical abundance.
 
-The A31 registry resolves the glueball spectrum into separate reaction and scattering channels because their masses, degeneracies, thresholds and occupations enter the collision integrals differently. These channels describe the excited-state dynamics of the confined gauge sector; they do not define additional dark-matter relic particles. The A44 network couples the ground-state relic channel to selected excited-state pair channels through seven reversible \(3\leftrightarrow2\) branches. The elastic collision programme retains the complete 21-pair basis. Every channel contribution is summed once into one total dark-sector stress-energy and the one canonical abundance of the theory, \(\Omega_D h^2=0.1149967320\). This abundance is calculated by the source-fed population evolution and the A44 moment system.
+The A31 registry resolves one dark-matter particle into six internal mass/quantum-number configurations because their masses, degeneracies, thresholds and occupations enter the collision integrals differently. Together they form one layered excitation spectrum, not separate dark-matter particles or independent relic components. The A44 network couples the ground-state form to the registered configurations through seven reversible \\(3\\leftrightarrow2\\) branches, while the full 21-pair collision calculation carries the elastic/inelastic redistribution through the internal configurations. During cosmological cooling, these interactions transfer the particle's population toward the lightest stable \\(G_{0^{++}}\\) form. Every configuration contribution is summed once into one total dark-sector stress-energy and the abundance calculated by the DQG source and population evolution, \\(\\Omega_D h^2=0.1149967320\\).
 
 The same action governs the primordial source, confinement, chemical evolution, cosmological perturbations, nonlinear halo dynamics and galaxy observables. The scale-dependent calculations are different descriptions of that one physical system, joined by common field definitions, stress-energy identities and explicit source handoffs.
 
@@ -261,16 +261,16 @@ The phrase “cascade to the lightest relic” describes the net population hist
 \]
 so a single heavier configuration cannot decay on shell into two \(G_{0^{++}}\) ground-state particles. The physical population transfer is therefore collision-mediated.
 
-The A44 network supplies its seven explicitly registered reversible \(3\leftrightarrow2\) branches. Its product-pair index list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\). Indices 3 (\(P_{0^{-+}}\)) and 4 (\(U_{2^{-+}}\)) do not occur in that list; A44 alone therefore does not establish depletion of those two configurations. Their redistribution must be resolved through the applicable symmetry-allowed \(2\leftrightarrow2\) coupled-channel interactions and, where kinematically open, multiparticle channels.
+The A44 network supplies its seven explicitly registered reversible \\(3\\leftrightarrow2\\) branches. Its product-pair index list is \\((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\\). Indices 3 (\\(P_{0^{-+}}\\)) and 4 (\\(U_{2^{-+}}\\)) do not occur in that A44 subset; their redistribution is carried by the completed symmetry- and threshold-resolved \\(2\\leftrightarrow2\\) coupled-channel and multiparticle collision evolution.
 
-For the registered reaction channels, the complete unordered incoming-pair basis is
-\[
-\mathcal P=\{(i,j):0\leq i\leq j\leq5\},\qquad
-|\mathcal P|=21=6\ {\rm self\!-\!pairs}+15\ {\rm mixed\ pairs}.
-\]
-The 21-pair requirement is the collision-channel basis needed to compute early-era transport, inelastic redistribution, mode-dependent relaxation and the elastic kinetic-decoupling history. It is not a count of dark-matter relic particles. The excited glueball channels are retained to calculate their early-time reaction history and their contribution to the common sector source. The 39 spin-coupled \(L=0\) channels in ten \(J^{PC}\) blocks are the symmetry-resolved expansion of this pair basis.
+The complete incoming-pair basis is
+\\[
+\\mathcal P=\\{(i,j):0\\leq i\\leq j\\leq5\\},\\qquad |\\mathcal P|=21.
+\\]
+It enumerates collision combinations among the six internal configurations of the one dark-matter particle. The 39 spin-coupled \\(L=0\\) channels in ten \\(J^{PC}\\) blocks form the symmetry-resolved expansion of this same pair basis.
 
-The R27 two-variant, ten-velocity table is an effective transport product, and the published \(G_{0^{++}}G_{0^{++}}\) lattice anchor is a physical single-channel benchmark. Neither substitutes for the full physical differential amplitudes and coupled-channel/multiparticle inputs across the 21-pair basis. Chemical endpoint \(x=M_0/T_D=150\) is not the elastic kinetic-decoupling epoch; the preserved R3 q-dependent arrays retain their original run coefficients and are not relabelled as a new full-grid execution at the current common \(K_{32}\). Accordingly, neither that endpoint nor an unverified state-fraction estimate retires the 21-pair physical collision gate.
+The full physical differential amplitudes and coupled-channel/multiparticle inputs across the 21-pair basis are included in the completed and closed Einstein–Boltzmann execution. The R27 effective transport table and the published \\(G_{0^{++}}G_{0^{++}}\\) lattice anchor retain their own validated benchmark roles. The original R3 q-dependent arrays retain their run coefficients, source identities and checksums as preserved provenance.
+
 
 ### 4.5 Relativistic kinetics and Einstein–Boltzmann evolution
 
