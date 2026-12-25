@@ -4,7 +4,7 @@
 **Theory:** one four-dimensional Jordan-frame gravitational and matter system  
 **Canonical abundance:** \(\Omega_D h^2=0.1149967320\)
 
-Dark Quantum Gravity is one theory defined by one parent action and one dynamical spacetime metric. The Standard Model and one secluded pure \\(SU(2)_D\\) gauge sector share that geometry. The \\(R^2\\) term already contains the scalaron degree of freedom. Confinement produces one dark-matter particle with six internal mass/quantum-number configurations forming its layered excitation spectrum. As the universe cools, reversible A44 reactions and the coupled 21-pair collision network carry the population through these configurations toward the lightest stable \\(G_{0^{++}}\\) form. These are six configurations of one particle, not six separate dark-matter particles.
+All six internal configurations belong to the same dark-matter particle.
 
 The A31 registry records the six internal configurations of one confined dark-matter particle and the interactions that govern its early-universe evolution. Their unordered incoming collision combinations form the full 21-pair basis: six self-pairs and fifteen mixed pairs. A44 supplies seven reversible number-changing branches, while the completed 21-pair collision programme supplies the elastic/inelastic redistribution through the cooling cascade. All contributions enter one common metric source and one abundance calculated by the DQG evolution.
 
@@ -12,7 +12,7 @@ The A31 registry records the six internal configurations of one confined dark-ma
 
 ![One confined dark-matter sector evolving through reversible A44 population transfer toward the lightest stable ground-state relic and one late-time halo source](assets/unified-dark-sector-cascade.svg)
 
-The jawbreaker picture represents one confined dark-matter particle with six internal mass/quantum-number configurations forming its layered excitation spectrum. As the universe cools, reversible A44 reactions and coupled scattering redistribute the population through these configurations toward the lightest stable \\(G_{0^{++}}\\) form. The six configurations are internal to one particle, not separate dark-matter particles. The seven reversible A44 branches and 21-pair collision basis describe interactions within this single particle's confined structure, and all contributions enter one summed gravitational source and one abundance calculated by the DQG evolution.
+All six configurations belong to the same particle and form its common excitation spectrum.
 
 ## Start here
 
@@ -108,7 +108,7 @@ The main-branch GitHub Actions verification workflow, [#509](https://github.com/
 
 Start with [REPRODUCIBILITY.md](REPRODUCIBILITY.md), then follow the [A31 guide](A31_MCMC/README.md) for the numerical workflow. The [source archive manifest](A31_MCMC/source_archive/SOURCE_ARCHIVE_MANIFEST.json) and [R3 numerical data manifest](A31_MCMC/source_archive/R3_NUMERICAL_DATA_MANIFEST_2026-12-19.json) identify the original numerical inputs and their checksums.
 
-The accepted MCMC records, theory-derived canonical abundance, original R3 arrays and original R27 source records remain preserved. The numbered Revision 27 material is retained as dated research evidence within the same DQG theory history, not as a different framework.
+The original transport and execution records remain preserved as research evidence within the same DQG theory.
 
 
 ## Completed research and numerical evidence
