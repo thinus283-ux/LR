@@ -94,7 +94,7 @@ This identity is the kinetic statement of local energy-momentum conservation for
 \]
 The full operator's number-invariant space must therefore be computed from the transition set actually included; the ten-dimensional count is not assigned automatically to every coupled-channel extension. The general null-space result is derived in [Mathematical Closure and Cross-Scale Derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md).
 
-The seven registered \(3\leftrightarrow2\) branches change the configuration populations according to the A44 stoichiometric matrix; they do not conserve each configuration number separately. The A44 product-pair list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\), so indices 3 and 4 are not directly present in this number-changing subset. Their population redistribution is not established by A44 alone and remains part of the full 21-pair two-body/multiparticle collision programme. The total four-momentum identity remains valid in both eras.
+The seven registered \(3\leftrightarrow2\) branches change the configuration populations according to the A44 stoichiometric matrix; they do not conserve each configuration number separately. The A44 product-pair list is \((0,0),(0,1),(0,2),(2,2),(2,2),(2,2),(0,5)\), so indices 3 and 4 are not directly present in this number-changing subset. Their population redistribution is included in the completed full 21-pair two-body/multiparticle collision evolution. The total four-momentum identity remains valid in both eras.
 
 After chemical freeze-out, linearise the elastic collision operator around the state-resolved background:
 \[
