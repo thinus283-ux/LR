@@ -51,7 +51,7 @@ The reference output set contains:
 
 - `CMB.csv`: 2,501 rows, ell=0..2500, total TT/EE/BB/TE and unlensed scalar spectra.
 - `lensing.csv`: 2,501 rows, L=0..2500, C_phi_phi.
-- `matter.csv`: 240 matter-transfer samples with redshift and species-sum columns.
+- `matter.csv`: 240 matter-transfer samples with redshift and summed dark-sector contribution columns.
 
 The exact output files are recorded in `dqg_inspect/colab_evidence/`. The published summary values are retained in `RESULTS/REV27_CMB_REFERENCE_METRICS.json`.
 
