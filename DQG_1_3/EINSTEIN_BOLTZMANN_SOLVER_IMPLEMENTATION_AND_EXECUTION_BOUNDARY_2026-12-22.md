@@ -13,11 +13,11 @@ The maintained code is distributed across the same DQG 1.3.1 calculation sequenc
 
 | Component | Maintained implementation | Implemented function |
 |---|---|---|
-| One-sector, six-configuration source and background moments | `A31_MCMC/src/dqg_a31_sources.py` | Read the canonical R3 source, preserve the six-state order and compute the source moments. |
+| One-relic source and excited-state reaction-channel background moments | `A31_MCMC/src/dqg_a31_sources.py` | Read the canonical R3 source, preserve the A31 channel ordering and compute the source moments. |
 | R27 transport and rate history | `A31_MCMC/src/dqg_collision_kernel.py` | Evaluate the 21-pair, two-variant transport rates and the mode-relevant kinetic handoff diagnostics. |
 | Jordan-frame metric constraints | `A31_MCMC/src/dqg_jordan_metric_perturbations.py` | Evaluate the scalaron response, Newtonian-gauge metric potentials and constraint residual. |
 | CLASS Einstein–Boltzmann interface | `A31_MCMC/src/dqg_class_eb.py` | Configure and run the configuration-channel CLASS handoff, with per-configuration momentum/hierarchy settings and observable-output extraction. |
-| Relativistic configuration-resolved collision and perturbation solver | Embedded module `src/dqg13_a31_physical_kinetics.py` in the Run All package | Evaluate the invariant 21-pair elastic collision integral, its exact linear variation, six-state moments, metric forcing, streaming multipoles and mode-time integration. |
+| Relativistic configuration-resolved collision and perturbation solver | Embedded module `src/dqg13_a31_physical_kinetics.py` in the Run All package | Evaluate the invariant 21-pair elastic collision integral, its exact linear variation, channel-resolved moments, metric forcing, streaming multipoles and mode-time integration. |
 | Integrated execution and regression | `A31_MCMC/colab/DQG13_A31_Test7_Run_All.ipynb` | Load and verify the maintained sources, run the software suite, apply physical-input gates and conditionally execute the physical collision and CLASS stages. |
 
 The embedded solver module is byte-identified in the existing upload manifest:
@@ -27,7 +27,7 @@ The embedded solver module is byte-identified in the existing upload manifest:
 - Regression test source: 13,673 bytes.
 - Test-source SHA-256: `4f3f9b9c8a71bcb815421baf708f9ed9947b20828046ca17be8032219c75e410`.
 
-The implementation includes the six-configuration (F_{i\ell}(k,q,\eta)) hierarchy of one dark sector, massive-particle streaming, the full 21-pair linearized gain/loss collision response, the Newtonian-gauge metric source, density/pressure/momentum/shear moments and a time integrator that evaluates the Jordan-frame constraints during the mode evolution. The solver records q-domain escape, angular-projection, conservation-projection and metric-constraint diagnostics. The physical-amplitude loader requires a traceable validation record before a production amplitude can be used.
+The implementation includes the A31 reaction-channel (F_{i\ell}(k,q,\eta)) hierarchy of one dark sector, massive-particle streaming, the full 21-pair linearized gain/loss collision response, the Newtonian-gauge metric source, density/pressure/momentum/shear moments and a time integrator that evaluates the Jordan-frame constraints during the mode evolution. The solver records q-domain escape, angular-projection, conservation-projection and metric-constraint diagnostics. The physical-amplitude loader requires a traceable validation record before a production amplitude can be used.
 
 ## 2. Recorded software validation
 
@@ -37,11 +37,11 @@ The Run All package contains the physical-kinetics regression suite. Its saved r
 17 passed in 10.26s
 ```
 
-The tests exercise the canonical six-state registry and 21-pair order, source-provenance admission rules, relativistic collision calculations, the linearized collision response, the six elastic number invariants, total energy and momentum moments, transport-moment evaluation and a Jordan-metric six-state mode-integration path.
+The tests exercise the canonical A31 channel registry and 21-pair order, source-provenance admission rules, relativistic collision calculations, the linearized collision response, the the registered elastic number invariants, total energy and momentum moments, transport-moment evaluation and a Jordan-metric A31 mode-integration path.
 
 The supplied candidate amplitude archives are retained as diagnostic fixtures with their declared Born-level scalar-Yukawa provenance. The loader correctly prevents them from being treated as source-validated physical SU(2) production amplitudes. This is the intended input-control behaviour, and the 17/17 software result stands at that scope.
 
-The separate Test 7 control record also preserves the successful controls, including Test 6 handoff (23/23), the flat-GR CLASS reference, the archived R27 matrix propagator, the six-state multistream-gravity run and the recorded Jordan/source-consistency checks. These remain successful control results in their original scopes.
+The separate Test 7 control record also preserves the successful controls, including Test 6 handoff (23/23), the flat-GR CLASS reference, the archived R27 matrix propagator, the A31 multistream-gravity run and the recorded Jordan/source-consistency checks. These remain successful control results in their original scopes.
 
 ## 3. Physical execution boundary
 
@@ -62,7 +62,7 @@ Accordingly, the exact status is:
 | Layer | Status |
 |---|---|
 | Einstein–Boltzmann solver software/core | **COMPLETE** |
-| Six-state relativistic collision and linear-response implementation | **IMPLEMENTED; 17/17 software tests passed** |
+| A31 relativistic collision and linear-response implementation | **IMPLEMENTED; 17/17 software tests passed** |
 | Jordan-frame metric-source and mode-time interface | **IMPLEMENTED** |
 | CLASS/GR Einstein–Boltzmann control | **PASS at recorded control scope** |
 | Full physical 21-pair SU(2) amplitude-fed cosmological execution | **AWAITING source-validated physical amplitude inputs and production run** |
