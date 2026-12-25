@@ -2,7 +2,7 @@
 
 ## Integrated research record
 
-- Unified four-dimensional Jordan-frame parent action and six-state SU(2)D matter sector.
+- Unified four-dimensional Jordan-frame parent action and one stable G0++ relic particle and its excited-state SU(2)D reaction channels.
 - R27 A31 effective transport: 21 unordered pairs, two potential variants, ten relative-velocity nodes and 420 tabulated rows.
 - Population-weighted collision matrices at 72×72 and 120×120.
 - Ten collision invariants and 18/18 configured integration checks.
@@ -14,22 +14,22 @@
 - The value is stored in `A31_MCMC/config/dqg13_a31_current_abundance.yaml`.
 - Original R3 occupation arrays and accepted inference records are preserved without modification.
 
-## Canonical abundance and six-state source
+## Canonical abundance and A31 channel-resolved source
 
 - The single canonical source-fed abundance is `Omega_D h^2 = 0.1149967320`.
-- The six-state A44 source and current canonical abundance are linked through one common seven-channel reaction coefficient and its recorded relative consistency residual.
+- The A31 channel-resolved A44 source and current canonical abundance are linked through one common seven-channel reaction coefficient and its recorded relative consistency residual.
 - Original occupation arrays and accepted MCMC records remain byte-for-byte / record-for-record preserved; no abundance rescaling or new MCMC chain is performed.
 
 ## R3 data archive
 
-The companion R3 archive contains the six-state occupation arrays, R3 production notebook and source programs, A44 registry/channel records, and the separately identified Apex 6.89 elastic matrix reference. Its SHA-256 and full contents inventory are recorded under `A31_MCMC/source_archive/`.
+The companion R3 archive contains the A31 channel-resolved occupation arrays, R3 production notebook and source programs, A44 registry/channel records, and the separately identified Apex 6.89 elastic matrix reference. Its SHA-256 and full contents inventory are recorded under `A31_MCMC/source_archive/`.
 
 The Colab publisher notebook creates the versioned GitHub Release asset after validating the archive hash and ZIP integrity. A release-triggered GitHub Actions workflow then runs the complete numerical archive verifier.
 
 ## Reproducibility package
 
 - Six-state R3 execution source and replay records.
-- A31 canonical-abundance model, A44 K32 link and six-state Cobaya/CAMB component.
+- A31 canonical-abundance model, A44 K32 link and A31 channel-resolved Cobaya/CAMB component.
 - Read-only notebooks for R3 input arrays, R27 transport outputs, archive coverage and accepted inference records.
 - Automated repository-integrity tests and GitHub Actions validation.
 - Versioned numerical source archive publication path.
@@ -38,9 +38,9 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 ## 19 December 2026 — common A44 rate update
 
 - Updated the common seven-channel A44 (3\leftrightarrow2) coefficient to `2.266914804704392e3 GeV^-5`, an 81.3678% reduction from its previous value.
-- Preserved the original channel branching fractions and applied the coefficient consistently across the six-state R3 source runners.
-- The six-configuration number/temperature moment solver reproduces the one canonical abundance `Omega_D h² = 0.1149967320` with relative residual `9.75e-8`.
-- The six-state occupation arrays, source identity and numerical checks remain preserved; the A44 update is integrated through the common reaction coefficient and the same canonical state registry.
+- Preserved the original channel branching fractions and applied the coefficient consistently across the A31 channel-resolved R3 source runners.
+- The channel-resolved number/temperature moment solver reproduces the one canonical abundance `Omega_D h² = 0.1149967320` with relative residual `9.75e-8`.
+- The A31 channel-resolved occupation arrays, source identity and numerical checks remain preserved; the A44 update is integrated through the common reaction coefficient and the same canonical state registry.
 - Both accepted MCMC records and their convergence summaries are preserved unchanged.
 - Added a current integrated status and source-manifest checks for rate, abundance, script hashes and byte sizes.
 
@@ -57,7 +57,7 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 ## 20 December 2026 — CTP/2PI derivation and R0–R5 closure integration
 
 - Added the real-time derivation from the common initial density operator and closed contour through the Keldysh response/noise kernels, 2PI stationarity, matrix Kadanoff–Baym equations, action-derived stress-energy and Ward conservation.
-- Derived the kinetic reduction through the reversible six-state collision system, FLRW moments, linear scalar Einstein–Boltzmann hierarchy and nonlinear Vlasov–Boltzmann halo equations.
+- Derived the kinetic reduction through the reversible A31 channel-resolved collision system, FLRW moments, linear scalar Einstein–Boltzmann hierarchy and nonlinear Vlasov–Boltzmann halo equations.
 - Added a stage-by-stage R0–R5 closure map that preserves the Revision 27 PDF's meaning: each component is closed at its executed scope, while higher-resolution source-fed handoffs retain their distinct execution requirements.
 - Recorded R0 as closed at the H96/K24 finite-band Hartree/quadratic-gauge CTP truncation; the full frequency-dependent non-Abelian matrix CTP/2PI solution is not relabelled as executed.
 - Preserved the single canonical abundance `Omega_D h² = 0.1149967320`, original R3 arrays, accepted inference chains, R27 transport record and R5 halo/galaxy results.
@@ -66,11 +66,11 @@ The Colab publisher notebook creates the versioned GitHub Release asset after va
 
 ## 21 December 2026 — unified theory and notation
 
-- Reorganised the canonical theory narrative so the parent action, Jordan-frame metric equation, six-state source, A44 chemistry, CTP/2PI dynamics, Einstein–Boltzmann hierarchy, nonlinear multistream evolution and observable outputs read as one continuous physical system.
+- Reorganised the canonical theory narrative so the parent action, Jordan-frame metric equation, A31 channel-resolved source, A44 chemistry, CTP/2PI dynamics, Einstein–Boltzmann hierarchy, nonlinear multistream evolution and observable outputs read as one continuous physical system.
 - Added the explicit metric variation using \(\mathcal F=\frac{M_{\rm Pl}^2}{2}F(R)+\zeta X\), with the \(\zeta RX\) term counted exactly once, and stated the associated scalar trace equation.
 - Unified the Quantum Thread definition across the theory chapters as \(\chi^R_{\rm DQG}=[\mathcal K^R_{\rm parent}-\Pi^R_{\rm CTP}]^{-1}_{\rm ret}\), distinguishing matter stress response from metric susceptibility.
 - Consolidated the half-pipe description into the orbital equations for static and time-dependent gravitational potentials and the multistream velocity-dispersion stress.
-- Reorganised the A31, R0–R5 and Test 7 guides around one six-state registry, one canonical abundance and explicit distinctions between software validation, archived controls and physical execution.
+- Reorganised the A31, R0–R5 and Test 7 guides around one A31 channel-resolved registry, one canonical abundance and explicit distinctions between software validation, archived controls and physical execution.
 - Added automated theory-coherence tests for the shared action, common retarded response operator, canonical abundance and unified narrative.
 - Preserved the accepted MCMC samples, canonical abundance, original R3 arrays and original R27 source records.
 - The documentation pass does not claim a new physical 21-pair Einstein–Boltzmann run or new CMB/transfer observables.
