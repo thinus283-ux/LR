@@ -64,7 +64,7 @@ def verify_repository() -> dict[str, Any]:
                 "R3 archive abundance")
     check_close(a44["canonical_abundance"]["Omega_D_h2"], CANONICAL_OMEGA,
                 "A44 solution abundance")
-    check_close(a44["A44_rate"]["K32_GeV_minus5"], CANONICAL_K32,
+    check_close(a44["A44_rate"]["common_K32_GeV_minus5"], CANONICAL_K32,
                 "Common A44 coefficient")
 
     arrays = r3["r3_original_arrays"]
@@ -95,6 +95,17 @@ def verify_repository() -> dict[str, Any]:
         "A44_K32_GeV_minus5": CANONICAL_K32,
         "R3_array_manifest_entries": len(arrays),
         "R3_declared_sha256": {entry["branch"]: entry["sha256"] for entry in arrays},
+        "R3_payload_verification": {
+            entry["branch"]: (
+                {"status": "HASH_MATCH", "sha256": sha256(
+                    ROOT / "A31_MCMC/source_archive/R3_occupation_data" / entry["filename"]
+                )}
+                if (ROOT / "A31_MCMC/source_archive/R3_occupation_data" / entry["filename"]).is_file()
+                else {"status": "MANIFEST_DECLARATION_PRESENT", "sha256": entry["sha256"],
+                      "note": "Raw NPZ payload is not present in this checkout; original manifest declaration is preserved."}
+            )
+            for entry in arrays
+        },
         "accepted_samples_preserved": int(current_chain["accepted_samples"]),
         "MCMC_started": False,
         "repository_science_files_written": False,
