@@ -44,10 +44,12 @@
 <text x="424" y="476" text-anchor="middle" class="label">HOT EARLY-UNIVERSE EXCITATION LEVELS</text>
 <text x="424" y="969" text-anchor="middle" class="label">ONE LIGHTEST GROUND-STATE RELIC</text>
 <text x="424" y="992" text-anchor="middle" class="small">G₀⁺⁺ is the single stable late-time identity</text>
-<rect x="100" y="520" width="250" height="56" rx="10" fill="#10263c" stroke="#557890"/>
-<text x="120" y="544" class="label">OUTER BANDS</text><text x="120" y="564" class="tiny">Higher-energy excitations</text>
-<rect x="510" y="832" width="286" height="66" rx="10" fill="#10263c" stroke="#557890"/>
-<text x="530" y="858" class="label">CORE</text><text x="530" y="880" class="tiny">Lightest scalar glueball G₀⁺⁺</text>
+<path d="M602 554 L650 554" stroke="#f0b56b" stroke-width="2.5"/>
+<text x="664" y="548" class="label">OUTER BANDS</text>
+<text x="664" y="572" class="tiny">Higher-energy excitation levels</text>
+<path d="M455 708 L650 824" stroke="#62d9d4" stroke-width="2.5"/>
+<text x="664" y="818" class="label">CORE</text>
+<text x="664" y="842" class="tiny">Lightest scalar glueball G₀⁺⁺</text>
 <text x="896" y="390" class="eyebrow">02 / COSMOLOGICAL POPULATION EVOLUTION</text>
 <text x="896" y="431" class="title">As the universe cools, collisions redistribute the spectrum populations</text>
 <rect x="900" y="474" width="906" height="86" rx="14" fill="#102b43" stroke="#3c637c"/>
