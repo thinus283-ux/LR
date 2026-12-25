@@ -11,13 +11,13 @@ The Google Drive connector is currently unavailable to this session. The connect
 
 The current conversation contains the following relevant records:
 
-- `DQG13_A31_Exact_Source_Extraction.pdf` — generated 19 December 2026; records 28 research roots searched, 20,361 text/notebook files scanned, 25 ZIP archives inspected, 492 ZIP text members inspected, five six-species NPZ candidates and three distinct R3 NPZ payloads.
+- `DQG13_A31_Exact_Source_Extraction.pdf` — generated 19 December 2026; records 28 research roots searched, 20,361 text/notebook files scanned, 25 ZIP archives inspected, 492 ZIP text members inspected, five six-configuration NPZ candidates and three distinct R3 NPZ payloads.
 - `DQG13_A31_Production_Input_Audit.pdf` — read-only discovery record; identifies three distribution candidates and explicitly leaves final physical production-source selection open.
 - `Dark_Quantum_Gravity_DQG_1_3_Final_Integrated_Revision_27.pdf` — documents the R27 21-pair, 420-row effective Yukawa transport table, the 72x72 and 120x120 population-weighted moment matrices, and the original Drive filenames and storage folders for the production outputs.
 
 These reports provide source paths, dimensions, checksums and calculation descriptions. They are not the raw NPZ/CSV/JSON payloads.
 
-## 3. R3 six-species NPZ source inventory
+## 3. R3 six-configuration NPZ source inventory
 
 The extraction report records these three distinct files:
 
@@ -33,7 +33,7 @@ The report describes the v2 occupation array as shape `(459, 6, 2401)` and the v
 
 The following archives were inspected:
 
-- `DQG_Apex_5_23_Six_Species_Full_Data_Reproducibility.zip`: contains earlier six-species factored distribution files and two explicitly labelled `NOT_PHYSICAL_R4` NPZ files. These are not the three R3 production NPZs above.
+- `DQG_Apex_5_23_Six_Species_Full_Data_Reproducibility.zip`: contains earlier six-configuration factored distribution files and two explicitly labelled `NOT_PHYSICAL_R4` NPZ files. These are not the three R3 production NPZs above.
 - `DQG_Apex_6_89_Reproducibility.zip`: contains `research/collision_matrices688.npz` with arrays `6_0` and `6_2` of shape 72x72 and `10_0` of shape 120x120. Its accompanying JSON defines the run as a post-chemistry classical dilute elastic mixture with an isotropic common event cross-section. It is an earlier calculation and is not the R27 population-weighted 21-pair collision-matrix payload.
 - `Apex_6_45_Amplitude_Reproducibility.zip` and `Apex_6_46_Coupled_Channel_Reproducibility.zip`: contain earlier amplitude and coupled-channel research files. The latter's JSON describes a rank-one flux-normalized three-body continuum projection and states that it is not physical SU(2) matching across all species and partial waves.
 - `Dark_Quantum_Gravity_Apex_R4_Evidence_Archive.zip`, `LR_Dark_Quantum_Continuum_V1_3_Supplement.zip`, and `DQG_1_3_FRG_BRST_CTP_Closure_Release.zip`: inspected for the requested raw R27 A31 payloads; they do not contain the original R3 NPZ files or the R27 420-row table and R27 collision-matrix NPZ.
@@ -65,8 +65,8 @@ The manuscript documents 420 rows across 21 unordered pairs and two effective Yu
 
 | Category | Current archive finding |
 |---|---|
-| R3 six-species phase-space NPZ arrays | Source inventory and checksums present; original three binary payloads not found in inspected ZIPs |
-| Species-resolved 21-pair physical amplitudes | Earlier amplitude research files present; complete R27 physical pair-amplitude payload not found |
+| R3 six-configuration phase-space NPZ arrays | Source inventory and checksums present; original three binary payloads not found in inspected ZIPs |
+| Configuration-resolved 21-pair physical amplitudes | Earlier amplitude research files present; complete R27 physical pair-amplitude payload not found |
 | SU(2) multichannel 3-to-2 amplitudes and reaction data | Related research records exist; complete R27 machine-readable physical payload not located |
 | Physical elastic-scattering inputs | Earlier elastic-mixture matrix package exists; R27 physical input payload not located |
 | Physical Yukawa and scattering inputs | R27 manuscript and filenames documented; original transport table/NPZ not found |
