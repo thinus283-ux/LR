@@ -181,7 +181,7 @@ def main():
     archive_state = yaml.safe_load(archive_manifest.read_text(encoding="utf-8"))
     if not archive_state.get("production_integration_complete", False):
         raise RuntimeError(
-            "The A31 source archive is present, but the physical six-species amplitudes, "
+            "The A31 source archive is present, but the physical configuration-resolved amplitudes, "
             "phase-space inputs, collision/transport source and cosmology implementation "
             "have not yet been connected to the production Cobaya/CAMB theory. "
             "The current canonical-abundance configuration is ready, but production MCMC "
