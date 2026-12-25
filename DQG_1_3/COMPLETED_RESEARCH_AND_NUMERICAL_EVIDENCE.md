@@ -10,7 +10,7 @@ This ledger restores the detailed evidence that was previously distributed acros
 
 DQG 1.3.1 is one four-dimensional Jordan-frame theory with one parent action, one dynamical spacetime metric, the Standard Model, one secluded pure \(SU(2)_D\) dark-matter sector and the scalaron carried by the \(R^2\) term. Confinement gives this single sector a registered mass spectrum. The lightest \(G_{0^{++}}\) state is the stable relic candidate; heavier mass eigenstates are tracked as reaction/kinetic channels of the same sector, not as independent dark-matter substances. Their separately represented phase-space contributions are summed once into the common dark-sector source.
 
-The physical sequence is: parent action and curvature dynamics; CTP/2PI evolution and renormalised stress-energy; \(SU(2)_D\) confinement and one common mass spectrum with six internal configurations; reversible A44 chemistry plus the complete 21-pair elastic/inelastic collision basis; relativistic kinetic and Einstein–Boltzmann equations; nonlinear halo dynamics, turnaround and multistream phase mixing; cosmological, halo and galaxy observables.
+The physical sequence is: parent action and curvature dynamics; CTP/2PI evolution and renormalised stress-energy; \(SU(2)_D\) confinement and one common glueball spectrum; reversible A44 chemistry plus the complete 21-pair elastic/inelastic collision basis; relativistic kinetic and Einstein–Boltzmann equations; nonlinear halo dynamics, turnaround and multistream phase mixing; cosmological, halo and galaxy observables.
 
 The detailed equations are in [the canonical Meta-Theory](META_THEORY.md), the new [Mathematical Closure and Cross-Scale Derivations](MATHEMATICAL_CLOSURE_AND_CROSS_SCALE_DERIVATIONS.md), [the CTP/2PI derivation](CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md), [the gauge stress-energy and Quantum Thread chapter](GAUGE_STRESS_ENERGY_AND_QUANTUM_THREAD.md) and [the causal response chapter](QUANTUM_THREAD_CAUSAL_RESPONSE.md). The half-pipe cycle is expressed through the orbital energy and radial equations: an outgoing bound stream climbs the gravitational potential and loses radial speed, reaches turnaround, then accelerates inward and recovers kinetic energy. Different orbital phases create multiple streams at the same location; their velocity dispersion supplies the coarse-grained momentum flux.
 
@@ -29,7 +29,7 @@ The detailed equations are in [the canonical Meta-Theory](META_THEORY.md), the n
 
 The canonical A31 ordering, degeneracies and common-scale masses are in [the R26 A31 ledger](../A31_MCMC/source_archive/R26_COMMON_SCALE_A31_LEDGER.json):
 
-| Slot | Configuration | Degeneracy | Mass (GeV) |
+| Slot | Glueball channel | Degeneracy | Mass (GeV) |
 |---:|---|---:|---:|
 | 1 | \(G_{0^{++}}\), ground | 1 | 0.547349400168 |
 | 2 | \(G_{0^{++}}^*\), first excited | 1 | 0.886818943111 |
@@ -50,7 +50,7 @@ The current \(K_{32}\) above is the active seven-branch A44 abundance-consistent
 
 ## 3. Accepted inference and cosmological reference outputs
 
-The accepted 9 December six-state Cobaya/CAMB chain remains the current DQG 1.3.1 inference record:
+The accepted 9 December A31 Cobaya/CAMB chain remains the current DQG 1.3.1 inference record:
 
 | Diagnostic | Accepted result |
 |---|---:|
@@ -86,39 +86,39 @@ The reference solvers are CAMB 2.0.5 and CLASS 3.4.3.0. Associated PRIMAT output
 | Stage | Recorded calculation and result |
 |---|---|
 | **R0 — primordial source and CTP** | Finite-band scalaron, four-component Higgs Hartree and quadratic-gauge FLRW evolution with an action-matched stress-energy ledger at H96/K24. The 95th-percentile normalised continuity residual is \(3.5026\times10^{-5}\); resolution/cutoff variation is below 2%. Across six finite-band CTP configurations, maximum action-energy ledger relative error is \(2.59\times10^{-12}\), maximum gauge-exchange residual \(2.05\times10^{-6}\), Higgs Wronskian residual below \(7.3\times10^{-9}\), and gauge Wronskian residual below \(2\times10^{-9}\). R0 is closed at this stated finite-band Hartree/quadratic-gauge scope. |
-| **R1–R2 — confinement and A31/A44** | One pure \(SU(2)_D\) sector, one common-scale mass spectrum with six registered mass/quantum-number channels, seven reversible A44 branches and **27/27 spectrum/threshold checks**. |
-| **R3 — chemistry and six-state source** | The common A44 coefficient, six-state registry and source-array provenance are tied to the one canonical abundance. Original R3 v1/v2/v3 occupation arrays and run metadata/checksums remain preserved without rescaling or relabelling. The R3 v2 array record has shape \((459,6,2401)\) and SHA-256 **06a743d8755744e19f71d5993ea8e65b370eb3e78508dedbd219822aa06ef3f3**. |
-| **R4 — background, perturbations and inference** | The canonical A31 abundance and common A44 rate are joined to the accepted six-state inference record. The Einstein–Boltzmann solver implementation is complete, including the 21-pair relativistic collision/linear-response software, Jordan metric-source interface, mode integrator and CLASS bridge; its embedded regression is 17/17 passed. CMB/lensing spectra, matter-transfer samples and PRIMAT reference outputs are indexed above, with full physical production output retaining its separate run status. |
+| **R1–R2 — confinement and A31/A44** | One pure \(SU(2)_D\) sector, one common-scale glueball spectrum with the registered excited-state reaction channels, seven reversible A44 branches and **27/27 spectrum/threshold checks**. |
+| **R3 — chemistry and state-resolved source** | The common A44 coefficient, A31 spectral-channel registry and source-array provenance are tied to the one canonical abundance. Original R3 v1/v2/v3 occupation arrays and run metadata/checksums remain preserved without rescaling or relabelling. The R3 v2 array record has shape \((459,6,2401)\) and SHA-256 **06a743d8755744e19f71d5993ea8e65b370eb3e78508dedbd219822aa06ef3f3**. |
+| **R4 — background, perturbations and inference** | The canonical A31 abundance and common A44 rate are joined to the accepted A31 inference record. The Einstein–Boltzmann solver implementation is complete, including the 21-pair relativistic collision/linear-response software, Jordan metric-source interface, mode integrator and CLASS bridge; its embedded regression is 17/17 passed. CMB/lensing spectra, matter-transfer samples and PRIMAT reference outputs are indexed above, with full physical production output retaining its separate run status. |
 | **R5 — halo and galaxy observables** | Pressure-matched inner equilibrium, Eddington initialization, live halo evolution, SPARC-175 population analysis, whole-galaxy prediction work and one-halo projected-density profiles are retained as calculation records. Recorded halo reference values include central density \(0.0607243151\,M_\odot\,\mathrm{pc}^{-3}\), half-mass radius 1.15395321 kpc and tidal radius 3.36547724 kpc; boundary residuals are below \(7.2\times10^{-15}\). |
 
 The detailed evidence is in [the R0–R5 CTP/UV execution register](EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md) and [the current theory and execution register](REVISION_27_CURRENT_INTEGRATION.md).
 
 ## 5. R27 transport and validation results
 
-The R27 A31 transport record retains 21 unordered configuration-pair channels from the six internal configurations—six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),i<j\)—two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, population-weighted collision matrices of sizes \(72\times72\) and \(120\times120\), ten registered collision invariants, and **18/18 configured integration checks passed**. These are collision-pair labels within one dark-matter sector, not independent dark-matter species or 21 free amplitudes. The maximum recorded \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
+The R27 A31 transport record retains 21 unordered configuration-pair channels from the the registered collision-channel basis—six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),i<j\)—two effective Yukawa potential variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, population-weighted collision matrices of sizes \(72\times72\) and \(120\times120\), ten registered collision invariants, and **18/18 configured integration checks passed**. These are collision-pair labels within one dark-matter sector, not independent dark-matter species or 21 free amplitudes. The maximum recorded \(N=6/N=10\) common-basis residual is \(5.255505659069\times10^{-17}\).
 
 The recorded R27 transport archive SHA-256 is **707919e8724a3cdcd943082f67c4dbff7cdc322a29c0fc6b92f3f31adf52416d**. The R27 input readers, transport moments and collision records retain their own source identities in the [A31 guide](../A31_MCMC/README.md) and source archive.
 
 
 
-### Physical interpretation of the six configurations and 21 collision pairs
+### Physical interpretation of the single relic particle and 21 collision pairs
 
-The six A31 entries are internal mass/quantum-number configurations of one confined \(SU(2)_D\) sector. The pair basis is
+The A31 registry records the ground-state relic and the excited glueball reaction channels of one confined \(SU(2)_D\) sector. The only late-time dark-matter relic particle is \(G_{0^{++}}\). The 21-pair basis enumerates early-universe incoming collision channels:
 \[
 \mathcal P=\{(i,j):0\leq i\leq j\leq5\},\qquad
 |\mathcal P|=21=6\ \text{self-pairs}+15\ \text{mixed pairs}.
 \]
-A self-pair is the ordinary collision of two quanta in the same configuration. It is not a separate dark-matter species. Test 8 resolves the 21 incoming pair channels into 39 spin-coupled \(L=0\) channels across ten conserved \(J^{PC}\) blocks.
+A self-pair is the ordinary collision of two quanta in the same registered reaction channel; it is not a separate dark-matter relic particle. Test 8 resolves the 21 incoming pair channels into 39 spin-coupled \(L=0\) channels across ten conserved \(J^{PC}\) blocks.
 
-The common-scale maximum single-configuration mass is \(1.045189809746\) GeV, below \(2m_0=1.094698800336\) GeV. The registered dark-sector reaction network contains no dark-photon or portal-mediated one-body channel. The A44 and coupled-channel population history documented here is collision-mediated; a metric-mediated transition, if included, must be calculated separately from the off-diagonal composite stress-tensor form factors rather than assumed or counted implicitly.
+The maximum mass in the registered excited-state spectrum is \(1.045189809746\) GeV, below \(2m_0=1.094698800336\) GeV. The registered dark-sector reaction network contains no dark-photon or portal-mediated one-body channel. The A44 and coupled-channel population history documented here is collision-mediated; a metric-mediated transition, if included, must be calculated separately from the off-diagonal composite stress-tensor form factors rather than assumed or counted implicitly.
 
-A44 provides the seven specified reversible \(3\leftrightarrow2\) branches, but its registered branch list omits configurations 3 and 4. Their population transfer is not established by A44 alone; it remains tied to the symmetry- and threshold-allowed two-body coupled-channel interactions and any open multiparticle channels. The full physical 21-pair amplitude and scattering programme therefore remains a required part of the early collisional history and kinetic handoff. It is not replaced by the 18/18 effective-transport checks, the single-channel \(G_{0^{++}}G_{0^{++}}\) lattice anchor, or a putative small residual abundance at the chemical endpoint.
+A44 provides the seven specified reversible \(3\leftrightarrow2\) branches, while the other excited-state channels are evolved through the symmetry- and threshold-allowed two-body coupled-channel interactions and any open multiparticle channels; their redistribution is not established by the A44 subset alone; it remains tied to the symmetry- and threshold-allowed two-body coupled-channel interactions and any open multiparticle channels. The full physical 21-pair amplitude and scattering programme therefore remains a required part of the early collisional history and kinetic handoff. It is not replaced by the 18/18 effective-transport checks, the single-channel \(G_{0^{++}}G_{0^{++}}\) lattice anchor, or a putative small residual abundance at the chemical endpoint.
 
 ## 6. Test 3–Test 8 validation record
 
 | Test | Completed result |
 |---|---|
-| Bridge preflight | Canonical abundance, six-state ordering, common-scale masses and background quantities checked. |
+| Bridge preflight | Canonical abundance, A31 registry ordering, common-scale masses and background quantities checked. |
 | **R3 v1 portable replay** | **11/11 checks passed**; the replay log lists all 11 validation checks as passed and records an occupation-array shape of (419, 6, 2400). |
 | **R3 v2 portable replay** | **16/16 checks passed**; late comoving number and entropy residuals 6.66e-16 and 5.55e-16. |
 | **R3 v3 portable replay** | **16/16 checks passed**; projected number and energy residuals 4.88e-15 and 7.67e-16. |
@@ -129,7 +129,7 @@ A44 provides the seven specified reversible \(3\leftrightarrow2\) branches, but 
 | **Test 7 software/control suite** | **FULL PASS at its configured scope.** Source integrity, theory-derived abundance consistency, CLASS/GR reference, R27 matrix propagator, R3-fed multistream transport, Jordan vacuum-trace and post-chemical-source consistency controls passed. The embedded physical-kinetics package independently passed **17/17 regression tests**. |
 | **Test 8 coupled-channel engine** | The 21-pair, 39-channel, ten-block \(L=0\) basis and ten numerical unitarity controls passed; the free radial propagator passed. |
 
-The Test 7 execution record reports CLASS 3.4.5.0 installation and GR Einstein–Boltzmann reference PASS at control scope; R3 v2 checksum and six-state schema PASS; both configured R27 potential variants loaded; R27 archived collision-matrix propagation PASS; Test 6 handoff PASS, 23/23; Jordan vacuum-trace residual 0; and post-chemical-source consistency residual \(2.2987379770592616\times10^{-16}\). Original R3/R27 inputs, the canonical abundance and accepted MCMC samples were preserved. Test 7 did not start MCMC.
+The Test 7 execution record reports CLASS 3.4.5.0 installation and GR Einstein–Boltzmann reference PASS at control scope; R3 v2 checksum and A31 source schema PASS; both configured R27 potential variants loaded; R27 archived collision-matrix propagation PASS; Test 6 handoff PASS, 23/23; Jordan vacuum-trace residual 0; and post-chemical-source consistency residual \(2.2987379770592616\times10^{-16}\). Original R3/R27 inputs, the canonical abundance and accepted MCMC samples were preserved. Test 7 did not start MCMC.
 
 The run records measured event-weighted R27 velocity-domain coverage of 0.1003814 (10.03814%) for the tested post-chemical-endpoint history. The physical q/angle/mode collision operator and metric-source projection are recorded separately from the passing software/control tests. This is the precise scope of the Test 7 PASS.
 
