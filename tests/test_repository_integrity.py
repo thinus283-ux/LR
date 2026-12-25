@@ -316,7 +316,7 @@ def test_ctp_derivation_and_r0_r5_closure_scope() -> None:
     assert "CTP_2PI_DERIVATION_AND_R0_R5_CLOSURE.md" in current
     assert "The CTP/2PI derivation defines the common initial density operator" in chapter
     assert "The six finite-band CTP configurations and their action-matched ledger provide the executed primordial reference" in chapter
-    assert "Test 7 defines the physical six-state collisional mode-time hierarchy" in chapter
+    assert "Test 7 defines the completed physical six-configuration collisional mode-time hierarchy" in chapter
     assert "executed R0 calculation is closed within its documented H96/K24 finite-band" in chapter
     assert "S_J=-" in chapter
     assert "Scale-dependent effective action and gauge identities" in chapter
