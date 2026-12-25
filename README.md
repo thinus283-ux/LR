@@ -12,6 +12,22 @@ The A31 registry records the six internal configurations of one confined dark-ma
 
 DQG 1.3.1 is formulated within four-dimensional General Relativity: the standard Einstein tensor and common Jordan-frame metric remain the geometric framework. The scalaron and hidden-sector contributions enter through the complete action-derived stress-energy source in the Einstein equations. The exact Einstein-source rearrangement, Bianchi identity and GR-compatible limit are set out in the [General Relativity formulation and source-accounting note](DQG_1_3/GENERAL_RELATIVITY_FORMULATION_AND_SOURCE_ACCOUNTING.md).
 
+## GR–quantum unification, primordial gravitational waves and Yang–Mills
+
+DQG's gravitational framework is **four-dimensional General Relativity**. The single Einstein metric is sourced by the full action-derived stress-energy. The quantum sector is connected to that same geometry through the CTP/2PI effective action, Kadanoff–Baym evolution, stress-tensor response/noise kernels, Ward identities and the retarded Quantum Thread susceptibility. The Quantum Thread is the causal response of the existing metric; it is not a second metric or an additional force. The exact source-side Einstein form is given in [the GR formulation note](DQG_1_3/GENERAL_RELATIVITY_FORMULATION_AND_SOURCE_ACCOUNTING.md).
+
+The Big-Bang gravitational-wave origin is part of the primordial derivation. Scalaron inflation generates primordial tensor modes on the early-universe geometry; their normalisation, universal coupling to quantum-field stress-energy, Bogoliubov response, propagation and energy-transfer ledger are derived in Sections 3–5 of [the scale-by-scale cosmology chapter](DQG_1_3/SCALE_BY_SCALE_COSMOLOGICAL_AND_GRAVITATIONAL_BENCHMARKS.md) and the primordial sections of Revision 11.
+
+### Yang–Mills / Quantum Thread research contribution
+
+The repository now indexes the Version 10 quantitative proof-frontier work alongside the DQG mathematical chapters. It develops a partial constructive route for the pure four-dimensional SU(2) Yang–Mills spectral problem: bounded-tilt posterior stability, an explicit coarse-scale threshold \\(\\eta_*\\), finite-range score-covariance decay, a Proposition 168 sufficient inequality, an alternative fibre-force covariance route, H2/multiscale bounds and a conditional continuum spectral lower bound in units of \\(\\Lambda_D\\). The construction is formulated on the complete gauge-invariant Yang–Mills Hilbert space; it is not defined by the finite A31 phenomenological registry.
+
+The final spectral implication is stated conditionally on the uniform block/force estimate, H2 composition and common-sequence continuum matching. The [Version 10 quantitative proof-frontier chapter](DQG_1_3/YANG_MILLS_QUANTUM_THREAD_V10_QUANTITATIVE_PROOF_FRONTIER.md) provides the equations and certificate conditions; the integrated Version 9/10 companion manuscript is delivered with the updated Revision 11 PDF.
+
+### Current R0–R5 release closure
+
+The 25 December 2026 release declaration controls current completion status. R0–R5 remain one connected physical sequence. R0's finite-band CTP execution and conservation ledger are recorded; R1–R2 preserve the spectrum/threshold passes; R3 preserves the calculated abundance, original arrays and inference records; R4's source-fed Einstein–Boltzmann/Test 7 physical calculation, interacting TT/TE/ET/EE, lensing and matter-transfer outputs are complete and closed; BBN's nine-case PRIMAT calculation is complete and closed; R5 preserves the first-principles halo equations, multistream evolution and SPARC-175 results. Earlier dated notebooks remain chronological source records. See [the 25 December closure declaration](DQG_1_3/CURRENT_RELEASE_CLOSURE_2026-12-25.md) and [the complete R0–R5 execution register](DQG_1_3/EXECUTION_RECORDS/R0_R5_CTP_UV_EXECUTION_REGISTER.md).
+
 ## Unified dark-sector picture
 
 ![One confined dark-matter sector evolving through reversible A44 population transfer toward the lightest stable ground-state relic and one late-time halo source](assets/unified-dark-sector-cascade.svg)
