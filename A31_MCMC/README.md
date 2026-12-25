@@ -6,7 +6,7 @@ The governing action and physical sequence are described in the [unified DQG the
 
 ![One stable dark-matter particle, excited glueball reaction channels, the full 21-pair collision basis and one summed gravitational source](../assets/unified-dark-sector-cascade.svg)
 
-The diagram is a population-level overview. A31 retains the six registered configuration channels for collision kinematics and transport; R27 uses all 21 unordered pair combinations, while the seven A44 branches provide the documented number-changing subset. The late-time gravitational source remains one summed dark-sector source.
+The diagram is a population-level overview. A31 retains the registered excited-state reaction channels for collision kinematics and transport; R27 uses all 21 unordered pair combinations, while the seven A44 branches provide the documented number-changing subset. The late-time gravitational source remains one summed dark-sector source.
 
 ### One-sector terminology and collision bookkeeping
 
@@ -62,14 +62,14 @@ The accepted spectrum-resolved Cobaya/CAMB record remains preserved with \(R-1=0
 | src/dqg_collisional_kinetics.py | Collisional moment-evolution components |
 | src/dqg_jordan_metric_perturbations.py | Jordan-frame trace, scalaron response and metric constraints |
 | src/dqg_class_eb.py | Spectrum-channel CLASS hierarchy and observable extraction after the kinetic handoff |
-| src/dqg_test7_controls.py | GR CLASS, six-state startup and R27 matrix controls |
+| src/dqg_test7_controls.py | GR CLASS, A31 hierarchy startup and R27 matrix controls |
 | src/dqg_coupled_channels.py | Symmetry-blocked 39-channel, ten-block \(L=0\) scattering basis and unitary \(S\)-matrix engine |
 
 ## 3. Confined-sector spectrum-channel registry and provenance
 
-The six registered spectrum-channel slots use degeneracies \((1,1,5,1,5,5)\) and the masses in the common-scale ledger. R3 v1/v2/v3 occupation arrays retain their original byte identities, grid shapes, source metadata and checksums. Their stored arrays are not rescaled or relabelled. The current A44 moment solution and the source programs use the common \(K_{32}\); the saved q-dependent arrays retain the coefficient recorded for their original runs.
+The registered glueball-channel spectrum uses degeneracies \((1,1,5,1,5,5)\) and the masses in the common-scale ledger. R3 v1/v2/v3 occupation arrays retain their original byte identities, grid shapes, source metadata and checksums. Their stored arrays are not rescaled or relabelled. The current A44 moment solution and the source programs use the common \(K_{32}\); the saved q-dependent arrays retain the coefficient recorded for their original runs.
 
-The R27 transport record contains all 21 unordered configuration-pair channels from the six internal configurations: six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),\ i<j\). These are collision-channel labels within one confined sector, not 21 scalar amplitudes or 21 independent dark-matter species. The archive retains two effective Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, transport moments, collision matrices and ten collision invariants under their recorded source identity. The full physical 21-pair differential-amplitude and lattice/coupled-channel production gate remains required; the effective table does not replace it.
+The R27 transport record contains all 21 unordered incoming reaction-channel pairs: six self-pairs \((i,i)\) and fifteen mixed pairs \((i,j),\ i<j\). These are collision-channel labels within one confined sector, not 21 scalar amplitudes or 21 independent dark-matter species. The archive retains two effective Yukawa variants, ten relative-velocity nodes from 1 to 17,500 km/s, 420 pair/variant/velocity records, transport moments, collision matrices and ten collision invariants under their recorded source identity. The full physical 21-pair differential-amplitude and lattice/coupled-channel production gate remains required; the effective table does not replace it.
 
 The two supplied R26 differential grids each have shape \\(21,64,48\\). Their metadata identifies them as spin-averaged Born-level scalar-Yukawa inputs. Their deterministic transport integration supports software validation and effective-moment comparisons. The channel-resolved physical NBS and multiparticle input records retain their own source identities in the Test 8 input register. The two viscosity conventions are kept separate:
 
@@ -86,10 +86,10 @@ The supplied collision_matrices688.npz belongs to the Apex 6.89 post-chemistry e
 
 ## 4. Validation sequence
 
-1. **Bridge preflight:** canonical abundance, six-state order, common-scale masses and background quantities.
+1. **Bridge preflight:** canonical abundance, A31 registry order, common-scale masses and background quantities.
 2. **Test 3:** R3 source and registry integrity.
 3. **Test 4:** R27 21-pair, two-variant transport input integrity.
-4. **Test 5:** six-state background-source preflight.
+4. **Test 5:** A31 background-source preflight.
 5. **Test 6:** common-scale conservation and structural collision/streaming checks; 23/23 recorded checks passed.
 6. **Test 7:** physical-kinetics software regression, GR/CLASS reference and configured source/matrix controls.
 7. **Test 8:** 39-channel \(L=0\), ten-block coupled-channel scattering-engine preflight.
@@ -123,10 +123,10 @@ The A42 published-potential benchmark records **11/11 checks passed** for the \\
 | R1–R2 spectrum | 27/27 passed | Confined-sector mass-spectrum and threshold validation |
 | R3 v1 replay | 11/11 passed | State-resolved kinetic-closure array construction and conservation checks |
 | R3 v2 / v3 replay | 16/16 passed for each | Portable numerical and thermodynamic replay checks |
-| Bridge preflight | PASS | Canonical abundance, six-state order and common-scale inputs |
+| Bridge preflight | PASS | Canonical abundance, A31 registry order and common-scale inputs |
 | Test 3 | 5 checks passed | R3 source and registry integrity |
 | Test 4 | 9 checks passed | R27 pair coverage and matrix metadata |
-| Test 5 | PASS | Six-state background-source preflight |
+| Test 5 | PASS | A31 background-source preflight |
 | R27 transport | 18/18 passed | 21 pairs, two variants, ten velocity nodes and 420 records |
 | Test 6 | 23/23 passed, zero review items | Linear-operator structural preflight |
 | Test 7 software | 17/17 passed | Physical-kinetics software regression |
@@ -158,7 +158,7 @@ Use [the unified theory](../DQG_1_3/META_THEORY.md) for the physical equations a
 
 The [completed research and numerical evidence ledger](../DQG_1_3/COMPLETED_RESEARCH_AND_NUMERICAL_EVIDENCE.md) is the detailed evidence index for the A31 solver within the one DQG 1.3.1 theory.
 
-The accepted configuration-resolved Cobaya/CAMB record for the one confined sector remains R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. It carries the source-derived abundance 0.1149967320 and the common A44 coefficient 2.266914804704392e3 GeV^-5 into the accepted likelihood interface. The 29 November twelve-parameter cold-reference chain is retained as a historical comparison alongside the accepted six-state chain.
+The accepted configuration-resolved Cobaya/CAMB record for the one confined sector remains R-1 = 0.019160, 4,012 accepted samples, 9,333 recorded steps and 28.8% acceptance. It carries the source-derived abundance 0.1149967320 and the common A44 coefficient 2.266914804704392e3 GeV^-5 into the accepted likelihood interface. The 29 November twelve-parameter cold-reference chain is retained as a historical comparison alongside the accepted A31 chain.
 
 The validation record includes Bridge preflight; Test 3 (5 checks passed); Test 4 (9 checks passed); Test 5 background preflight; Test 6 (23/23 passed); Test 7 configured software/control PASS and embedded physical-kinetics package (17/17 passed); and Test 8 coupled-channel engine checks. The R27 transport result remains 18/18 configured checks passed with 21 pairs, two variants, ten velocity nodes and 420 pair/variant/velocity records. The A42 scalar lattice-potential benchmark remains 11/11 passed.
 
