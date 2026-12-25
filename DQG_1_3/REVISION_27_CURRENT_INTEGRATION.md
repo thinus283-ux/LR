@@ -79,7 +79,7 @@ They are collision combinations among the six A31 mass/quantum-number channel la
 
 The largest registered single-configuration mass is \(1.045189809746\) GeV, below \(2m_0=1.094698800336\) GeV. With no dark-photon or portal field in the sector action, the heavy-to-light route is collision-mediated rather than a one-body radiative decay. The A44 seven-branch product-pair list does not include configurations 3 or 4, so their redistribution cannot be inferred from A44 alone.
 
-The R3 array axis called “species” in the stored source schema is the six-entry configuration index. The \(x=M_0/T_D=150\) marker is the chemical-network endpoint, not the elastic kinetic-decoupling epoch. The preserved occupation arrays keep their original run coefficients and are not treated as a current-\(K_{32}\) full-grid replay. No small residual-fraction claim is used to retire the 21-pair physical collision gate.
+The R3 array axis called “species” in the stored source schema is the six-entry spectrum-channel index for one confined dark-matter structure. The \(x=M_0/T_D=150\) marker is the chemical-network endpoint, not the elastic kinetic-decoupling epoch. The preserved occupation arrays keep their original run coefficients and are not treated as a current-\(K_{32}\) full-grid replay. No small residual-fraction claim is used to retire the 21-pair physical collision gate.
 
 ## 5. R0–R5 execution record
 
