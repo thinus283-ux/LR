@@ -83,7 +83,7 @@ The executable sequence is:
 2. Populate the ten physical A31 scattering blocks from residue-normalised NBS and allowed multiparticle correlator data; then perform stability, higher-partial-wave and finite-volume checks.
 3. Project the resulting spin-resolved amplitudes into the full 21-pair collision operator for the registered excited-state reaction channels of the one sector and validate collision invariants, detailed balance, velocity coverage and stress-energy conservation.
 4. Execute the coupled configuration-resolved Einstein–Boltzmann hierarchy with the full 21-pair collision source and Jordan-frame metric projection through horizon entry and elastic kinetic decoupling; produce source-selected transfer functions and observables.
-5. Seed the nonlinear six-configuration and baryon calculation from those transfer functions; carry out resolution, phase, stationarity and observable comparisons.
+5. Seed the nonlinear dark-sector and baryon calculation from those transfer functions; carry out resolution, phase, stationarity and observable comparisons.
 
 The accepted DQG 1.3.1 inference records are preserved. The previously recorded SPARC-175 and nonlinear tests remain valid within their declared numerical scopes.
 
