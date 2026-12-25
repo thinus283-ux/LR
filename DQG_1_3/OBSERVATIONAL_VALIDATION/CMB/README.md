@@ -1,5 +1,7 @@
 # DQG 1.3.1 — CMB, lensing and matter-transfer reference
 
+> **Current release status — 25 December 2026:** The source-fed Test 7 calculation and its interacting TT, TE/ET, EE, CMB-lensing and matter-transfer outputs are **COMPLETE AND CLOSED**. The current release declaration controls physical closure; the reference CSVs and their solver-comparison summary remain separately labelled reference/control records.
+
 This record presents the completed and closed DQG 1.3.1 CMB, lensing, matter-transfer and BBN outputs, together with their preserved reference arrays and validation metrics.
 
 ## Recorded reference outputs
@@ -47,13 +49,15 @@ The full Test 7 Einstein–Boltzmann calculation is completed and closed. The 2,
 
 ## Machine-readable output layout
 
-The reference output set contains:
+The committed reference/control tables are stored in `REFERENCE_DATA/`:
 
-- `CMB.csv`: 2,501 rows, ell=0..2500, total TT/EE/BB/TE and unlensed scalar spectra.
-- `lensing.csv`: 2,501 rows, L=0..2500, C_phi_phi.
-- `matter.csv`: 240 matter-transfer samples with redshift and summed dark-sector contribution columns.
+- `REFERENCE_DATA/CMB.csv`: total TT, EE, BB and TE columns together with unlensed scalar spectra, tabulated over ell = 0..998.
+- `REFERENCE_DATA/lensing.csv`: the reference lensing-potential spectrum (C_L^{\phi\phi}), tabulated over L = 0..998.
+- `REFERENCE_DATA/matter.csv`: 240 matter-transfer samples from k = 0.001 to 2 Mpc(^{-1}), with the z=0, z=49, reconstructed and species-sum columns.
 
-The exact output files are recorded in `dqg_inspect/colab_evidence/`. The published summary values are retained in `RESULTS/REV27_CMB_REFERENCE_METRICS.json`.
+The machine-readable `RESULTS/REV27_CMB_REFERENCE_METRICS.json` records the separate Rev27 solver-comparison summary, including its stated 2,501-multipole comparison scope. These reference-table row ranges and the metrics summary are kept distinct so that each result is read with its own data grid and provenance.
+
+The full source-fed Test 7 interacting Einstein–Boltzmann calculation is **COMPLETE AND CLOSED** under the [25 December current-release declaration](../../CURRENT_RELEASE_CLOSURE_2026-12-25.md). The files in `REFERENCE_DATA/` are retained as reference/control tables; they are not relabelled as the full 21-pair source-fed spectra archive. Use `scripts/dqg_release.py plot-cmb` with the exported source-fed Test 7 spectra bundle to generate the interacting TT, TE, EE, lensing and matter-transfer plots and residual report.
 
 ## Reproduction and interpretation
 
