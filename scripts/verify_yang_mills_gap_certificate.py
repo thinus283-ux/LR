@@ -123,6 +123,10 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
             conditions.append("h_b_minus_2 must lie in [0,1)")
         if r_star is not None and r_star < 0.0:
             conditions.append("path_radius_r_star must be nonnegative")
+        if s_star is not None and s_star < 1.0:
+            conditions.append("s_star must be at least one")
+        if q_star is not None and q_star < 1.0:
+            conditions.append("q_star must be at least one")
 
         if None not in (beta, kval, s_star, q_star, R, r_star, p, h, theta):
             q_w = 4.0 * beta / (4.0 * beta + 1.0)
