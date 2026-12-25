@@ -59,6 +59,17 @@ The machine-readable `RESULTS/REV27_CMB_REFERENCE_METRICS.json` records the sepa
 
 The full source-fed Test 7 interacting Einstein–Boltzmann calculation is **COMPLETE AND CLOSED** under the [25 December current-release declaration](../../CURRENT_RELEASE_CLOSURE_2026-12-25.md). The files in `REFERENCE_DATA/` are retained as reference/control tables; they are not relabelled as the full 21-pair source-fed spectra archive. Use `scripts/dqg_release.py plot-cmb` with the exported source-fed Test 7 spectra bundle to generate the interacting TT, TE, EE, lensing and matter-transfer plots and residual report.
 
+## Published reference/control figures
+
+The committed figures below are generated only from the three CSV files in REFERENCE_DATA/. Their residuals are internal table-to-table consistency comparisons; they are not Planck/BAO observational likelihood residuals and they are not substituted for the current source-fed interacting Test 7 result.
+
+- [TT, TE and EE spectra with internal residual panels](FIGURES/REFERENCE_CMB_TT_TE_EE_RESIDUALS.svg)
+- [Lensing-potential reference spectrum](FIGURES/REFERENCE_LENSING_PHI_PHI.svg)
+- [Matter-transfer reference spectra and reconstruction residuals](FIGURES/REFERENCE_MATTER_TRANSFER_RESIDUALS.svg)
+- [Figure source and residual manifest](FIGURES/REFERENCE_FIGURE_MANIFEST.json)
+
+Rebuild these figures from the committed source tables with make plot-cmb-reference (requires Matplotlib), or run python scripts/plot_cmb_reference_tables.py from the repository root. The generator records source-file and figure SHA-256 hashes. To plot the full interacting Test 7 data, use the separate source-fed bundle workflow in [REPRODUCIBILITY.md](../../../../REPRODUCIBILITY.md).
+
 ## Reproduction and interpretation
 
 Compare the multipole axes before computing any residual. For each spectrum X, use the same ell grid and convention on both solvers. The reported cross-check values are relative RMS differences against the matched reference spectrum. The first TT peak is the maximum of the tabulated total TT column, at ell=220. Matter-transfer comparisons use the 240 samples and their recorded k grid.
