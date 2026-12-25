@@ -8,7 +8,9 @@ The A31 cosmology configuration, A44 rate solution, six-state inference interfac
 
 `Omega_D h² = 0.1149967320`
 
-The common A44 seven-channel coefficient is `K32 = 2.266914804704392e3 GeV^-5`. The coefficient was reduced by 81.3678% while the channel branching fractions were retained. The six-species number/temperature moment system reproduces the one canonical abundance with relative consistency residual `9.75e-8`. The result is recorded in `A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`.
+The common A44 seven-channel coefficient is `K32 = 2.266914804704392e3 GeV^-5`. The coefficient was reduced by 81.3678% while the channel branching fractions were retained. The six-configuration number/temperature moment system reproduces the one canonical abundance with relative consistency residual `9.75e-8`. The result is recorded in `A31_MCMC/source_archive/R3_execution/A44_ABUNDANCE_RATE_SOLUTION_2026-12-19.json`.
+
+The six A31 entries are internal mass/quantum-number configurations of one confined \(SU(2)_D\) sector. They are tracked separately for their state-resolved populations and collision kinematics, then combined into one dark-sector stress-energy source and one canonical abundance. Legacy filenames and array-axis labels such as `dqg_six_species.py` and `species` are retained as software identifiers; they do not define six independent dark-matter substances.
 
 The accepted six-state MCMC record is preserved with its convergence diagnostics. The A31/CAMB interface reads the common A44 coefficient and canonical abundance relationship; the existing accepted samples remain unchanged.
 
@@ -33,7 +35,7 @@ The common A44 seven-channel coefficient and six-state moment solution are repro
 PYTHONPATH=A31_MCMC/src python A31_MCMC/src/dqg_a44_abundance_rate_solution.py
 ```
 
-This evaluates the six-species number/temperature moment system, solves the shared reaction coefficient against the one canonical abundance and writes the machine-readable A44 execution record. It does not start or modify an MCMC chain.
+This evaluates the six-configuration number/temperature moment system, solves the shared reaction coefficient against the one canonical abundance and writes the machine-readable A44 execution record. It does not start or modify an MCMC chain.
 
 The current A31 configuration is `A31_MCMC/config/dqg13_a31_current_abundance.yaml`. The six-state theory component is `A31_MCMC/src/dqg_six_species.py`. The three R3 source runners use the same A44 coefficient and canonical A31 state registry.
 
