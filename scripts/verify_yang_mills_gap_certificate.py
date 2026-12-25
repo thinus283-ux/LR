@@ -396,6 +396,7 @@ def evaluate(data: dict[str, Any], evidence_root: Path | None = None) -> dict[st
         "matched_wilson_sequence_id": "continuum_matching",
         "physical_block_length_ell_GeV_inverse": "continuum_matching",
         "cube_alpha": "continuum_matching",
+        "uniform_cube_record_sha256": "continuum_matching",
         "uniform_cube_condition": "continuum_matching",
         "uniform_block_condition": "continuum_matching",
         "os_continuum_component_nontrivial": "continuum_matching",
