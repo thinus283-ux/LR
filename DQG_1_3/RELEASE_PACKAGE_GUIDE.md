@@ -110,6 +110,21 @@ The repository's OBSERVATIONAL_VALIDATION/CMB/REFERENCE_DATA/ folder contains it
 
 The full output manifest should accompany its numerical arrays and record at minimum: the theory release identifier; source and run identifiers; the 2,401-node configuration grid; the 21-pair collision evolution; metric/visible-sector feedback scope; CLASS version and solver configuration; multipole and wavenumber grids; TT/TE/EE/lensing/matter columns; convergence comparisons; physical input hashes; output-file SHA-256 hashes; and the exact likelihood data/covariance references used for any reported comparison.
 
+### Yang–Mills conditional certificate
+
+The Version 10 conditional proof route is available as a quantitative certificate workflow:
+
+- DQG_1_3/YANG_MILLS_UNIFORM_ESTIMATES_AND_CONTINUUM_MATCHING.md — uniform block/force estimates, H2 propagation and continuum matching.
+- DQG_1_3/YANG_MILLS_UNIFORM_GAP_CERTIFICATE_TEMPLATE.json — machine-readable certificate inputs.
+- scripts/verify_yang_mills_gap_certificate.py — quantitative inequality evaluator.
+- tests/test_yang_mills_uniform_gap_certificate.py — regression coverage for the evaluator.
+
+The template is intentionally unfilled until uniform Wilson-volume, block/force and common-sequence evidence records are supplied. Its default result is TEMPLATE_READY_INPUTS_REQUIRED, not a physical certificate.
+
+### Published CMB reference/control figures
+
+The reference/control figures and their source manifest are stored under DQG_1_3/OBSERVATIONAL_VALIDATION/CMB/FIGURES/. The TT/TE/EE, lensing and matter-transfer residual panels are generated from the exact committed REFERENCE_DATA CSV tables. They remain labelled reference/control figures, distinct from the full source-fed Test 7 interacting output bundle declared complete in the current release record.
+
 ## 6. Release inventory and preservation rules
 
 The release inventory is organized as follows:
