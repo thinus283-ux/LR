@@ -7,7 +7,7 @@
 
 ## One particle and the six-configuration cascade
 
-Confinement produces one dark-matter particle with six internal mass/quantum-number configurations. These configurations form the particle's layered excitation spectrum; they are not six separate dark-matter particles. During cosmological cooling, reversible A44 reactions and the coupled 21-pair collision network redistribute the population through the six internal configurations toward the lightest stable \\(G_{0^{++}}\\) form. The one particle's contributions enter one summed dark-sector stress-energy tensor.
+Confinement produces one dark-matter particle with six internal mass/quantum-number configurations. These configurations form the particle's layered excitation spectrum and share one common dark-sector identity.
 
 The abundance is calculated by the DQG production and population evolution from the integrated mass-weighted comoving configuration populations. It is not an independently prescribed cosmological density input. The retained result is
 
