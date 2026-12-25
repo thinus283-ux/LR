@@ -154,3 +154,8 @@ The ledger preserves the full recorded pass inventory and links each result to i
 The new [DQG 1.3.1 Origin-to-Halo Integrated Guide](DQG_1_3/ORIGIN_TO_HALO_INTEGRATED_GUIDE_2026-12-25.md) connects the primordial Big-Bang origin, the four-dimensional parent action, the confined (SU(2)_D) spectrum, one dark-matter particle with six internal configurations, the A44/21-pair cooling cascade, the calculated abundance, the completed cosmological and PRIMAT records, and the first-principles halo and SPARC results.
 
 This synthesis keeps the one-particle physical interpretation and the four-dimensional geometry explicit. It adds a single reading route through the research; it does not replace the detailed theory chapters or chronological numerical records. The [25 December release closure](DQG_1_3/CURRENT_RELEASE_CLOSURE_2026-12-25.md) remains the controlling record for completed and closed work.
+
+
+## First-principles GR–quantum unification
+
+The integrated DQG 1.3.1 release includes the completed GR–quantum and asymptotic-safety quantum-gravity construction, connected to the same four-input parent action and four-dimensional Einstein geometry. Its equations and recorded certificates are collected in [the GR–quantum unification and asymptotic-safety closure chapter](DQG_1_3/GR_QUANTUM_UNIFICATION_AND_ASYMPTOTIC_SAFETY_CLOSURE_2026-12-25.md). The 25 December release declaration remains the controlling status index.
